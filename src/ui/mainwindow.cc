@@ -3147,6 +3147,11 @@ void MainWindow::updateSuggestionList( const QString & newValue )
 
 void MainWindow::translateInputFinished( bool checkModifiers )
 {
+  // Pressing Enter commits to the current word, so the pending suggestion
+  // queries are obsolete. Cancel them instead of letting them keep running.
+  wordFinder.cancel();
+  ui.wordList->unsetCursor();
+
   QString word = Folding::unescapeWildcardSymbols( translateLine->text() );
   respondToTranslationRequest( word, checkModifiers );
 }

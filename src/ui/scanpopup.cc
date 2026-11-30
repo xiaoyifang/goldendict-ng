@@ -806,6 +806,10 @@ void ScanPopup::updateSuggestionList( const QString & text )
 
 void ScanPopup::translateInputFinished()
 {
+  // See MainWindow::translateInputFinished(): the pending suggestion search is
+  // obsolete once the user commits to the current word.
+  wordFinder.cancel();
+
   pendingWord = Folding::unescapeWildcardSymbols( translateBox->translateLine()->text().trimmed() );
   showTranslationFor( pendingWord );
 }
