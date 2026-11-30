@@ -3149,8 +3149,20 @@ void MainWindow::translateInputFinished( bool checkModifiers )
 {
   // Pressing Enter commits to the current word, so the pending suggestion
   // queries are obsolete. Cancel them instead of letting them keep running.
+  const bool hadPendingSearch = wordFinder.isSearchInProgress();
   wordFinder.cancel();
   ui.wordList->unsetCursor();
+
+  if ( hadPendingSearch ) {
+    // A cancelled search emits no finished() signal, so drop the previous
+    // query's suggestions and its no-results mark instead of leaving them.
+    ui.wordList->clear();
+    Utils::Widget::setNoResultColor( translateLine, false );
+
+    if ( !cfg.preferences.searchInDock ) {
+      translateBox->setNoResults( false );
+    }
+  }
 
   QString word = Folding::unescapeWildcardSymbols( translateLine->text() );
   respondToTranslationRequest( word, checkModifiers );

@@ -809,6 +809,7 @@ void ScanPopup::translateInputFinished()
   // See MainWindow::translateInputFinished(): the pending suggestion search is
   // obsolete once the user commits to the current word.
   wordFinder.cancel();
+  translateBox->setNoResults( false );
 
   pendingWord = Folding::unescapeWildcardSymbols( translateBox->translateLine()->text().trimmed() );
   showTranslationFor( pendingWord );
