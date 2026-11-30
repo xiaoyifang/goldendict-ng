@@ -141,8 +141,7 @@ BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
     // searches do not queue behind those long scans.
     QThreadPool * pool = QThreadPool::globalInstance();
 
-    if ( matchMode == Dictionary::WordMatchMode::Suffix
-         || matchMode == Dictionary::WordMatchMode::MultiWord ) {
+    if ( matchMode == Dictionary::WordMatchMode::Suffix || matchMode == Dictionary::WordMatchMode::MultiWord ) {
       pool = &wordSearchPool();
     }
 

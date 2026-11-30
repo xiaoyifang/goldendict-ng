@@ -521,9 +521,9 @@ void WordFinder::updateResults()
   // arrive from a slower dictionary and would rank first, so keep aggregating.
   // Suffix and multi-word searches scan a whole index per dictionary, so once
   // the display limit is reached the remaining requests are only wasted work.
-  const bool stopWhenFull = ( searchType == PrefixMatch
-                              && ( matchMode == Dictionary::WordMatchMode::Suffix
-                                   || matchMode == Dictionary::WordMatchMode::MultiWord ) );
+  const bool stopWhenFull =
+    ( searchType == PrefixMatch
+      && ( matchMode == Dictionary::WordMatchMode::Suffix || matchMode == Dictionary::WordMatchMode::MultiWord ) );
 
   if ( !all_finished && stopWhenFull && resultsArray.size() >= maxSearchResults ) {
     // Mark the search inactive before cancelling: a request may finish
