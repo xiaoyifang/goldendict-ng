@@ -333,11 +333,16 @@ void BtreeWordSearchRequest::findMatches()
 
           vector< WordArticleLink > chain = dict.readChain( chainOffset );
 
-          std::u32string chainHead = Text::toUtf32( chain[ 0 ].word );
+          // Multi-word matching folds the whole headword below, so the
+          // chain-level folding is only needed by the prefix/wildcard path.
+          std::u32string resultFolded;
+          if ( !multiWord ) {
+            std::u32string chainHead = Text::toUtf32( chain[ 0 ].word );
 
-          std::u32string resultFolded = Folding::apply( chainHead );
-          if ( resultFolded.empty() ) {
-            resultFolded = Folding::applyWhitespaceOnly( chainHead );
+            resultFolded = Folding::apply( chainHead );
+            if ( resultFolded.empty() ) {
+              resultFolded = Folding::applyWhitespaceOnly( chainHead );
+            }
           }
 
           if ( multiWord || ( useWildcards && folded.empty() )
