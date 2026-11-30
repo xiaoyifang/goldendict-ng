@@ -218,6 +218,8 @@ void WordFinder::requestFinished()
 
 namespace {
 
+constexpr size_t kMaxSearchResults = 500;
+
 enum Score {
   ScoreExactMatch              = 100,
   ScoreExactNoFullCaseMatch    = 95,
@@ -351,7 +353,11 @@ void WordFinder::updateResults()
   auto snapshot = queuedRequests.snapshot();
 
   bool all_finished = true;
+  bool limitReached = false;
   for ( const auto & request : snapshot ) {
+    if ( limitReached ) {
+      break;
+    }
 
     // Check if the request is finished
     if ( !request->isFinished() ) {
@@ -424,10 +430,23 @@ void WordFinder::updateResults()
 
         insertResult.first->second = --resultsArray.end();
       }
+
+      // In multi-word mode a full-index scan per dictionary can flood the
+      // result set far beyond what the UI ever displays. Stop early once we
+      // have enough unique suggestions and cancel the remaining scans.
+      if ( matchMode == Dictionary::WordMatchMode::MultiWord && resultsIndex.size() >= kMaxSearchResults ) {
+        limitReached = true;
+        break;
+      }
     }
   }
 
-  size_t maxSearchResults = 500;
+  if ( limitReached ) {
+    cancel();
+    all_finished = true;
+  }
+
+  size_t maxSearchResults = kMaxSearchResults;
 
   if ( !resultsArray.empty() ) {
     auto computePrefixScore = []( const std::u32string & result,
