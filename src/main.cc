@@ -86,15 +86,14 @@ class NullCharacterEventFilter final: public QObject
 protected:
   bool eventFilter( QObject *, QEvent * event ) override
   {
-    if ( event->type() == QEvent::KeyPress
-         && static_cast< QKeyEvent * >( event )->text().contains( QChar::Null ) ) {
+    if ( event->type() == QEvent::KeyPress && static_cast< QKeyEvent * >( event )->text().contains( QChar::Null ) ) {
       return true;
     }
     return false;
   }
 };
 
-}
+} // namespace
 
 struct GDOptions
 {
