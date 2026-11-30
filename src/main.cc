@@ -83,7 +83,7 @@ namespace {
 
 class NullCharacterEventFilter final: public QObject
 {
-protected:
+private:
   bool eventFilter( QObject *, QEvent * event ) override
   {
     if ( event->type() == QEvent::KeyPress && static_cast< QKeyEvent * >( event )->text().contains( QChar::Null ) ) {
