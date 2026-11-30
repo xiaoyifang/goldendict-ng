@@ -153,6 +153,12 @@ public:
     return searchResultsUncertain;
   }
 
+  /// Returns true while a search operation is in progress.
+  bool isSearchInProgress() const
+  {
+    return searchInProgress.load();
+  }
+
   /// Cancels any pending search operation, if any.
   void cancel();
 

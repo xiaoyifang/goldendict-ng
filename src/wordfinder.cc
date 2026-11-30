@@ -517,15 +517,27 @@ void WordFinder::updateResults()
     }
   }
 
-  if ( !all_finished && resultsArray.size() >= maxSearchResults ) {
-    // We already have more suggestions than we are going to display. In
-    // multi-word mode each pending request scans a whole index, so stop them
-    // instead of spending more time on results that would be discarded anyway.
-    cancelSearches();
+  // Prefix and stemmed searches are cheap and ranked: an exact match may still
+  // arrive from a slower dictionary and would rank first, so keep aggregating.
+  // Suffix and multi-word searches scan a whole index per dictionary, so once
+  // the display limit is reached the remaining requests are only wasted work.
+  const bool stopWhenFull = ( searchType == PrefixMatch
+                              && ( matchMode == Dictionary::WordMatchMode::Suffix
+                                   || matchMode == Dictionary::WordMatchMode::MultiWord ) );
+
+  if ( !all_finished && stopWhenFull && resultsArray.size() >= maxSearchResults ) {
+    // Mark the search inactive before cancelling: a request may finish
+    // synchronously inside cancel() and would otherwise re-enter this method.
     searchInProgress = false;
+    cancelSearches();
     emit finished();
   }
   else if ( !all_finished ) {
+    if ( stopWhenFull ) {
+      // The update timer is single-shot; keep it running so the limit check
+      // above is repeated while the scans are still going.
+      updateResultsTimer.start();
+    }
     // There are still some unhandled results.
     emit updated();
   }

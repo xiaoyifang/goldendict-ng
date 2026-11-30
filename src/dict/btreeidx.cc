@@ -136,7 +136,17 @@ BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
   matchMode( mode_ )
 {
   if ( startRunnable ) {
-    f = QtConcurrent::run( &wordSearchPool(), [ this ]() {
+    // Only suffix and multi-word lookups scan the whole index. Keep the cheaper
+    // prefix/stemmed/expression lookups on the global pool so article fallback
+    // searches do not queue behind those long scans.
+    QThreadPool * pool = QThreadPool::globalInstance();
+
+    if ( matchMode == Dictionary::WordMatchMode::Suffix
+         || matchMode == Dictionary::WordMatchMode::MultiWord ) {
+      pool = &wordSearchPool();
+    }
+
+    f = QtConcurrent::run( pool, [ this ]() {
       this->run();
     } );
   }
