@@ -12,6 +12,8 @@
 #include "globalbroadcaster.hh"
 
 #include <QtConcurrentRun>
+#include <QThread>
+#include <QThreadPool>
 #include <algorithm>
 #include <zlib.h>
 #include "config.hh"
@@ -97,6 +99,26 @@ BtreeIndex::findArticles( const std::u32string & search_word, bool ignoreDiacrit
 }
 
 
+namespace {
+
+/// A suffix or multi-word query has no literal prefix to seek, so every
+/// dictionary performs a full index scan. Running such searches on the global
+/// pool lets a large dictionary group occupy all its threads and starve
+/// unrelated work such as opening an article, which then appears blank. Use a
+/// dedicated pool with a bounded thread count instead.
+QThreadPool & wordSearchPool()
+{
+  static QThreadPool pool;
+  static const bool configured = []() {
+    pool.setMaxThreadCount( qMax( 2, QThread::idealThreadCount() / 2 ) );
+    return true;
+  }();
+  Q_UNUSED( configured );
+  return pool;
+}
+
+} // namespace
+
 BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
                                                 const std::u32string & str_,
                                                 unsigned minLength_,
@@ -114,7 +136,7 @@ BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
   matchMode( mode_ )
 {
   if ( startRunnable ) {
-    f = QtConcurrent::run( [ this ]() {
+    f = QtConcurrent::run( &wordSearchPool(), [ this ]() {
       this->run();
     } );
   }

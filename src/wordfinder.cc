@@ -517,7 +517,15 @@ void WordFinder::updateResults()
     }
   }
 
-  if ( !all_finished ) {
+  if ( !all_finished && resultsArray.size() >= maxSearchResults ) {
+    // We already have more suggestions than we are going to display. In
+    // multi-word mode each pending request scans a whole index, so stop them
+    // instead of spending more time on results that would be discarded anyway.
+    cancelSearches();
+    searchInProgress = false;
+    emit finished();
+  }
+  else if ( !all_finished ) {
     // There are still some unhandled results.
     emit updated();
   }
