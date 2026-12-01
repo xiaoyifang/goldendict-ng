@@ -34,6 +34,7 @@
 #include <QCursor>
 #include <QCloseEvent>
 #include <QDesktopServices>
+#include <QFile>
 #include <QCryptographicHash>
 #include <QFileDialog>
 #include <QPrinter>
@@ -806,6 +807,8 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( ui.visitHomepage, &QAction::triggered, this, &MainWindow::visitHomepage );
   connect( ui.visitForum, &QAction::triggered, this, &MainWindow::visitForum );
   connect( ui.openConfigFolder, &QAction::triggered, this, &MainWindow::openConfigFolder );
+  connect( ui.openLogFile, &QAction::triggered, this, &MainWindow::openLogFile );
+  ui.openLogFile->setEnabled( cfg.preferences.enableApplicationLog );
   connect( ui.about, &QAction::triggered, this, &MainWindow::showAbout );
   connect( ui.showReference, &QAction::triggered, this, []() {
     Help::openHelpWebpage();
@@ -2899,6 +2902,7 @@ void MainWindow::editPreferences()
     }
 
     Logger::switchLoggingMethod( cfg.preferences.enableApplicationLog );
+    ui.openLogFile->setEnabled( cfg.preferences.enableApplicationLog );
 
     Config::save( cfg );
   }
@@ -3929,6 +3933,11 @@ void MainWindow::visitHomepage()
 void MainWindow::openConfigFolder()
 {
   QDesktopServices::openUrl( QUrl::fromLocalFile( Config::getConfigDir() ) );
+}
+
+void MainWindow::openLogFile()
+{
+  QDesktopServices::openUrl( QUrl::fromLocalFile( Logger::getLogFilePath() ) );
 }
 
 void MainWindow::visitForum()
