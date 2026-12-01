@@ -7,6 +7,13 @@
 QFile logFile;
 QMutex logFileMutex; // Logging could happen in any threads!
 
+namespace {
+QString logFilePath()
+{
+  return Config::getConfigDir() + "gd_log.txt";
+}
+} // namespace
+
 void logToFileMessageHander( QtMsgType type, const QMessageLogContext & context, const QString & mess )
 {
   QString message = qFormatLogMessage( type, context, mess ) + "\r\n";
@@ -27,12 +34,17 @@ void logToFileMessageHander( QtMsgType type, const QMessageLogContext & context,
 }
 
 namespace Logger {
+QString getLogFilePath()
+{
+  return logFilePath();
+}
+
 void switchLoggingMethod( bool logToFile )
 {
   QMutexLocker _( &logFileMutex );
   if ( logToFile ) {
     if ( !logFile.isOpen() ) {
-      logFile.setFileName( Config::getConfigDir() + "gd_log.txt" );
+      logFile.setFileName( logFilePath() );
       if ( !logFile.open( QFile::WriteOnly ) ) {
         qDebug() << "Failed to open log file!";
         return;
