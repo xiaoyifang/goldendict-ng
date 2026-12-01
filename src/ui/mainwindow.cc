@@ -3545,7 +3545,7 @@ void MainWindow::installHotKeys()
   #ifdef HAVE_KGLOBALACCEL
        && !platformName.startsWith( QLatin1String( "wayland" ), Qt::CaseInsensitive )
   #endif
-     ) {
+  ) {
     return;
   }
 #endif

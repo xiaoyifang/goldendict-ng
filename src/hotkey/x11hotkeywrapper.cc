@@ -18,14 +18,14 @@ HotkeyWrapper::HotkeyWrapper( QObject * parent ):
   QThread( parent ),
   state2( false )
 {
-#ifdef HAVE_KGLOBALACCEL
+  #ifdef HAVE_KGLOBALACCEL
   // On Wayland the X11 RECORD extension never sees keys from other clients.
   // KDE's kglobalaccel daemon is the supported way to register global hotkeys.
   if ( QGuiApplication::platformName().startsWith( QStringLiteral( "wayland" ), Qt::CaseInsensitive ) ) {
     useKGlobalAccel = true;
     return;
   }
-#endif
+  #endif
   init();
 }
 
@@ -38,10 +38,11 @@ void HotkeyWrapper::waitKey2()
 {
   state2 = false;
 
-#ifdef HAVE_KGLOBALACCEL
-  if ( useKGlobalAccel )
+  #ifdef HAVE_KGLOBALACCEL
+  if ( useKGlobalAccel ) {
     return;
-#endif
+  }
+  #endif
 
   if ( keyToUngrab != grabbedKeys.end() ) {
     ungrabKey( keyToUngrab );
@@ -211,7 +212,7 @@ void HotkeyWrapper::handleRecordEvent( XRecordInterceptData * data )
 
 bool HotkeyWrapper::setGlobalKey( const QKeySequence & seq, int handle )
 {
-#ifdef HAVE_KGLOBALACCEL
+  #ifdef HAVE_KGLOBALACCEL
   if ( useKGlobalAccel ) {
     // KGlobalAccel registers one key chord per action; compound sequences
     // such as "Ctrl+C, Ctrl+C" cannot be represented there.
@@ -238,9 +239,14 @@ bool HotkeyWrapper::setGlobalKey( const QKeySequence & seq, int handle )
                          desktopFileName.isEmpty() ? QStringLiteral( "goldendict" ) : desktopFileName );
     action->setProperty( "componentDisplayName", QStringLiteral( "GoldenDict" ) );
 
-    connect( action, &QAction::triggered, this, [ this, handle ]() {
-      emit hotkeyActivated( handle );
-    }, Qt::QueuedConnection );
+    connect(
+      action,
+      &QAction::triggered,
+      this,
+      [ this, handle ]() {
+        emit hotkeyActivated( handle );
+      },
+      Qt::QueuedConnection );
 
     if ( !KGlobalAccel::self()->setShortcut( action, { seq }, KGlobalAccel::NoAutoloading ) ) {
       qWarning() << "KGlobalAccel refused shortcut" << seq.toString();
@@ -251,7 +257,7 @@ bool HotkeyWrapper::setGlobalKey( const QKeySequence & seq, int handle )
     kgaActions.insert( handle, action );
     return true;
   }
-#endif
+  #endif
 
   Config::HotKey hk( seq );
   int key                        = hk.key1;
@@ -417,7 +423,7 @@ quint32 HotkeyWrapper::nativeKey( int key )
 
 void HotkeyWrapper::unregister()
 {
-#ifdef HAVE_KGLOBALACCEL
+  #ifdef HAVE_KGLOBALACCEL
   if ( useKGlobalAccel ) {
     for ( QAction * action : kgaActions ) {
       KGlobalAccel::self()->removeAllShortcuts( action );
@@ -426,7 +432,7 @@ void HotkeyWrapper::unregister()
     kgaActions.clear();
     return;
   }
-#endif
+  #endif
 
   QNativeInterface::QX11Application * x11AppInfo = qApp->nativeInterface< QNativeInterface::QX11Application >();
   Display * display                              = x11AppInfo->display();
