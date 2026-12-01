@@ -797,6 +797,10 @@ void ScanPopup::updateSuggestionList( const QString & text )
     return;
   }
 
+  // The no-results mark describes the previous query; the new one has no
+  // verdict yet.
+  translateBox->setNoResults( false );
+
   wordFinder.prefixMatch( req,
                           getActiveDicts(),
                           40,

@@ -3138,6 +3138,14 @@ void MainWindow::updateSuggestionList( const QString & newValue )
   }
 
   ui.wordList->setCursor( Qt::WaitCursor );
+
+  // The no-results mark describes the previous query; the new one has no
+  // verdict yet.
+  Utils::Widget::setNoResultColor( translateLine, false );
+  if ( !cfg.preferences.searchInDock ) {
+    translateBox->setNoResults( false );
+  }
+
   wordFinder.prefixMatch( req,
                           getActiveDicts(),
                           40,

@@ -12,6 +12,8 @@
 #include "globalbroadcaster.hh"
 
 #include <QtConcurrentRun>
+#include <QThread>
+#include <QThreadPool>
 #include <algorithm>
 #include <zlib.h>
 #include "config.hh"
@@ -97,6 +99,26 @@ BtreeIndex::findArticles( const std::u32string & search_word, bool ignoreDiacrit
 }
 
 
+namespace {
+
+/// A suffix or multi-word query has no literal prefix to seek, so every
+/// dictionary performs a full index scan. Running such searches on the global
+/// pool lets a large dictionary group occupy all its threads and starve
+/// unrelated work such as opening an article, which then appears blank. Use a
+/// dedicated pool with a bounded thread count instead.
+QThreadPool & wordSearchPool()
+{
+  static QThreadPool pool;
+  static const bool configured = []() {
+    pool.setMaxThreadCount( qMax( 2, QThread::idealThreadCount() / 2 ) );
+    return true;
+  }();
+  Q_UNUSED( configured );
+  return pool;
+}
+
+} // namespace
+
 BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
                                                 const std::u32string & str_,
                                                 unsigned minLength_,
@@ -114,7 +136,16 @@ BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
   matchMode( mode_ )
 {
   if ( startRunnable ) {
-    f = QtConcurrent::run( [ this ]() {
+    // Only suffix and multi-word lookups scan the whole index. Keep the cheaper
+    // prefix/stemmed/expression lookups on the global pool so article fallback
+    // searches do not queue behind those long scans.
+    QThreadPool * pool = QThreadPool::globalInstance();
+
+    if ( matchMode == Dictionary::WordMatchMode::Suffix || matchMode == Dictionary::WordMatchMode::MultiWord ) {
+      pool = &wordSearchPool();
+    }
+
+    f = QtConcurrent::run( pool, [ this ]() {
       this->run();
     } );
   }
@@ -311,11 +342,16 @@ void BtreeWordSearchRequest::findMatches()
 
           vector< WordArticleLink > chain = dict.readChain( chainOffset );
 
-          std::u32string chainHead = Text::toUtf32( chain[ 0 ].word );
+          // Multi-word matching folds the whole headword below, so the
+          // chain-level folding is only needed by the prefix/wildcard path.
+          std::u32string resultFolded;
+          if ( !multiWord ) {
+            std::u32string chainHead = Text::toUtf32( chain[ 0 ].word );
 
-          std::u32string resultFolded = Folding::apply( chainHead );
-          if ( resultFolded.empty() ) {
-            resultFolded = Folding::applyWhitespaceOnly( chainHead );
+            resultFolded = Folding::apply( chainHead );
+            if ( resultFolded.empty() ) {
+              resultFolded = Folding::applyWhitespaceOnly( chainHead );
+            }
           }
 
           if ( multiWord || ( useWildcards && folded.empty() )

@@ -537,6 +537,11 @@ void WordFinder::updateResults()
   }
 
   if ( !all_finished ) {
+    if ( matchMode == Dictionary::WordMatchMode::MultiWord ) {
+      // The update timer is single-shot; keep it running so the result limit
+      // above can also trigger on later updates while the scans are going.
+      updateResultsTimer.start();
+    }
     // There are still some unhandled results.
     emit updated();
   }
