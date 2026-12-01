@@ -3154,6 +3154,12 @@ void MainWindow::translateInputFinished( bool checkModifiers )
 void MainWindow::respondToTranslationRequest(
   const QString & word, bool checkModifiers, const QString & scrollTo, bool focus, bool newTab )
 {
+  // Opening an article must take priority over suggestion searches. In
+  // multi-word mode the latter queues one full-index scan per dictionary and
+  // can starve the global thread pool, leaving the article area blank.
+  wordFinder.cancel();
+  ui.wordList->unsetCursor();
+
   if ( !word.isEmpty() ) {
     Qt::KeyboardModifiers mods = QApplication::keyboardModifiers();
     if ( newTab || ( checkModifiers && ( mods & ( Qt::ControlModifier | Qt::ShiftModifier ) ) ) ) {
