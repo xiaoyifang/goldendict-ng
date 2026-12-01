@@ -3155,13 +3155,6 @@ void MainWindow::updateSuggestionList( const QString & newValue )
 
 void MainWindow::translateInputFinished( bool checkModifiers )
 {
-  if ( wordFinder.isSearchInProgress() ) {
-    // Pressing Enter commits to the current word and respondToTranslationRequest()
-    // cancels the pending search, so the dock list keeps whatever it showed
-    // for the previous query. Drop it instead of leaving stale words clickable.
-    ui.wordList->clear();
-  }
-
   QString word = Folding::unescapeWildcardSymbols( translateLine->text() );
   respondToTranslationRequest( word, checkModifiers );
 }
