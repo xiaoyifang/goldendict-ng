@@ -3138,6 +3138,14 @@ void MainWindow::updateSuggestionList( const QString & newValue )
   }
 
   ui.wordList->setCursor( Qt::WaitCursor );
+
+  // The no-results mark describes the previous query; the new one has no
+  // verdict yet.
+  Utils::Widget::setNoResultColor( translateLine, false );
+  if ( !cfg.preferences.searchInDock ) {
+    translateBox->setNoResults( false );
+  }
+
   wordFinder.prefixMatch( req,
                           getActiveDicts(),
                           40,
@@ -3148,16 +3156,10 @@ void MainWindow::updateSuggestionList( const QString & newValue )
 void MainWindow::translateInputFinished( bool checkModifiers )
 {
   if ( wordFinder.isSearchInProgress() ) {
-    // Pressing Enter commits to the current word, so the pending suggestion
-    // queries are obsolete. respondToTranslationRequest() cancels them; a
-    // cancelled search emits no finished() signal, so drop its stale results
-    // and no-results mark here instead of leaving them clickable.
+    // Pressing Enter commits to the current word and respondToTranslationRequest()
+    // cancels the pending search, so the dock list keeps whatever it showed
+    // for the previous query. Drop it instead of leaving stale words clickable.
     ui.wordList->clear();
-    Utils::Widget::setNoResultColor( translateLine, false );
-
-    if ( !cfg.preferences.searchInDock ) {
-      translateBox->setNoResults( false );
-    }
   }
 
   QString word = Folding::unescapeWildcardSymbols( translateLine->text() );
