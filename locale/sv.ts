@@ -2718,6 +2718,10 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
       <source>Search mode: %1</source>
       <translation>Sökläge: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Loggfil</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3607,11 +3611,11 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Custom family</translation>
+      <translation>Anpassad teckensnittsfamilj</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Anpassad storlek</translation>
+      <translation>Anpassad teckenstorlek</translation>
     </message>
   </context>
   <context>
