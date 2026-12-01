@@ -41,8 +41,7 @@ bool isSeparator( char32_t ch )
     return true;
   }
   if ( ch < 0x80 ) {
-    const bool alnum =
-      ( ch >= U'0' && ch <= U'9' ) || ( ch >= U'a' && ch <= U'z' ) || ( ch >= U'A' && ch <= U'Z' );
+    const bool alnum = ( ch >= U'0' && ch <= U'9' ) || ( ch >= U'a' && ch <= U'z' ) || ( ch >= U'A' && ch <= U'Z' );
     return !alnum;
   }
   // CJK punctuation (ideographic space, full-width punctuation, ...).
@@ -152,7 +151,7 @@ bool buildIndex( const std::string & cachePath,
     return false;
   }
 
-  const QString tmpPath   = QString::fromStdString( finalPath + "_temp" );
+  const QString tmpPath    = QString::fromStdString( finalPath + "_temp" );
   const QString finalQPath = QString::fromStdString( finalPath );
 
   QDir( tmpPath ).removeRecursively();
@@ -342,8 +341,7 @@ void WordSearchRequest::findMatches()
     enquire.set_query( query );
 
     const unsigned long limit = maxResults > 0 ? maxResults : 100;
-    const Xapian::MSet mset =
-      enquire.get_mset( 0, static_cast< Xapian::doccount >( limit * 4 + 32 ) );
+    const Xapian::MSet mset   = enquire.get_mset( 0, static_cast< Xapian::doccount >( limit * 4 + 32 ) );
 
     for ( auto it = mset.begin(); it != mset.end(); ++it ) {
       if ( Utils::AtomicInt::loadAcquire( isCancelled ) ) {
@@ -356,9 +354,8 @@ void WordSearchRequest::findMatches()
         continue;
       }
 
-      const std::u32string folded = ( mode == WordMatchMode::Suffix )
-        ? Folding::apply( headword.toStdU32String() )
-        : foldWords( headword.toStdU32String() );
+      const std::u32string folded = ( mode == WordMatchMode::Suffix ) ? Folding::apply( headword.toStdU32String() ) :
+                                                                        foldWords( headword.toStdU32String() );
 
       bool ok = true;
       if ( mode == WordMatchMode::Suffix ) {
@@ -386,9 +383,7 @@ void WordSearchRequest::findMatches()
     }
   }
   catch ( const Xapian::Error & e ) {
-    qWarning( "headword Xapian search failed for \"%s\": %s",
-              dict.getName().c_str(),
-              e.get_description().c_str() );
+    qWarning( "headword Xapian search failed for \"%s\": %s", dict.getName().c_str(), e.get_description().c_str() );
   }
   catch ( const std::exception & e ) {
     qWarning( "headword Xapian search failed for \"%s\": %s", dict.getName().c_str(), e.what() );
