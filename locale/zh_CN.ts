@@ -2717,6 +2717,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>搜索模式： %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;日志文件</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
