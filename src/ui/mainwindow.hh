@@ -462,6 +462,7 @@ private slots:
   void visitHomepage();
   void visitForum();
   void openConfigFolder();
+  void openLogFile();
   void showAbout();
 
   void showDictBarNamesTriggered();
