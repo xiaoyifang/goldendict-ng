@@ -2718,6 +2718,10 @@ Para encontrar os símbolos &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]
       <source>Search mode: %1</source>
       <translation>Modo de busca: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Arquivo de Log</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3610,11 +3614,11 @@ dos dicionários Stardict, Babylon e GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Família personalizada</translation>
+      <translation>Família de fontes personalizada</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Tamanho personalizado</translation>
+      <translation>Tamanho da fonte personalizado</translation>
     </message>
   </context>
   <context>
