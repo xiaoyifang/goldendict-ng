@@ -3147,15 +3147,11 @@ void MainWindow::updateSuggestionList( const QString & newValue )
 
 void MainWindow::translateInputFinished( bool checkModifiers )
 {
-  // Pressing Enter commits to the current word, so the pending suggestion
-  // queries are obsolete. Cancel them instead of letting them keep running.
-  const bool hadPendingSearch = wordFinder.isSearchInProgress();
-  wordFinder.cancel();
-  ui.wordList->unsetCursor();
-
-  if ( hadPendingSearch ) {
-    // A cancelled search emits no finished() signal, so drop the previous
-    // query's suggestions and its no-results mark instead of leaving them.
+  if ( wordFinder.isSearchInProgress() ) {
+    // Pressing Enter commits to the current word, so the pending suggestion
+    // queries are obsolete. respondToTranslationRequest() cancels them; a
+    // cancelled search emits no finished() signal, so drop its stale results
+    // and no-results mark here instead of leaving them clickable.
     ui.wordList->clear();
     Utils::Widget::setNoResultColor( translateLine, false );
 
@@ -3171,6 +3167,12 @@ void MainWindow::translateInputFinished( bool checkModifiers )
 void MainWindow::respondToTranslationRequest(
   const QString & word, bool checkModifiers, const QString & scrollTo, bool focus, bool newTab )
 {
+  // Opening an article must take priority over suggestion searches. In
+  // multi-word mode the latter queues one full-index scan per dictionary and
+  // can starve the global thread pool, leaving the article area blank.
+  wordFinder.cancel();
+  ui.wordList->unsetCursor();
+
   if ( !word.isEmpty() ) {
     Qt::KeyboardModifiers mods = QApplication::keyboardModifiers();
     if ( newTab || ( checkModifiers && ( mods & ( Qt::ControlModifier | Qt::ShiftModifier ) ) ) ) {

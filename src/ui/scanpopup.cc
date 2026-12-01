@@ -806,8 +806,9 @@ void ScanPopup::updateSuggestionList( const QString & text )
 
 void ScanPopup::translateInputFinished()
 {
-  // See MainWindow::translateInputFinished(): the pending suggestion search is
-  // obsolete once the user commits to the current word.
+  // Avoid multi-word suggestion scans starving the thread pool needed by the
+  // article request below. A cancelled search emits no finished() signal, so
+  // its stale no-results mark has to be cleared here.
   wordFinder.cancel();
   translateBox->setNoResults( false );
 

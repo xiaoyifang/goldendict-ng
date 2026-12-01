@@ -218,6 +218,8 @@ void WordFinder::requestFinished()
 
 namespace {
 
+constexpr size_t kMaxSearchResults = 500;
+
 enum Score {
   ScoreExactMatch              = 100,
   ScoreExactNoFullCaseMatch    = 95,
@@ -351,7 +353,11 @@ void WordFinder::updateResults()
   auto snapshot = queuedRequests.snapshot();
 
   bool all_finished = true;
+  bool limitReached = false;
   for ( const auto & request : snapshot ) {
+    if ( limitReached ) {
+      break;
+    }
 
     // Check if the request is finished
     if ( !request->isFinished() ) {
@@ -424,10 +430,23 @@ void WordFinder::updateResults()
 
         insertResult.first->second = --resultsArray.end();
       }
+
+      // In multi-word mode a full-index scan per dictionary can flood the
+      // result set far beyond what the UI ever displays. Stop early once we
+      // have enough unique suggestions and cancel the remaining scans.
+      if ( matchMode == Dictionary::WordMatchMode::MultiWord && resultsIndex.size() >= kMaxSearchResults ) {
+        limitReached = true;
+        break;
+      }
     }
   }
 
-  size_t maxSearchResults = 500;
+  if ( limitReached ) {
+    cancel();
+    all_finished = true;
+  }
+
+  size_t maxSearchResults = kMaxSearchResults;
 
   if ( !resultsArray.empty() ) {
     auto computePrefixScore = []( const std::u32string & result,
@@ -517,25 +536,10 @@ void WordFinder::updateResults()
     }
   }
 
-  // Prefix and stemmed searches are cheap and ranked: an exact match may still
-  // arrive from a slower dictionary and would rank first, so keep aggregating.
-  // Suffix and multi-word searches scan a whole index per dictionary, so once
-  // the display limit is reached the remaining requests are only wasted work.
-  const bool stopWhenFull =
-    ( searchType == PrefixMatch
-      && ( matchMode == Dictionary::WordMatchMode::Suffix || matchMode == Dictionary::WordMatchMode::MultiWord ) );
-
-  if ( !all_finished && stopWhenFull && resultsArray.size() >= maxSearchResults ) {
-    // Mark the search inactive before cancelling: a request may finish
-    // synchronously inside cancel() and would otherwise re-enter this method.
-    searchInProgress = false;
-    cancelSearches();
-    emit finished();
-  }
-  else if ( !all_finished ) {
-    if ( stopWhenFull ) {
-      // The update timer is single-shot; keep it running so the limit check
-      // above is repeated while the scans are still going.
+  if ( !all_finished ) {
+    if ( matchMode == Dictionary::WordMatchMode::MultiWord ) {
+      // The update timer is single-shot; keep it running so the result limit
+      // above can also trigger on later updates while the scans are going.
       updateResultsTimer.start();
     }
     // There are still some unhandled results.
