@@ -2718,6 +2718,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Maskay imayna: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log Khipu</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3596,15 +3600,15 @@ kaqninta Stardict, Babylon chaymanta GLS simi pirwakunamanta</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Interfaz nisqa Fuente</translation>
+      <translation>Rikunaq qillqana-rikch'ay</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Sapanchasqa rikch'ay</translation>
+      <translation>Sapan qillqana-rikch'ay</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Sapanchasqa sayay</translation>
+      <translation>Sapan qillqana-rikch'ay sayaynin</translation>
     </message>
   </context>
   <context>
