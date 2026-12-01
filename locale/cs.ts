@@ -2718,6 +2718,10 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
       <source>Search mode: %1</source>
       <translation>Režim vyhledávání: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log soubor</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3604,11 +3608,11 @@ ze Stardict, Babylon a GLS slovníků</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Zakázková rodina</translation>
+      <translation>Vlastní rodina písma</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Vlastní velikost</translation>
+      <translation>Vlastní velikost písma</translation>
     </message>
   </context>
   <context>
