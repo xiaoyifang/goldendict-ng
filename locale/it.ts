@@ -2719,6 +2719,10 @@ Clicca &lt;b&gt;Scarica&lt;/b&gt; per accedere alla pagina di scaricamento.</tra
       <source>Search mode: %1</source>
       <translation>Modalità di ricerca: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;File di registro</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3600,15 +3604,15 @@ dai dizionari di Stardict, Babylon e GLS</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Carattere Dell'Interfaccia</translation>
+      <translation>Carattere dell'interfaccia</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Famiglia personalizzata</translation>
+      <translation>Famiglia di caratteri personalizzata</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Dimensione personalizzata</translation>
+      <translation>Dimensione carattere personalizzata</translation>
     </message>
   </context>
   <context>
