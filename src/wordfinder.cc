@@ -334,60 +334,6 @@ int computeMatchScore( const std::u32string & result,
   return ScoreWorstMatch;
 }
 
-RankFeatures computeMultiWordScore( const std::u32string & result, const std::u32string & target )
-{
-  int score = ScorePrefixMatch;
-
-  if ( result == target ) {
-    score = ScoreExactMatch;
-  }
-  else {
-    // Keep whitespace and punctuation as explicit token delimiters. Multi-word
-    // requests already contain every query token; order is only a ranking bonus.
-    const std::u32string foldedResult = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( result ) );
-    const std::u32string foldedTarget = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( target ) );
-
-    if ( foldedResult == foldedTarget ) {
-      score = ScoreExactNoDiaMatch;
-    }
-    else {
-      std::vector< std::u32string > tokens;
-      std::u32string current;
-      for ( const char32_t ch : foldedTarget ) {
-        if ( Folding::isWhitespace( ch ) || Folding::isPunct( ch ) ) {
-          if ( !current.empty() ) {
-            tokens.push_back( current );
-            current.clear();
-          }
-        }
-        else {
-          current.push_back( ch );
-        }
-      }
-      if ( !current.empty() ) {
-        tokens.push_back( current );
-      }
-
-      bool ordered                   = true;
-      std::u32string::size_type from = 0;
-      for ( const auto & token : tokens ) {
-        const auto pos = foldedResult.find( token, from );
-        if ( pos == std::u32string::npos ) {
-          ordered = false;
-          break;
-        }
-        from = pos + token.size();
-      }
-      if ( ordered ) {
-        score = ScoreExactInsideMatch;
-      }
-    }
-  }
-
-  const int lengthDelta = std::abs( static_cast< int >( target.size() ) - static_cast< int >( result.size() ) );
-  return RankFeatures( score, lengthDelta );
-}
-
 } // namespace
 
 void WordFinder::updateResults()
@@ -528,6 +474,61 @@ void WordFinder::updateResults()
       }
       int lengthDelta = std::abs( static_cast< int >( target.size() ) - static_cast< int >( result.size() ) );
       return RankFeatures( charsInCommon, lengthDelta );
+    };
+
+    // Multi-word requests already guarantee that every query token is present;
+    // token order is only a ranking bonus. Whitespace and punctuation stay
+    // explicit token delimiters instead of being folded away.
+    auto computeMultiWordScore = []( const std::u32string & result,
+                                     const std::u32string & target ) -> RankFeatures {
+      int score = ScorePrefixMatch;
+
+      if ( result == target ) {
+        score = ScoreExactMatch;
+      }
+      else {
+        const std::u32string foldedResult = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( result ) );
+        const std::u32string foldedTarget = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( target ) );
+
+        if ( foldedResult == foldedTarget ) {
+          score = ScoreExactNoDiaMatch;
+        }
+        else {
+          std::vector< std::u32string > tokens;
+          std::u32string current;
+          for ( const char32_t ch : foldedTarget ) {
+            if ( Folding::isWhitespace( ch ) || Folding::isPunct( ch ) ) {
+              if ( !current.empty() ) {
+                tokens.push_back( current );
+                current.clear();
+              }
+            }
+            else {
+              current.push_back( ch );
+            }
+          }
+          if ( !current.empty() ) {
+            tokens.push_back( current );
+          }
+
+          bool ordered                   = true;
+          std::u32string::size_type from = 0;
+          for ( const auto & token : tokens ) {
+            const auto pos = foldedResult.find( token, from );
+            if ( pos == std::u32string::npos ) {
+              ordered = false;
+              break;
+            }
+            from = pos + token.size();
+          }
+          if ( ordered ) {
+            score = ScoreExactInsideMatch;
+          }
+        }
+      }
+
+      int lengthDelta = std::abs( static_cast< int >( target.size() ) - static_cast< int >( result.size() ) );
+      return RankFeatures( score, lengthDelta );
     };
 
     if ( searchType == PrefixMatch ) {
