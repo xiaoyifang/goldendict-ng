@@ -16,7 +16,7 @@ namespace HeadwordIndex {
 /// Schema version stored in the database metadata. Bump it whenever the term
 /// layout, the tokenizer or the folding logic changes, so stale indexes get
 /// rebuilt automatically.
-constexpr const char * SchemaVersion = "hw-xapian-2";
+constexpr const char * SchemaVersion = "hw-xapian-1";
 
 /// Fold and reverse a word. Turns a suffix query into a prefix lookup, which
 /// Xapian can answer from the term index instead of scanning everything.
