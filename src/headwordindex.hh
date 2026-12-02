@@ -16,14 +16,15 @@ namespace HeadwordIndex {
 /// Schema version stored in the database metadata. Bump it whenever the term
 /// layout, the tokenizer or the folding logic changes, so stale indexes get
 /// rebuilt automatically.
-constexpr const char * SchemaVersion = "hw-xapian-1";
+constexpr const char * SchemaVersion = "hw-xapian-2";
 
 /// Fold and reverse a word. Turns a suffix query into a prefix lookup, which
 /// Xapian can answer from the term index instead of scanning everything.
 std::string foldedReversed( const std::u32string & word );
 
-/// Split folded text into index tokens. Latin runs stay whole words; CJK runs
-/// are split into unigrams and bigrams. The same function is used when
+/// Split folded text into index tokens. Latin runs stay whole words; CJK and
+/// other scripts without word separators are split into unigrams and bigrams.
+/// The same function is used when
 /// indexing and when querying so both sides always agree.
 std::vector< std::string > tokens( const std::u32string & folded );
 

@@ -27,13 +27,17 @@ namespace HeadwordIndex {
 
 namespace {
 
-bool isCjk( char32_t ch )
+bool usesNgrams( char32_t ch )
 {
   switch ( QChar::script( ch ) ) {
     case QChar::Script_Han:
     case QChar::Script_Hiragana:
     case QChar::Script_Katakana:
     case QChar::Script_Hangul:
+    case QChar::Script_Thai:
+    case QChar::Script_Lao:
+    case QChar::Script_Khmer:
+    case QChar::Script_Myanmar:
       return true;
     default:
       return false;
@@ -76,15 +80,41 @@ std::u32string foldWords( const std::u32string & in )
   return Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( in ) );
 }
 
-} // namespace
-
-std::string foldedReversed( const std::u32string & word )
+std::u32string foldForSuffix( const std::u32string & word )
 {
   std::u32string folded = Folding::apply( word );
   if ( folded.empty() ) {
     folded = Folding::applyWhitespaceOnly( word );
   }
+  return folded;
+}
 
+/// Xapian Glass rejects terms longer than 245 bytes. Keep the prefix and cut
+/// the UTF-8 body only at a code point boundary.
+std::string makeTerm( char prefix, const std::string & body )
+{
+  constexpr size_t MaxTermBytes = 245;
+  constexpr size_t MaxBodyBytes = MaxTermBytes - 1;
+
+  std::string term( 1, prefix );
+  if ( body.size() <= MaxBodyBytes ) {
+    term += body;
+    return term;
+  }
+
+  size_t cut = MaxBodyBytes;
+  while ( cut > 0 && ( static_cast< unsigned char >( body[ cut ] ) & 0xC0 ) == 0x80 ) {
+    --cut;
+  }
+  term.append( body, 0, cut );
+  return term;
+}
+
+} // namespace
+
+std::string foldedReversed( const std::u32string & word )
+{
+  const std::u32string folded = foldForSuffix( word );
   std::u32string reversed( folded.rbegin(), folded.rend() );
   return Text::toUtf8( reversed );
 }
@@ -97,10 +127,10 @@ std::vector< std::string > tokens( const std::u32string & folded )
   for ( size_t i = 0; i < folded.size(); ++i ) {
     const char32_t ch = folded[ i ];
 
-    if ( isCjk( ch ) ) {
+    if ( usesNgrams( ch ) ) {
       flushWord( word, out );
       out.push_back( Text::toUtf8( std::u32string( 1, ch ) ) ); // unigram
-      if ( i + 1 < folded.size() && isCjk( folded[ i + 1 ] ) ) {
+      if ( i + 1 < folded.size() && usesNgrams( folded[ i + 1 ] ) ) {
         out.push_back( Text::toUtf8( folded.substr( i, 2 ) ) ); // bigram
       }
     }
@@ -180,15 +210,12 @@ bool buildIndex( const std::string & cachePath,
       const std::u32string raw = headword.toStdU32String();
 
       // Reversed whole word -> suffix queries become prefix wildcards.
-      // Use the same folding as the btree index (Folding::apply).
-      const std::u32string folded = Folding::apply( raw );
-      std::u32string reversed( folded.rbegin(), folded.rend() );
-      doc.add_boolean_term( "R" + Text::toUtf8( reversed ) );
+      doc.add_boolean_term( makeTerm( 'R', foldedReversed( raw ) ) );
 
       // Word / CJK n-gram tokens -> multi-word queries become an AND.
       // Word boundaries must be preserved here.
       for ( const auto & token : tokens( foldWords( raw ) ) ) {
-        doc.add_boolean_term( "T" + token );
+        doc.add_boolean_term( makeTerm( 'T', token ) );
       }
 
       db.add_document( doc );
@@ -275,16 +302,13 @@ void WordSearchRequest::findMatches()
 
   try {
     if ( mode == WordMatchMode::Suffix ) {
-      foldedSuffix = Folding::apply( str );
-      if ( foldedSuffix.empty() ) {
-        foldedSuffix = Folding::applyWhitespaceOnly( str );
-      }
+      foldedSuffix = foldForSuffix( str );
       if ( foldedSuffix.empty() ) {
         return;
       }
 
       queries.emplace_back( Xapian::Query( Xapian::Query::OP_WILDCARD,
-                                           "R" + foldedReversed( str ),
+                                           makeTerm( 'R', foldedReversed( str ) ),
                                            50000,
                                            Xapian::Query::WILDCARD_LIMIT_FIRST ) );
     }
@@ -318,7 +342,7 @@ void WordSearchRequest::findMatches()
 
         requiredSubstrings.push_back( folded );
         for ( const auto & token : tokens( folded ) ) {
-          queries.emplace_back( "T" + token );
+          queries.emplace_back( makeTerm( 'T', token ) );
         }
       }
 
@@ -353,7 +377,7 @@ void WordSearchRequest::findMatches()
         continue;
       }
 
-      const std::u32string folded = ( mode == WordMatchMode::Suffix ) ? Folding::apply( headword.toStdU32String() ) :
+      const std::u32string folded = ( mode == WordMatchMode::Suffix ) ? foldForSuffix( headword.toStdU32String() ) :
                                                                         foldWords( headword.toStdU32String() );
 
       bool ok = true;
