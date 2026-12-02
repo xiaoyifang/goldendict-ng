@@ -2704,7 +2704,7 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
       <source>&amp;Log File</source>
-      <translation>&amp; Tệp Nhật ký</translation>
+      <translation>&amp;Tệp Nhật ký</translation>
     </message>
   </context>
   <context>
