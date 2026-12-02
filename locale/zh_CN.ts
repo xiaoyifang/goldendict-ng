@@ -2719,7 +2719,7 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
       <source>&amp;Log File</source>
-      <translation>&amp;日志文件</translation>
+      <translation>日志文件(&amp;L)</translation>
     </message>
   </context>
   <context>
