@@ -479,8 +479,7 @@ void WordFinder::updateResults()
     // Multi-word requests already guarantee that every query token is present;
     // token order is only a ranking bonus. Whitespace and punctuation stay
     // explicit token delimiters instead of being folded away.
-    auto computeMultiWordScore = []( const std::u32string & result,
-                                     const std::u32string & target ) -> RankFeatures {
+    auto computeMultiWordScore = []( const std::u32string & result, const std::u32string & target ) -> RankFeatures {
       int score = ScorePrefixMatch;
 
       if ( result == target ) {
