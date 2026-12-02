@@ -2719,6 +2719,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Режим на пребарување: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Лог датотека</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3606,11 +3610,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Прилагодено семејство</translation>
+      <translation>Прилагодено семејство на фонтови</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Прилагодена големина</translation>
+      <translation>Прилагодена големина на фонт</translation>
     </message>
   </context>
   <context>

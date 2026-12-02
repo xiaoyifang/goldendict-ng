@@ -2718,6 +2718,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>حالت جستجو: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;فایل گزارش</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,11 +3606,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>خانواده سفارشی</translation>
+      <translation>خانواده فونت سفارشی</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>اندازه سفارشی</translation>
+      <translation>اندازه فونت سفارشی</translation>
     </message>
   </context>
   <context>

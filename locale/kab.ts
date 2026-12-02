@@ -2718,6 +2718,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Talɣa n unadi: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Afaylu n uselken</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,15 +3606,15 @@ from Stardict, Babylon and GLS dictionaries</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Interface Font</translation>
+      <translation>Tasefsit n ugrudem</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Tawacult yebnan</translation>
+      <translation>Tawacult n tsefsit</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Aqedduḥ yebnan</translation>
+      <translation>Aqedduḥ n tsefsit</translation>
     </message>
   </context>
   <context>

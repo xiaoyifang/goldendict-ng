@@ -2717,6 +2717,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>검색 모드: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;로그 파일</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,11 +3606,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>커스텀 패밀리</translation>
+      <translation>사용자 지정 글꼴 패밀리</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>맞춤 사이즈</translation>
+      <translation>사용자 지정 글꼴 크기</translation>
     </message>
   </context>
   <context>

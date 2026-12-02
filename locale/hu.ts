@@ -2718,6 +2718,10 @@ A &apos;*&apos;, &apos;?&apos;, &apos;[&apos; és &apos;]&apos; karakterek keres
       <source>Search mode: %1</source>
       <translation>Keresési mód: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Naplófájl</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3601,15 +3605,15 @@ is felhasználja további szócikkek felfedezéséhez</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Felület betűtípusa</translation>
+      <translation>Interfész betűtípusa</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Egyedi család</translation>
+      <translation>Egyedi betűtípuscsalád</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Egyedi méret</translation>
+      <translation>Egyedi betűméret</translation>
     </message>
   </context>
   <context>

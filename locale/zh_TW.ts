@@ -2717,6 +2717,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>搜尋模式： %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>日誌檔案(&amp;L)</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3591,15 +3595,15 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>介面用字型</translation>
+      <translation>介面字型</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>自訂家族</translation>
+      <translation>自訂字型家族</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>自訂尺寸</translation>
+      <translation>自訂字型大小</translation>
     </message>
   </context>
   <context>

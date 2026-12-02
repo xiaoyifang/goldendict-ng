@@ -2702,6 +2702,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Chế độ tìm kiếm: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Tệp Nhật ký</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

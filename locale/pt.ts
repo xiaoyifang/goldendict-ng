@@ -2718,6 +2718,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; símbo
       <source>Search mode: %1</source>
       <translation>Modo de pesquisa: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Ficheiro de registo</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3606,11 +3610,11 @@ no Stardict, Babilônia e dicionários GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Família personalizada</translation>
+      <translation>Família de fontes personalizada</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Tamanho personalizado</translation>
+      <translation>Tamanho da fonte personalizado</translation>
     </message>
   </context>
   <context>
