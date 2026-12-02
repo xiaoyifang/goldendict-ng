@@ -334,6 +334,60 @@ int computeMatchScore( const std::u32string & result,
   return ScoreWorstMatch;
 }
 
+RankFeatures computeMultiWordScore( const std::u32string & result, const std::u32string & target )
+{
+  int score = ScorePrefixMatch;
+
+  if ( result == target ) {
+    score = ScoreExactMatch;
+  }
+  else {
+    // Keep whitespace and punctuation as explicit token delimiters. Multi-word
+    // requests already contain every query token; order is only a ranking bonus.
+    const std::u32string foldedResult = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( result ) );
+    const std::u32string foldedTarget = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( target ) );
+
+    if ( foldedResult == foldedTarget ) {
+      score = ScoreExactNoDiaMatch;
+    }
+    else {
+      std::vector< std::u32string > tokens;
+      std::u32string current;
+      for ( const char32_t ch : foldedTarget ) {
+        if ( Folding::isWhitespace( ch ) || Folding::isPunct( ch ) ) {
+          if ( !current.empty() ) {
+            tokens.push_back( current );
+            current.clear();
+          }
+        }
+        else {
+          current.push_back( ch );
+        }
+      }
+      if ( !current.empty() ) {
+        tokens.push_back( current );
+      }
+
+      bool ordered                   = true;
+      std::u32string::size_type from = 0;
+      for ( const auto & token : tokens ) {
+        const auto pos = foldedResult.find( token, from );
+        if ( pos == std::u32string::npos ) {
+          ordered = false;
+          break;
+        }
+        from = pos + token.size();
+      }
+      if ( ordered ) {
+        score = ScoreExactInsideMatch;
+      }
+    }
+  }
+
+  const int lengthDelta = std::abs( static_cast< int >( target.size() ) - static_cast< int >( result.size() ) );
+  return RankFeatures( score, lengthDelta );
+}
+
 } // namespace
 
 void WordFinder::updateResults()
@@ -490,13 +544,15 @@ void WordFinder::updateResults()
         std::u32string targetNoWs       = Folding::applyWhitespaceOnly( targetNoPunct );
 
         for ( const auto & i : resultsIndex ) {
-          RankFeatures rf = computePrefixScore( i.first,
-                                                target,
-                                                targetNoFullCase,
-                                                targetNoDia,
-                                                targetNoPunct,
-                                                targetNoWs,
-                                                resultFoldingsCache[ i.first ] );
+          RankFeatures rf = matchMode == Dictionary::WordMatchMode::MultiWord ?
+            computeMultiWordScore( i.first, allWordWriting ) :
+            computePrefixScore( i.first,
+                                target,
+                                targetNoFullCase,
+                                targetNoDia,
+                                targetNoPunct,
+                                targetNoWs,
+                                resultFoldingsCache[ i.first ] );
 
           RankFeatures & destRf = i.second->rankFeatures;
           if ( rf.baseScore > destRf.baseScore
