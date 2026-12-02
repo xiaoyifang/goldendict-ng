@@ -54,7 +54,7 @@ public:
 
   void run();
 
-  void cancel()
+  void cancel() override
   {
     isCancelled.ref();
   }
