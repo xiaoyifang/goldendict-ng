@@ -211,6 +211,17 @@ public:
   /// Build the headword cache from btree leaves.
   virtual void makeHeadwordsCache( QAtomicInt & isCancelled ) override;
 
+  /// Path to the Xapian headword index directory.
+  virtual std::string headwordsXapianPath() const override;
+
+  /// Build the Xapian headword index from the mmap'd headword cache.
+  virtual void makeHeadwordsXapianIndex( QAtomicInt & isCancelled ) override;
+
+  virtual bool supportsHeadwordsXapian() const override
+  {
+    return true;
+  }
+
   virtual uint32_t getFtsIndexVersion()
   {
     return 0;
