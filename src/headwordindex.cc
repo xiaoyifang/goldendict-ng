@@ -12,6 +12,7 @@
 #include "text.hh"
 #include "utils.hh"
 
+#include <QChar>
 #include <QDebug>
 #include <QDir>
 #include <QString>
@@ -28,24 +29,22 @@ namespace {
 
 bool isCjk( char32_t ch )
 {
-  return ( ch >= 0x3040 && ch <= 0x30FF ) // Hiragana + Katakana
-    || ( ch >= 0x3400 && ch <= 0x4DBF )   // CJK Extension A
-    || ( ch >= 0x4E00 && ch <= 0x9FFF )   // CJK Unified Ideographs
-    || ( ch >= 0xAC00 && ch <= 0xD7AF )   // Hangul Syllables
-    || ( ch >= 0xF900 && ch <= 0xFAFF );  // CJK Compatibility Ideographs
+  switch ( QChar::script( ch ) ) {
+    case QChar::Script_Han:
+    case QChar::Script_Hiragana:
+    case QChar::Script_Katakana:
+    case QChar::Script_Hangul:
+      return true;
+    default:
+      return false;
+  }
 }
 
 bool isSeparator( char32_t ch )
 {
-  if ( ch == U' ' || ch == U'\t' || ch == U'\n' || ch == U'\r' ) {
-    return true;
-  }
-  if ( ch < 0x80 ) {
-    const bool alnum = ( ch >= U'0' && ch <= U'9' ) || ( ch >= U'a' && ch <= U'z' ) || ( ch >= U'A' && ch <= U'Z' );
-    return !alnum;
-  }
-  // CJK punctuation (ideographic space, full-width punctuation, ...).
-  return ch >= 0x3000 && ch <= 0x303F;
+  // Keep letters, numbers and combining marks in words; split on all Unicode
+  // whitespace, punctuation, symbols and control characters.
+  return !QChar::isLetterOrNumber( ch ) && !QChar::isMark( ch );
 }
 
 /// Suffix / multi-word scans are the heavy ones, so keep them on a bounded
@@ -294,7 +293,7 @@ void WordSearchRequest::findMatches()
       std::u32string current;
 
       for ( char32_t ch : str ) {
-        if ( ch == U' ' || ch == U'\t' || ch == U'\n' || ch == U'\r' ) {
+        if ( QChar::isSpace( ch ) ) {
           if ( !current.empty() ) {
             words.push_back( current );
             current.clear();
