@@ -2720,7 +2720,7 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
       <source>&amp;Log File</source>
-      <translation>lisri jibri</translation>
+      <translation type="unfinished">&amp;Log File</translation>
     </message>
   </context>
   <context>
