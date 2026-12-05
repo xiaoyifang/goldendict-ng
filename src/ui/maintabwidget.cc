@@ -12,14 +12,15 @@ MainTabWidget::MainTabWidget( QWidget * parent ):
   installEventFilter( this );
   tabBar()->installEventFilter( this );
 
-  // 屏幕重新枚举后按真实尺寸重算布局
+  // Recompute the layout with the real size after the screen list is re-enumerated
   connect( qGuiApp, &QGuiApplication::screenAdded, this, &MainTabWidget::updateGeometry );
 }
 
 QSize MainTabWidget::sizeHint() const
 {
-  // QTabWidget::sizeHint() 在 usesScrollButtons() 为 false 时会解引用
-  // QGuiApplication::primaryScreen()，而待机/显示输出重建期间该指针可能为空
+  // QTabWidget::sizeHint() dereferences QGuiApplication::primaryScreen() when
+  // usesScrollButtons() is false, and that pointer may be null while the display
+  // outputs are being rebuilt after standby or a monitor wake-up
   if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() ) {
     return QSize( 200, 200 );
   }
