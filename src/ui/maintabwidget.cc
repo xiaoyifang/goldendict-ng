@@ -2,6 +2,7 @@
  * Part of GoldenDict. Licensed under GPLv3 or later, see the LICENSE file */
 
 #include "maintabwidget.hh"
+#include <QGuiApplication>
 #include <QMouseEvent>
 
 MainTabWidget::MainTabWidget( QWidget * parent ):
@@ -10,6 +11,27 @@ MainTabWidget::MainTabWidget( QWidget * parent ):
   hideSingleTab = false;
   installEventFilter( this );
   tabBar()->installEventFilter( this );
+
+  // 屏幕重新枚举后按真实尺寸重算布局
+  connect( qGuiApp, &QGuiApplication::screenAdded, this, &MainTabWidget::updateGeometry );
+}
+
+QSize MainTabWidget::sizeHint() const
+{
+  // QTabWidget::sizeHint() 在 usesScrollButtons() 为 false 时会解引用
+  // QGuiApplication::primaryScreen()，而待机/显示输出重建期间该指针可能为空
+  if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() ) {
+    return QSize( 200, 200 );
+  }
+  return QTabWidget::sizeHint();
+}
+
+QSize MainTabWidget::minimumSizeHint() const
+{
+  if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() ) {
+    return QSize( 0, 0 );
+  }
+  return QTabWidget::minimumSizeHint();
 }
 
 void MainTabWidget::setHideSingleTab( bool hide )

@@ -23,6 +23,9 @@ public:
   }
   void setHideSingleTab( bool hide );
 
+  QSize sizeHint() const override;
+  QSize minimumSizeHint() const override;
+
 private:
   virtual void tabInserted( int index );
   virtual void tabRemoved( int index );
