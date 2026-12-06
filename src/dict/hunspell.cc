@@ -103,6 +103,13 @@ private:
 /// Iconv::Ex
 std::u32string decodeFromHunspell( Hunspell &, const char * );
 
+/// Encodes a word in the dictionary encoding expected by Hunspell.
+std::string encodeForHunspell( Hunspell & hunspell, const std::u32string & word )
+{
+  const QByteArray encoded = Iconv::fromUnicode( QString::fromStdU32String( word ), hunspell.get_dic_encoding() );
+  return encoded.toStdString();
+}
+
 /// Extracts stems from the hunspell analyses of the given word, following
 /// multi-level chains (e.g. drunkest -> drunk -> drink). The word itself and
 /// duplicates are not included. The caller must hold hunspellMutex.
@@ -173,9 +180,10 @@ string HunspellDictionary::getMorphologyContent( const std::u32string & word )
 
     QMutexLocker _( &getHunspellMutex() );
 
-    string trimmedWordUtf8 = Iconv::toUtf8( Text::utf32_le, trimmedWord );
+    string trimmedWordUtf8    = Iconv::toUtf8( Text::utf32_le, trimmedWord );
+    string trimmedWordEncoded = encodeForHunspell( hunspell, trimmedWord );
 
-    if ( !hunspell.spell( trimmedWordUtf8 ) ) {
+    if ( !hunspell.spell( trimmedWordEncoded ) ) {
       return {};
     }
 
@@ -304,15 +312,15 @@ void HunspellArticleRequest::run()
 
     QMutexLocker _( &hunspellMutex );
 
-    string trimmedWord_utf8 = Iconv::toUtf8( Text::utf32_le, trimmedWord );
+    string trimmedWordEncoded = encodeForHunspell( hunspell, trimmedWord );
 
-    if ( hunspell.spell( trimmedWord_utf8 ) ) {
+    if ( hunspell.spell( trimmedWordEncoded ) ) {
       // Good word -- no spelling suggestions then.
       finish();
       return;
     }
 
-    suggestions = hunspell.suggest( trimmedWord_utf8 );
+    suggestions = hunspell.suggest( trimmedWordEncoded );
     if ( !suggestions.empty() ) {
       // There were some suggestions made for us. Make an appropriate output.
 
@@ -475,7 +483,7 @@ QList< std::u32string > collectWordForms( const std::u32string & word, Hunspell 
     vector< std::u32string > next;
 
     for ( const auto & currentWord : pending ) {
-      auto suggestions = hunspell.analyze( Iconv::toUtf8( Text::utf32_le, currentWord ) );
+      auto suggestions = hunspell.analyze( encodeForHunspell( hunspell, currentWord ) );
 
       for ( const auto & x : suggestions ) {
         QString suggestion = QString::fromStdU32String( decodeFromHunspell( hunspell, x.c_str() ) );
@@ -589,7 +597,7 @@ void HunspellPrefixMatchRequest::run()
 
     QMutexLocker _( &hunspellMutex );
 
-    if ( hunspell.spell( Iconv::toUtf8( Text::utf32_le, trimmedWord ) ) ) {
+    if ( hunspell.spell( encodeForHunspell( hunspell, trimmedWord ) ) ) {
       // Known word -- add it to the result
 
       QMutexLocker _( &dataMutex );
