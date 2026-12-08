@@ -194,7 +194,8 @@ jobs:
       - name: Get previous tag
         id: changelogTags
         run: |
-          previousTag=$(git tag --sort=-creatordate | grep "_chaos" | grep -v -e "vcpkg" | head -n 1)
+          # Match both legacy "_chaos" and new ".chaos." formats
+          previousTag=$(git tag --sort=-creatordate | grep -E '[._]chaos[._]' | grep -v -e "vcpkg" | head -n 1)
           echo "prev_tag=$previousTag" >> $GITHUB_OUTPUT
           echo "previousTag : $previousTag"
       - name: Build Changelog
