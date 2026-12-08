@@ -9,6 +9,11 @@
 #include "dictfile.hh"
 #include "utils.hh"
 
+#include <QFileInfo>
+#include <QCryptographicHash>
+
+#include <charconv>
+#include <cstdint>
 #include <vector>
 #include <string>
 
@@ -20,6 +25,52 @@ DEF_EX( exUserAbort, "User abort", Dictionary::Ex )
 namespace FtsHelpers {
 // finished  reversed   dehsinif
 const static std::string finish_mark = std::string( "dehsinif" );
+
+// Metadata keys of the temporary index database. Metadata is written atomically
+// in the same commit as the documents, so the recorded progress always matches
+// the actual database content. Unlike the data of the last document, it cannot be
+// polluted by the finishing-mark document and does not rely on docid ordering.
+const static std::string stampKey     = std::string( "fts.source_stamp" );
+const static std::string progressKey  = std::string( "fts.last_committed_offset" );
+const static std::string completedKey = std::string( "fts.completed" );
+
+// Commit once every this many documents, so an interrupted build can resume from the last commit.
+constexpr int commitInterval = 2000;
+
+namespace {
+
+// Article addresses are uint32_t. Parsing them with atoi truncates values above
+// INT_MAX (dictionaries larger than 2GB) and is undefined behavior, so parse as unsigned.
+bool parseArticleOffset( const std::string & data, uint32_t & offset )
+{
+  if ( data.empty() ) {
+    return false;
+  }
+  uint64_t value    = 0;
+  const auto result = std::from_chars( data.data(), data.data() + data.size(), value );
+  if ( result.ec != std::errc() || result.ptr != data.data() + data.size() || value > UINT32_MAX ) {
+    return false;
+  }
+  offset = static_cast< uint32_t >( value );
+  return true;
+}
+
+// Source files fingerprint: path + size + modification time. needToRebuildIndex()
+// only checks the final index, not _temp, so verify that a leftover temporary
+// database really belongs to the current version of the dictionary data.
+std::string sourceFilesStamp( const std::vector< std::string > & files )
+{
+  QCryptographicHash hash( QCryptographicHash::Md5 );
+  for ( const auto & file : files ) {
+    const QFileInfo info( QString::fromStdString( file ) );
+    hash.addData( QByteArray::fromStdString( file ) );
+    hash.addData( QByteArray::number( info.size() ) );
+    hash.addData( QByteArray::number( info.lastModified().toMSecsSinceEpoch() ) );
+  }
+  return hash.result().toHex().toStdString();
+}
+
+} // namespace
 
 bool ftsIndexIsOldOrBad( BtreeIndexing::BtreeDictionary * dict )
 {
@@ -69,6 +120,20 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
     const QByteArray encodedPath = QFile::encodeName( QString::fromStdString( path ) );
     Xapian::WritableDatabase db( encodedPath.toStdString(), Xapian::DB_CREATE_OR_OPEN );
 
+    // A leftover temporary database from another version of the dictionary (or from an older
+    // build) must not be resumed; drop and rebuild it.
+    const std::string sourceStamp = sourceFilesStamp( dict->getDictionaryFilenames() );
+    if ( db.get_metadata( stampKey ) != sourceStamp ) {
+      const bool hasData = db.get_lastdocid() > 0;
+      db.close();
+      if ( hasData ) {
+        Utils::Fs::removeDirectory( path );
+        db = Xapian::WritableDatabase( encodedPath.toStdString(), Xapian::DB_CREATE_OR_OPEN );
+      }
+      db.set_metadata( stampKey, sourceStamp );
+      db.commit();
+    }
+
     Xapian::TermGenerator indexer;
     //  Xapian::Stem stemmer("english");
     //  indexer.set_stemmer(stemmer);
@@ -99,34 +164,30 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
       throw exUserAbort();
     }
 
-    // incremental build the index.
-    // get the last address.
-    bool skip            = true;
-    uint32_t lastAddress = -1;
-    try {
-      if ( db.get_lastdocid() > 0 ) {
-        Xapian::Document lastDoc = db.get_document( db.get_lastdocid() );
-        lastAddress              = atoi( lastDoc.get_data().c_str() );
-      }
-      else {
-        skip = false;
-      }
-    }
-    catch ( Xapian::Error & e ) {
-      qDebug() << "get last doc failed: " << e.get_description().c_str();
-      skip = false;
-    }
+    // All documents were written last time but compaction did not happen: just finish up.
+    const bool alreadyCompleted = db.get_metadata( completedKey ) == "1";
 
+    // Incremental build of the index: resume after the last committed address.
     long indexedDoc = 0L;
 
     auto start_it = offsets.cbegin();
-    if ( skip ) {
-      start_it         = std::upper_bound( offsets.cbegin(), offsets.cend(), lastAddress );
-      long num_skipped = std::distance( offsets.cbegin(), start_it );
-      qDebug() << "Resuming FTS indexing from offset" << ( start_it != offsets.cend() ? *start_it : -1 ) << "at index"
-               << num_skipped;
-      indexedDoc += num_skipped;
+    if ( !alreadyCompleted ) {
+      const std::string lastCommitted = db.get_metadata( progressKey );
+      uint32_t lastAddress            = 0;
+      if ( parseArticleOffset( lastCommitted, lastAddress ) ) {
+        start_it         = std::upper_bound( offsets.cbegin(), offsets.cend(), lastAddress );
+        long num_skipped = std::distance( offsets.cbegin(), start_it );
+        qDebug() << "Resuming FTS indexing from offset"
+                 << ( start_it != offsets.cend() ? QString::number( *start_it ) : QStringLiteral( "-1" ) ) << "at index"
+                 << num_skipped;
+        indexedDoc += num_skipped;
+      }
     }
+    else {
+      start_it = offsets.cend();
+    }
+
+    long addedSinceCommit = 0;
 
     for ( auto it = start_it; it != offsets.cend(); ++it ) {
       const auto & address = *it;
@@ -152,13 +213,25 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
       // Add the document to the database.
       db.add_document( doc );
       dict->setIndexedFtsDoc( indexedDoc );
+
+      if ( ++addedSinceCommit >= commitInterval ) {
+        // Progress is committed together with the documents, so an abnormal exit can resume from here.
+        db.set_metadata( progressKey, std::to_string( address ) );
+        db.commit();
+        addedSinceCommit = 0;
+      }
     }
 
-    //add a special document to mark the end of the index.
-    Xapian::Document doc;
-    doc.set_data( finish_mark );
-    // Add the document to the database.
-    db.add_document( doc );
+    if ( !alreadyCompleted ) {
+      // add a special document to mark the end of the index.
+      Xapian::Document doc;
+      doc.set_data( finish_mark );
+      // Add the document to the database.
+      db.add_document( doc );
+      // The completed flag is committed in the same transaction as the finish mark, so a crash
+      // after the mark is persisted cannot trigger reindexing of everything.
+      db.set_metadata( completedKey, "1" );
+    }
 
     // Free memory
     offsets.clear();
@@ -171,6 +244,10 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
     db.close();
 
     Utils::Fs::removeDirectory( dict->ftsIndexName() + "_temp" );
+  }
+  catch ( exUserAbort & ) {
+    // User abort: keep _temp so that the next indexing run can resume from the last commit.
+    throw;
   }
   catch ( Xapian::Error & e ) {
     qWarning() << "create xapian index failed:" << QString::fromStdString( e.get_description() );
@@ -236,7 +313,10 @@ void FTSResultsRequest::run()
         if ( i.get_document().get_data() == finish_mark ) {
           continue;
         }
-        offsetsForHeadwords.append( atoi( i.get_document().get_data().c_str() ) );
+        uint32_t offset = 0;
+        if ( parseArticleOffset( i.get_document().get_data(), offset ) ) {
+          offsetsForHeadwords.append( offset );
+        }
       }
 
       if ( !offsetsForHeadwords.isEmpty() ) {
