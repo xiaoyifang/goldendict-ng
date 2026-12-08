@@ -136,8 +136,8 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
     const std::string sourceStamp = sourceFilesStamp( dict->getDictionaryFilenames() );
     if ( db.get_metadata( stampKey ) != sourceStamp ) {
       const bool hasData = db.get_lastdocid() > 0;
-      db.close();
       if ( hasData ) {
+        db.close();
         Utils::Fs::removeDirectory( path );
         db = Xapian::WritableDatabase( encodedPath.toStdString(), createDbFlags );
       }
@@ -200,12 +200,21 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
 
     long addedSinceCommit = 0;
 
+    if ( !alreadyCompleted ) {
+      // Indexing runs in explicit transactions: documents added since the last checkpoint are
+      // rolled back on abort or crash, so they are not indexed twice when the build resumes.
+      db.begin_transaction();
+    }
+
     for ( auto it = start_it; it != offsets.cend(); ++it ) {
       const auto & address = *it;
       indexedDoc++;
 
       if ( Utils::AtomicInt::loadAcquire( isCancelled ) || !dict->canFTS() ) {
         qDebug() << "user abort the fts index creation" << isCancelled << "canFTS:" << dict->canFTS();
+        // Discard the uncommitted documents of the current chunk, so the temporary database
+        // contains exactly the state of the last committed progress marker.
+        db.cancel_transaction();
         throw exUserAbort();
       }
 
@@ -226,9 +235,11 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
       dict->setIndexedFtsDoc( indexedDoc );
 
       if ( ++addedSinceCommit >= commitInterval ) {
-        // Progress is committed together with the documents, so an abnormal exit can resume from here.
+        // Documents and the progress marker are committed in one transaction, so an abnormal
+        // exit can resume from here without indexing anything twice.
         db.set_metadata( progressKey, std::to_string( address ) );
-        db.commit();
+        db.commit_transaction();
+        db.begin_transaction();
         addedSinceCommit = 0;
       }
     }
@@ -242,12 +253,11 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
       // The completed flag is committed in the same transaction as the finish mark, so a crash
       // after the mark is persisted cannot trigger reindexing of everything.
       db.set_metadata( completedKey, "1" );
+      db.commit_transaction();
     }
 
     // Free memory
     offsets.clear();
-
-    db.commit();
 
     const QByteArray encodedFtsPath = QFile::encodeName( QString::fromStdString( dict->ftsIndexName() ) );
     db.compact( encodedFtsPath.toStdString() );
