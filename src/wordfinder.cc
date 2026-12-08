@@ -218,6 +218,8 @@ void WordFinder::requestFinished()
 
 namespace {
 
+constexpr size_t kMaxSearchResults = 500;
+
 enum Score {
   ScoreExactMatch              = 100,
   ScoreExactNoFullCaseMatch    = 95,
@@ -351,7 +353,11 @@ void WordFinder::updateResults()
   auto snapshot = queuedRequests.snapshot();
 
   bool all_finished = true;
+  bool limitReached = false;
   for ( const auto & request : snapshot ) {
+    if ( limitReached ) {
+      break;
+    }
 
     // Check if the request is finished
     if ( !request->isFinished() ) {
@@ -424,10 +430,23 @@ void WordFinder::updateResults()
 
         insertResult.first->second = --resultsArray.end();
       }
+
+      // In multi-word mode a full-index scan per dictionary can flood the
+      // result set far beyond what the UI ever displays. Stop early once we
+      // have enough unique suggestions and cancel the remaining scans.
+      if ( matchMode == Dictionary::WordMatchMode::MultiWord && resultsIndex.size() >= kMaxSearchResults ) {
+        limitReached = true;
+        break;
+      }
     }
   }
 
-  size_t maxSearchResults = 500;
+  if ( limitReached ) {
+    cancel();
+    all_finished = true;
+  }
+
+  size_t maxSearchResults = kMaxSearchResults;
 
   if ( !resultsArray.empty() ) {
     auto computePrefixScore = []( const std::u32string & result,
@@ -457,6 +476,60 @@ void WordFinder::updateResults()
       return RankFeatures( charsInCommon, lengthDelta );
     };
 
+    // Multi-word requests already guarantee that every query token is present;
+    // token order is only a ranking bonus. Whitespace and punctuation stay
+    // explicit token delimiters instead of being folded away.
+    auto computeMultiWordScore = []( const std::u32string & result, const std::u32string & target ) -> RankFeatures {
+      int score = ScorePrefixMatch;
+
+      if ( result == target ) {
+        score = ScoreExactMatch;
+      }
+      else {
+        const std::u32string foldedResult = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( result ) );
+        const std::u32string foldedTarget = Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( target ) );
+
+        if ( foldedResult == foldedTarget ) {
+          score = ScoreExactNoDiaMatch;
+        }
+        else {
+          std::vector< std::u32string > tokens;
+          std::u32string current;
+          for ( const char32_t ch : foldedTarget ) {
+            if ( Folding::isWhitespace( ch ) || Folding::isPunct( ch ) ) {
+              if ( !current.empty() ) {
+                tokens.push_back( current );
+                current.clear();
+              }
+            }
+            else {
+              current.push_back( ch );
+            }
+          }
+          if ( !current.empty() ) {
+            tokens.push_back( current );
+          }
+
+          bool ordered                   = true;
+          std::u32string::size_type from = 0;
+          for ( const auto & token : tokens ) {
+            const auto pos = foldedResult.find( token, from );
+            if ( pos == std::u32string::npos ) {
+              ordered = false;
+              break;
+            }
+            from = pos + token.size();
+          }
+          if ( ordered ) {
+            score = ScoreExactInsideMatch;
+          }
+        }
+      }
+
+      int lengthDelta = std::abs( static_cast< int >( target.size() ) - static_cast< int >( result.size() ) );
+      return RankFeatures( score, lengthDelta );
+    };
+
     if ( searchType == PrefixMatch ) {
       std::map< std::u32string, ResultFoldings > resultFoldingsCache;
       for ( const auto & i : resultsIndex ) {
@@ -471,13 +544,15 @@ void WordFinder::updateResults()
         std::u32string targetNoWs       = Folding::applyWhitespaceOnly( targetNoPunct );
 
         for ( const auto & i : resultsIndex ) {
-          RankFeatures rf = computePrefixScore( i.first,
-                                                target,
-                                                targetNoFullCase,
-                                                targetNoDia,
-                                                targetNoPunct,
-                                                targetNoWs,
-                                                resultFoldingsCache[ i.first ] );
+          RankFeatures rf = matchMode == Dictionary::WordMatchMode::MultiWord ?
+            computeMultiWordScore( i.first, allWordWriting ) :
+            computePrefixScore( i.first,
+                                target,
+                                targetNoFullCase,
+                                targetNoDia,
+                                targetNoPunct,
+                                targetNoWs,
+                                resultFoldingsCache[ i.first ] );
 
           RankFeatures & destRf = i.second->rankFeatures;
           if ( rf.baseScore > destRf.baseScore
@@ -518,6 +593,11 @@ void WordFinder::updateResults()
   }
 
   if ( !all_finished ) {
+    if ( matchMode == Dictionary::WordMatchMode::MultiWord ) {
+      // The update timer is single-shot; keep it running so the result limit
+      // above can also trigger on later updates while the scans are going.
+      updateResultsTimer.start();
+    }
     // There are still some unhandled results.
     emit updated();
   }

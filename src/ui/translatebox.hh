@@ -34,13 +34,13 @@ signals:
   void returnPressed();
 
 private slots:
-  void showPopup();
   void rightButtonClicked();
 
 private:
   QLineEdit * translate_line;
   QAction * dropdown;
-  bool m_popupEnabled;
+  // Whether the user explicitly dismissed the popup; cleared by the next keystroke.
+  bool m_popupDismissed;
   QCompleter * completer;
   QStringList words;
 };

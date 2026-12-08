@@ -2718,6 +2718,10 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
       <source>Search mode: %1</source>
       <translation>Tryb wyszukiwania: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Plik dziennika</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3604,11 +3608,11 @@ ze słowników Stardict, Babylon i GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Rodzina niestandardowa</translation>
+      <translation>Niestandardowa rodzina czcionek</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Rozmiar niestandardowy</translation>
+      <translation>Niestandardowy rozmiar czcionki</translation>
     </message>
   </context>
   <context>

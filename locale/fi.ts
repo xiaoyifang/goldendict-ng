@@ -2718,6 +2718,10 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
       <source>Search mode: %1</source>
       <translation>Hakutila: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Lokitiedosto</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,15 +3606,15 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Käyttöliittymän Kirjasin</translation>
+      <translation>Käyttöliittymän kirjasin</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Mukautettu perhe</translation>
+      <translation>Mukautettu kirjasinperhe</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Mukautettu koko</translation>
+      <translation>Mukautettu kirjasinkoko</translation>
     </message>
   </context>
   <context>

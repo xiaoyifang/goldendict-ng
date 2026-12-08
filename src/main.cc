@@ -10,6 +10,7 @@
 #include <QFile>
 #include <QFontDatabase>
 #include <QIcon>
+#include <QKeyEvent>
 #include <QMessageBox>
 #include <QSessionManager>
 #include <QString>
@@ -77,6 +78,22 @@ bool callback( const char * dump_dir, const char * minidump_id, void * context, 
 }
   #endif
 #endif
+
+namespace {
+
+class NullCharacterEventFilter final: public QObject
+{
+private:
+  bool eventFilter( QObject *, QEvent * event ) override
+  {
+    if ( event->type() == QEvent::KeyPress && static_cast< QKeyEvent * >( event )->text().contains( QChar::Null ) ) {
+      return true;
+    }
+    return false;
+  }
+};
+
+} // namespace
 
 struct GDOptions
 {
@@ -320,6 +337,9 @@ int main( int argc, char ** argv )
   }
 
   GD_QApplication app( "GoldenDict-ng", argc, argv );
+
+  NullCharacterEventFilter nullCharacterEventFilter;
+  app.installEventFilter( &nullCharacterEventFilter );
 
   app.setDesktopFileName( "io.github.xiaoyifang.goldendict_ng" );
   GD_QApplication::setApplicationName( "GoldenDict-ng" );

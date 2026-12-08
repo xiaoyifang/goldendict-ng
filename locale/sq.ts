@@ -2717,6 +2717,10 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
       <source>Search mode: %1</source>
       <translation>Mënyra e kërkimit: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp; Log File</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3598,11 +3602,11 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Familja e personalizuar</translation>
+      <translation>Familja e personalizuar e shkronjave</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Madhësia e personalizuar</translation>
+      <translation>Madhësia e personalizuar e shkronjave</translation>
     </message>
   </context>
   <context>

@@ -194,7 +194,8 @@ jobs:
       - name: Get previous tag
         id: changelogTags
         run: |
-          previousTag=$(git tag --sort=-creatordate | grep "_chaos" | grep -v -e "vcpkg" | head -n 1)
+          # Match both legacy "_chaos" and new ".chaos." formats
+          previousTag=$(git tag --sort=-creatordate | grep -E '[._]chaos[._]' | grep -v -e "vcpkg" | head -n 1)
           echo "prev_tag=$previousTag" >> $GITHUB_OUTPUT
           echo "previousTag : $previousTag"
       - name: Build Changelog
@@ -224,14 +225,15 @@ jobs:
       - name: Print changelog.txt
         run: |
           cat changelog.txt
-      - name: Get git short SHA
+      - name: Get git short SHA and build timestamp
         id: shortSHA
         run: |
-          echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "sha_short=$(git rev-parse --short=10 HEAD)" >> $GITHUB_OUTPUT
+          echo "build_time=$(date -u +%H%M)" >> $GITHUB_OUTPUT
       - name: Get new tag
         id: getNewTag
         run: |
-          echo "newTag=v${{ env.version }}_${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
+          echo "newTag=v${{ env.version }}.${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.build_time }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
       - name: Get release title
         id: getReleaseTitle
         run: |

@@ -2718,6 +2718,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation type="unfinished">Search mode: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation type="unfinished">&amp;Log File</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
