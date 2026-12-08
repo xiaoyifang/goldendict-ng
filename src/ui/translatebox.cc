@@ -105,12 +105,15 @@ void TranslateBox::setModel( QStringList & _words )
   // known). That empty update hides the popup, and a later non-empty update
   // only refreshed the model, leaving the list invisible until the next
   // keystroke. Restore the popup as soon as results are available again.
-  if ( m_popupEnabled && !m_popupSuppressed && translate_line->hasFocus() ) {
+  // This must not depend on m_popupEnabled: it only tracks the programmatic
+  // drop-down, and stays false while the user types into the search box.
+  if ( !m_popupSuppressed && translate_line->hasFocus() && !translate_line->text().trimmed().isEmpty() ) {
     if ( _words.isEmpty() ) {
       completer->popup()->hide();
     }
     else if ( !completer->popup()->isVisible() ) {
-      showPopup();
+      completer->popup()->show();
+      completer->complete();
     }
   }
 
@@ -202,7 +205,11 @@ QWidget * TranslateBox::completerWidget()
 
 void TranslateBox::rightButtonClicked()
 {
-  setPopupEnabled( !m_popupEnabled );
+  const bool enable = !m_popupEnabled;
+  setPopupEnabled( enable );
+  // An explicit close must survive the next asynchronous result update;
+  // typing again clears the suppression in eventFilter().
+  m_popupSuppressed = !enable;
 }
 void TranslateBox::setSizePolicy( QSizePolicy::Policy hor, QSizePolicy::Policy ver )
 {

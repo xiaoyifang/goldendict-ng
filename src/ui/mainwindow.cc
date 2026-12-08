@@ -1213,7 +1213,13 @@ void MainWindow::updateMatchResults( bool finished )
     for ( const auto & result : results ) {
       _results << result.first;
     }
-    translateBox->setModel( _results );
+
+    // A partial update can carry no rows while the search is still running.
+    // Replacing the model then would hide the popup, so keep the previous
+    // suggestions until there are real results or the search has finished.
+    if ( finished || !_results.isEmpty() ) {
+      translateBox->setModel( _results );
+    }
   }
 
   if ( finished ) {
