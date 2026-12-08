@@ -106,7 +106,23 @@ std::u32string decodeFromHunspell( Hunspell &, const char * );
 /// Encodes a word in the dictionary encoding expected by Hunspell.
 std::string encodeForHunspell( Hunspell & hunspell, const std::u32string & word )
 {
-  const QByteArray encoded = Iconv::fromUnicode( QString::fromStdU32String( word ), hunspell.get_dic_encoding() );
+  const QString wordUnicode = QString::fromStdU32String( word );
+  const QByteArray encoding = QByteArray( hunspell.get_dic_encoding() ).toUpper();
+
+  // Most dictionaries are UTF-8: skip the iconv round-trip entirely.
+  if ( encoding == "UTF-8" || encoding == "UTF8" ) {
+    return wordUnicode.toUtf8().toStdString();
+  }
+
+  const QByteArray encoded = Iconv::fromUnicode( wordUnicode, encoding.constData() );
+
+  if ( encoded.isEmpty() && !wordUnicode.isEmpty() ) {
+    // Unknown encoding or characters not representable in it: keep the old
+    // UTF-8 behaviour instead of silently making every lookup fail.
+    qWarning( "Hunspell: cannot encode word as %s, falling back to UTF-8", encoding.constData() );
+    return wordUnicode.toUtf8().toStdString();
+  }
+
   return encoded.toStdString();
 }
 
