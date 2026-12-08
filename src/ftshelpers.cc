@@ -223,7 +223,7 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
     }
 
     if ( !alreadyCompleted ) {
-      //add a special document to mark the end of the index.
+      // add a special document to mark the end of the index.
       Xapian::Document doc;
       doc.set_data( finish_mark );
       // Add the document to the database.
