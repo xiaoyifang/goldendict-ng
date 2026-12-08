@@ -339,6 +339,16 @@ public:
           emit sendNowIndexingName( name );
           dictionary->makeHeadwordsCache( isCancelled );
         }
+
+        // The Xapian index is built from the headword cache above, so run it
+        // afterwards in the same pass. It answers suffix / multi-word lookups
+        // without scanning the whole btree.
+        if ( !Utils::AtomicInt::loadAcquire( isCancelled ) && dictionary->supportsHeadwordsXapian()
+             && !dictionary->haveHeadwordsXapianIndex() ) {
+          const QString name = QString::fromUtf8( dictionary->getName().c_str() );
+          emit sendNowIndexingName( name );
+          dictionary->makeHeadwordsXapianIndex( isCancelled );
+        }
       }
     }
     catch ( std::exception & ex ) {

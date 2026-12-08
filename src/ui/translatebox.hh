@@ -41,6 +41,7 @@ private:
   QLineEdit * translate_line;
   QAction * dropdown;
   bool m_popupEnabled;
+  bool m_popupSuppressed;
   QCompleter * completer;
   QStringList words;
 };

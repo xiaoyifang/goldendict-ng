@@ -15,7 +15,8 @@
 TranslateBox::TranslateBox( QWidget * parent ):
   QWidget( parent ),
   translate_line( new QLineEdit( this ) ),
-  m_popupEnabled( false )
+  m_popupEnabled( false ),
+  m_popupSuppressed( false )
 {
   completer = new QCompleter( words, this );
   resize( 200, 90 );
@@ -99,6 +100,20 @@ void TranslateBox::setModel( QStringList & _words )
 
   model->setStringList( _words );
 
+  // Search results arrive asynchronously and a partial query can temporarily
+  // produce no matches (e.g. "议程 发展" only matches once both tokens are
+  // known). That empty update hides the popup, and a later non-empty update
+  // only refreshed the model, leaving the list invisible until the next
+  // keystroke. Restore the popup as soon as results are available again.
+  if ( m_popupEnabled && !m_popupSuppressed && translate_line->hasFocus() ) {
+    if ( _words.isEmpty() ) {
+      completer->popup()->hide();
+    }
+    else if ( !completer->popup()->isVisible() ) {
+      showPopup();
+    }
+  }
+
   completer->popup()->scrollToTop();
 
   connect( completer,
@@ -160,11 +175,15 @@ bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
         break;
       case Qt::Key_Escape:
         if ( popup->isVisible() ) {
+          m_popupSuppressed = true;
           popup->hide();
           return true;
         }
         break;
       default:
+        // Any other key means the user keeps typing, so a previously
+        // dismissed popup may be shown again by setModel().
+        m_popupSuppressed = false;
         break;
     }
   }
