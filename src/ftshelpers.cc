@@ -37,6 +37,17 @@ const static std::string completedKey = std::string( "fts.completed" );
 // Commit once every this many documents, so an interrupted build can resume from the last commit.
 constexpr int commitInterval = 2000;
 
+// Drop the per-document term list: it is only needed for termlist iteration and
+// spelling suggestions, neither of which this index uses. Measured saving is
+// 17% (Latin text) to 33% (CJK text) of the index size.
+// DB_NO_TERMLIST was added in Xapian 1.4.18; older versions fall back to the default.
+#if XAPIAN_MAJOR_VERSION > 1 || XAPIAN_MINOR_VERSION > 4 \
+  || ( XAPIAN_MAJOR_VERSION == 1 && XAPIAN_MINOR_VERSION == 4 && XAPIAN_REVISION >= 18 )
+constexpr int createDbFlags = Xapian::DB_CREATE_OR_OPEN | Xapian::DB_NO_TERMLIST;
+#else
+constexpr int createDbFlags = Xapian::DB_CREATE_OR_OPEN;
+#endif
+
 namespace {
 
 // Article addresses are uint32_t. Parsing them with atoi truncates values above
@@ -118,7 +129,7 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
     // Open the database for update, creating a new database if necessary.
     const std::string path       = dict->ftsIndexName() + "_temp";
     const QByteArray encodedPath = QFile::encodeName( QString::fromStdString( path ) );
-    Xapian::WritableDatabase db( encodedPath.toStdString(), Xapian::DB_CREATE_OR_OPEN );
+    Xapian::WritableDatabase db( encodedPath.toStdString(), createDbFlags );
 
     // A leftover temporary database from another version of the dictionary (or from an older
     // build) must not be resumed; drop and rebuild it.
@@ -128,7 +139,7 @@ void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancell
       db.close();
       if ( hasData ) {
         Utils::Fs::removeDirectory( path );
-        db = Xapian::WritableDatabase( encodedPath.toStdString(), Xapian::DB_CREATE_OR_OPEN );
+        db = Xapian::WritableDatabase( encodedPath.toStdString(), createDbFlags );
       }
       db.set_metadata( stampKey, sourceStamp );
       db.commit();
