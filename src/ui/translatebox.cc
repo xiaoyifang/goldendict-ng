@@ -15,8 +15,7 @@
 TranslateBox::TranslateBox( QWidget * parent ):
   QWidget( parent ),
   translate_line( new QLineEdit( this ) ),
-  m_popupEnabled( false ),
-  m_popupSuppressed( false )
+  m_popupDismissed( false )
 {
   completer = new QCompleter( words, this );
   resize( 200, 90 );
@@ -81,8 +80,13 @@ void TranslateBox::setText( const QString & text, bool showPopup )
 
 void TranslateBox::setPopupEnabled( bool enable )
 {
-  m_popupEnabled = enable;
-  showPopup();
+  if ( enable ) {
+    completer->popup()->show();
+    completer->complete();
+  }
+  else {
+    completer->popup()->hide();
+  }
 }
 
 void TranslateBox::setSizePolicy( QSizePolicy policy )
@@ -105,9 +109,9 @@ void TranslateBox::setModel( QStringList & _words )
   // known). That empty update hides the popup, and a later non-empty update
   // only refreshed the model, leaving the list invisible until the next
   // keystroke. Restore the popup as soon as results are available again.
-  // This must not depend on m_popupEnabled: it only tracks the programmatic
-  // drop-down, and stays false while the user types into the search box.
-  if ( !m_popupSuppressed && translate_line->hasFocus() && !translate_line->text().trimmed().isEmpty() ) {
+  // This must not depend on the last programmatic popup toggle: results are
+  // shown while the user types, so only an explicit dismissal blocks them.
+  if ( !m_popupDismissed && translate_line->hasFocus() && !translate_line->text().trimmed().isEmpty() ) {
     if ( _words.isEmpty() ) {
       completer->popup()->hide();
     }
@@ -144,17 +148,6 @@ void TranslateBox::setNoResults( bool noResults )
   }
 }
 
-void TranslateBox::showPopup()
-{
-  if ( m_popupEnabled ) {
-    completer->popup()->show();
-    completer->complete();
-  }
-  else {
-    completer->popup()->hide();
-  }
-}
-
 bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
 {
   if ( watched == translate_line && event->type() == QEvent::KeyPress ) {
@@ -178,7 +171,7 @@ bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
         break;
       case Qt::Key_Escape:
         if ( popup->isVisible() ) {
-          m_popupSuppressed = true;
+          m_popupDismissed = true;
           popup->hide();
           return true;
         }
@@ -186,7 +179,7 @@ bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
       default:
         // Any other key means the user keeps typing, so a previously
         // dismissed popup may be shown again by setModel().
-        m_popupSuppressed = false;
+        m_popupDismissed = false;
         break;
     }
   }
@@ -205,11 +198,11 @@ QWidget * TranslateBox::completerWidget()
 
 void TranslateBox::rightButtonClicked()
 {
-  const bool enable = !m_popupEnabled;
-  setPopupEnabled( enable );
+  const bool show = !completer->popup()->isVisible();
+  setPopupEnabled( show );
   // An explicit close must survive the next asynchronous result update;
-  // typing again clears the suppression in eventFilter().
-  m_popupSuppressed = !enable;
+  // typing again clears the dismissal in eventFilter().
+  m_popupDismissed = !show;
 }
 void TranslateBox::setSizePolicy( QSizePolicy::Policy hor, QSizePolicy::Policy ver )
 {
