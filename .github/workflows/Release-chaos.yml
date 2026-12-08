@@ -224,14 +224,15 @@ jobs:
       - name: Print changelog.txt
         run: |
           cat changelog.txt
-      - name: Get git short SHA
+      - name: Get git short SHA and build timestamp
         id: shortSHA
         run: |
-          echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "sha_short=$(git rev-parse --short=10 HEAD)" >> $GITHUB_OUTPUT
+          echo "build_time=$(date -u +%H%M)" >> $GITHUB_OUTPUT
       - name: Get new tag
         id: getNewTag
         run: |
-          echo "newTag=v${{ env.version }}_${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
+          echo "newTag=v${{ env.version }}.${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.build_time }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
       - name: Get release title
         id: getReleaseTitle
         run: |

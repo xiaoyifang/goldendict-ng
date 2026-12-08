@@ -249,17 +249,22 @@ jobs:
       - name: Print changelog.txt
         run: |
           cat changelog.txt
-      - name: Get git short SHA
+      - name: Get git short SHA and build timestamp
         id: shortSHA
         run: |
           echo "sha_short=$(git rev-parse --short=10 HEAD)" >> $GITHUB_OUTPUT
+          echo "build_time=$(date -u +%H%M)" >> $GITHUB_OUTPUT
       - name: Get new tag
         id: getNewTag
         run: |
+          # Tag name embeds build time (HHmm) so that when GitHub's internal
+          # same-day release ordering misbehaves (known upstream bug), the
+          # lexical tie-breaker still yields the correct chronological order.
+          # Format: v26.12.0.alpha.0625.34e3862cae
           if [[ '${{ env.prerelease }}' == 'false' ]]; then
             echo "newTag=v${{ env.version }}" >> $GITHUB_OUTPUT
           else
-            echo "newTag=v${{ env.version }}_${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
+            echo "newTag=v${{ env.version }}.${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.build_time }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
           fi
       - name: Update metainfo.xml
         if: env.prerelease == 'false'
