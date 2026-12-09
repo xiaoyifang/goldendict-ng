@@ -43,10 +43,13 @@
     <id>org.goldendict_ng.desktop</id>
   </provides>
   <releases>
-    <release version="26.11.1" date="2026-11-28">
+    <release version="26.11.2" date="2026-12-9">
       <description>
         <p>Check the full release notes for more details.</p>
       </description>
+      <url type="details">https://github.com/xiaoyifang/goldendict-ng/releases/tag/v26.11.2</url>
+    </release>
+    <release version="26.11.1" date="2026-11-28">
       <url type="details">https://github.com/xiaoyifang/goldendict-ng/releases/tag/v26.11.1</url>
     </release>
     <release version="26.11.0" date="2026-10-23">
@@ -57,9 +60,6 @@
     </release>
     <release version="26.6.2" date="2026-7-10">
       <url type="details">https://github.com/xiaoyifang/goldendict-ng/releases/tag/v26.6.2</url>
-    </release>
-    <release version="26.6.1" date="2026-6-29">
-      <url type="details">https://github.com/xiaoyifang/goldendict-ng/releases/tag/v26.6.1</url>
     </release>
   </releases>
 </component>
