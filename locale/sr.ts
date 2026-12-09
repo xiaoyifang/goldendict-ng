@@ -2719,6 +2719,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Режим претраге: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Лог фајл</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,15 +3606,15 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Интерфејс Фонт</translation>
+      <translation>Фонт интерфејса</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Прилагођена породица</translation>
+      <translation>Прилагођена породица фонтова</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Прилагођена величина</translation>
+      <translation>Прилагођена величина фонта</translation>
     </message>
   </context>
   <context>

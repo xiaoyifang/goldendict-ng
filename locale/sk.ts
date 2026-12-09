@@ -2719,6 +2719,10 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
       <source>Search mode: %1</source>
       <translation>Režim vyhľadávania: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log súbor</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3597,11 +3601,11 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Vlastná rodina</translation>
+      <translation>Vlastná rodina písma</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Vlastná veľkosť</translation>
+      <translation>Vlastná veľkosť písma</translation>
     </message>
   </context>
   <context>

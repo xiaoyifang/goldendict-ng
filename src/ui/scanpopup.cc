@@ -797,6 +797,10 @@ void ScanPopup::updateSuggestionList( const QString & text )
     return;
   }
 
+  // The no-results mark describes the previous query; the new one has no
+  // verdict yet.
+  translateBox->setNoResults( false );
+
   wordFinder.prefixMatch( req,
                           getActiveDicts(),
                           40,
@@ -806,6 +810,10 @@ void ScanPopup::updateSuggestionList( const QString & text )
 
 void ScanPopup::translateInputFinished()
 {
+  // Avoid multi-word suggestion scans starving the thread pool needed by the
+  // article request below.
+  wordFinder.cancel();
+
   pendingWord = Folding::unescapeWildcardSymbols( translateBox->translateLine()->text().trimmed() );
   showTranslationFor( pendingWord );
 }

@@ -2763,6 +2763,10 @@ Error de importación: datos incorrectos en el fichero.</translation>
       <source>Search mode: %1</source>
       <translation>Kunjams thaqhaña: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Qillqawi Wayaqa</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3692,7 +3696,7 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Interfaz ukax Fuente ukawa</translation>
+      <translation>Interfaz Qillqa</translation>
     </message>
     <message>
       <source>Custom family</source>

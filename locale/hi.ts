@@ -2717,6 +2717,10 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>Search mode: %1</source>
       <translation>खोज मोड: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>लॉग फ़ाइल</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3591,11 +3595,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>कस्टम परिवार</translation>
+      <translation>कस्टम फ़ॉन्ट परिवार</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>कस्टम आकार</translation>
+      <translation>कस्टम फ़ॉन्ट आकार</translation>
     </message>
   </context>
   <context>

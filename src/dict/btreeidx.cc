@@ -12,10 +12,16 @@
 #include "globalbroadcaster.hh"
 
 #include <QtConcurrentRun>
+#include <QThread>
+#include <QThreadPool>
 #include <algorithm>
 #include <zlib.h>
 #include "config.hh"
+#include "headwordindex.hh"
 #include "headwordscache.hh"
+
+#include <QDir>
+#include <QFileInfo>
 
 namespace BtreeIndexing {
 
@@ -97,6 +103,26 @@ BtreeIndex::findArticles( const std::u32string & search_word, bool ignoreDiacrit
 }
 
 
+namespace {
+
+/// A suffix or multi-word query has no literal prefix to seek, so every
+/// dictionary performs a full index scan. Running such searches on the global
+/// pool lets a large dictionary group occupy all its threads and starve
+/// unrelated work such as opening an article, which then appears blank. Use a
+/// dedicated pool with a bounded thread count instead.
+QThreadPool & wordSearchPool()
+{
+  static QThreadPool pool;
+  static const bool configured = []() {
+    pool.setMaxThreadCount( qMax( 2, QThread::idealThreadCount() / 2 ) );
+    return true;
+  }();
+  Q_UNUSED( configured );
+  return pool;
+}
+
+} // namespace
+
 BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
                                                 const std::u32string & str_,
                                                 unsigned minLength_,
@@ -114,7 +140,16 @@ BtreeWordSearchRequest::BtreeWordSearchRequest( BtreeDictionary & dict_,
   matchMode( mode_ )
 {
   if ( startRunnable ) {
-    f = QtConcurrent::run( [ this ]() {
+    // Only suffix and multi-word lookups scan the whole index. Keep the cheaper
+    // prefix/stemmed/expression lookups on the global pool so article fallback
+    // searches do not queue behind those long scans.
+    QThreadPool * pool = QThreadPool::globalInstance();
+
+    if ( matchMode == Dictionary::WordMatchMode::Suffix || matchMode == Dictionary::WordMatchMode::MultiWord ) {
+      pool = &wordSearchPool();
+    }
+
+    f = QtConcurrent::run( pool, [ this ]() {
       this->run();
     } );
   }
@@ -311,11 +346,16 @@ void BtreeWordSearchRequest::findMatches()
 
           vector< WordArticleLink > chain = dict.readChain( chainOffset );
 
-          std::u32string chainHead = Text::toUtf32( chain[ 0 ].word );
+          // Multi-word matching folds the whole headword below, so the
+          // chain-level folding is only needed by the prefix/wildcard path.
+          std::u32string resultFolded;
+          if ( !multiWord ) {
+            std::u32string chainHead = Text::toUtf32( chain[ 0 ].word );
 
-          std::u32string resultFolded = Folding::apply( chainHead );
-          if ( resultFolded.empty() ) {
-            resultFolded = Folding::applyWhitespaceOnly( chainHead );
+            resultFolded = Folding::apply( chainHead );
+            if ( resultFolded.empty() ) {
+              resultFolded = Folding::applyWhitespaceOnly( chainHead );
+            }
           }
 
           if ( multiWord || ( useWildcards && folded.empty() )
@@ -475,6 +515,16 @@ sptr< Dictionary::WordSearchRequest > BtreeDictionary::suffixMatch( const std::u
                                                                     unsigned long maxResults )
 
 {
+  // Use the Xapian headword index when it is ready (O(log N + k) instead of a
+  // full btree scan). While it is being built, fall back to the btree path so
+  // the feature keeps working.
+  if ( haveHeadwordsXapianIndex() ) {
+    return std::make_shared< HeadwordIndex::WordSearchRequest >( *this,
+                                                                 str,
+                                                                 Dictionary::WordMatchMode::Suffix,
+                                                                 maxResults );
+  }
+
   return std::make_shared< BtreeWordSearchRequest >( *this,
                                                      str,
                                                      0,
@@ -489,6 +539,13 @@ sptr< Dictionary::WordSearchRequest > BtreeDictionary::multiWordMatch( const std
                                                                        unsigned long maxResults )
 
 {
+  if ( haveHeadwordsXapianIndex() ) {
+    return std::make_shared< HeadwordIndex::WordSearchRequest >( *this,
+                                                                 str,
+                                                                 Dictionary::WordMatchMode::MultiWord,
+                                                                 maxResults );
+  }
+
   return std::make_shared< BtreeWordSearchRequest >( *this,
                                                      str,
                                                      0,
@@ -1538,6 +1595,45 @@ void BtreeDictionary::findHeadWordsWithLenth( int & index, QSet< QString > * hea
 std::string BtreeDictionary::headwordsCachePath() const
 {
   return Config::getIndexDir().toStdString() + getId() + Dictionary::getHeadwordsSuffix();
+}
+
+std::string BtreeDictionary::headwordsXapianPath() const
+{
+  return Config::getIndexDir().toStdString() + getId() + Dictionary::getHeadwordsXapianSuffix();
+}
+
+void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
+{
+  const std::string finalPath = headwordsXapianPath();
+  if ( finalPath.empty() ) {
+    return;
+  }
+
+  // The index is built from the mmap'd headword cache. Older installs may not
+  // have it yet; in that case skip and retry on the next run (the indexing
+  // pipeline builds the cache first, so this only happens if that failed).
+  const std::string cachePath = headwordsCachePath();
+  const QFileInfo cacheInfo( QString::fromStdString( cachePath ) );
+  if ( !cacheInfo.exists() ) {
+    return;
+  }
+
+  const std::string cacheMtime = std::to_string( cacheInfo.lastModified().toMSecsSinceEpoch() );
+
+  // Dictionary changed -> the old index is stale.
+  if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
+    QDir( QString::fromStdString( finalPath ) ).removeRecursively();
+  }
+
+  if ( HeadwordIndex::isValidIndex( finalPath, cacheMtime ) ) {
+    markHeadwordsXapianCompleted();
+    return;
+  }
+
+  qDebug() << "makeHeadwordsXapianIndex: building for" << QString::fromStdString( getName() );
+  if ( HeadwordIndex::buildIndex( cachePath, finalPath, cacheMtime, isCancelled ) ) {
+    markHeadwordsXapianCompleted();
+  }
 }
 
 void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )

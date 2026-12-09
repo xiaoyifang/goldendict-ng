@@ -2718,6 +2718,10 @@ Um &apos;*&apos;, &apos;zu finden?&apos;, &apos;[&apos;, &apos;]&apos; Symbole v
       <source>Search mode: %1</source>
       <translation>Suchmodus: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log-Datei</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3600,11 +3604,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Benutzerdefinierte Familie</translation>
+      <translation>Benutzerdefinierte Schriftfamilie</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Benutzerdefinierte Größe</translation>
+      <translation>Benutzerdefinierte Schriftgröße</translation>
     </message>
   </context>
   <context>

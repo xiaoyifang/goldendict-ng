@@ -23,11 +23,14 @@ public:
   }
   void setHideSingleTab( bool hide );
 
+  QSize sizeHint() const override;
+  QSize minimumSizeHint() const override;
+
 private:
-  virtual void tabInserted( int index );
-  virtual void tabRemoved( int index );
+  void tabInserted( int index ) override;
+  void tabRemoved( int index ) override;
   void updateTabBarVisibility();
-  virtual bool eventFilter( QObject * obj, QEvent * ev );
+  bool eventFilter( QObject * obj, QEvent * ev ) override;
 
   bool hideSingleTab;
 };

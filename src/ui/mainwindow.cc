@@ -34,6 +34,7 @@
 #include <QCursor>
 #include <QCloseEvent>
 #include <QDesktopServices>
+#include <QFile>
 #include <QCryptographicHash>
 #include <QFileDialog>
 #include <QPrinter>
@@ -806,6 +807,8 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( ui.visitHomepage, &QAction::triggered, this, &MainWindow::visitHomepage );
   connect( ui.visitForum, &QAction::triggered, this, &MainWindow::visitForum );
   connect( ui.openConfigFolder, &QAction::triggered, this, &MainWindow::openConfigFolder );
+  connect( ui.openLogFile, &QAction::triggered, this, &MainWindow::openLogFile );
+  ui.openLogFile->setEnabled( cfg.preferences.enableApplicationLog );
   connect( ui.about, &QAction::triggered, this, &MainWindow::showAbout );
   connect( ui.showReference, &QAction::triggered, this, []() {
     Help::openHelpWebpage();
@@ -1210,7 +1213,13 @@ void MainWindow::updateMatchResults( bool finished )
     for ( const auto & result : results ) {
       _results << result.first;
     }
-    translateBox->setModel( _results );
+
+    // A partial update can carry no rows while the search is still running.
+    // Replacing the model then would hide the popup, so keep the previous
+    // suggestions until there are real results or the search has finished.
+    if ( finished || !_results.isEmpty() ) {
+      translateBox->setModel( _results );
+    }
   }
 
   if ( finished ) {
@@ -2899,6 +2908,7 @@ void MainWindow::editPreferences()
     }
 
     Logger::switchLoggingMethod( cfg.preferences.enableApplicationLog );
+    ui.openLogFile->setEnabled( cfg.preferences.enableApplicationLog );
 
     Config::save( cfg );
   }
@@ -3138,6 +3148,14 @@ void MainWindow::updateSuggestionList( const QString & newValue )
   }
 
   ui.wordList->setCursor( Qt::WaitCursor );
+
+  // The no-results mark describes the previous query; the new one has no
+  // verdict yet.
+  Utils::Widget::setNoResultColor( translateLine, false );
+  if ( !cfg.preferences.searchInDock ) {
+    translateBox->setNoResults( false );
+  }
+
   wordFinder.prefixMatch( req,
                           getActiveDicts(),
                           40,
@@ -3154,6 +3172,12 @@ void MainWindow::translateInputFinished( bool checkModifiers )
 void MainWindow::respondToTranslationRequest(
   const QString & word, bool checkModifiers, const QString & scrollTo, bool focus, bool newTab )
 {
+  // Opening an article must take priority over suggestion searches. In
+  // multi-word mode the latter queues one full-index scan per dictionary and
+  // can starve the global thread pool, leaving the article area blank.
+  wordFinder.cancel();
+  ui.wordList->unsetCursor();
+
   if ( !word.isEmpty() ) {
     Qt::KeyboardModifiers mods = QApplication::keyboardModifiers();
     if ( newTab || ( checkModifiers && ( mods & ( Qt::ControlModifier | Qt::ShiftModifier ) ) ) ) {
@@ -3929,6 +3953,11 @@ void MainWindow::visitHomepage()
 void MainWindow::openConfigFolder()
 {
   QDesktopServices::openUrl( QUrl::fromLocalFile( Config::getConfigDir() ) );
+}
+
+void MainWindow::openLogFile()
+{
+  QDesktopServices::openUrl( QUrl::fromLocalFile( Logger::getLogFilePath() ) );
 }
 
 void MainWindow::visitForum()

@@ -2717,6 +2717,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Agtarma modu: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log Faýly</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3605,11 +3609,11 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Gümrük maşgalasy</translation>
+      <translation>Özel şrift maşgalasy</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Ýörite ululyklar</translation>
+      <translation>Özel şrift ululygy</translation>
     </message>
   </context>
   <context>

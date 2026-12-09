@@ -689,6 +689,11 @@ string getHeadwordsSuffix()
   return "_HW_x";
 }
 
+string getHeadwordsXapianSuffix()
+{
+  return ".hwx.x";
+}
+
 void Class::setIndexedHeadwordsCount( long count )
 {
   indexedHeadwordsCount = count;

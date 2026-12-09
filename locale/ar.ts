@@ -2717,6 +2717,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>وضع البحث: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;ملف السجل</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3600,15 +3604,15 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>واجهة الخط</translation>
+      <translation>خط الواجهة</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>عائلة الكسٽم</translation>
+      <translation>عائلة الخط المخصصة</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>حجم مخصص</translation>
+      <translation>حجم الخط المخصص</translation>
     </message>
   </context>
   <context>
