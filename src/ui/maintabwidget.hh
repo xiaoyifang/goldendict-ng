@@ -46,6 +46,6 @@ private:
   /// safe fallbacks so the cold path (screen null before any valid query)
   /// behaves as before; afterwards the last real hint is reused while the
   /// outputs are rebuilt, so the layout does not collapse before recovery.
-  mutable QSize cachedSizeHint = QSize( 200, 200 );
+  mutable QSize cachedSizeHint        = QSize( 200, 200 );
   mutable QSize cachedMinimumSizeHint = QSize( 0, 0 );
 };

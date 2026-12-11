@@ -31,16 +31,18 @@ QSize MainTabWidget::sizeHint() const
   // display outputs are being rebuilt after standby or a monitor wake-up.
   // Reuse the last real hint (initialized to a safe fallback) so the layout
   // does not collapse to a degenerate size before the screen is re-enumerated.
-  if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() )
+  if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() ) {
     return cachedSizeHint;
+  }
   cachedSizeHint = QTabWidget::sizeHint();
   return cachedSizeHint;
 }
 
 QSize MainTabWidget::minimumSizeHint() const
 {
-  if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() )
+  if ( !usesScrollButtons() && !QGuiApplication::primaryScreen() ) {
     return cachedMinimumSizeHint;
+  }
   cachedMinimumSizeHint = QTabWidget::minimumSizeHint();
   return cachedMinimumSizeHint;
 }
@@ -53,8 +55,9 @@ void MainTabWidget::recoverAfterScreenChange()
   // layout with a (now valid) screen and triggers a repaint.
   QTimer::singleShot( 0, this, [ this ]() {
     updateGeometry();
-    if ( QGuiApplication::primaryScreen() )
+    if ( QGuiApplication::primaryScreen() ) {
       update();
+    }
   } );
 }
 
@@ -63,8 +66,9 @@ bool MainTabWidget::event( QEvent * event )
   // Low-level counterpart to the screen signals above: delivered to widgets
   // whenever the screen situation changes, including output re-enumeration
   // after a standby resume that does not emit screenAdded.
-  if ( event->type() == QEvent::ScreenChangeInternal )
+  if ( event->type() == QEvent::ScreenChangeInternal ) {
     recoverAfterScreenChange();
+  }
   return QTabWidget::event( event );
 }
 
