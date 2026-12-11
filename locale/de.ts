@@ -2722,6 +2722,10 @@ Um &apos;*&apos;, &apos;zu finden?&apos;, &apos;[&apos;, &apos;]&apos; Symbole v
       <source>&amp;Log File</source>
       <translation>&amp;Log-Datei</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Tastaturverknüpfungen</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
