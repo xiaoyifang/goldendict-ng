@@ -2722,6 +2722,10 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
       <source>&amp;Log File</source>
       <translation>&amp;Loggfil</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Tangentbordsgenvägar</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
