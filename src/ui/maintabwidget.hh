@@ -26,11 +26,26 @@ public:
   QSize sizeHint() const override;
   QSize minimumSizeHint() const override;
 
+protected:
+  bool event( QEvent * event ) override;
+
 private:
   void tabInserted( int index ) override;
   void tabRemoved( int index ) override;
   void updateTabBarVisibility();
   bool eventFilter( QObject * obj, QEvent * ev ) override;
 
+  /// Recompute the layout/geometry after the screen list changes (standby
+  /// resume, monitor hotplug). Deferred so Qt has finished re-enumerating
+  /// the outputs before the hints are queried again.
+  void recoverAfterScreenChange();
+
   bool hideSingleTab;
+
+  /// Last hint returned while a primary screen existed. Initialized to the
+  /// safe fallbacks so the cold path (screen null before any valid query)
+  /// behaves as before; afterwards the last real hint is reused while the
+  /// outputs are rebuilt, so the layout does not collapse before recovery.
+  mutable QSize cachedSizeHint = QSize( 200, 200 );
+  mutable QSize cachedMinimumSizeHint = QSize( 0, 0 );
 };
