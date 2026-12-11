@@ -2722,6 +2722,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; símbo
       <source>&amp;Log File</source>
       <translation>&amp;Ficheiro de registo</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Atalhos de Teclado</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

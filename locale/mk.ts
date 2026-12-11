@@ -2723,6 +2723,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>&amp;Log File</source>
       <translation>&amp;Лог датотека</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Пречици на тастатурата</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

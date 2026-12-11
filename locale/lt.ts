@@ -2722,6 +2722,10 @@ Norėdami atverti parsisiuntimo puslapį, spauskite &lt;b&gt;Parsisiųsti&lt;/b&
       <source>&amp;Log File</source>
       <translation>&amp;žurnalo failas</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klaviatūros sparčiosios klavišai</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

@@ -2721,6 +2721,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>&amp;Log File</source>
       <translation>&amp;로그 파일</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>키보드 단축키</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
