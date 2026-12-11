@@ -116,8 +116,7 @@ class InitSSLRunnable: public QRunnable
     QSslConfiguration::setDefaultConfiguration( QSslConfiguration::defaultConfiguration() );
     /// Log the TLS backends to help diagnose "TLS initialization failed" reports.
     /// That error means the active backend (e.g. cert-only) does not implement QSslSocket.
-    qDebug() << "TLS backends:" << QSslSocket::availableBackends()
-             << "active:" << QSslSocket::activeBackend()
+    qDebug() << "TLS backends:" << QSslSocket::availableBackends() << "active:" << QSslSocket::activeBackend()
              << "supportsSsl:" << QSslSocket::supportsSsl();
   }
 };
