@@ -2722,6 +2722,10 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>&amp;Log File</source>
       <translation>&amp;Fichier journal</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Raccourcis clavier</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
