@@ -2721,6 +2721,10 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
       <source>&amp;Log File</source>
       <translation>&amp; Log File</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Shkurtoret e tastierës</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
