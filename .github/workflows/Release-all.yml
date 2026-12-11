@@ -202,6 +202,9 @@ jobs:
     outputs:
       newTag: ${{ steps.getNewTag.outputs.newTag }}
       releaseTitle: ${{steps.getReleaseTitle.outputs.releaseTitle}}
+      # HEAD of the metainfo commit pushed by this job; the release tag must
+      # point here so AppStream/Flathub picks up THIS version, not the previous.
+      releaseSha: ${{ steps.updateMetainfo.outputs.releaseSha }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -267,6 +270,7 @@ jobs:
             echo "newTag=v${{ env.version }}.${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.build_time }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
           fi
       - name: Update metainfo.xml
+        id: updateMetainfo
         if: env.prerelease == 'false'
         env:
           TAG_NAME: ${{ steps.getNewTag.outputs.newTag }}
@@ -288,6 +292,9 @@ jobs:
             git commit -m "Update metainfo.xml for version $VERSION [skip ci]"
             git push
           fi
+          # Emit the commit that actually contains this version's metainfo entry;
+          # the release tag must target it, otherwise Flathub stays one version behind.
+          echo "releaseSha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
       - name: Get release title
         id: getReleaseTitle
         run: |
@@ -314,6 +321,7 @@ jobs:
     env:
         newTag: ${{ needs.generate_other_staffs.outputs.newTag }}
         releaseTitle: ${{ needs.generate_other_staffs.outputs.releaseTitle }}
+        releaseSha: ${{ needs.generate_other_staffs.outputs.releaseSha }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/download-artifact@v8
@@ -329,11 +337,16 @@ jobs:
           if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${{ env.newTag }}" >/dev/null 2>&1; then
             echo "Tag ${{ env.newTag }} already exists, skip tag creation"
           else
+            # Stable releases push a metainfo commit after checkout; tag that
+            # commit so the tagged metainfo <release> matches the tag version.
+            # Pre-releases skip the metainfo step, so fall back to github.sha.
+            TARGET_SHA="${releaseSha}"
+            if [ -z "$TARGET_SHA" ]; then TARGET_SHA="${{ github.sha }}"; fi
             tag_obj=$(gh api "repos/${GITHUB_REPOSITORY}/git/tags" \
               -f tag="${{ env.newTag }}" \
               -f message="${{ env.releaseTitle }}" \
               -f type="commit" \
-              -f object="${{ github.sha }}" \
+              -f object="$TARGET_SHA" \
               --jq .sha)
             gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
               -f ref="refs/tags/${{ env.newTag }}" \
