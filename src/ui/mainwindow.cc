@@ -813,6 +813,9 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( ui.showReference, &QAction::triggered, this, []() {
     Help::openHelpWebpage();
   } );
+  connect( ui.showShortcuts, &QAction::triggered, this, []() {
+    Help::openHelpWebpage( Help::section::ui_shortcuts );
+  } );
 
   connect( groupListInDock, &GroupComboBox::currentIndexChanged, this, &MainWindow::currentGroupChanged );
 
