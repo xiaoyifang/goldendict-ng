@@ -2724,7 +2724,7 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>lo ckaji seljdari</translation>
+      <translation type="unfinished">Keyboard Shortcuts</translation>
     </message>
   </context>
   <context>
