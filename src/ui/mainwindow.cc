@@ -44,6 +44,7 @@
 #include <QRunnable>
 #include <QThreadPool>
 #include <QSslConfiguration>
+#include <QSslSocket>
 #include <QStyleFactory>
 #include <QStyleHints>
 #include <QNetworkProxyFactory>
@@ -113,6 +114,11 @@ class InitSSLRunnable: public QRunnable
   {
     /// This action force SSL library initialisation which may continue a few seconds
     QSslConfiguration::setDefaultConfiguration( QSslConfiguration::defaultConfiguration() );
+    /// Log the TLS backends to help diagnose "TLS initialization failed" reports.
+    /// That error means the active backend (e.g. cert-only) does not implement QSslSocket.
+    qDebug() << "TLS backends:" << QSslSocket::availableBackends()
+             << "active:" << QSslSocket::activeBackend()
+             << "supportsSsl:" << QSslSocket::supportsSsl();
   }
 };
 
