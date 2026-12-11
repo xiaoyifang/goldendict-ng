@@ -2722,6 +2722,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>&amp;Log File</source>
       <translation>&amp;Afaylu n uselken</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Ibaɣuren n unasiw</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
