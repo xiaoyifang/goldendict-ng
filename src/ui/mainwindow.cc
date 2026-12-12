@@ -3439,6 +3439,24 @@ bool MainWindow::eventFilter( QObject * obj, QEvent * ev )
 #if defined( Q_OS_WIN )
 bool MainWindow::event( QEvent * event )
 {
+  // A standby resume re-enumerates the display outputs. Qt keeps the same
+  // QScreen in that case, so screenAdded is not emitted and the window can be
+  // left with a blank client area (frame painted, children not laid out or
+  // repainted). ScreenChangeInternal is delivered on every screen change, so
+  // force a full relayout/repaint of the central area once a primary screen is
+  // available again.
+  if ( event->type() == QEvent::ScreenChangeInternal ) {
+    QTimer::singleShot( 0, this, [ this ]() {
+      if ( QGuiApplication::primaryScreen() ) {
+        if ( ui.centralWidget ) {
+          ui.centralWidget->updateGeometry();
+          ui.centralWidget->update();
+        }
+        update();
+      }
+    } );
+  }
+
   // Handle theme change events on Windows
   if ( event->type() == QEvent::ThemeChange || event->type() == QEvent::ApplicationPaletteChange ) {
     // Update UI appearance
