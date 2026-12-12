@@ -1156,6 +1156,21 @@ between classic and school orthography in cyrillic)</source>
     </message>
 </context>
 <context>
+    <name>HotkeyWrapper</name>
+    <message>
+        <source>Show or hide the main window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translate a word from clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GoldenDict hotkey %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Hunspell</name>
     <message>
         <source>Spelling suggestions: </source>
