@@ -32,6 +32,20 @@ qt_generate_deploy_script(
 ")
 
 install(SCRIPT ${deploy_script})
+
+# Explicitly deploy all TLS backend plugins (cert-only, schannel, openssl).
+# qt_deploy_runtime_dependencies may skip qopensslbackend.dll when the OpenSSL
+# runtime is not yet present at deploy time. Bundling it together with the
+# OpenSSL DLLs below lets Qt fall back to the OpenSSL backend when the schannel
+# backend fails to load on some systems ("TLS initialization failed", GH #3246).
+if(QT6_INSTALL_PREFIX AND QT6_INSTALL_PLUGINS)
+    install(FILES "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}/tls/qcertonlybackend.dll"
+                  "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}/tls/qschannelbackend.dll"
+                  "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}/tls/qopensslbackend.dll"
+            DESTINATION plugins/tls)
+else()
+    message(WARNING "QT6_INSTALL_PREFIX/QT6_INSTALL_PLUGINS not found, TLS plugins not explicitly deployed")
+endif()
 install(DIRECTORY "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/share/opencc" DESTINATION .)
 # Note: This is runtime dependency that aren't copied automatically
 # See Qt's network -> SSDL documentation https://doc.qt.io/qt-6/ssl.html#considerations-while-packaging-your-application
