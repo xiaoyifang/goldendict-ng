@@ -7,9 +7,12 @@
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QCoreApplication>
+#include <QDebug>
 #include <QGuiApplication>
+#include <QInputDevice>
 #include <QMouseEvent>
 #include <QScroller>
+#include <QStringList>
 #include <QStyleHints>
 #include <QTimer>
 
@@ -60,6 +63,12 @@ protected:
         m_longPressTimer.stop();
         m_panning         = false;
         m_swallowSequence = false;
+        return false;
+
+      case QEvent::ContextMenu:
+        // Some platforms (Windows) already turn a press-and-hold into a context
+        // menu of their own; do not post a second one in that case.
+        m_longPressTimer.stop();
         return false;
 
       case QEvent::MouseButtonPress:
@@ -161,6 +170,41 @@ inline void prepareView( QAbstractItemView * view )
   view->setHorizontalScrollMode( QAbstractItemView::ScrollPerPixel );
 }
 
+/// True when Qt has registered a touch screen with the platform. Machines driven
+/// with keyboard and mouse only then keep their exact previous behaviour: no
+/// gesture is grabbed, so a left button drag still rubber-band selects.
+inline bool hasTouchScreen()
+{
+  const auto devices = QInputDevice::devices();
+  for ( const QInputDevice * device : devices ) {
+    if ( device->type() == QInputDevice::DeviceType::TouchScreen ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Logs the pointing devices Qt knows about, once per run. When touch scrolling
+/// does not kick in on a machine that has a touch screen, this line in gd_log.txt
+/// tells whether Qt registered the screen at all - the question that decides
+/// whether a platform's touch events ever reach us.
+inline void logPointingDevices()
+{
+  static bool logged = false;
+  if ( logged ) {
+    return;
+  }
+  logged = true;
+
+  QStringList devices;
+  for ( const QInputDevice * device : QInputDevice::devices() ) {
+    devices << QStringLiteral( "%1(type %2)" ).arg( device->name() ).arg( int( device->type() ) );
+  }
+
+  qDebug() << "touch scrolling: pointing devices =" << devices.join( QStringLiteral( ", " ) )
+           << "| touch screen detected =" << hasTouchScreen();
+}
+
 } // namespace TouchScrollDetail
 
 /// Makes an item view usable on a touch screen: a finger drag pans the content
@@ -179,6 +223,14 @@ inline void enableTouchScrolling( QAbstractItemView * view )
     return;
   }
 
+  TouchScrollDetail::logPointingDevices();
+
+  if ( !TouchScrollDetail::hasTouchScreen() ) {
+    // Keyboard and mouse only: leave the view exactly as it was, a left button
+    // drag keeps rubber-band selecting.
+    return;
+  }
+
   TouchScrollDetail::prepareView( view );
   QScroller::grabGesture( view->viewport(), QScroller::LeftMouseButtonGesture );
 }
@@ -186,9 +238,26 @@ inline void enableTouchScrolling( QAbstractItemView * view )
 /// Same as enableTouchScrolling(), but keeps genuine mouse drag & drop working
 /// (rubber-band selection, reordering) at the price of the press reaching the
 /// view first. Use it for views that must stay reorderable with a mouse.
+///
+/// Note for macOS: grabbing TouchGesture also sets WA_AcceptTouchEvents, and
+/// Qt's cocoa plugin interprets that as "give me raw touches from the trackpad"
+/// (NSTouchTypeMaskIndirect) - Qt itself avoids setting it for that reason.
+/// Its touch conversion is still written for the trackpad (qcocoa / qmultitouch_mac
+/// anchors the first touch to the mouse position), so whether the touch screen of
+/// a MacBook Pro reports anything usable here is not known yet. logPointingDevices()
+/// prints what Qt registered, which is the first thing to look at if touch
+/// scrolling does not work on such a machine.
 inline void enableTouchScrollingPreservingMouseDrag( QAbstractItemView * view )
 {
   if ( !view ) {
+    return;
+  }
+
+  TouchScrollDetail::logPointingDevices();
+
+  if ( !TouchScrollDetail::hasTouchScreen() ) {
+    // Keyboard and mouse only: nothing to do, and in particular do not set
+    // WA_AcceptTouchEvents (see the note about macOS below).
     return;
   }
 
