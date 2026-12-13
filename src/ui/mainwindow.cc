@@ -3669,6 +3669,34 @@ void MainWindow::showTranslationForDicts( const QString & inWord,
                         ignoreDiacritics );
 }
 
+#ifdef Q_OS_WIN
+/// Windows only lets the foreground process - or one that was recently granted
+/// the right, as WM_HOTKEY does - hand the foreground to another window. Hotkeys
+/// routed through the WH_KEYBOARD_LL hook (pass-through sequences such as
+/// Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot raise
+/// itself. Briefly attach to the foreground thread's input queue to lift that
+/// restriction before activating our window (issue #3253).
+static void acquireForeground( QWidget * window )
+{
+  const HWND hwnd       = reinterpret_cast< HWND >( window->winId() );
+  const HWND foreground = GetForegroundWindow();
+  if ( foreground == hwnd ) {
+    return;
+  }
+
+  const DWORD foregroundThread = GetWindowThreadProcessId( foreground, nullptr );
+  const DWORD currentThread    = GetCurrentThreadId();
+  if ( foregroundThread != 0 && foregroundThread != currentThread ) {
+    AttachThreadInput( foregroundThread, currentThread, TRUE );
+    SetForegroundWindow( hwnd );
+    AttachThreadInput( foregroundThread, currentThread, FALSE );
+  }
+  else {
+    SetForegroundWindow( hwnd );
+  }
+}
+#endif
+
 void MainWindow::toggleMainWindow( bool ensureShow )
 {
   bool shown = false;
@@ -3689,6 +3717,9 @@ void MainWindow::toggleMainWindow( bool ensureShow )
   if ( !isVisible() ) {
     show();
 
+#ifdef Q_OS_WIN
+    acquireForeground( this );
+#endif
     activateWindow();
     raise();
     shown = true;
@@ -3700,11 +3731,17 @@ void MainWindow::toggleMainWindow( bool ensureShow )
     else {
       showNormal();
     }
+#ifdef Q_OS_WIN
+    acquireForeground( this );
+#endif
     activateWindow();
     raise();
     shown = true;
   }
   else if ( !isActiveWindow() ) {
+#ifdef Q_OS_WIN
+    acquireForeground( this );
+#endif
     activateWindow();
     if ( cfg.preferences.raiseWindowOnSearch ) {
       raise();
