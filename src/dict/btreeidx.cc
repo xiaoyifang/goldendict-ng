@@ -1615,14 +1615,16 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
   const std::string cachePath = headwordsCachePath();
   const QFileInfo cacheInfo( QString::fromStdString( cachePath ) );
   if ( !cacheInfo.exists() ) {
+    qWarning() << "makeHeadwordsXapianIndex: headword cache missing for" << QString::fromStdString( getName() );
     return;
   }
 
   const std::string cacheMtime = std::to_string( cacheInfo.lastModified().toMSecsSinceEpoch() );
 
-  // Dictionary changed -> the old index is stale.
+  // Dictionary changed -> the old index, and any partially built one, is stale.
   if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
     QDir( QString::fromStdString( finalPath ) ).removeRecursively();
+    QDir( QString::fromStdString( finalPath + "_temp" ) ).removeRecursively();
   }
 
   if ( HeadwordIndex::isValidIndex( finalPath, cacheMtime ) ) {
@@ -1630,9 +1632,26 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
     return;
   }
 
-  qDebug() << "makeHeadwordsXapianIndex: building for" << QString::fromStdString( getName() );
-  if ( HeadwordIndex::buildIndex( cachePath, finalPath, cacheMtime, isCancelled ) ) {
+  const QString name = QString::fromStdString( getName() );
+  qDebug() << "makeHeadwordsXapianIndex: building for" << name;
+
+  const bool built = HeadwordIndex::buildIndex(
+    cachePath,
+    finalPath,
+    cacheMtime,
+    isCancelled,
+    [ this ]( uint32_t done, uint32_t total ) {
+      const int progress = total > 0 ? static_cast< int >( static_cast< uint64_t >( done ) * 100 / total ) : 0;
+      setIndexedHeadwordsXapianProgress( progress );
+    } );
+
+  if ( built ) {
     markHeadwordsXapianCompleted();
+    qDebug() << "makeHeadwordsXapianIndex: finished for" << name;
+  }
+  else {
+    qWarning() << "makeHeadwordsXapianIndex: not completed for" << name
+               << "(progress is kept, the next run resumes)";
   }
 }
 

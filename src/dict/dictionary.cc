@@ -706,6 +706,16 @@ void Class::setIndexedHeadwordsCount( long count )
   }
 }
 
+void Class::setIndexedHeadwordsXapianProgress( int progress )
+{
+  if ( progress == lastHWXapianProgress ) {
+    return;
+  }
+  lastHWXapianProgress = progress;
+  emit GlobalBroadcaster::instance() -> indexingHeadwordsXapian(
+    QString( "%1......%%2" ).arg( QString::fromStdString( getName() ) ).arg( progress ) );
+}
+
 QString generateRandomDictionaryId()
 {
   return QCryptographicHash::hash( QUuid::createUuid().toString().toUtf8(), QCryptographicHash::Md5 ).toHex();

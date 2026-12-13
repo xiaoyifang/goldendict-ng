@@ -8,6 +8,7 @@
 #include <QAtomicInt>
 #include <QFuture>
 
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -32,13 +33,19 @@ std::vector< std::string > tokens( const std::u32string & folded );
 /// built from the headword cache with the given mtime.
 bool isValidIndex( const std::string & path, const std::string & cacheMtime );
 
+/// Called after every committed batch with (processed headwords, total headwords).
+using ProgressCallback = std::function< void( uint32_t, uint32_t ) >;
+
 /// Build the index from the headword cache at cachePath into finalPath.
-/// The result is written to a temporary directory first and only moved into
-/// place once complete, so a cancelled build never leaves a broken index.
+/// Documents are committed in batches with a progress marker, so an
+/// interrupted build resumes instead of starting over. The finished database is
+/// built in "<finalPath>_temp" and moved into place once complete, so a
+/// cancelled build never leaves a broken index behind.
 bool buildIndex( const std::string & cachePath,
                  const std::string & finalPath,
                  const std::string & cacheMtime,
-                 QAtomicInt & isCancelled );
+                 QAtomicInt & isCancelled,
+                 const ProgressCallback & progress = {} );
 
 /// Answers Suffix / MultiWord lookups from the Xapian index.
 class WordSearchRequest: public Dictionary::WordSearchRequest

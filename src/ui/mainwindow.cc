@@ -887,6 +887,12 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
            this,
            &MainWindow::showHeadwordsCacheIndexingName );
 
+  // Xapian headword index build progress (suffix / multi-word lookups)
+  connect( GlobalBroadcaster::instance(),
+           &GlobalBroadcaster::indexingHeadwordsXapian,
+           this,
+           &MainWindow::showHeadwordsXapianIndexingName );
+
   // When FTS state changes (from DictInfo), stop indexing and schedule restart
   connect( GlobalBroadcaster::instance(), &GlobalBroadcaster::stopFtsIndexing, this, [ this ]() {
     qDebug() << "FTS state changed, stopping indexing and scheduling restart";
@@ -5144,6 +5150,16 @@ void MainWindow::showHeadwordsCacheIndexingName( const QString & name )
   }
   else {
     mainStatusBar->setBackgroundMessage( tr( "Now building headwords cache: " ) + name );
+  }
+}
+
+void MainWindow::showHeadwordsXapianIndexingName( const QString & name )
+{
+  if ( name.isEmpty() ) {
+    mainStatusBar->setBackgroundMessage( QString() );
+  }
+  else {
+    mainStatusBar->setBackgroundMessage( tr( "Now building headword index: " ) + name );
   }
 }
 

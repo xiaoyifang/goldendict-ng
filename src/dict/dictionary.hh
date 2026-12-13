@@ -310,6 +310,7 @@ protected:
   QAtomicInt HW_xapian_completed;
   long indexedHeadwordsCount = 0;
   long lastHWProgress        = 0;
+  int lastHWXapianProgress   = -1;
   bool synonymSearchEnabled;
   string dictionaryName;
   string originalDictionaryName;
@@ -634,6 +635,9 @@ public:
   {
     HW_xapian_completed.ref();
   }
+
+  /// Progress for building the Xapian headword index, 0-100.
+  void setIndexedHeadwordsXapianProgress( int progress );
 
   /// Create a duplicate of this dictionary instance
   /// This ensures the new instance inherits FTS state from the original
