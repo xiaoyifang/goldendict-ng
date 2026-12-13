@@ -2722,6 +2722,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>&amp;Log File</source>
       <translation type="unfinished">&amp;Log File</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation type="unfinished">Keyboard Shortcuts</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

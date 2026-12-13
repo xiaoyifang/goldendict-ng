@@ -2722,6 +2722,10 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
       <source>&amp;Log File</source>
       <translation>&amp;Lokitiedosto</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Pikanäppäimet</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

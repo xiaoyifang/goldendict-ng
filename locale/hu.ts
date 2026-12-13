@@ -2722,6 +2722,10 @@ A &apos;*&apos;, &apos;?&apos;, &apos;[&apos; és &apos;]&apos; karakterek keres
       <source>&amp;Log File</source>
       <translation>&amp;Naplófájl</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Billentyűparancsok</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

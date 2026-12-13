@@ -2721,6 +2721,10 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>&amp;Log File</source>
       <translation>लॉग फ़ाइल</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>कीबोर्ड शॉर्टकट्स</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

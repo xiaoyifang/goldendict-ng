@@ -2723,6 +2723,10 @@ Clicca &lt;b&gt;Scarica&lt;/b&gt; per accedere alla pagina di scaricamento.</tra
       <source>&amp;Log File</source>
       <translation>&amp;File di registro</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Scorciatoie da tastiera</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

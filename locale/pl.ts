@@ -2722,6 +2722,10 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
       <source>&amp;Log File</source>
       <translation>&amp;Plik dziennika</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Skróty klawiaturowe</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

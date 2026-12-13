@@ -2722,6 +2722,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; uso de
       <source>&amp;Log File</source>
       <translation type="unfinished">&amp;Log File</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Atajos de teclado</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

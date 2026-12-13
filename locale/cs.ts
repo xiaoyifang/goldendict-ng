@@ -2722,6 +2722,10 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
       <source>&amp;Log File</source>
       <translation>&amp;Log soubor</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klávesové zkratky</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

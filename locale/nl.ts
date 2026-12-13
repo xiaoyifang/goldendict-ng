@@ -2722,6 +2722,10 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
       <source>&amp;Log File</source>
       <translation>&amp;Logbestand</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Sneltoetsen</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

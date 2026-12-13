@@ -2720,6 +2720,10 @@ Um folgende Symbole zu finden &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos
       <source>&amp;Log File</source>
       <translation>&amp;Protokolldatei</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Tastaturkürzel</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

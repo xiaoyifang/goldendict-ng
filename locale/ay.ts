@@ -2767,6 +2767,10 @@ Error de importación: datos incorrectos en el fichero.</translation>
       <source>&amp;Log File</source>
       <translation>&amp;Qillqawi Wayaqa</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Teclado uchakatañampi</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>

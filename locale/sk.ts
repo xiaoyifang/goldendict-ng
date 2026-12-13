@@ -2723,6 +2723,10 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
       <source>&amp;Log File</source>
       <translation>&amp;Log súbor</translation>
     </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klávesové skratky</translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
