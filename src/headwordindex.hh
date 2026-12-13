@@ -29,18 +29,18 @@ std::string foldedReversed( const std::u32string & word );
 /// indexing and when querying so both sides always agree.
 std::vector< std::string > tokens( const std::u32string & folded );
 
-/// True when the database at path exists, matches the current schema and was
-/// built from the headword cache with the given mtime.
+/// True when the database at path exists, matches the current schema, was
+/// built from the headword cache with the given mtime and its build finished.
 bool isValidIndex( const std::string & path, const std::string & cacheMtime );
 
 /// Called after every committed batch with (processed headwords, total headwords).
 using ProgressCallback = std::function< void( uint32_t, uint32_t ) >;
 
 /// Build the index from the headword cache at cachePath into finalPath.
-/// Documents are committed in batches with a progress marker, so an
-/// interrupted build resumes instead of starting over. The finished database is
-/// built in "<finalPath>_temp" and moved into place once complete, so a
-/// cancelled build never leaves a broken index behind.
+/// Documents are committed in batches with a progress marker and the database
+/// is written in place, so an interrupted build resumes instead of starting
+/// over. A database whose build did not finish is kept but rejected by
+/// isValidIndex(), so it is never used for lookups.
 bool buildIndex( const std::string & cachePath,
                  const std::string & finalPath,
                  const std::string & cacheMtime,

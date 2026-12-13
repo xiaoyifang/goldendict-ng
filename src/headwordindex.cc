@@ -15,6 +15,7 @@
 #include <QChar>
 #include <QDebug>
 #include <QDir>
+#include <QFileInfo>
 #include <QString>
 #include <QThread>
 #include <QThreadPool>
@@ -30,7 +31,7 @@ namespace {
 
 // Metadata of the index database. Schema and source mtime identify the build,
 // the progress marker makes an interrupted build resumable and the completed
-// flag marks a database that is ready to be moved into place.
+// flag tells a finished database from a partially built one.
 const std::string schemaKey    = std::string( "schema" );
 const std::string mtimeKey     = std::string( "source_mtime" );
 const std::string progressKey  = std::string( "hw.last_indexed_row" );
@@ -173,6 +174,10 @@ bool isValidIndex( const std::string & path, const std::string & cacheMtime )
     if ( !cacheMtime.empty() && db.get_metadata( mtimeKey ) != cacheMtime ) {
       return false;
     }
+    // A build that was started but never finished is not usable for lookups.
+    if ( db.get_metadata( completedKey ) == "0" ) {
+      return false;
+    }
     return true;
   }
   catch ( const Xapian::Error & ) {
@@ -196,28 +201,35 @@ bool buildIndex( const std::string & cachePath,
     return false;
   }
 
-  const QString tmpPath    = QString::fromStdString( finalPath + "_temp" );
-  const QString finalQPath = QString::fromStdString( finalPath );
+  const QString indexPath = QString::fromStdString( finalPath );
+  const bool haveIndex    = QFileInfo( indexPath ).exists();
 
   try {
-    Xapian::WritableDatabase db( tmpPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
+    Xapian::WritableDatabase db( indexPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
 
-    // A leftover temporary database built from another version of the headword
-    // cache (or from an older schema) must not be resumed; drop and rebuild it.
+    // A leftover database built from another version of the headword cache (or
+    // from an older schema) must not be resumed; drop and rebuild it.
     if ( db.get_metadata( schemaKey ) != SchemaVersion || db.get_metadata( mtimeKey ) != cacheMtime ) {
-      const bool hasData = db.get_lastdocid() > 0;
-      if ( hasData ) {
+      if ( haveIndex ) {
         db.close();
-        QDir( tmpPath ).removeRecursively();
-        db = Xapian::WritableDatabase( tmpPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
+        QDir( indexPath ).removeRecursively();
+        db = Xapian::WritableDatabase( indexPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
       }
       db.set_metadata( schemaKey, SchemaVersion );
       db.set_metadata( mtimeKey, cacheMtime );
+      db.set_metadata( completedKey, "0" );
       db.commit();
     }
 
-    const uint32_t count       = cache.count();
-    const bool alreadyComplete = db.get_metadata( completedKey ) == "1";
+    // The index is written in place, so the marker tells a finished database
+    // apart from a partially built one. Databases built by older versions were
+    // only published once complete and carry no marker at all.
+    if ( db.get_metadata( completedKey ) != "0" ) {
+      db.close();
+      return true;
+    }
+
+    const uint32_t count = cache.count();
 
     if ( count == 0 ) {
       // An empty cache is not usable for suffix / multi-word lookups, so do not
@@ -225,94 +237,79 @@ bool buildIndex( const std::string & cachePath,
       qWarning() << "headword Xapian index build failed: empty headword cache for"
                  << QString::fromStdString( cachePath );
       db.close();
-      QDir( tmpPath ).removeRecursively();
+      QDir( indexPath ).removeRecursively();
       return false;
     }
 
-    // All documents were written last time but the move did not happen: finish up.
-    uint32_t startRow = alreadyComplete ? count : 0;
-
-    if ( !alreadyComplete ) {
-      const std::string lastRow = db.get_metadata( progressKey );
-      uint32_t value            = 0;
-      const auto result         = std::from_chars( lastRow.data(), lastRow.data() + lastRow.size(), value );
-      if ( !lastRow.empty() && result.ec == std::errc() && result.ptr == lastRow.data() + lastRow.size()
-           && value <= count ) {
-        startRow = value;
-        qDebug() << "makeHeadwordsXapianIndex: resuming at" << value << "of" << count;
-      }
+    // Resume after the last committed row.
+    uint32_t startRow         = 0;
+    const std::string lastRow = db.get_metadata( progressKey );
+    uint32_t value            = 0;
+    const auto result         = std::from_chars( lastRow.data(), lastRow.data() + lastRow.size(), value );
+    if ( !lastRow.empty() && result.ec == std::errc() && result.ptr == lastRow.data() + lastRow.size()
+         && value <= count ) {
+      startRow = value;
+      qDebug() << "makeHeadwordsXapianIndex: resuming at" << value << "of" << count;
     }
 
     if ( progress ) {
       progress( startRow, count );
     }
 
-    if ( !alreadyComplete ) {
-      // Documents and the progress marker are committed together, so an
-      // abnormal exit can resume from the last checkpoint without writing
-      // anything twice.
-      db.begin_transaction();
+    // Documents and the progress marker are committed together, so an abnormal
+    // exit can resume from the last checkpoint without writing anything twice.
+    db.begin_transaction();
 
-      uint32_t addedSinceCommit = 0;
+    uint32_t addedSinceCommit = 0;
 
-      for ( uint32_t i = startRow; i < count; ++i ) {
-        if ( Utils::AtomicInt::loadAcquire( isCancelled ) ) {
-          db.cancel_transaction();
-          qDebug() << "makeHeadwordsXapianIndex: cancelled at" << i << "of" << count;
-          return false; // keep _temp so the next run resumes
-        }
-
-        const QString headword = cache.at( i );
-        if ( !headword.isEmpty() ) {
-          const QByteArray utf8 = headword.toUtf8();
-
-          Xapian::Document doc;
-          doc.set_data( utf8.toStdString() );
-          doc.add_value( 0, utf8.toStdString() );
-
-          const std::u32string raw = headword.toStdU32String();
-
-          // Reversed whole word -> suffix queries become prefix wildcards.
-          doc.add_boolean_term( makeTerm( 'R', foldedReversed( raw ) ) );
-
-          // Word / CJK n-gram tokens -> multi-word queries become an AND.
-          // Word boundaries must be preserved here.
-          for ( const auto & token : tokens( foldWords( raw ) ) ) {
-            doc.add_boolean_term( makeTerm( 'T', token ) );
-          }
-
-          db.add_document( doc );
-        }
-
-        if ( ++addedSinceCommit >= commitInterval ) {
-          db.set_metadata( progressKey, std::to_string( i + 1 ) );
-          db.commit_transaction();
-          db.begin_transaction();
-          addedSinceCommit = 0;
-          if ( progress ) {
-            progress( i + 1, count );
-          }
-        }
+    for ( uint32_t i = startRow; i < count; ++i ) {
+      if ( Utils::AtomicInt::loadAcquire( isCancelled ) ) {
+        db.cancel_transaction();
+        qDebug() << "makeHeadwordsXapianIndex: cancelled at" << i << "of" << count;
+        return false; // the database stays marked incomplete and is resumed later
       }
 
-      db.set_metadata( progressKey, std::to_string( count ) );
-      db.set_metadata( completedKey, "1" );
-      db.commit_transaction();
+      const QString headword = cache.at( i );
+      if ( !headword.isEmpty() ) {
+        const QByteArray utf8 = headword.toUtf8();
+
+        Xapian::Document doc;
+        doc.set_data( utf8.toStdString() );
+        doc.add_value( 0, utf8.toStdString() );
+
+        const std::u32string raw = headword.toStdU32String();
+
+        // Reversed whole word -> suffix queries become prefix wildcards.
+        doc.add_boolean_term( makeTerm( 'R', foldedReversed( raw ) ) );
+
+        // Word / CJK n-gram tokens -> multi-word queries become an AND.
+        // Word boundaries must be preserved here.
+        for ( const auto & token : tokens( foldWords( raw ) ) ) {
+          doc.add_boolean_term( makeTerm( 'T', token ) );
+        }
+
+        db.add_document( doc );
+      }
+
+      if ( ++addedSinceCommit >= commitInterval ) {
+        db.set_metadata( progressKey, std::to_string( i + 1 ) );
+        db.commit_transaction();
+        db.begin_transaction();
+        addedSinceCommit = 0;
+        if ( progress ) {
+          progress( i + 1, count );
+        }
+      }
     }
+
+    db.set_metadata( progressKey, std::to_string( count ) );
+    db.set_metadata( completedKey, "1" );
+    db.commit_transaction();
 
     db.close();
 
     if ( progress ) {
       progress( count, count );
-    }
-
-    // The freshly built database is already compact, so move it into place
-    // instead of copying the whole index again with compact().
-    QDir( finalQPath ).removeRecursively();
-    if ( !QDir().rename( tmpPath, finalQPath ) ) {
-      // Keep _temp: the next run only has to retry the move, not the build.
-      qWarning() << "headword Xapian index build failed: cannot move" << tmpPath << "to" << finalQPath;
-      return false;
     }
 
     return true;
@@ -327,8 +324,8 @@ bool buildIndex( const std::string & cachePath,
     qWarning() << "headword Xapian index build failed";
   }
 
-  // The temporary database cannot be trusted after an error.
-  QDir( tmpPath ).removeRecursively();
+  // The database cannot be trusted after an error, so the next run starts over.
+  QDir( indexPath ).removeRecursively();
   return false;
 }
 
