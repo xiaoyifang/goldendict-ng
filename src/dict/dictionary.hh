@@ -639,6 +639,13 @@ public:
   /// Progress for building the Xapian headword index, 0-100.
   void setIndexedHeadwordsXapianProgress( int progress );
 
+  /// Forget the last reported progress, so a new build attempt always notifies
+  /// its first update even when it starts at the same percentage.
+  void resetHeadwordsXapianProgress()
+  {
+    lastHWXapianProgress = -1;
+  }
+
   /// Create a duplicate of this dictionary instance
   /// This ensures the new instance inherits FTS state from the original
   virtual sptr< Class > duplicate()

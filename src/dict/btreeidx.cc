@@ -1621,10 +1621,15 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
 
   const std::string cacheMtime = std::to_string( cacheInfo.lastModified().toMSecsSinceEpoch() );
 
-  // Dictionary changed -> the old index, and any partially built one, is stale.
+  // A missing final index is the normal state after an interrupted first build,
+  // so an existing _temp checkpoint must survive in that case. Only drop the
+  // checkpoint together with the index when the dictionary itself changed.
+  const bool haveFinalIndex = QFileInfo( QString::fromStdString( finalPath ) ).exists();
   if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
     QDir( QString::fromStdString( finalPath ) ).removeRecursively();
-    QDir( QString::fromStdString( finalPath + "_temp" ) ).removeRecursively();
+    if ( haveFinalIndex ) {
+      QDir( QString::fromStdString( finalPath + "_temp" ) ).removeRecursively();
+    }
   }
 
   if ( HeadwordIndex::isValidIndex( finalPath, cacheMtime ) ) {
@@ -1634,6 +1639,11 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
 
   const QString name = QString::fromStdString( getName() );
   qDebug() << "makeHeadwordsXapianIndex: building for" << name;
+
+  // A restarted indexing pass reuses the same dictionary object, so the
+  // notification state of the previous attempt must not suppress the first
+  // progress update of this one.
+  resetHeadwordsXapianProgress();
 
   const bool built =
     HeadwordIndex::buildIndex( cachePath,
