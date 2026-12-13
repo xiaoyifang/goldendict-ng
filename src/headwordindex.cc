@@ -15,7 +15,6 @@
 #include <QChar>
 #include <QDebug>
 #include <QDir>
-#include <QFileInfo>
 #include <QString>
 #include <QThread>
 #include <QThreadPool>
@@ -202,31 +201,33 @@ bool buildIndex( const std::string & cachePath,
   }
 
   const QString indexPath = QString::fromStdString( finalPath );
-  const bool haveIndex    = QFileInfo( indexPath ).exists();
+
+  // Only an unfinished build of the same headword cache can be continued.
+  // Anything else is rebuilt from scratch in the same directory.
+  bool resumable = false;
+  try {
+    const Xapian::Database existing( indexPath.toStdString() );
+    resumable = existing.get_metadata( schemaKey ) == SchemaVersion && existing.get_metadata( mtimeKey ) == cacheMtime
+      && existing.get_metadata( completedKey ) == "0";
+  }
+  catch ( const Xapian::Error & ) {
+    // No usable database yet.
+  }
 
   try {
+    if ( !resumable ) {
+      QDir( indexPath ).removeRecursively();
+    }
+
     Xapian::WritableDatabase db( indexPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
 
-    // A leftover database built from another version of the headword cache (or
-    // from an older schema) must not be resumed; drop and rebuild it.
-    if ( db.get_metadata( schemaKey ) != SchemaVersion || db.get_metadata( mtimeKey ) != cacheMtime ) {
-      if ( haveIndex ) {
-        db.close();
-        QDir( indexPath ).removeRecursively();
-        db = Xapian::WritableDatabase( indexPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
-      }
+    if ( !resumable ) {
+      // The database is written in place, so the marker tells a finished index
+      // apart from a partially built one while it is being built.
       db.set_metadata( schemaKey, SchemaVersion );
       db.set_metadata( mtimeKey, cacheMtime );
       db.set_metadata( completedKey, "0" );
       db.commit();
-    }
-
-    // The index is written in place, so the marker tells a finished database
-    // apart from a partially built one. Databases built by older versions were
-    // only published once complete and carry no marker at all.
-    if ( db.get_metadata( completedKey ) != "0" ) {
-      db.close();
-      return true;
     }
 
     const uint32_t count = cache.count();
