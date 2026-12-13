@@ -108,9 +108,15 @@ void FavoritesPaneWidget::setUp( Config::Class * cfg, std::initializer_list< QAc
   m_favoritesModel->checkAllNodesForExpand();
   m_favoritesTree->viewport()->setAcceptDrops( true );
   m_favoritesTree->setDragEnabled( true );
-  //  m_favoritesTree->setDragDropMode( QAbstractItemView::InternalMove );
-  m_favoritesTree->setDragDropMode( QAbstractItemView::DragDrop );
+  // Favorites are only ever rearranged within this tree. InternalMove makes the
+  // view ignore drags coming from anywhere else; with DragDrop a drop on a
+  // foreign target (article view, another pane, another application) could be
+  // reported as Qt::MoveAction, and QAbstractItemView::startDrag() then deleted
+  // the dragged rows through clearOrRemove() -- the entry vanished while nothing
+  // actually received the data.
+  m_favoritesTree->setDragDropMode( QAbstractItemView::InternalMove );
   m_favoritesTree->setDefaultDropAction( Qt::MoveAction );
+  m_favoritesTree->setDropIndicatorShown( true );
 
   m_favoritesTree->setRootIsDecorated( true );
 
@@ -723,7 +729,10 @@ QVariant FavoritesModel::data( const QModelIndex & index, int role ) const
 
 Qt::DropActions FavoritesModel::supportedDropActions() const
 {
-  return Qt::MoveAction | Qt::CopyAction;
+  // Reordering only: dropMimeData() inserts copies of the dragged nodes and the
+  // view removes the originals afterwards, so a CopyAction drop would leave the
+  // entry in the tree twice.
+  return Qt::MoveAction;
 }
 
 void FavoritesModel::readData()
@@ -928,6 +937,13 @@ bool FavoritesModel::dropMimeData(
         QList< QModelIndex >::const_iterator it = list.begin();
         QList< TreeItem * > movedItems;
         for ( ; it != list.end(); ++it ) {
+          // The drag payload carries raw QModelIndex objects (internal pointers).
+          // They are only meaningful for this very model, so reject anything else
+          // before dereferencing them.
+          if ( !it->isValid() || it->model() != this ) {
+            return false;
+          }
+
           TreeItem * item = getItem( *it );
 
           // Check if we can copy/move this item
