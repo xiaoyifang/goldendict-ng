@@ -200,8 +200,7 @@ bool buildIndex( const std::string & cachePath,
   const QString finalQPath = QString::fromStdString( finalPath );
 
   try {
-    Xapian::WritableDatabase db( tmpPath.toStdString(),
-                                 Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
+    Xapian::WritableDatabase db( tmpPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
 
     // A leftover temporary database built from another version of the headword
     // cache (or from an older schema) must not be resumed; drop and rebuild it.
@@ -210,8 +209,7 @@ bool buildIndex( const std::string & cachePath,
       if ( hasData ) {
         db.close();
         QDir( tmpPath ).removeRecursively();
-        db = Xapian::WritableDatabase( tmpPath.toStdString(),
-                                       Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
+        db = Xapian::WritableDatabase( tmpPath.toStdString(), Xapian::DB_CREATE_OR_OPEN | Xapian::DB_BACKEND_GLASS );
       }
       db.set_metadata( schemaKey, SchemaVersion );
       db.set_metadata( mtimeKey, cacheMtime );

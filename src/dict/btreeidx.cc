@@ -1635,23 +1635,23 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
   const QString name = QString::fromStdString( getName() );
   qDebug() << "makeHeadwordsXapianIndex: building for" << name;
 
-  const bool built = HeadwordIndex::buildIndex(
-    cachePath,
-    finalPath,
-    cacheMtime,
-    isCancelled,
-    [ this ]( uint32_t done, uint32_t total ) {
-      const int progress = total > 0 ? static_cast< int >( static_cast< uint64_t >( done ) * 100 / total ) : 0;
-      setIndexedHeadwordsXapianProgress( progress );
-    } );
+  const bool built =
+    HeadwordIndex::buildIndex( cachePath,
+                               finalPath,
+                               cacheMtime,
+                               isCancelled,
+                               [ this ]( uint32_t done, uint32_t total ) {
+                                 const int progress =
+                                   total > 0 ? static_cast< int >( static_cast< uint64_t >( done ) * 100 / total ) : 0;
+                                 setIndexedHeadwordsXapianProgress( progress );
+                               } );
 
   if ( built ) {
     markHeadwordsXapianCompleted();
     qDebug() << "makeHeadwordsXapianIndex: finished for" << name;
   }
   else {
-    qWarning() << "makeHeadwordsXapianIndex: not completed for" << name
-               << "(progress is kept, the next run resumes)";
+    qWarning() << "makeHeadwordsXapianIndex: not completed for" << name << "(progress is kept, the next run resumes)";
   }
 }
 

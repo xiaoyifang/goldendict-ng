@@ -712,8 +712,8 @@ void Class::setIndexedHeadwordsXapianProgress( int progress )
     return;
   }
   lastHWXapianProgress = progress;
-  emit GlobalBroadcaster::instance() -> indexingHeadwordsXapian(
-    QString( "%1......%%2" ).arg( QString::fromStdString( getName() ) ).arg( progress ) );
+  emit GlobalBroadcaster::instance()
+    -> indexingHeadwordsXapian( QString( "%1......%%2" ).arg( QString::fromStdString( getName() ) ).arg( progress ) );
 }
 
 QString generateRandomDictionaryId()
