@@ -3674,25 +3674,15 @@ void MainWindow::showTranslationForDicts( const QString & inWord,
 /// the right, as WM_HOTKEY does - hand the foreground to another window. Hotkeys
 /// routed through the WH_KEYBOARD_LL hook (pass-through sequences such as
 /// Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot raise
-/// itself. Briefly attach to the foreground thread's input queue to lift that
-/// restriction before activating our window (issue #3253).
+/// itself with a plain SetForegroundWindow. SwitchToThisWindow performs the
+/// switch without attaching to the foreground thread's input queue, so a hung
+/// foreground thread cannot block our GUI thread (issue #3253).
 static void acquireForeground( QWidget * window )
 {
-  const HWND hwnd       = reinterpret_cast< HWND >( window->winId() );
-  const HWND foreground = GetForegroundWindow();
-  if ( foreground == hwnd ) {
-    return;
-  }
-
-  const DWORD foregroundThread = GetWindowThreadProcessId( foreground, nullptr );
-  const DWORD currentThread    = GetCurrentThreadId();
-  if ( foregroundThread != 0 && foregroundThread != currentThread ) {
-    AttachThreadInput( foregroundThread, currentThread, TRUE );
-    SetForegroundWindow( hwnd );
-    AttachThreadInput( foregroundThread, currentThread, FALSE );
-  }
-  else {
-    SetForegroundWindow( hwnd );
+  const HWND hwnd = reinterpret_cast< HWND >( window->winId() );
+  SetForegroundWindow( hwnd );
+  if ( GetForegroundWindow() != hwnd ) {
+    SwitchToThisWindow( hwnd, TRUE );
   }
 }
 #endif
