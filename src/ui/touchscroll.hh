@@ -51,7 +51,9 @@ public:
 
     const int platformInterval = QGuiApplication::styleHints()->mousePressAndHoldInterval();
     m_longPressTimer.setInterval( platformInterval > 0 ? platformInterval : 600 );
-    connect( &m_longPressTimer, &QTimer::timeout, this, [ this ] { postContextMenu(); } );
+    connect( &m_longPressTimer, &QTimer::timeout, this, [ this ] {
+      postContextMenu();
+    } );
   }
 
 protected:
@@ -105,7 +107,7 @@ private:
 
     switch ( ev->type() ) {
       case QEvent::MouseButtonPress:
-        m_pressPos = ev->position();
+        m_pressPos    = ev->position();
         m_pressGlobal = ev->globalPosition();
         m_longPressTimer.start();
         return false;
