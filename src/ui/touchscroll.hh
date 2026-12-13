@@ -1,0 +1,203 @@
+/* This file is (c) 2026 GoldenDict contributors
+ * Part of GoldenDict. Licensed under GPLv3 or later, see the LICENSE file */
+
+#pragma once
+
+#include <QAbstractItemView>
+#include <QApplication>
+#include <QContextMenuEvent>
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QMouseEvent>
+#include <QScroller>
+#include <QStyleHints>
+#include <QTimer>
+
+namespace TouchScroll {
+
+/// Keeps the panning of the view from reaching the view as mouse input, while
+/// leaving genuine mouse input alone.
+///
+/// A view does not accept QTouchEvent itself, so Qt treats the finger movement as
+/// unhandled and additionally synthesizes a mouse press / move / release sequence
+/// for it (AA_SynthesizeMouseForUnhandledTouchEvents). While a finger pans, those
+/// moves must not reach the view: they would extend the selection, start a drag &
+/// drop, and the trailing release would produce a click. The release is swallowed
+/// with the moves because it often arrives after the scroller has already gone
+/// back to Inactive (short flick, or the finger held still before lifting).
+///
+/// The press is deliberately *not* held back here - the views that use this guard
+/// (the favourites tree) do not trigger any action just because a row becomes
+/// current, and keeping the press means a tap needs no re-synthesis. A finger
+/// that stays still instead of panning opens the context menu, the way a right
+/// click would, which is what makes room for "Move Up"/"Move Down" on a device
+/// without mouse buttons.
+///
+/// Use this only for views that must keep drag & drop with a mouse. For plain
+/// lists prefer enableTouchScrolling(), which lets QScroller swallow the whole
+/// mouse stream itself.
+class PanGuard: public QObject
+{
+public:
+  PanGuard( QScroller * scroller, QWidget * widget ):
+    QObject( widget ),
+    m_scroller( scroller ),
+    m_widget( widget )
+  {
+    m_longPressTimer.setSingleShot( true );
+
+    const int platformInterval = QGuiApplication::styleHints()->mousePressAndHoldInterval();
+    m_longPressTimer.setInterval( platformInterval > 0 ? platformInterval : 600 );
+    connect( &m_longPressTimer, &QTimer::timeout, this, [ this ] { postContextMenu(); } );
+  }
+
+protected:
+  bool eventFilter( QObject *, QEvent * ev ) override
+  {
+    switch ( ev->type() ) {
+      case QEvent::TouchBegin:
+      case QEvent::TouchCancel:
+        m_longPressTimer.stop();
+        m_panning         = false;
+        m_swallowSequence = false;
+        return false;
+
+      case QEvent::MouseButtonPress:
+      case QEvent::MouseMove:
+      case QEvent::MouseButtonRelease:
+        return filterMouseEvent( static_cast< QMouseEvent * >( ev ) );
+
+      default:
+        return false;
+    }
+  }
+
+private:
+  bool filterMouseEvent( QMouseEvent * ev )
+  {
+    if ( ev->source() != Qt::MouseEventSynthesizedByQt ) {
+      // Genuine mouse input starts an interaction of its own.
+      m_longPressTimer.stop();
+      m_panning         = false;
+      m_swallowSequence = false;
+      return false;
+    }
+
+    const QScroller::State state = m_scroller ? m_scroller->state() : QScroller::Inactive;
+
+    if ( state == QScroller::Dragging || state == QScroller::Scrolling ) {
+      m_longPressTimer.stop();
+      m_panning = true;
+    }
+
+    if ( m_panning || m_swallowSequence ) {
+      return true;
+    }
+
+    switch ( ev->type() ) {
+      case QEvent::MouseButtonPress:
+        m_pressPos = ev->position();
+        m_pressGlobal = ev->globalPosition();
+        m_longPressTimer.start();
+        return false;
+
+      case QEvent::MouseMove:
+        // A finger that keeps moving is not holding still: no long press.
+        if ( ( ev->position() - m_pressPos ).manhattanLength() > QApplication::startDragDistance() ) {
+          m_longPressTimer.stop();
+        }
+        return false;
+
+      case QEvent::MouseButtonRelease:
+        m_longPressTimer.stop();
+        return false;
+
+      default:
+        return false;
+    }
+  }
+
+  void postContextMenu()
+  {
+    if ( !m_widget ) {
+      return;
+    }
+
+    // Keep the rest of this sequence away from the view, otherwise lifting the
+    // finger would click the row the menu was opened for.
+    m_swallowSequence = true;
+
+    // For a QAbstractScrollArea the event is delivered to the viewport and then
+    // handled by the scroll area itself, which emits customContextMenuRequested()
+    // with viewport coordinates - exactly like a right click.
+    QContextMenuEvent ev( QContextMenuEvent::Mouse, m_pressPos.toPoint(), m_pressGlobal.toPoint() );
+    QCoreApplication::sendEvent( m_widget, &ev );
+  }
+
+  QScroller * m_scroller = nullptr;
+  QWidget * m_widget     = nullptr;
+  QTimer m_longPressTimer;
+
+  /// A pan happened (or is happening) for the current touch sequence.
+  bool m_panning = false;
+
+  /// The sequence was turned into a context menu; its remaining events must not
+  /// reach the view.
+  bool m_swallowSequence = false;
+
+  QPointF m_pressPos;
+  QPointF m_pressGlobal;
+};
+
+} // namespace TouchScroll
+
+namespace TouchScrollDetail {
+
+inline void prepareView( QAbstractItemView * view )
+{
+  // QScroller works with pixel deltas; per-item scrolling would make the
+  // content jump from one row to the next instead of following the finger.
+  view->setVerticalScrollMode( QAbstractItemView::ScrollPerPixel );
+  view->setHorizontalScrollMode( QAbstractItemView::ScrollPerPixel );
+}
+
+} // namespace TouchScrollDetail
+
+/// Makes an item view usable on a touch screen: a finger drag pans the content
+/// instead of selecting rows, and a finger tap still clicks.
+///
+/// LeftMouseButtonGesture is used on purpose: QScroller then takes the whole
+/// synthesized mouse stream away from the view (including the press), so a pan
+/// never selects or clicks anything. Measured cost: a real mouse click is still
+/// delivered immediately, a touch tap gets the platform mouse press delay
+/// (~50 ms), and dragging with the left mouse button pans instead of
+/// rubber-band selecting - which is why views that need drag & drop must use
+/// enableTouchScrollingPreservingMouseDrag() instead.
+inline void enableTouchScrolling( QAbstractItemView * view )
+{
+  if ( !view ) {
+    return;
+  }
+
+  TouchScrollDetail::prepareView( view );
+  QScroller::grabGesture( view->viewport(), QScroller::LeftMouseButtonGesture );
+}
+
+/// Same as enableTouchScrolling(), but keeps genuine mouse drag & drop working
+/// (rubber-band selection, reordering) at the price of the press reaching the
+/// view first. Use it for views that must stay reorderable with a mouse.
+inline void enableTouchScrollingPreservingMouseDrag( QAbstractItemView * view )
+{
+  if ( !view ) {
+    return;
+  }
+
+  TouchScrollDetail::prepareView( view );
+  QScroller::grabGesture( view->viewport(), QScroller::TouchGesture );
+
+  // grabGesture() enables WA_AcceptTouchEvents on the viewport; the guard has to
+  // be installed after it so the scroller state is already correct when the
+  // synthesized mouse events arrive.
+  view->viewport()->installEventFilter(
+    new TouchScroll::PanGuard( QScroller::scroller( view->viewport() ), view->viewport() ) );
+}

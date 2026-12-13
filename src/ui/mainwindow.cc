@@ -59,6 +59,7 @@
 
 #include "dictinfo.hh"
 #include "historypanewidget.hh"
+#include "touchscroll.hh"
 #include "utils.hh"
 #include "help.hh"
 #include "resourceschemehandler.hh"
@@ -497,6 +498,10 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   dictsPaneTitleBar.setObjectName( "dictsPaneTitleBar" );
   ui.dictsPane->setTitleBarWidget( &dictsPaneTitleBar );
   ui.dictsList->setContextMenuPolicy( Qt::CustomContextMenu );
+
+  // Touch screens: a finger drag pans these lists instead of selecting entries.
+  enableTouchScrolling( ui.wordList );
+  enableTouchScrolling( ui.dictsList );
 
   connect( ui.dictsPane, &QDockWidget::visibilityChanged, this, &MainWindow::dictsPaneVisibilityChanged );
 

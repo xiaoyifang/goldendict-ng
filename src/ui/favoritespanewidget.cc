@@ -3,6 +3,7 @@
 
 #include "favoritespanewidget.hh"
 #include "globalbroadcaster.hh"
+#include "touchscroll.hh"
 #include <QApplication>
 #include <QClipboard>
 #include <QDebug>
@@ -117,6 +118,11 @@ void FavoritesPaneWidget::setUp( Config::Class * cfg, std::initializer_list< QAc
   m_favoritesTree->setDragDropMode( QAbstractItemView::InternalMove );
   m_favoritesTree->setDefaultDropAction( Qt::MoveAction );
   m_favoritesTree->setDropIndicatorShown( true );
+
+  // On a touch screen a finger drag scrolls the tree instead of grabbing an
+  // entry; reordering with a mouse keeps working, and a long press opens the
+  // context menu with "Move Up"/"Move Down".
+  enableTouchScrollingPreservingMouseDrag( m_favoritesTree );
 
   m_favoritesTree->setRootIsDecorated( true );
 

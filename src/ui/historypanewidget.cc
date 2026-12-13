@@ -9,6 +9,7 @@
 #include <functional>
 
 #include "historypanewidget.hh"
+#include "touchscroll.hh"
 
 void HistoryPaneWidget::setUp( Config::Class * cfg, History * history, QMenu * menu )
 {
@@ -69,6 +70,7 @@ void HistoryPaneWidget::setUp( Config::Class * cfg, History * history, QMenu * m
   m_historyList->setContextMenuPolicy( Qt::CustomContextMenu );
   // very important call, for performance reasons:
   m_historyList->setUniformItemSizes( true );
+  enableTouchScrolling( m_historyList );
   m_historyList->setSelectionMode( QAbstractItemView::ExtendedSelection );
   m_historyList->installEventFilter( this );
   m_historyList->viewport()->installEventFilter( this );
