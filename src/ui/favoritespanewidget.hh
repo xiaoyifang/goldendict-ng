@@ -84,12 +84,17 @@ private slots:
   void folderActivation();
   void copySelectedItems();
   void addFolder();
+  void moveSelectedItemUp();
+  void moveSelectedItemDown();
 public slots:
   /// Add if exist, remove if not
   void addRemoveWordInActiveFav( const QString & word );
 
 private:
   virtual bool eventFilter( QObject *, QEvent * );
+  void moveSelectedItem( int delta );
+  void updateMoveActionsState();
+
   Config::Class * m_cfg       = nullptr;
   QTreeView * m_favoritesTree = nullptr;
 
@@ -100,6 +105,8 @@ private:
   QAction * m_copySelectedToClipboard = nullptr;
   QAction * m_addFolder               = nullptr;
   QAction * m_clearAll                = nullptr;
+  QAction * m_moveUpAction            = nullptr;
+  QAction * m_moveDownAction          = nullptr;
 
   QWidget favoritesPaneTitleBar;
   QHBoxLayout favoritesPaneTitleBarLayout;
@@ -221,6 +228,11 @@ public:
 
   // Delete items for indexes
   void removeItemsForIndexes( const QModelIndexList & idxList );
+
+  /// Move the item one position up (delta = -1) or down (delta = +1) among its
+  /// siblings. Used by the "Move Up"/"Move Down" menu commands, which are the
+  /// only way to reorder favourites on a touch screen.
+  bool moveRow( const QModelIndex & idx, int delta );
 
   // Add new folder beside item and return its index
   // or empty index if fail

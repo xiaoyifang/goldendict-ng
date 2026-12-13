@@ -63,6 +63,20 @@ void FavoritesPaneWidget::setUp( Config::Class * cfg, std::initializer_list< QAc
   addAction( m_clearAll );
   connect( m_clearAll, &QAction::triggered, this, &FavoritesPaneWidget::clearAllItems );
 
+  // Reordering by drag & drop needs a mouse; on a touch screen a finger drag
+  // pans the list, so these commands are the only way to move an entry there.
+  m_moveUpAction = new QAction( tr( "Move &Up" ), this );
+  m_moveUpAction->setShortcut( QKeySequence( "Ctrl+Up" ) );
+  m_moveUpAction->setShortcutContext( Qt::WidgetWithChildrenShortcut );
+  addAction( m_moveUpAction );
+  connect( m_moveUpAction, &QAction::triggered, this, &FavoritesPaneWidget::moveSelectedItemUp );
+
+  m_moveDownAction = new QAction( tr( "Move &Down" ), this );
+  m_moveDownAction->setShortcut( QKeySequence( "Ctrl+Down" ) );
+  m_moveDownAction->setShortcutContext( Qt::WidgetWithChildrenShortcut );
+  addAction( m_moveDownAction );
+  connect( m_moveDownAction, &QAction::triggered, this, &FavoritesPaneWidget::moveSelectedItemDown );
+
   // Handle context menu, reusing some of the top-level window's History menu
   m_favoritesMenu = new QMenu( this );
   m_separator     = m_favoritesMenu->addSeparator();
@@ -147,6 +161,8 @@ void FavoritesPaneWidget::setUp( Config::Class * cfg, std::initializer_list< QAc
   connect( m_favoritesModel, &FavoritesModel::itemDropped, this, [ this ] {
     emit activeFavChange();
   } );
+
+  updateMoveActionsState();
 }
 
 FavoritesPaneWidget::~FavoritesPaneWidget()
@@ -200,6 +216,63 @@ void FavoritesPaneWidget::deleteSelectedItems()
   m_favoritesModel->removeItemsForIndexes( selectedIdxs );
 }
 
+void FavoritesPaneWidget::moveSelectedItemUp()
+{
+  moveSelectedItem( -1 );
+}
+
+void FavoritesPaneWidget::moveSelectedItemDown()
+{
+  moveSelectedItem( 1 );
+}
+
+void FavoritesPaneWidget::updateMoveActionsState()
+{
+  if ( !m_moveUpAction || !m_moveDownAction || !m_favoritesModel ) {
+    return;
+  }
+
+  // Keep the actions' enabled state in sync with the selection, not just when the
+  // context menu is opened: they are also reachable through their shortcuts, and
+  // a stale "disabled" would silently swallow the key sequence.
+  bool canMoveUp   = false;
+  bool canMoveDown = false;
+
+  const QModelIndexList selectedIdxs = m_favoritesTree->selectionModel()->selectedIndexes();
+  if ( selectedIdxs.size() == 1 ) {
+    const QModelIndex idx = selectedIdxs.front();
+    const int row         = idx.row();
+    const int siblings    = m_favoritesModel->rowCount( idx.parent() );
+
+    canMoveUp   = row > 0;
+    canMoveDown = row + 1 < siblings;
+  }
+
+  m_moveUpAction->setEnabled( canMoveUp );
+  m_moveDownAction->setEnabled( canMoveDown );
+}
+
+void FavoritesPaneWidget::moveSelectedItem( int delta )
+{
+  const QModelIndexList selectedIdxs = m_favoritesTree->selectionModel()->selectedIndexes();
+  if ( selectedIdxs.size() != 1 ) {
+    return;
+  }
+
+  const QModelIndex idx = selectedIdxs.front();
+  if ( !m_favoritesModel->moveRow( idx, delta ) ) {
+    return;
+  }
+
+  const QModelIndex moved = m_favoritesModel->index( idx.row() + delta, 0, idx.parent() );
+  if ( moved.isValid() ) {
+    m_favoritesTree->setCurrentIndex( moved );
+    m_favoritesTree->scrollTo( moved );
+  }
+
+  updateMoveActionsState();
+}
+
 void FavoritesPaneWidget::folderActivation()
 {
   QModelIndexList selectedIdxs = m_favoritesTree->selectionModel()->selectedIndexes();
@@ -221,11 +294,15 @@ void FavoritesPaneWidget::showCustomMenu( const QPoint & pos )
 {
   QModelIndexList selectedIdxs = m_favoritesTree->selectionModel()->selectedIndexes();
 
+  updateMoveActionsState();
+
   m_favoritesMenu->removeAction( m_activeFolderForFav );
   m_favoritesMenu->removeAction( m_copySelectedToClipboard );
   m_favoritesMenu->removeAction( m_deleteSelectedAction );
   m_favoritesMenu->removeAction( m_addFolder );
   m_favoritesMenu->removeAction( m_clearAll );
+  m_favoritesMenu->removeAction( m_moveUpAction );
+  m_favoritesMenu->removeAction( m_moveDownAction );
 
   m_separator->setVisible( !selectedIdxs.isEmpty() );
 
@@ -245,6 +322,11 @@ void FavoritesPaneWidget::showCustomMenu( const QPoint & pos )
     m_favoritesMenu->insertAction( m_separator, m_deleteSelectedAction );
   }
 
+  if ( selectedIdxs.size() == 1 ) {
+    m_favoritesMenu->insertAction( m_separator, m_moveUpAction );
+    m_favoritesMenu->insertAction( m_separator, m_moveDownAction );
+  }
+
   if ( selectedIdxs.size() <= 1 ) {
     m_favoritesMenu->insertAction( m_separator, m_addFolder );
     m_favoritesMenu->insertAction( m_separator, m_clearAll );
@@ -257,6 +339,8 @@ void FavoritesPaneWidget::showCustomMenu( const QPoint & pos )
 void FavoritesPaneWidget::onSelectionChanged( const QItemSelection & selection, const QItemSelection & deselected )
 {
   Q_UNUSED( deselected )
+
+  updateMoveActionsState();
 
   if ( m_favoritesTree->selectionModel()->selectedIndexes().size() != 1 || selection.indexes().isEmpty() ) {
     return;
@@ -1104,6 +1188,47 @@ void FavoritesModel::removeItemsForIndexes( const QModelIndexList & idxList )
       removeRows( ( *it ).row(), 1, parentIdx );
     }
   }
+}
+
+bool FavoritesModel::moveRow( const QModelIndex & idx, int delta )
+{
+  if ( !idx.isValid() || idx.model() != this || ( delta != -1 && delta != 1 ) ) {
+    return false;
+  }
+
+  TreeItem * item = getItem( idx );
+  if ( !item || item->type() == TreeItem::Root ) {
+    return false;
+  }
+
+  TreeItem * parentItem = item->parent();
+  if ( !parentItem ) {
+    return false;
+  }
+
+  const int row    = idx.row();
+  const int newRow = row + delta;
+  if ( newRow < 0 || newRow >= parentItem->childCount() ) {
+    return false;
+  }
+
+  // beginMoveRows() takes the insertion point in pre-move indexing: moving a row
+  // down means inserting before the row after its next neighbour.
+  const int destinationChild = delta > 0 ? row + 2 : row - 1;
+
+  if ( !beginMoveRows( idx.parent(), row, row, idx.parent(), destinationChild ) ) {
+    return false;
+  }
+
+  parentItem->children().removeAt( row );
+  parentItem->insertChild( newRow, item );
+
+  endMoveRows();
+
+  dirty = true;
+  emit itemDropped();
+
+  return true;
 }
 
 QModelIndex FavoritesModel::addNewFolder( const QModelIndex & idx )
