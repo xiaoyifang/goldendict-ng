@@ -2725,6 +2725,10 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
       <source>Keyboard Shortcuts</source>
       <translation>Shkurtoret e tastierës</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Tani po ndërtohet indeksi i fjalëve kryesore: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
