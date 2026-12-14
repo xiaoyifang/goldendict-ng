@@ -2727,6 +2727,10 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
       <source>Keyboard Shortcuts</source>
       <translation>Klávesové skratky</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Teraz budujeme index hlavičiek: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
