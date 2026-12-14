@@ -37,6 +37,18 @@
 
 #define IN_BUFFER_SIZE ( (unsigned long)( (double)( OUT_BUFFER_SIZE - 12 ) * 0.89 ) )
 
+/* Little-endian readers for multi-byte header fields. Safe for unaligned
+ * buffers and portable across platforms. */
+static inline uint32_t read_le16( const unsigned char * p )
+{
+  return p[ 0 ] | ( (uint32_t)p[ 1 ] << 8 );
+}
+
+static inline uint32_t read_le32( const unsigned char * p )
+{
+  return p[ 0 ] | ( (uint32_t)p[ 1 ] << 8 ) | ( (uint32_t)p[ 2 ] << 16 ) | ( (uint32_t)p[ 3 ] << 24 );
+}
+
 /* For gzip-compatible header, as defined in RFC 1952 */
 
 /* Magic for GZIP (rfc1952)                */
@@ -349,21 +361,21 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
 
       /* DictZip v1: CHLEN and CHCNT are 16-bit entries.
        * DictZip v2: CHLEN and CHCNT are 32-bit entries. */
+      unsigned char buf[ 8 ];
+      const int fieldBytes = ( header->version == 1 ) ? 4 : 8;
+
+      if ( fread( buf, 1, fieldBytes, str ) != (size_t)fieldBytes ) {
+        fclose( str );
+        return DZ_ERR_INVALID_FORMAT;
+      }
+
       if ( header->version == 1 ) {
-        header->chunkLength = getc( str ) << 0;
-        header->chunkLength |= getc( str ) << 8;
-        header->chunkCount = getc( str ) << 0;
-        header->chunkCount |= getc( str ) << 8;
+        header->chunkLength = (int)read_le16( buf );
+        header->chunkCount  = (int)read_le16( buf + 2 );
       }
       else {
-        header->chunkLength = getc( str ) << 0;
-        header->chunkLength |= getc( str ) << 8;
-        header->chunkLength |= getc( str ) << 16;
-        header->chunkLength |= getc( str ) << 24;
-        header->chunkCount = getc( str ) << 0;
-        header->chunkCount |= getc( str ) << 8;
-        header->chunkCount |= getc( str ) << 16;
-        header->chunkCount |= getc( str ) << 24;
+        header->chunkLength = (int)read_le32( buf );
+        header->chunkCount  = (int)read_le32( buf + 4 );
       }
 
       if ( header->chunkLength <= 0 || header->chunkCount <= 0 || header->chunkCount > 65535 ) {
@@ -376,18 +388,20 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
         return DZ_ERR_NOMEMORY;
       }
 
-      const int entryBits = header->version == 2 ? 32 : 16;
+      const int entryBytes = ( header->version == 2 ) ? 4 : 2;
       for ( i = 0; i < header->chunkCount; i++ ) {
-        uint32_t chunkSize = 0;
-        int shift;
-        for ( shift = 0; shift < entryBits; shift += 8 ) {
-          c = getc( str );
-          if ( c == EOF ) {
-            break;
-          }
-          chunkSize |= (uint32_t)c << shift;
+        unsigned char entry[ 4 ];
+
+        if ( fread( entry, 1, entryBytes, str ) != (size_t)entryBytes ) {
+          fclose( str );
+          xfree( header->chunks );
+          header->chunks = NULL;
+          return DZ_ERR_INVALID_FORMAT;
         }
-        if ( shift != entryBits || chunkSize > INT_MAX ) {
+
+        uint32_t chunkSize = ( entryBytes == 2 ) ? read_le16( entry ) : read_le32( entry );
+
+        if ( chunkSize > INT_MAX ) {
           fclose( str );
           xfree( header->chunks );
           header->chunks = NULL;
