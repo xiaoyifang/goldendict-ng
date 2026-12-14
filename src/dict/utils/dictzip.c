@@ -804,8 +804,9 @@ char * dict_data_read_(
           LONG hiPtr = (LONG)( h->offsets[ i ] >> 32 );
           pos        = SetFilePointer( h->fd, (LONG)(DWORD)h->offsets[ i ], &hiPtr, FILE_BEGIN );
           readed     = 0;
-          if ( pos != INVALID_SET_FILE_POINTER || GetLastError() == NO_ERROR )
+          if ( pos != INVALID_SET_FILE_POINTER || GetLastError() == NO_ERROR ) {
             ReadFile( h->fd, h->outBuffer, h->chunks[ i ], &readed, 0 );
+          }
           if ( h->chunks[ i ] != (int)readed )
 #else
           if ( fseek( h->fd, h->offsets[ i ], SEEK_SET ) != 0 || fread( h->outBuffer, h->chunks[ i ], 1, h->fd ) != 1 )
