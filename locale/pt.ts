@@ -2726,6 +2726,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; símbo
       <source>Keyboard Shortcuts</source>
       <translation>Atalhos de Teclado</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Agora a construir o índice de palavras-cabeça: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
