@@ -2726,6 +2726,10 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
       <source>Keyboard Shortcuts</source>
       <translation>Sneltoetsen</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nu het opbouwen van een headword-index: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
