@@ -2726,6 +2726,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Keyboard Shortcuts</source>
       <translation>Klavye Kısayolları</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Şimdi başkelimeler indeksi oluşturuyor: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
