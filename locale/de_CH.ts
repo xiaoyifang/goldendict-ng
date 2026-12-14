@@ -2724,6 +2724,10 @@ Um folgende Symbole zu finden &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos
       <source>Keyboard Shortcuts</source>
       <translation>Tastaturkürzel</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Stichwortindex wird erstellt: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
