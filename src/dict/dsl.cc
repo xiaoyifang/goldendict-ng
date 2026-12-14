@@ -438,7 +438,7 @@ void DslDictionary::loadIcon() noexcept
 
   if ( !loadIconFromFileName( fileName ) ) {
     // Load failed -- use default icons
-    dictionaryIcon = QIcon( ":/icons/icon32_dsl.png" );
+    dictionaryIcon = QIcon( ":/icons/icon32_dsl.svg" );
   }
 
   dictionaryIconLoaded = true;
