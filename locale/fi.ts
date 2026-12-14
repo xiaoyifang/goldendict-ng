@@ -2726,6 +2726,10 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
       <source>Keyboard Shortcuts</source>
       <translation>Pikanäppäimet</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyt rakennetaan otsikkosanojen indeksiä: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
