@@ -388,8 +388,9 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
 
       header->maxCompressedSize = 0;
       for ( i = 0; i < header->chunkCount; i++ ) {
-        if ( header->chunks[ i ] > (int)header->maxCompressedSize )
+        if ( header->chunks[ i ] > (int)header->maxCompressedSize ) {
           header->maxCompressedSize = header->chunks[ i ];
+        }
       }
     }
     else {
