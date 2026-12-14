@@ -2726,6 +2726,10 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>Keyboard Shortcuts</source>
       <translation>Raccourcis clavier</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Construction actuelle de l’index des mots-têtes : </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
