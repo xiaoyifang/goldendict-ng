@@ -2724,6 +2724,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Keyboard Shortcuts</source>
       <translation>キーボードショートカット</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>現在、ヘッドワード索引を作成しています: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
