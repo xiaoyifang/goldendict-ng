@@ -2727,6 +2727,10 @@ Clicca &lt;b&gt;Scarica&lt;/b&gt; per accedere alla pagina di scaricamento.</tra
       <source>Keyboard Shortcuts</source>
       <translation>Scorciatoie da tastiera</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Ora costruendo l'indice delle parole principali: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
