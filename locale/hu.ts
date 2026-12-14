@@ -2726,6 +2726,10 @@ A &apos;*&apos;, &apos;?&apos;, &apos;[&apos; és &apos;]&apos; karakterek keres
       <source>Keyboard Shortcuts</source>
       <translation>Billentyűparancsok</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Most építjük a fejszavak indexét: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
