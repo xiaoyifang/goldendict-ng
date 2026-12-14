@@ -285,7 +285,7 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
   struct stat sb;
   unsigned long crc = crc32( 0L, Z_NULL, 0 );
   int count;
-  unsigned long offset;
+  uint64_t offset;
 
   if ( !( str = gd_fopen( filename, "rb" ) ) ) {
     err_fatal_errno( __func__, "Cannot open data file \"%s\" for read\n", filename );
@@ -376,13 +376,24 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
         return DZ_ERR_NOMEMORY;
       }
 
+      const int entryBits = header->version == 2 ? 32 : 16;
       for ( i = 0; i < header->chunkCount; i++ ) {
-        header->chunks[ i ] = getc( str ) << 0;
-        header->chunks[ i ] |= getc( str ) << 8;
-        if ( header->version == 2 ) {
-          header->chunks[ i ] |= getc( str ) << 16;
-          header->chunks[ i ] |= getc( str ) << 24;
+        uint32_t chunkSize = 0;
+        int shift;
+        for ( shift = 0; shift < entryBits; shift += 8 ) {
+          c = getc( str );
+          if ( c == EOF ) {
+            break;
+          }
+          chunkSize |= (uint32_t)c << shift;
         }
+        if ( shift != entryBits || chunkSize > INT_MAX ) {
+          fclose( str );
+          xfree( header->chunks );
+          header->chunks = NULL;
+          return DZ_ERR_INVALID_FORMAT;
+        }
+        header->chunks[ i ] = (int)chunkSize;
       }
       header->type = DICT_DZIP;
 
@@ -790,9 +801,10 @@ char * dict_data_read_(
           }
 
 #ifdef __WIN32
-          pos    = SetFilePointer( h->fd, h->offsets[ i ], 0, FILE_BEGIN );
-          readed = 0;
-          if ( pos != INVALID_SET_FILE_POINTER || GetLastError() != NO_ERROR )
+          LONG hiPtr = (LONG)( h->offsets[ i ] >> 32 );
+          pos        = SetFilePointer( h->fd, (LONG)(DWORD)h->offsets[ i ], &hiPtr, FILE_BEGIN );
+          readed     = 0;
+          if ( pos != INVALID_SET_FILE_POINTER || GetLastError() == NO_ERROR )
             ReadFile( h->fd, h->outBuffer, h->chunks[ i ], &readed, 0 );
           if ( h->chunks[ i ] != (int)readed )
 #else
