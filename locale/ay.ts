@@ -2771,6 +2771,10 @@ Error de importación: datos incorrectos en el fichero.</translation>
       <source>Keyboard Shortcuts</source>
       <translation>Teclado uchakatañampi</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Uka sutinchäwixa luraskiwa: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
