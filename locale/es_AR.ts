@@ -2729,6 +2729,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; uso de
       <source>Keyboard Shortcuts</source>
       <translation>Atajos de teclado</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Construyendo índice de cabeza de entrada actual: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
