@@ -2726,6 +2726,10 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
       <source>Keyboard Shortcuts</source>
       <translation>Skróty klawiaturowe</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Teraz budujemy indeks haseł: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
