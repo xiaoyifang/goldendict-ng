@@ -2726,6 +2726,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Keyboard Shortcuts</source>
       <translation>Ibaɣuren n unasiw</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Agga i ttwakennad tbadut n wawalen: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
