@@ -2724,7 +2724,11 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>Clase de teclado</translation>
+      <translation>Ñit'inap usqhaylla kamachiynin</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Kunantan qallariypi ñawpa simi índice nisqata ruwachkan: </translation>
     </message>
   </context>
   <context>
