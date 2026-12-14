@@ -2725,6 +2725,10 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>Keyboard Shortcuts</source>
       <translation>कीबोर्ड शॉर्टकट्स</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>अब हेडवर्ड इंडेक्स बना रहा हूँ: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
