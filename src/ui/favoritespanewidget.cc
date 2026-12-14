@@ -162,6 +162,22 @@ void FavoritesPaneWidget::setUp( Config::Class * cfg, std::initializer_list< QAc
     emit activeFavChange();
   } );
 
+  // Rows can be added, removed or restored without the selection changing (for
+  // example a favorite is appended to the folder of the selected entry), which
+  // changes whether the selected entry can be moved.
+  connect( m_favoritesModel, &QAbstractItemModel::rowsInserted, this, [ this ] {
+    updateMoveActionsState();
+  } );
+  connect( m_favoritesModel, &QAbstractItemModel::rowsRemoved, this, [ this ] {
+    updateMoveActionsState();
+  } );
+  connect( m_favoritesModel, &QAbstractItemModel::rowsMoved, this, [ this ] {
+    updateMoveActionsState();
+  } );
+  connect( m_favoritesModel, &QAbstractItemModel::modelReset, this, [ this ] {
+    updateMoveActionsState();
+  } );
+
   updateMoveActionsState();
 }
 
