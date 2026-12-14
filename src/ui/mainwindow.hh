@@ -355,6 +355,7 @@ private slots:
 
   void showFTSIndexingName( const QString & name );
   void showHeadwordsCacheIndexingName( const QString & name );
+  void showHeadwordsXapianIndexingName( const QString & name );
   void openWebsiteInNewTab( QString name, QString url, QString dictId, bool isPopup, QString word = QString() );
 
   void handleAddToFavoritesButton();

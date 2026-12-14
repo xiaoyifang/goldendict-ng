@@ -310,6 +310,7 @@ protected:
   QAtomicInt HW_xapian_completed;
   long indexedHeadwordsCount = 0;
   long lastHWProgress        = 0;
+  int lastHWXapianProgress   = -1;
   bool synonymSearchEnabled;
   string dictionaryName;
   string originalDictionaryName;
@@ -633,6 +634,16 @@ public:
   void markHeadwordsXapianCompleted()
   {
     HW_xapian_completed.ref();
+  }
+
+  /// Progress for building the Xapian headword index, 0-100.
+  void setIndexedHeadwordsXapianProgress( int progress );
+
+  /// Forget the last reported progress, so a new build attempt always notifies
+  /// its first update even when it starts at the same percentage.
+  void resetHeadwordsXapianProgress()
+  {
+    lastHWXapianProgress = -1;
   }
 
   /// Create a duplicate of this dictionary instance

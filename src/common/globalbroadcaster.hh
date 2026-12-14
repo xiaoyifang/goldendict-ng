@@ -109,6 +109,9 @@ signals:
   // Headword-cache build progress (distinct from full-text search indexing)
   void indexingHeadwordsCache( QString );
 
+  // Xapian headword index build progress (suffix / multi-word lookups)
+  void indexingHeadwordsXapian( QString );
+
   void websiteDictionarySignal( QString, QString, QString, bool, QString );
 
   void ftsStateChanged();
