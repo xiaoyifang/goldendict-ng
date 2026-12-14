@@ -2726,6 +2726,10 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
       <source>Keyboard Shortcuts</source>
       <translation>Klávesové zkratky</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyní budujeme index hesel: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
