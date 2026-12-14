@@ -2724,7 +2724,11 @@ Norėdami atverti parsisiuntimo puslapį, spauskite &lt;b&gt;Parsisiųsti&lt;/b&
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>Klaviatūros sparčiosios klavišai</translation>
+      <translation>Klaviatūros spartieji klavišai</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Dabar kuriant headword indeksą: </translation>
     </message>
   </context>
   <context>
