@@ -2726,6 +2726,10 @@ Um &apos;*&apos;, &apos;zu finden?&apos;, &apos;[&apos;, &apos;]&apos; Symbole v
       <source>Keyboard Shortcuts</source>
       <translation>Tastaturverknüpfungen</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Jetzt aufbauen Sie den Schlagwort-Index: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
