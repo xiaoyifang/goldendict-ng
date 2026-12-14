@@ -2725,6 +2725,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Keyboard Shortcuts</source>
       <translation>键盘快捷键</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>现在正在构建词头索引： </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
