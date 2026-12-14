@@ -2724,7 +2724,11 @@ Por trovi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simboloj uz
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>Klavieraj &amp;Kongruaĵoj</translation>
+      <translation>Klavieraj &amp;Fulmoklavoj</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nune konstruas indekson de kapvortoj: </translation>
     </message>
   </context>
   <context>
