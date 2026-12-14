@@ -1667,9 +1667,7 @@ void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
   // file, so wait for the init to complete and bail out if it failed.
   const string & initError = ensureInitDone();
   if ( !initError.empty() ) {
-    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s",
-              getName().c_str(),
-              initError.c_str() );
+    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s", getName().c_str(), initError.c_str() );
     return;
   }
 
