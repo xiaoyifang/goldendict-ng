@@ -2728,6 +2728,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Keyboard Shortcuts</source>
       <translation>Συντομεύσεις πληκτρολογίου</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Τώρα δημιουργία ευρετηρίου λέξεων-κλειδιών: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
