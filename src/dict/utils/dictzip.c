@@ -341,18 +341,32 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
       header->version = getc( str ) << 0;
       header->version |= getc( str ) << 8;
 
-      if ( header->version != 1 ) {
+      if ( header->version != 1 && header->version != 2 ) {
         err_internal( __func__, "dzip header version %d not supported\n", header->version );
         fclose( str );
         return DZ_ERR_UNSUPPORTED_FORMAT;
       }
 
-      header->chunkLength = getc( str ) << 0;
-      header->chunkLength |= getc( str ) << 8;
-      header->chunkCount = getc( str ) << 0;
-      header->chunkCount |= getc( str ) << 8;
+      /* DictZip v1: CHLEN and CHCNT are 16-bit entries.
+       * DictZip v2: CHLEN and CHCNT are 32-bit entries. */
+      if ( header->version == 1 ) {
+        header->chunkLength = getc( str ) << 0;
+        header->chunkLength |= getc( str ) << 8;
+        header->chunkCount = getc( str ) << 0;
+        header->chunkCount |= getc( str ) << 8;
+      }
+      else {
+        header->chunkLength = getc( str ) << 0;
+        header->chunkLength |= getc( str ) << 8;
+        header->chunkLength |= getc( str ) << 16;
+        header->chunkLength |= getc( str ) << 24;
+        header->chunkCount = getc( str ) << 0;
+        header->chunkCount |= getc( str ) << 8;
+        header->chunkCount |= getc( str ) << 16;
+        header->chunkCount |= getc( str ) << 24;
+      }
 
-      if ( header->chunkCount <= 0 ) {
+      if ( header->chunkLength <= 0 || header->chunkCount <= 0 || header->chunkCount > 65535 ) {
         fclose( str );
         return DZ_ERR_INVALID_FORMAT;
       }
@@ -365,8 +379,18 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
       for ( i = 0; i < header->chunkCount; i++ ) {
         header->chunks[ i ] = getc( str ) << 0;
         header->chunks[ i ] |= getc( str ) << 8;
+        if ( header->version == 2 ) {
+          header->chunks[ i ] |= getc( str ) << 16;
+          header->chunks[ i ] |= getc( str ) << 24;
+        }
       }
       header->type = DICT_DZIP;
+
+      header->maxCompressedSize = 0;
+      for ( i = 0; i < header->chunkCount; i++ ) {
+        if ( header->chunks[ i ] > (int)header->maxCompressedSize )
+          header->maxCompressedSize = header->chunks[ i ];
+      }
     }
     else {
       fseek( str, header->headerLength, SEEK_SET );
@@ -446,7 +470,11 @@ static enum DZ_ERRORS dict_read_header( const char * filename, dictData * header
   header->length |= getc( str ) << 8;
   header->length |= getc( str ) << 16;
   header->length |= getc( str ) << 24;
+#ifdef __WIN32
+  header->compressedLength = _ftelli64( str );
+#else
   header->compressedLength = ftell( str );
+#endif
 
   /* Compute offsets */
   header->offsets = xmalloc( sizeof( header->offsets[ 0 ] ) * header->chunkCount );
@@ -500,6 +528,14 @@ dictData * dict_data_open( const char * filename, enum DZ_ERRORS * error, int co
       break; /*
         err_fatal( __func__,
        "\"%s\" not in text or dzip format\n", filename );*/
+    }
+
+    if ( *error == DZ_NOERROR && h->type == DICT_DZIP ) {
+      h->outBuffer = xmalloc( h->maxCompressedSize );
+      if ( h->outBuffer == 0 ) {
+        *error = DZ_ERR_NOMEMORY;
+        break;
+      }
     }
 
 #ifdef __WIN32
@@ -573,6 +609,9 @@ void dict_data_close( dictData * header )
   if ( header->offsets ) {
     xfree( header->offsets );
   }
+  if ( header->outBuffer ) {
+    xfree( header->outBuffer );
+  }
 
   if ( header->initialized ) {
     if ( inflateEnd( &header->zStream ) ) {
@@ -597,7 +636,6 @@ char * dict_data_read_(
   unsigned long end;
   int count;
   char * inBuffer;
-  char outBuffer[ OUT_BUFFER_SIZE ];
   int firstChunk, lastChunk;
   int firstOffset, lastOffset;
   int i, j;
@@ -678,6 +716,11 @@ char * dict_data_read_(
       firstOffset = start % h->chunkLength;
       lastChunk   = end / h->chunkLength;
       lastOffset  = end % h->chunkLength;
+      if ( lastChunk >= h->chunkCount ) {
+        /* The requested range ends exactly at the end of a full last chunk. */
+        lastChunk  = h->chunkCount - 1;
+        lastOffset = h->chunkLength;
+      }
       PRINTF( DBG_UNZIP,
               ( "   start = %lu, end = %lu\n"
                 "firstChunk = %d, firstOffset = %d,"
@@ -735,17 +778,12 @@ char * dict_data_read_(
             return 0;
           }
 
-          if ( h->chunks[ i ] >= OUT_BUFFER_SIZE ) {
-            /*
-	       err_internal( __func__,
-			     "h->chunks[%d] = %d >= %ld (OUT_BUFFER_SIZE)\n",
-			     i, h->chunks[i], OUT_BUFFER_SIZE );
-*/
+          if ( h->chunks[ i ] > (int)h->maxCompressedSize ) {
             sprintf( h->errorString,
-                     "h->chunks[%d] = %d >= %ld (OUT_BUFFER_SIZE)\n",
+                     "h->chunks[%d] = %d exceeds maxCompressedSize %lu\n",
                      i,
                      h->chunks[ i ],
-                     OUT_BUFFER_SIZE );
+                     h->maxCompressedSize );
             xfree( buffer );
             return 0;
           }
@@ -754,10 +792,10 @@ char * dict_data_read_(
           pos    = SetFilePointer( h->fd, h->offsets[ i ], 0, FILE_BEGIN );
           readed = 0;
           if ( pos != INVALID_SET_FILE_POINTER || GetLastError() != NO_ERROR )
-            ReadFile( h->fd, outBuffer, h->chunks[ i ], &readed, 0 );
+            ReadFile( h->fd, h->outBuffer, h->chunks[ i ], &readed, 0 );
           if ( h->chunks[ i ] != (int)readed )
 #else
-          if ( fseek( h->fd, h->offsets[ i ], SEEK_SET ) != 0 || fread( outBuffer, h->chunks[ i ], 1, h->fd ) != 1 )
+          if ( fseek( h->fd, h->offsets[ i ], SEEK_SET ) != 0 || fread( h->outBuffer, h->chunks[ i ], 1, h->fd ) != 1 )
 #endif
           {
             strcpy( h->errorString, dz_error_str( DZ_ERR_READFILE ) );
@@ -765,9 +803,9 @@ char * dict_data_read_(
             return 0;
           }
 
-          dict_data_filter( outBuffer, &count, OUT_BUFFER_SIZE, preFilter );
+          dict_data_filter( h->outBuffer, &count, h->maxCompressedSize, preFilter );
 
-          h->zStream.next_in   = (Bytef *)outBuffer;
+          h->zStream.next_in   = (Bytef *)h->outBuffer;
           h->zStream.avail_in  = h->chunks[ i ];
           h->zStream.next_out  = (Bytef *)inBuffer;
           h->zStream.avail_out = h->chunkLength;

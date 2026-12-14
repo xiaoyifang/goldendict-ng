@@ -83,6 +83,8 @@ typedef struct dictData
   int chunkCount;
   int * chunks;
   unsigned long * offsets; /* Sum-scan of chunks. */
+  unsigned long maxCompressedSize; /* Largest compressed chunk size */
+  char * outBuffer; /* Read buffer holding one compressed chunk */
   const char * origFilename;
   const char * comment;
   unsigned long crc;
