@@ -127,8 +127,7 @@ private:
       m_panning = true;
     }
 
-    if ( ev->type() == QEvent::MouseButtonPress && state != QScroller::Dragging
-         && state != QScroller::Scrolling ) {
+    if ( ev->type() == QEvent::MouseButtonPress && state != QScroller::Dragging && state != QScroller::Scrolling ) {
       // A new touch sequence starts with the press; TouchBegin is not delivered
       // to plain lists (they do not accept touch events).
       m_panning         = false;
@@ -218,11 +217,11 @@ private:
     QCoreApplication::sendEvent( m_widget, &ev );
   }
 
-  QScroller * m_scroller  = nullptr;
-  QWidget * m_widget      = nullptr;
+  QScroller * m_scroller = nullptr;
+  QWidget * m_widget     = nullptr;
   QTimer m_longPressTimer;
-  bool m_deferPress       = false;
-  bool m_replayingPress   = false;
+  bool m_deferPress     = false;
+  bool m_replayingPress = false;
   std::unique_ptr< QMouseEvent > m_pendingPress;
 
   /// A pan happened (or is happening) for the current touch sequence.
