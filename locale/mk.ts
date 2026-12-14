@@ -2727,6 +2727,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Keyboard Shortcuts</source>
       <translation>Пречици на тастатурата</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Сега го градиме индексот на главни зборови: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
