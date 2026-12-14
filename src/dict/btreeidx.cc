@@ -1661,16 +1661,6 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
 
 void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
 {
-  // Dictionaries with deferred initialization (DSL, MDX) open their btree
-  // index there, which may not have happened yet when the background cache
-  // builder runs. Using the index before openIndex() would dereference a null
-  // file, so wait for the init to complete and bail out if it failed.
-  const string & initError = ensureInitDone();
-  if ( !initError.empty() ) {
-    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s", getName().c_str(), initError.c_str() );
-    return;
-  }
-
   const std::string finalPath    = headwordsCachePath();
   const std::string progressPath = finalPath + ".progress";
   const std::string dataTmpPath  = finalPath + "_data.tmp";
@@ -1679,11 +1669,24 @@ void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
     return;
   }
 
-  // Check stale marker -- wipe if dict changed
+  // Check stale marker -- wipe if dict changed. This must run before the
+  // init guard below: it depends only on the dictionary file names, and a
+  // stale cache would otherwise survive a failed initialization and be
+  // picked up by the Xapian index builder and HeadwordListModel.
   if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
     QFile::remove( QString::fromStdString( finalPath ) );
     QFile::remove( QString::fromStdString( progressPath ) );
     QFile::remove( QString::fromStdString( dataTmpPath ) );
+  }
+
+  // Dictionaries with deferred initialization (DSL, MDX) open their btree
+  // index there, which may not have happened yet when the background cache
+  // builder runs. Using the index before openIndex() would dereference a null
+  // file, so wait for the init to complete and bail out if it failed.
+  const string & initError = ensureInitDone();
+  if ( !initError.empty() ) {
+    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s", getName().c_str(), initError.c_str() );
+    return;
   }
 
   // Already have a valid cache? Skip.
