@@ -2726,6 +2726,10 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
       <source>Keyboard Shortcuts</source>
       <translation>Tangentbordsgenvägar</translation>
     </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nu bygger vi ett index för huvudord: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
