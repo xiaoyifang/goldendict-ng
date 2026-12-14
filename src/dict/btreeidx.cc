@@ -1661,6 +1661,18 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
 
 void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
 {
+  // Dictionaries with deferred initialization (DSL, MDX) open their btree
+  // index there, which may not have happened yet when the background cache
+  // builder runs. Using the index before openIndex() would dereference a null
+  // file, so wait for the init to complete and bail out if it failed.
+  const string & initError = ensureInitDone();
+  if ( !initError.empty() ) {
+    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s",
+              getName().c_str(),
+              initError.c_str() );
+    return;
+  }
+
   const std::string finalPath    = headwordsCachePath();
   const std::string progressPath = finalPath + ".progress";
   const std::string dataTmpPath  = finalPath + "_data.tmp";

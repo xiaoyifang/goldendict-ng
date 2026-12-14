@@ -105,7 +105,11 @@ public:
 
   void setDictionaries( const std::vector< sptr< Dictionary::Class > > & dicts )
   {
-    clearDictionaries();
+    // The indexing runnable iterates `dictionaries` by reference on a worker
+    // thread, so it must not run while the vector is cleared or reassigned.
+    // Stop the worker and wait for it to exit first, just like
+    // HeadwordIndexing::setDictionaries does.
+    stopIndexing();
     dictionaries = dicts;
   }
 
