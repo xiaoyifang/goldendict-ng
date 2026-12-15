@@ -932,6 +932,14 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
       <source>Clear Favorites</source>
       <translation>Rensa favoriter</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Flytta och uppåt</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Flytta &amp; Ner</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
