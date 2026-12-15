@@ -934,6 +934,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Εκκαθάριση Αγαπημένων</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Μετακίνηση &amp; Πάνω</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Μετακίνηση &amp; Κάτω</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
