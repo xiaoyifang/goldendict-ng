@@ -32,26 +32,50 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: true
+      - name: Cache Homebrew builds
+        # Intel runners: Homebrew no longer ships bottles for x86_64, so every
+        # formula builds from source (ffmpeg@6 alone takes ~1h). Cache the
+        # Cellar so only cache misses (new formulas/version bumps) compile.
+        if: contains(matrix.os, 'intel')
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/Cellar
+            ~/Library/Caches/Homebrew
+          key: brew-x64-${{ hashFiles('.github/workflows/Release-all.yml') }}
+          restore-keys: brew-x64-
       - name: Install dependencies
         env:
           HOMEBREW_NO_AUTO_UPDATE: 1
           HOMEBREW_NO_INSTALL_CLEANUP: 1
         run: |
-          brew install --force --overwrite \
-            bzip2 \
-            create-dmg \
-            hunspell \
-            libiconv \
-            libogg \
-            libvorbis \
-            libzim \
-            lzip \
-            ccache \
-            opencc \
-            fmt \
-            ffmpeg@6 \
-            tomlplusplus \
-            xapian || true
+          formulas=(
+            bzip2
+            create-dmg
+            hunspell
+            libiconv
+            libogg
+            libvorbis
+            libzim
+            lzip
+            ccache
+            opencc
+            fmt
+            tomlplusplus
+            xapian
+          )
+          # Intel has no brew bottles: building ffmpeg@6 from source takes ~1h.
+          # Use the Qt Multimedia backend instead (see the build step below).
+          if [[ "${{ matrix.os }}" != *intel* ]]; then
+            formulas+=(ffmpeg@6)
+          fi
+          for f in "${formulas[@]}"; do
+            if brew list --versions "$f" >/dev/null 2>&1; then
+              brew link --overwrite "$f" || true
+            else
+              brew install --force --overwrite "$f"
+            fi
+          done
       - name: ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:
@@ -68,13 +92,15 @@ jobs:
       - name: Build
         run: |
           mkdir build_dir
-          export PKG_CONFIG_PATH="`brew --prefix ffmpeg@6`/lib/pkgconfig:$PKG_CONFIG_PATH"
+          if [[ "${{ matrix.os }}" != *intel* ]]; then
+            export PKG_CONFIG_PATH="`brew --prefix ffmpeg@6`/lib/pkgconfig:$PKG_CONFIG_PATH"
+          fi
           cmake -S . -B build_dir \
             -G Ninja \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DWITH_FFMPEG_PLAYER=ON \
-            -DWITH_QT_MULTIMEDIA=OFF \
+            -DWITH_FFMPEG_PLAYER=${{ contains(matrix.os, 'intel') && 'OFF' || 'ON' }} \
+            -DWITH_QT_MULTIMEDIA=${{ contains(matrix.os, 'intel') && 'ON' || 'OFF' }} \
             -DWITH_TTS=OFF \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_OSX_DEPLOYMENT_TARGET="12.0"
@@ -202,9 +228,6 @@ jobs:
     outputs:
       newTag: ${{ steps.getNewTag.outputs.newTag }}
       releaseTitle: ${{steps.getReleaseTitle.outputs.releaseTitle}}
-      # HEAD of the metainfo commit pushed by this job; the release tag must
-      # point here so AppStream/Flathub picks up THIS version, not the previous.
-      releaseSha: ${{ steps.updateMetainfo.outputs.releaseSha }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -270,7 +293,6 @@ jobs:
             echo "newTag=v${{ env.version }}.${{ env.versionSuffix }}.${{ steps.shortSHA.outputs.build_time }}.${{ steps.shortSHA.outputs.sha_short }}" >> $GITHUB_OUTPUT
           fi
       - name: Update metainfo.xml
-        id: updateMetainfo
         if: env.prerelease == 'false'
         env:
           TAG_NAME: ${{ steps.getNewTag.outputs.newTag }}
@@ -292,9 +314,6 @@ jobs:
             git commit -m "Update metainfo.xml for version $VERSION [skip ci]"
             git push
           fi
-          # Emit the commit that actually contains this version's metainfo entry;
-          # the release tag must target it, otherwise Flathub stays one version behind.
-          echo "releaseSha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
       - name: Get release title
         id: getReleaseTitle
         run: |
@@ -321,7 +340,6 @@ jobs:
     env:
         newTag: ${{ needs.generate_other_staffs.outputs.newTag }}
         releaseTitle: ${{ needs.generate_other_staffs.outputs.releaseTitle }}
-        releaseSha: ${{ needs.generate_other_staffs.outputs.releaseSha }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/download-artifact@v8
@@ -337,16 +355,11 @@ jobs:
           if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${{ env.newTag }}" >/dev/null 2>&1; then
             echo "Tag ${{ env.newTag }} already exists, skip tag creation"
           else
-            # Stable releases push a metainfo commit after checkout; tag that
-            # commit so the tagged metainfo <release> matches the tag version.
-            # Pre-releases skip the metainfo step, so fall back to github.sha.
-            TARGET_SHA="${releaseSha}"
-            if [ -z "$TARGET_SHA" ]; then TARGET_SHA="${{ github.sha }}"; fi
             tag_obj=$(gh api "repos/${GITHUB_REPOSITORY}/git/tags" \
               -f tag="${{ env.newTag }}" \
               -f message="${{ env.releaseTitle }}" \
               -f type="commit" \
-              -f object="$TARGET_SHA" \
+              -f object="${{ github.sha }}" \
               --jq .sha)
             gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
               -f ref="refs/tags/${{ env.newTag }}" \
