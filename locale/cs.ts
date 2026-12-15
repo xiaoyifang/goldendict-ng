@@ -932,6 +932,14 @@ a školní ortografií v cyrilici)</translation>
       <source>Clear Favorites</source>
       <translation>Vymazat Oblíbené</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Přesun a nahoru</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Přesun a dolů</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
