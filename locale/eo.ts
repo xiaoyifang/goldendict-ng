@@ -932,6 +932,14 @@ inter klasika kaj lerneja ortografio en cirila)</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Movigi &amp;Supren</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Movigi &amp;Malsupren</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2720,11 +2728,15 @@ Por trovi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simboloj uz
     </message>
     <message>
       <source>&amp;Log File</source>
-      <translation>&amp;Protokoldosiero</translation>
+      <translation>Protokol&amp;dosiero</translation>
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>Klavieraj &amp;Kongruaĵoj</translation>
+      <translation>Klavieraj Fulmo&amp;klavoj</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nune konstruas indekson de kapvortoj: </translation>
     </message>
   </context>
   <context>

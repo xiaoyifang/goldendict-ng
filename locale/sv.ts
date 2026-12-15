@@ -932,6 +932,14 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
       <source>Clear Favorites</source>
       <translation>Rensa favoriter</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Flytta och uppåt</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Flytta &amp; Ner</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Tangentbordsgenvägar</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nu bygger vi ett index för huvudord: </translation>
     </message>
   </context>
   <context>

@@ -926,6 +926,14 @@ Todos los items seleccionados serán borrados. ¿Quiere continuar?</translation>
       <source>Clear Favorites</source>
       <translation>Munatanaka Q'umachaña</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Jalsu &amp;Waranta</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Jalsu &amp;Khuranta</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2770,6 +2778,10 @@ Error de importación: datos incorrectos en el fichero.</translation>
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Teclado uchakatañampi</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Uka sutinchäwixa luraskiwa: </translation>
     </message>
   </context>
   <context>

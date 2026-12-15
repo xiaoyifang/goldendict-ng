@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Suli &amp;Fوق</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Suli &amp;Dadus</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Ibaɣuren n unasiw</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Agga i ttwakennad tbadut n wawalen: </translation>
     </message>
   </context>
   <context>

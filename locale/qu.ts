@@ -932,6 +932,14 @@ chiqan kayninta sumaqyachin)</translation>
       <source>Clear Favorites</source>
       <translation>Akllasqakunata Pichay</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Wichqayman &amp;Aruy</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Ururayman &amp;Aruy</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2724,7 +2732,11 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>Clase de teclado</translation>
+      <translation>Ñit'inap usqhaylla kamachiynin</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Kunantan qallariypi ñawpa simi índice nisqata ruwachkan: </translation>
     </message>
   </context>
   <context>

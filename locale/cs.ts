@@ -932,6 +932,14 @@ a školní ortografií v cyrilici)</translation>
       <source>Clear Favorites</source>
       <translation>Vymazat Oblíbené</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Přesun a nahoru</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Přesun a dolů</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Klávesové zkratky</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyní budujeme index hesel: </translation>
     </message>
   </context>
   <context>

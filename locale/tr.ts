@@ -932,6 +932,14 @@ arasındaki farkı giderir)</translation>
       <source>Clear Favorites</source>
       <translation>Açık Favoriler</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Yukarı Hareket Et</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Hareket &amp; Aşağı</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Klavye Kısayolları</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Şimdi başkelimeler indeksi oluşturuyor: </translation>
     </message>
   </context>
   <context>

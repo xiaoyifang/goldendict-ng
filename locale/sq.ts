@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Pastro të preferuarat</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Lëviz dhe Lart</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Lëviz dhe Poshtë</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2724,6 +2732,10 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Shkurtoret e tastierës</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Tani po ndërtohet indeksi i fjalëve kryesore: </translation>
     </message>
   </context>
   <context>

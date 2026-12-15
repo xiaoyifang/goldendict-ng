@@ -934,6 +934,14 @@ es Shinjitai</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mover a&amp;rriba</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mover a&amp;bajo</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2728,6 +2736,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; uso de
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Atajos de teclado</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Construyendo índice de cabeza de entrada actual: </translation>
     </message>
   </context>
   <context>

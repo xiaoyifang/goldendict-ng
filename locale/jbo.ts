@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</translation>
       <source>Clear Favorites</source>
       <translation>vimcu lo ciksi'i</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>tavla &amp;lerzu</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>tavla &amp;ni'una</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Keyboard Shortcuts</source>
       <translation type="unfinished">Keyboard Shortcuts</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>ca'o zgana loi valsi bangu klesi lo ka'e se pilno: </translation>
     </message>
   </context>
   <context>

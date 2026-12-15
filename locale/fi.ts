@@ -932,6 +932,14 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
       <source>Clear Favorites</source>
       <translation>Tyhjennä Suosikit</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Siirrä ja ylös</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Siirrä &amp; alas</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Pikanäppäimet</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyt rakennetaan otsikkosanojen indeksiä: </translation>
     </message>
   </context>
   <context>

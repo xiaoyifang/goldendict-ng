@@ -932,6 +932,14 @@ a klasszikus és az iskolai helyesírás közt cirillben)</translation>
       <source>Clear Favorites</source>
       <translation>Egyértelmű kedvencek</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mozgatás és feljebb</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mozgás &amp; Lefelé</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ A &apos;*&apos;, &apos;?&apos;, &apos;[&apos; és &apos;]&apos; karakterek keres
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Billentyűparancsok</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Most építjük a fejszavak indexét: </translation>
     </message>
   </context>
   <context>

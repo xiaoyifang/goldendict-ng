@@ -932,6 +932,14 @@ tra l&apos;ortografia classica e scolastica in cirillico)</translation>
       <source>Clear Favorites</source>
       <translation>Cancella Preferiti</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Muoviti &amp;Su</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Muovi &amp;Basso</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2726,6 +2734,10 @@ Clicca &lt;b&gt;Scarica&lt;/b&gt; per accedere alla pagina di scaricamento.</tra
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Scorciatoie da tastiera</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Ora costruendo l'indice delle parole principali: </translation>
     </message>
   </context>
   <context>

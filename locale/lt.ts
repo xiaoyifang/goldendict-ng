@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Išvalyti parankinius</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp;Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Move &amp; Down</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2724,7 +2732,11 @@ Norėdami atverti parsisiuntimo puslapį, spauskite &lt;b&gt;Parsisiųsti&lt;/b&
     </message>
     <message>
       <source>Keyboard Shortcuts</source>
-      <translation>Klaviatūros sparčiosios klavišai</translation>
+      <translation>Klaviatūros spartieji klavišai</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Dabar kuriant headword indeksą: </translation>
     </message>
   </context>
   <context>

@@ -932,6 +932,14 @@ traditionele en hedendaagse spelling in het cyrillisch)</translation>
       <source>Clear Favorites</source>
       <translation>Favorieten wissen</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp;Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Move &amp;Down</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Sneltoetsen</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nu het opbouwen van een headword-index: </translation>
     </message>
   </context>
   <context>

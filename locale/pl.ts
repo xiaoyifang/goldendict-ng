@@ -932,6 +932,14 @@ między ortografią klasyczną i szkolną w cyrylicy)</translation>
       <source>Clear Favorites</source>
       <translation>Wyczyść ulubione</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Przesuń i Opuszczaj</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Skróty klawiaturowe</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Teraz budujemy indeks haseł: </translation>
     </message>
   </context>
   <context>

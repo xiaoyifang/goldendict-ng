@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>پاک کردن موارد دلخواه</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>حرکت و بالا</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>جابجایی و پایین</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>میانبرهای صفحه کلید</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>اکنون در حال ساخت فهرست کلمات سربره: </translation>
     </message>
   </context>
   <context>

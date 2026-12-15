@@ -932,6 +932,14 @@ entre ortografía clásica y escolar en cirílico)</translation>
       <source>Clear Favorites</source>
       <translation>Borrar favoritos</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mover y subir</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mover y Abajo</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2725,6 +2733,10 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; símbo
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Atajos de teclado</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Ahora construyendo el índice de palabras principales: </translation>
     </message>
   </context>
   <context>

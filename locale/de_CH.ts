@@ -930,6 +930,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Favoriten löschen</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>&amp;Nach oben verschieben</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>&amp;Nach unten verschieben</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2723,6 +2731,10 @@ Um folgende Symbole zu finden &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos
     <message>
       <source>Keyboard Shortcuts</source>
       <translation>Tastaturkürzel</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Stichwortindex wird erstellt: </translation>
     </message>
   </context>
   <context>
