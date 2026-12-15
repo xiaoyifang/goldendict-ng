@@ -932,6 +932,14 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
       <source>Clear Favorites</source>
       <translation>Tyhjennä Suosikit</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Siirrä ja ylös</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Siirrä &amp; alas</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
