@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>पसंदीदा साफ़ करें</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>मूव और ऊपर</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>मूव और डाउन</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
