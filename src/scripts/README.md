@@ -18,13 +18,3 @@ License: MIT
 Website: https://github.com/darkreader/darkreader
 Version: 4.9.105
 Files: darkreader.js
-
-tippy.js
-License:MIT
-Website: https://github.com/atomiks/tippyjs
-Version: 6.3.7
-
-popper.js
-License: MIT License
-Website: https://github.com/vusion/popper.js/
-Version: v2.11.8
