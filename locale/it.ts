@@ -932,6 +932,14 @@ tra l&apos;ortografia classica e scolastica in cirillico)</translation>
       <source>Clear Favorites</source>
       <translation>Cancella Preferiti</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Muoviti &amp;Su</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Muovi &amp;Basso</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
