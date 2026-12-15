@@ -930,6 +930,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>清除收藏夹</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>移动并向上</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>移动 &amp; 下移</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
