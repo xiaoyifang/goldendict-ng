@@ -932,11 +932,11 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Move &amp;Up</source>
-      <translation>移動並向上</translation>
+      <translation>移上(&amp;U)</translation>
     </message>
     <message>
       <source>Move &amp;Down</source>
-      <translation>移動 &amp; 下移</translation>
+      <translation>移下(&amp;D)</translation>
     </message>
   </context>
   <context>
