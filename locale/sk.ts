@@ -932,6 +932,14 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
       <source>Clear Favorites</source>
       <translation>Vymazať obľúbené</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Presunúť a nadol</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
