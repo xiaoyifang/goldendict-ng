@@ -934,6 +934,14 @@ es Shinjitai</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mover a&amp;rriba</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mover a&amp;bajo</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
