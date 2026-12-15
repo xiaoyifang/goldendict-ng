@@ -932,6 +932,14 @@ chiqan kayninta sumaqyachin)</translation>
       <source>Clear Favorites</source>
       <translation>Akllasqakunata Pichay</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Wichqayman &amp;Aruy</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Ururayman &amp;Aruy</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
