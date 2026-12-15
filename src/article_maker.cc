@@ -48,7 +48,7 @@ std::string ArticleMaker::makeHtmlHeader( const QString & word, const QString & 
 
   // add jquery
   {
-    result += R"(<script src="qrc:///scripts/jquery-3.6.0.slim.min.js"></script>)";
+    result += R"(<script src="qrc:///scripts/jquery-3.7.1.slim.min.js"></script>)";
     result += R"(<script> jQuery.noConflict(); </script>)";
 
     result += R"(<script src="qrc:///scripts/gd-custom.js"></script>)";
