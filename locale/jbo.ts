@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</translation>
       <source>Clear Favorites</source>
       <translation>vimcu lo ciksi'i</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>tavla &amp;lerzu</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>tavla &amp;ni'una</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
