@@ -932,6 +932,14 @@ arasındaki farkı giderir)</translation>
       <source>Clear Favorites</source>
       <translation>Açık Favoriler</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Yukarı Hareket Et</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Hareket &amp; Aşağı</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
