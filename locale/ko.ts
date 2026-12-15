@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>명백한 페이버릿</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>이동 및 위로</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>이동 &amp; 아래로</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
