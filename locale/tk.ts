@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Aýdyň halaýanlar</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Göçür &amp; Ýokaryk</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Göçür &amp; Aşak</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
