@@ -916,6 +916,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Xóa Mục yêu thích</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Di chuyển &amp; Xuống</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
