@@ -932,6 +932,14 @@ entre la ortografía clásica y la escolar en cirílico)</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Subir ar&amp;riba</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Baja&amp;r</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
