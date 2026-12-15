@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Изчистване на любими</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Преместване и нагоре</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Преместване и надолу</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
