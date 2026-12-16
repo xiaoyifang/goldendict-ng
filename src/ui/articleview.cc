@@ -547,21 +547,18 @@ bool ArticleView::fetchAnkiAudioAndSend( const QString & word,
   }
 
   try {
-    // Mirror playAudio(): append "#"+fragment to the resource path when
-    // present, so dictionaries that key audio behind a fragment resolve it.
-    QString requestUrlPath = audioUrl.path();
-    if ( audioUrl.hasFragment() ) {
-      requestUrlPath = audioUrl.path() + "#" + audioUrl.fragment();
-    }
+    // Mirror playAudio(): restore '?'/'#' that QUrl may have parsed out of
+    // the resource name, so dictionaries that key audio behind them resolve.
+    const QString resourceName = Utils::Url::resourceNameFromUrl( audioUrl );
 
-    if ( !Utils::isSafeResourceName( requestUrlPath.mid( 1 ) ) ) {
+    if ( !Utils::isSafeResourceName( resourceName ) ) {
       qWarning() << "sendToAnki: blocked unsafe audio resource path" << audioUrl;
       return false;
     }
 
     qDebug() << "sendToAnki: fetching audio resource for" << word << "from" << audioUrl;
 
-    sptr< Dictionary::DataRequest > req = dict->getResource( requestUrlPath.mid( 1 ).toUtf8().data() );
+    sptr< Dictionary::DataRequest > req = dict->getResource( resourceName.toUtf8().data() );
 
     // Terminal dispatch must call ankiConnector directly, never re-enter
     // ArticleView::sendToAnki(): doing so with empty bytes would loop back
@@ -1411,17 +1408,14 @@ void ArticleView::playAudio( const QUrl & url )
 
       if ( dict ) {
         try {
-          QString requestUrlPath = url.path();
-          if ( url.hasFragment() ) {
-            requestUrlPath = url.path() + "#" + url.fragment();
-          }
+          const QString resourceName = Utils::Url::resourceNameFromUrl( url );
 
-          if ( !Utils::isSafeResourceName( requestUrlPath.mid( 1 ) ) ) {
+          if ( !Utils::isSafeResourceName( resourceName ) ) {
             qWarning() << "playAudio: blocked unsafe audio resource path" << url;
             return;
           }
 
-          sptr< Dictionary::DataRequest > req = dict->getResource( requestUrlPath.mid( 1 ).toUtf8().data() );
+          sptr< Dictionary::DataRequest > req = dict->getResource( resourceName.toUtf8().data() );
 
           if ( !req->isFinished() ) {
             // Queued loading

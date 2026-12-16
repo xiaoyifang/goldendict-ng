@@ -307,6 +307,29 @@ inline QString path( const QUrl & url )
   return url.path( QUrl::FullyDecoded );
 }
 
+/// Reconstruct the dictionary resource name from a custom resource URL.
+///
+/// Resource names are everything after the dictionary id. Older dictionary
+/// links may leave '?' or '#' unencoded in resource names, in which case QUrl
+/// parses the tail into query/fragment; restore them so lookups see the
+/// original name. Note that QUrl::FullyDecoded preserves a literal '+' in the
+/// query (unlike QUrlQuery, which applies form-encoded '+' -> space rules).
+inline QString resourceNameFromUrl( const QUrl & url )
+{
+  QString name = path( url );
+  if ( name.startsWith( '/' ) ) {
+    name.remove( 0, 1 );
+  }
+
+  if ( url.hasQuery() ) {
+    name += '?' + url.query( QUrl::FullyDecoded );
+  }
+  if ( url.hasFragment() ) {
+    name += '#' + url.fragment( QUrl::FullyDecoded );
+  }
+  return name;
+}
+
 inline void setFragment( QUrl & url, const QString & fragment )
 {
   url.setFragment( fragment, QUrl::DecodedMode );
