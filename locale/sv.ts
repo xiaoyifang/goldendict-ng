@@ -32,7 +32,7 @@
     </message>
     <message>
       <source>Anki: post to Anki success</source>
-      <translation>Anki: inlägg till Anki framgång</translation>
+      <translation>Anki: inlägg till Anki lyckades</translation>
     </message>
   </context>
   <context>
@@ -88,11 +88,11 @@
         &lt;h4&gt;För att komma igång&lt;/h4&gt;
         &lt;ul&gt;
           &lt;li&gt;Gå till &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Ordböcker&lt;/span&gt;&lt;/span&gt; för att lägga till dina ordboksfiler, konfigurera onlinekällor som Wikipedia, och organisera dem i grupper.&lt;/li&gt;
-          &lt;li&gt;En gång i tiden du kan slå upp ord i detta fönster eller &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;från andra program med hjälp av Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;För att anpassa programmet, utforska inställningarna i &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Inställningar&lt;/span&gt;&lt;/span&gt;. Alla inställningar har verktygstips, så se till att läsa dem om något är oklart.&lt;/li&gt;
+          &lt;li&gt;Väl färdigkonfigurerat så kan du slå up ord i detta fönster eller &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;från andra program med hjälp av skanning-extrafönstret&lt;/a&gt;.&lt;/li&gt;
+          &lt;li&gt;För att anpassa programmet, utforska inställningarna i &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Inställningar&lt;/span&gt;&lt;/span&gt;. Alla inställningar har inforutor, så se till att läsa dem om något är oklart.&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/section&gt;
-      &lt;p&gt;Skulle du behöva ytterligare hjälp, har frågor eller förslag, du är välkommen till programmet&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; och &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webbplats&lt;/a&gt;.&lt;/p&gt;
+      &lt;p&gt;Skulle du behöva ytterligare hjälp, har frågor eller förslag, är du välkommen till programmet&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; och &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webbplats&lt;/a&gt;.&lt;/p&gt;
       &lt;footer class=&quot;welcome-footer&quot;&gt;
         &lt;small&gt;Baserat på den ursprungliga GoldenDict av Konstantin Isakov (c) 2008-2013. Underhålls och utvecklas av GoldenDict-NG gemenskapen. Licensierad under GPLv3 eller senare.&lt;/small&gt;
       &lt;/footer&gt;
@@ -313,7 +313,7 @@
     <name>ArticleWebView</name>
     <message>
       <source>GoldenDict Resource Viewer</source>
-      <translation>GoldenDict Resource Viewer</translation>
+      <translation>GoldenDict Resursvisare</translation>
     </message>
   </context>
   <context>
@@ -369,7 +369,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Enable conversion from simplified characters to traditional (Taiwan) characters</source>
-      <translation>Aktivera konvertering från förenklade tecken till traditionella (taiwanska) tecken</translation>
+      <translation>Aktivera konvertering från förenklade tecken till traditionella (Taiwan) tecken</translation>
     </message>
     <message>
       <source>Traditional (Taiwan)</source>
@@ -377,7 +377,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Enable conversion from simplified characters to traditional (Hong Kong) characters</source>
-      <translation>Aktivera konvertering från förenklade tecken till traditionella (Hongkong-)tecken</translation>
+      <translation>Aktivera konvertering från förenklade tecken till traditionella (Hongkong) tecken</translation>
     </message>
     <message>
       <source>Traditional (Hong Kong)</source>
