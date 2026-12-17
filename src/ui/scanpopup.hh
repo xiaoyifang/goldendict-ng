@@ -48,6 +48,9 @@ public:
 
   void saveConfigData() const;
 
+  /// Re-applies the configured pronounce shortcut from preferences.
+  void applyPronounceShortcut();
+
 #ifdef WITH_X11
   /// Interaction with scan flag window
   void showScanFlag();
@@ -200,9 +203,6 @@ private:
   void updateSuggestionList();
   void updateSuggestionList( const QString & text );
   ArticleView * findArticleViewByDictId( const QString & dictId );
-
-  /// Re-applies the configured pronounce shortcut from preferences.
-  void applyPronounceShortcut();
 private slots:
   void currentGroupChanged( int );
   void prefixMatchFinished();
