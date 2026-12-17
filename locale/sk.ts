@@ -2461,10 +2461,6 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
       <translation>Prepnúť monitorovanie schránky</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Vysloviť slovo (Alt + S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Priblížiť</translation>
     </message>
@@ -2738,6 +2734,14 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
     <message>
       <source>Now building headword index: </source>
       <translation>Teraz budujeme index hlavičiek: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Vyslovujte slovo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Vyslovujte slovo (%1)</translation>
     </message>
   </context>
   <context>
@@ -3623,6 +3627,14 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
       <source>Custom size</source>
       <translation>Vlastná veľkosť písma</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Skratka pre výslovnosť:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Skratka na výslovnosť aktuálneho slova v hlavnom okne a vyskakovacom okne. Zrušte ju na deaktiváciu skratky.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3898,6 +3910,14 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Otvoriť v a externý prehliadač</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Vyslovujte slovo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Vyslovujte slovo (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3908,14 +3928,6 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3938,6 +3950,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Uložiť článok</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Vyslovujte slovo</translation>
     </message>
   </context>
   <context>
