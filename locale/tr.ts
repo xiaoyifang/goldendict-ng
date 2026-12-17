@@ -2461,10 +2461,6 @@ arasındaki farkı giderir)</translation>
       <translation>Pano izlemeyi aç/kapat</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Sözcüğü Seslendir (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Yaklaştır</translation>
     </message>
@@ -2737,6 +2733,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Şimdi başkelimeler indeksi oluşturuyor: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kelimeyi Telaffuz Et</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kelimeyi telaffuz et (%1)</translation>
     </message>
   </context>
   <context>
@@ -3628,6 +3632,14 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
       <source>Custom size</source>
       <translation>Özel yazı tipi boyutu</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Kısayolu kelimeyi nasıl telaffuz ediyorsunuz:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Ana pencerede ve açılır pencerede mevcut kelimeyi telaffuz etmek için kısayol. Kısayolu devre dışı bırakmak için temizleyin.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3903,6 +3915,14 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
       <source>Open in &amp;External Browser</source>
       <translation>Aç &amp; Dış Tarayıcı</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kelimeyi Telaffuz Et</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kelimeyi telaffuz et (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3913,14 +3933,6 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3943,6 +3955,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Maddeyi Kaydet</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kelimeyi Telaffuz Et</translation>
     </message>
   </context>
   <context>
