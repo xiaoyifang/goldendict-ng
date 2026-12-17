@@ -2461,10 +2461,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Мониторинги буферро иваз кунед</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Калимаро талаффуз кардан (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Бузург кардан</translation>
     </message>
@@ -2737,6 +2733,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Акнун индеksi сарлавҳа сохта истодааст: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Таaffuz кардани калима</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Таaffuz кардани калима (%1)</translation>
     </message>
   </context>
   <context>
@@ -3631,6 +3635,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Андозаи шрифти фармоишӣ</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Миёнбур барои таaffuz кардани калима:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Миёнбур барои талаффузи калимаи ҷорӣ дар равзанаи асосӣ ва равзанаи ҷаҳида. Барои ғайрифаъол кардани миёнбур онро тоза кунед.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3906,6 +3918,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation type="unfinished">Open in &amp;External Browser</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Таaffuz кардани калима</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Таaffuz кардани калима (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3916,14 +3936,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3946,6 +3958,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Мақоларо захира кардан</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Таaffuz кардани калима</translation>
     </message>
   </context>
   <context>
