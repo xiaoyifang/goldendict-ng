@@ -7,6 +7,7 @@
 #include "text.hh"
 #include "iconv.hh"
 #include <QMutexLocker>
+#include <set>
 
 using namespace BtreeIndexing;
 using std::vector;
@@ -196,25 +197,53 @@ bool IndexedZip::indexFile( BtreeIndexing::IndexedWords & zipFileNames, quint32 
       }
     }
     else {
-      try {
-        //detect encoding.
-        auto encoding = Iconv::findValidEncoding( { "LOCAL", "IBM437", "CP866", "CP1251", "UTF-8" } );
-        if ( encoding.isEmpty() ) {
-          qWarning() << "Zip warning: failed to detect encoding -- skipping file" << entry.fileName.data();
-          continue;
-        }
-        std::u32string nameInSystemLocale =
-          Iconv::toWstring( encoding.toUtf8().constData(), entry.fileName.constData(), entry.fileName.size() );
-        if ( !nameInSystemLocale.empty() ) {
-          zipFileNames.addSingleWord( nameInSystemLocale, entry.centralHeaderOffset );
+      // The archive does not declare the name's encoding, and most legacy code
+      // pages (OEM, Windows ANSI) map every byte "validly", so a single
+      // candidate can't be picked reliably. Index every plausible decoding
+      // instead; all keys point at the same central-directory offset, so a
+      // lookup hits whichever spelling the dictionary text happens to use.
+      std::set< std::u32string > candidates;
 
-          if ( filesCount != 0 ) {
-            *filesCount += 1;
+      // Strict UTF-8: many archivers write UTF-8 bytes without setting the flag.
+      try {
+        candidates.insert( Text::toUtf32( std::string( entry.fileName.constData(), entry.fileName.size() ) ) );
+      }
+      catch ( Text::exCantDecode & ) {
+        // Not valid UTF-8 -- other candidates may still decode it
+      }
+
+      // The two common Russian code pages and the zip specification default.
+      static const char * const legacyEncodings[] = { "CP866", "CP1251", "IBM437" };
+      for ( const char * encoding : legacyEncodings ) {
+        try {
+          std::u32string decoded =
+            Iconv::toWstring( encoding, entry.fileName.constData(), entry.fileName.size() );
+          if ( !decoded.empty() ) {
+            candidates.insert( decoded );
           }
         }
+        catch ( Iconv::Ex & ) {
+          // Encoding unavailable or decoding failed
+        }
       }
-      catch ( Iconv::Ex & ) {
-        // Failed to decode
+
+      // The system locale's 8-bit encoding (e.g. CP1251 on a Russian Windows).
+      QString localName = QString::fromLocal8Bit( entry.fileName.constData(), entry.fileName.size() );
+      if ( !localName.isEmpty() && !localName.contains( QChar( 0xFFFD ) ) ) {
+        candidates.insert( localName.toStdU32String() );
+      }
+
+      if ( candidates.empty() ) {
+        qWarning() << "Zip warning: failed to decode file name -- skipping file" << entry.fileName.data();
+        continue;
+      }
+
+      for ( const std::u32string & name : candidates ) {
+        zipFileNames.addSingleWord( name, entry.centralHeaderOffset );
+      }
+      // Count archive entries, not the duplicate keys generated for them.
+      if ( filesCount ) {
+        *filesCount += 1;
       }
     }
   }
