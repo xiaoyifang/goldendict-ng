@@ -216,8 +216,7 @@ bool IndexedZip::indexFile( BtreeIndexing::IndexedWords & zipFileNames, quint32 
       static const char * const legacyEncodings[] = { "CP866", "CP1251", "IBM437" };
       for ( const char * encoding : legacyEncodings ) {
         try {
-          std::u32string decoded =
-            Iconv::toWstring( encoding, entry.fileName.constData(), entry.fileName.size() );
+          std::u32string decoded = Iconv::toWstring( encoding, entry.fileName.constData(), entry.fileName.size() );
           if ( !decoded.empty() ) {
             candidates.insert( decoded );
           }
