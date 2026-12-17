@@ -2461,10 +2461,6 @@ tra l&apos;ortografia classica e scolastica in cirillico)</translation>
       <translation>Attiva/disattiva il monitoraggio degli appunti</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Ascolta la pronuncia (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Ingrandisci</translation>
     </message>
@@ -2738,6 +2734,14 @@ Clicca &lt;b&gt;Scarica&lt;/b&gt; per accedere alla pagina di scaricamento.</tra
     <message>
       <source>Now building headword index: </source>
       <translation>Ora costruendo l'indice delle parole principali: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Pronunciare Parola</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Pronunciare Word (%1)</translation>
     </message>
   </context>
   <context>
@@ -3630,6 +3634,14 @@ dai dizionari di Stardict, Babylon e GLS</translation>
       <source>Custom size</source>
       <translation>Dimensione carattere personalizzata</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Pronuncia scorciatoia per parole:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Scorciatoia per pronunciare la parola corrente nella finestra principale e nel popup. Cancellalo per disabilitare il collegamento rapido.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3905,6 +3917,14 @@ dai dizionari di Stardict, Babylon e GLS</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Apri e Browser esterno</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Pronunciare Parola</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Pronunciare Word (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3915,14 +3935,6 @@ dai dizionari di Stardict, Babylon e GLS</translation>
     <message>
       <source>Forward</source>
       <translation>Avanti</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Parola Di Pronuncia (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3945,6 +3957,10 @@ potrebbe essere ridimensionato o gestito in altri modi.</translation>
     <message>
       <source>Save Article</source>
       <translation>Salva la traduzione corrente</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Pronunciare Parola</translation>
     </message>
   </context>
   <context>
