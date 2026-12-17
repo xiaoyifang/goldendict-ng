@@ -2446,10 +2446,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Пераключыць маніторынг буфера абмену</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Вымавіць слова (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Павялічыць</translation>
     </message>
@@ -2722,6 +2718,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Цяпер ствараецца індэкс загалоўных слоў: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Вымавіць слова</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Вымавіць слова (%1)</translation>
     </message>
   </context>
   <context>
@@ -3606,6 +3610,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Уласны памер шрыфта</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Камбінацыя клавіш для вымаўлення слова:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Камбінацыя клавіш для вымаўлення бягучага слова ў галоўным акне і выскачным акне. Ачысціце поле, каб адключыць камбінацыю.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3881,6 +3893,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>Адкрыць у &amp;вонкавым браўзеры</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Вымавіць слова</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Вымавіць слова (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3891,14 +3911,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3921,6 +3933,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Захаваць артыкул</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Вымавіць слова</translation>
     </message>
   </context>
   <context>
