@@ -2461,10 +2461,6 @@ between classic and school orthography in cyrillic)</translation>
       <translation>Toggle clipboard monitoring</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zoom In</translation>
     </message>
@@ -2737,6 +2733,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Agga i ttwakennad tbadut n wawalen: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation type="unfinished">Pronounce Word</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation type="unfinished">Pronounce Word (%1)</translation>
     </message>
   </context>
   <context>
@@ -3632,6 +3636,14 @@ from Stardict, Babylon and GLS dictionaries</translation>
       <source>Custom size</source>
       <translation>Aqedduḥ n tsefsit</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation type="unfinished">Pronounce word shortcut:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation type="unfinished">Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3907,6 +3919,14 @@ from Stardict, Babylon and GLS dictionaries</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Ldi deg &amp;Umeklas Uffiɣ</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation type="unfinished">Pronounce Word</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation type="unfinished">Pronounce Word (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3917,14 +3937,6 @@ from Stardict, Babylon and GLS dictionaries</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3947,6 +3959,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Sekles amagrad</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation type="unfinished">Pronounce Word</translation>
     </message>
   </context>
   <context>
