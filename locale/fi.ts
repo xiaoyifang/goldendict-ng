@@ -2461,10 +2461,6 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
       <translation>Vaihda leikepöydän valvontaa</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prounce Word (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Lähennä</translation>
     </message>
@@ -2737,6 +2733,14 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
     <message>
       <source>Now building headword index: </source>
       <translation>Nyt rakennetaan otsikkosanojen indeksiä: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sanan lausuminen</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Ääntä sana (%1)</translation>
     </message>
   </context>
   <context>
@@ -3632,6 +3636,14 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
       <source>Custom size</source>
       <translation>Mukautettu kirjasinkoko</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Lausutaan sanan pikakuvake:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Pikakuvake nykyisen sanan lausumiseen pääikkunassa ja ponnahdusikkunassa. Tyhjennä se poistaaksesi pikakuvakkeen käytöstä.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3907,6 +3919,14 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Avaa sisään &amp; ulkoinen selain</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sanan lausuminen</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Ääntä sana (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3917,14 +3937,6 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
     <message>
       <source>Forward</source>
       <translation>Eteenpäin</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3947,6 +3959,10 @@ voidaan muuttaa tai hallita muulla tavoin.</translation>
     <message>
       <source>Save Article</source>
       <translation>Tallenna artikkeli</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sanan lausuminen</translation>
     </message>
   </context>
   <context>
