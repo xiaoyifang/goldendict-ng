@@ -2461,10 +2461,6 @@ between classic and school orthography in cyrillic)</translation>
       <translation>Toggle clipboard monitoring</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>vlaba&apos;u pa valsi (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>banro</translation>
     </message>
@@ -2737,6 +2733,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>ca'o zgana loi valsi bangu klesi lo ka'e se pilno: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>cusku lo valsu</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>cusku lo valsu (%1)</translation>
     </message>
   </context>
   <context>
@@ -3630,6 +3634,14 @@ from Stardict, Babylon and GLS dictionaries</translation>
       <source>Custom size</source>
       <translation>kusfa nilce</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>lotcû'i be lo nu cusku lo valsu kei:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>lotcû'i lo nu cusku lo cabna valsu gi'e vokinru gi'e tcû'i lo nu tolto'e.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3905,6 +3917,14 @@ from Stardict, Babylon and GLS dictionaries</translation>
       <source>Open in &amp;External Browser</source>
       <translation type="unfinished">Open in &amp;External Browser</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>cusku lo valsu</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>cusku lo valsu (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3915,14 +3935,6 @@ from Stardict, Babylon and GLS dictionaries</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3945,6 +3957,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>co&apos;a vreji fi pa notci</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>cusku lo valsu</translation>
     </message>
   </context>
   <context>
