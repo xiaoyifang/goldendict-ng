@@ -3306,6 +3306,14 @@ bool MainWindow::eventFilter( QObject * obj, QEvent * ev )
       }
     }
 
+    // On macOS, Option+letter produces accented characters (e.g. Polish ś via ⌥+s, see #3055).
+    // When focus is in a search line edit, accept the override so the character is typed
+    // instead of triggering the Alt+S "Pronounce Word" shortcut.
+    if ( ev->type() == QEvent::ShortcutOverride && ( obj == translateBox->translateLine() || obj == ui.translateLine )
+         && ke->modifiers() == Qt::AltModifier && !ke->text().isEmpty() ) {
+      ev->accept();
+    }
+
     //workaround to fix #660
     if ( obj == this && ev->type() == QEvent::KeyPress
          && ( key == Qt::Key_Up || key == Qt::Key_Down || key == Qt::Key_Space || key == Qt::Key_PageUp

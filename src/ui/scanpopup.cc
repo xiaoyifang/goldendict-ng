@@ -891,6 +891,16 @@ bool ScanPopup::eventFilter( QObject * watched, QEvent * event )
     return false;
   }
 
+  if ( watched == translateBox->translateLine() && event->type() == QEvent::ShortcutOverride ) {
+    // On macOS, Option+letter produces accented characters (e.g. Polish ś via ⌥+s, see #3055).
+    // Accept the override so the character is typed into the search box instead of
+    // triggering the Alt+S "Pronounce Word" shortcut.
+    if ( const auto key_event = static_cast< QKeyEvent * >( event );
+         key_event->modifiers() == Qt::AltModifier && !key_event->text().isEmpty() ) {
+      event->accept();
+    }
+  }
+
   if ( mouseIntercepted ) {
     // We're only interested in our events
 
