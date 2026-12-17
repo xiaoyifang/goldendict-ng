@@ -2461,10 +2461,6 @@ a klasszikus és az iskolai helyesírás közt cirillben)</translation>
       <translation>Vágólap-figyelés be- és kikapcsolása</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Szó kiejtése (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Nagyítás</translation>
     </message>
@@ -2737,6 +2733,14 @@ A &apos;*&apos;, &apos;?&apos;, &apos;[&apos; és &apos;]&apos; karakterek keres
     <message>
       <source>Now building headword index: </source>
       <translation>Most építjük a fejszavak indexét: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kiejtse a szót</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kiejtsd a szót (%1)</translation>
     </message>
   </context>
   <context>
@@ -3631,6 +3635,14 @@ is felhasználja további szócikkek felfedezéséhez</translation>
       <source>Custom size</source>
       <translation>Egyedi betűméret</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Kiejtsd a shortcut szót:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Parancsikon, amely kiejti az aktuális szót a főablakban és a felugró ablakban. Törölje a parancsot a parancsikon letiltásához.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3906,6 +3918,14 @@ is felhasználja további szócikkek felfedezéséhez</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Nyisd meg és Külső böngésző</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kiejtse a szót</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kiejtsd a szót (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3916,14 +3936,6 @@ is felhasználja további szócikkek felfedezéséhez</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3946,6 +3958,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Szócikk mentése</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kiejtse a szót</translation>
     </message>
   </context>
   <context>
