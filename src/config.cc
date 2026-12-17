@@ -138,6 +138,7 @@ Preferences::Preferences():
 #endif
   pronounceOnLoadMain( false ),
   pronounceOnLoadPopup( false ),
+  pronounceShortcut( "Alt+S" ),
   useInternalPlayer( InternalPlayerBackend::anyAvailable() ),
   checkForNewReleases( true ),
   disallowContentFromOtherSites( false ),
@@ -929,6 +930,15 @@ Class load()
 
     c.preferences.pronounceOnLoadMain  = ( preferences.namedItem( "pronounceOnLoadMain" ).toElement().text() == "1" );
     c.preferences.pronounceOnLoadPopup = ( preferences.namedItem( "pronounceOnLoadPopup" ).toElement().text() == "1" );
+
+    // A missing key means an old config: use the default. An existing but empty
+    // value means the user disabled the shortcut.
+    if ( preferences.namedItem( "pronounceShortcut" ).isNull() ) {
+      c.preferences.pronounceShortcut = "Alt+S";
+    }
+    else {
+      c.preferences.pronounceShortcut = preferences.namedItem( "pronounceShortcut" ).toElement().text();
+    }
 
     if ( InternalPlayerBackend::anyAvailable() ) {
       if ( !preferences.namedItem( "useInternalPlayer" ).isNull() ) {
@@ -1937,6 +1947,10 @@ void save( const Class & c )
 
     opt = dd.createElement( "pronounceOnLoadPopup" );
     opt.appendChild( dd.createTextNode( c.preferences.pronounceOnLoadPopup ? "1" : "0" ) );
+    preferences.appendChild( opt );
+
+    opt = dd.createElement( "pronounceShortcut" );
+    opt.appendChild( dd.createTextNode( c.preferences.pronounceShortcut ) );
     preferences.appendChild( opt );
 
     opt = dd.createElement( "useInternalPlayer" );

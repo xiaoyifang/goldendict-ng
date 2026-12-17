@@ -323,6 +323,7 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
 
   ui.pronounceOnLoadMain->setChecked( p.pronounceOnLoadMain );
   ui.pronounceOnLoadPopup->setChecked( p.pronounceOnLoadPopup );
+  ui.pronounceShortcut->setKeySequence( QKeySequence( p.pronounceShortcut, QKeySequence::PortableText ) );
 
   ui.internalPlayerBackend->addItems( InternalPlayerBackend::availableBackends() );
 
@@ -587,6 +588,7 @@ Config::Preferences Preferences::getPreferences()
 
   p.pronounceOnLoadMain  = ui.pronounceOnLoadMain->isChecked();
   p.pronounceOnLoadPopup = ui.pronounceOnLoadPopup->isChecked();
+  p.pronounceShortcut    = ui.pronounceShortcut->keySequence().toString( QKeySequence::PortableText );
   p.useInternalPlayer    = ui.useInternalPlayer->isChecked();
   p.internalPlayerBackend.setName( ui.internalPlayerBackend->currentText() );
   p.audioPlaybackProgram = ui.audioPlaybackProgram->text();

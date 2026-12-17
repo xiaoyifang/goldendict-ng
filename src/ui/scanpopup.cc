@@ -211,6 +211,7 @@ ScanPopup::ScanPopup( QWidget * parent,
   connect( translateBox, &TranslateBox::returnPressed, this, &ScanPopup::translateInputFinished );
 
   ui.pronounceButton->setDisabled( true );
+  applyPronounceShortcut();
 
   groupList->fill( groups );
   groupList->setCurrentGroup( cfg.lastPopupGroupId );
@@ -891,6 +892,16 @@ bool ScanPopup::eventFilter( QObject * watched, QEvent * event )
     return false;
   }
 
+  if ( watched == translateBox->translateLine() && event->type() == QEvent::ShortcutOverride ) {
+    // On macOS, Option+letter produces accented characters (e.g. Polish ś via ⌥+s, see #3055).
+    // Accept the override so the character is typed into the search box instead of
+    // triggering the Alt+S "Pronounce Word" shortcut.
+    if ( const auto key_event = static_cast< QKeyEvent * >( event );
+         key_event->modifiers() == Qt::AltModifier && !key_event->text().isEmpty() ) {
+      event->accept();
+    }
+  }
+
   if ( mouseIntercepted ) {
     // We're only interested in our events
 
@@ -1095,6 +1106,15 @@ void ScanPopup::prefixMatchFinished()
 void ScanPopup::pronounceButton_clicked() const
 {
   definition->playSound();
+}
+
+void ScanPopup::applyPronounceShortcut()
+{
+  const QKeySequence key( cfg.preferences.pronounceShortcut, QKeySequence::PortableText );
+  ui.pronounceButton->setShortcut( key );
+
+  const QString keys = key.toString( QKeySequence::NativeText );
+  ui.pronounceButton->setToolTip( keys.isEmpty() ? tr( "Pronounce Word" ) : tr( "Pronounce Word (%1)" ).arg( keys ) );
 }
 
 void ScanPopup::saveArticleButton_clicked()

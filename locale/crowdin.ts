@@ -2443,10 +2443,6 @@ between classic and school orthography in cyrillic)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Pronounce Word (Alt+S)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Zoom In</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2717,6 +2713,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     </message>
     <message>
         <source>Now building headword index: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pronounce Word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pronounce Word (%1)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3592,6 +3596,14 @@ from Stardict, Babylon and GLS dictionaries</source>
         <source>Custom size</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Pronounce word shortcut:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ProgramTypeEditor</name>
@@ -3867,6 +3879,14 @@ from Stardict, Babylon and GLS dictionaries</source>
         <source>Open in &amp;External Browser</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Pronounce Word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pronounce Word (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ScanPopupToolBar</name>
@@ -3876,14 +3896,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
         <source>Forward</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pronounce Word (Alt+S)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Alt+S</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3905,6 +3917,10 @@ could be resized or managed in other ways.</source>
     </message>
     <message>
         <source>Save Article</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pronounce Word</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -9,7 +9,7 @@
 | Alt+Enter, Ctrl+Enter | (Search line) Show translation in new tab                                                                                        |
 | Alt+D, Ctrl+L         | (In main and popup windows) go to search line                                                                                    |
 | Alt+G                 | (In main and popup windows) choose dictionaries group from group list                                                            |
-| Alt+S                 | (In main and popup windows) playback pronunciation for current word                                                              |
+| Alt+S                 | (In main and popup windows) playback pronunciation for current word (can be changed or cleared in Preferences → Audio)          |
 | Alt+W                 | (In popup window) transfer word from search line to main window                                                                  |
 | Alt+PgDown            | (In main and popup windows) switch to next dictionaries group                                                                    |
 | Alt+PgUp              | (In main and popup windows) switch to previous dictionaries group                                                                |

@@ -335,6 +335,8 @@ struct Preferences
 
   // Whether the word should be pronounced on page load, in main window/popup
   bool pronounceOnLoadMain, pronounceOnLoadPopup;
+  // Shortcut to pronounce the current word in main window/popup. Empty disables it.
+  QString pronounceShortcut;
   bool useInternalPlayer;
   InternalPlayerBackend internalPlayerBackend{};
   QString audioPlaybackProgram;
