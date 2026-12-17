@@ -2459,10 +2459,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>クリップボード監視の切り替え</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>単語の発音 (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>拡大</translation>
     </message>
@@ -2735,6 +2731,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>現在、ヘッドワード索引を作成しています: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>発音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>発音(%1)</translation>
     </message>
   </context>
   <context>
@@ -3625,6 +3629,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>カスタムフォントサイズ</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>単語の発音:ショートカット:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>メインウィンドウとポップアップで現在の単語を発音するためのショートカット。ショートカットを無効にするにはこれをオフにします。</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3900,6 +3912,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>外部ブラウザで開く(&amp;E)</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>発音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>発音(%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3910,14 +3930,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>進む</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>ワードを発音（Alt+S）</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3940,6 +3952,10 @@ could be resized or managed in other ways.</source>
     <message>
       <source>Save Article</source>
       <translation>記事の保存</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>発音</translation>
     </message>
   </context>
   <context>
