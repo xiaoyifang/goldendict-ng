@@ -2463,10 +2463,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Εναλλαγή παρακολούθησης προχείρου</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Εκφώνηση λήμματος (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Μεγέθυνση</translation>
     </message>
@@ -2739,6 +2735,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Τώρα δημιουργία ευρετηρίου λέξεων-κλειδιών: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Προφέρω τη λέξη</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Προφέρετε τη λέξη (%1)</translation>
     </message>
   </context>
   <context>
@@ -3633,6 +3637,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Προσαρμοσμένο μέγεθος γραμματοσειράς</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Συντόμευση προφοράς λέξης:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Συντόμευση για την προφορά της τρέχουσας λέξης στο κύριο παράθυρο και στο αναδυόμενο παράθυρο. Αποεπιλέξτε την για να απενεργοποιήσετε τη συντόμευση.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3908,6 +3920,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>Άνοιγμα σε &amp;εξωτερικό πρόγραμμα περιήγησης</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Προφέρω τη λέξη</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Προφέρετε τη λέξη (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3918,14 +3938,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Μπροστά</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Προφορά Λέξης (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3948,6 +3960,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Αποθήκευση άρθρου</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Προφέρω τη λέξη</translation>
     </message>
   </context>
   <context>
