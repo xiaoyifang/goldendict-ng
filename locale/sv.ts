@@ -2461,10 +2461,6 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
       <translation>Växla urklippsövervakning</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Läs upp ord (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zooma in</translation>
     </message>
@@ -2737,6 +2733,14 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
     <message>
       <source>Now building headword index: </source>
       <translation>Bygger för närvarande uppslagsordsindex: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Uttala ord</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Uttala ord (%1)</translation>
     </message>
   </context>
   <context>
@@ -3632,6 +3636,14 @@ från Stardict, Babylon och GLS ordböcker</translation>
       <source>Custom size</source>
       <translation>Anpassad teckenstorlek</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Uttala ordgenväg:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Genväg för att uttala det aktuella ordet i huvudfönstret och popup-fönstret. Rensa det för att inaktivera genvägen.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3907,6 +3919,14 @@ från Stardict, Babylon och GLS ordböcker</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Öppna i &amp; Extern webbläsare</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Uttala ord</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Uttala ord (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3917,14 +3937,6 @@ från Stardict, Babylon och GLS ordböcker</translation>
     <message>
       <source>Forward</source>
       <translation>Framåt</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Uttrycka ord (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3947,6 +3959,10 @@ kan skalas om eller hanteras på andra sätt.</translation>
     <message>
       <source>Save Article</source>
       <translation>Spara artikel</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Uttala ord</translation>
     </message>
   </context>
   <context>
