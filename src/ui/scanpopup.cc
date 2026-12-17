@@ -211,6 +211,7 @@ ScanPopup::ScanPopup( QWidget * parent,
   connect( translateBox, &TranslateBox::returnPressed, this, &ScanPopup::translateInputFinished );
 
   ui.pronounceButton->setDisabled( true );
+  applyPronounceShortcut();
 
   groupList->fill( groups );
   groupList->setCurrentGroup( cfg.lastPopupGroupId );
@@ -1105,6 +1106,15 @@ void ScanPopup::prefixMatchFinished()
 void ScanPopup::pronounceButton_clicked() const
 {
   definition->playSound();
+}
+
+void ScanPopup::applyPronounceShortcut()
+{
+  const QKeySequence key( cfg.preferences.pronounceShortcut, QKeySequence::PortableText );
+  ui.pronounceButton->setShortcut( key );
+
+  const QString keys = key.toString( QKeySequence::NativeText );
+  ui.pronounceButton->setToolTip( keys.isEmpty() ? tr( "Pronounce Word" ) : tr( "Pronounce Word (%1)" ).arg( keys ) );
 }
 
 void ScanPopup::saveArticleButton_clicked()

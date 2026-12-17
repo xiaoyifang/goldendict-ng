@@ -200,6 +200,9 @@ private:
   void updateSuggestionList();
   void updateSuggestionList( const QString & text );
   ArticleView * findArticleViewByDictId( const QString & dictId );
+
+  /// Re-applies the configured pronounce shortcut from preferences.
+  void applyPronounceShortcut();
 private slots:
   void currentGroupChanged( int );
   void prefixMatchFinished();

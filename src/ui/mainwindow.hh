@@ -6,6 +6,7 @@
 #include <QSystemTrayIcon>
 #include <QSignalBlocker>
 #include <QSet>
+#include <QShortcut>
 #include <QWebEngineProfile>
 #include <QWebEngineDownloadRequest>
 #include <QWebEngineSettings>
@@ -129,6 +130,7 @@ private:
   QToolBar * navToolbar;
   MainStatusBar * mainStatusBar;
   QAction *navBack, *navForward, *navPronounce, *enableScanningAction;
+  QShortcut * pronounceShortcut = nullptr;
   QAction * beforeOptionsSeparator;
   QAction *zoomIn, *zoomOut, *zoomBase;
   QAction *addToFavorites, *beforeAddToFavoritesSeparator;
@@ -242,6 +244,9 @@ private:
   void updateGroupList( bool reload = true );
 
   void updatePronounceAvailability();
+
+  /// Applies the configured pronounce shortcut (main window and popup).
+  void applyPronounceShortcut();
 
   void updateBackForwardButtons();
 

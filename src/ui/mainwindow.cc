@@ -382,14 +382,15 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   navToolbar->addSeparator();
 
   // sound
-  navPronounce = navToolbar->addAction( QIcon( ":/icons/playsound_full.png" ), tr( "Pronounce Word (Alt+S)" ) );
+  navPronounce = navToolbar->addAction( QIcon( ":/icons/playsound_full.png" ), tr( "Pronounce Word" ) );
   navPronounce->setEnabled( false );
   navToolbar->widgetForAction( navPronounce )->setObjectName( "soundButton" );
 
-  // Bind Alt+S to the main window instead of the toolbar action, so the
+  // Bind the pronounce shortcut to the main window instead of the toolbar action, so the
   // shortcut keeps working even when the navigation toolbar is hidden.
-  auto pronounceShortcut = new QShortcut( QKeySequence( "Alt+S" ), this );
+  pronounceShortcut = new QShortcut( this );
   connect( pronounceShortcut, &QShortcut::activated, navPronounce, &QAction::trigger );
+  applyPronounceShortcut();
 
   connect( navPronounce, &QAction::triggered, this, [ this ]() {
     getCurrentArticleView()->playSound();
@@ -2717,6 +2718,22 @@ void MainWindow::updatePronounceAvailability()
   }
 }
 
+void MainWindow::applyPronounceShortcut()
+{
+  const QKeySequence key( cfg.preferences.pronounceShortcut, QKeySequence::PortableText );
+
+  if ( pronounceShortcut ) {
+    pronounceShortcut->setKey( key );
+  }
+
+  const QString keys = key.toString( QKeySequence::NativeText );
+  navPronounce->setToolTip( keys.isEmpty() ? tr( "Pronounce Word" ) : tr( "Pronounce Word (%1)" ).arg( keys ) );
+
+  if ( scanPopup ) {
+    scanPopup->applyPronounceShortcut();
+  }
+}
+
 void MainWindow::editDictionaries( unsigned editDictionaryGroup )
 {
   hotkeyWrapper.reset(); // No hotkeys while we're editing dictionaries
@@ -2909,6 +2926,8 @@ void MainWindow::editPreferences()
     audioPlayerFactory.setPreferences( cfg.preferences.useInternalPlayer,
                                        cfg.preferences.internalPlayerBackend,
                                        cfg.preferences.audioPlaybackProgram );
+
+    applyPronounceShortcut();
 
     trayIconUpdateOrInit();
     applyProxySettings();
