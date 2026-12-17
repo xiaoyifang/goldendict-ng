@@ -32,7 +32,7 @@
     </message>
     <message>
       <source>Anki: post to Anki success</source>
-      <translation>Anki: inlägg till Anki framgång</translation>
+      <translation>Anki: inlägg till Anki lyckades</translation>
     </message>
   </context>
   <context>
@@ -88,11 +88,11 @@
         &lt;h4&gt;För att komma igång&lt;/h4&gt;
         &lt;ul&gt;
           &lt;li&gt;Gå till &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Ordböcker&lt;/span&gt;&lt;/span&gt; för att lägga till dina ordboksfiler, konfigurera onlinekällor som Wikipedia, och organisera dem i grupper.&lt;/li&gt;
-          &lt;li&gt;En gång i tiden du kan slå upp ord i detta fönster eller &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;från andra program med hjälp av Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;För att anpassa programmet, utforska inställningarna i &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Inställningar&lt;/span&gt;&lt;/span&gt;. Alla inställningar har verktygstips, så se till att läsa dem om något är oklart.&lt;/li&gt;
+          &lt;li&gt;Väl färdigkonfigurerat så kan du slå up ord i detta fönster eller &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;från andra program med hjälp av skanning-extrafönstret&lt;/a&gt;.&lt;/li&gt;
+          &lt;li&gt;För att anpassa programmet, utforska inställningarna i &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Inställningar&lt;/span&gt;&lt;/span&gt;. Alla inställningar har inforutor, så se till att läsa dem om något är oklart.&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/section&gt;
-      &lt;p&gt;Skulle du behöva ytterligare hjälp, har frågor eller förslag, du är välkommen till programmet&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; och &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webbplats&lt;/a&gt;.&lt;/p&gt;
+      &lt;p&gt;Skulle du behöva ytterligare hjälp, har frågor eller förslag, är du välkommen till programmet&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; och &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webbplats&lt;/a&gt;.&lt;/p&gt;
       &lt;footer class=&quot;welcome-footer&quot;&gt;
         &lt;small&gt;Baserat på den ursprungliga GoldenDict av Konstantin Isakov (c) 2008-2013. Underhålls och utvecklas av GoldenDict-NG gemenskapen. Licensierad under GPLv3 eller senare.&lt;/small&gt;
       &lt;/footer&gt;
@@ -313,7 +313,7 @@
     <name>ArticleWebView</name>
     <message>
       <source>GoldenDict Resource Viewer</source>
-      <translation>GoldenDict Resource Viewer</translation>
+      <translation>GoldenDict Resursvisare</translation>
     </message>
   </context>
   <context>
@@ -369,7 +369,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Enable conversion from simplified characters to traditional (Taiwan) characters</source>
-      <translation>Aktivera konvertering från förenklade tecken till traditionella (taiwanska) tecken</translation>
+      <translation>Aktivera konvertering från förenklade tecken till traditionella (Taiwan) tecken</translation>
     </message>
     <message>
       <source>Traditional (Taiwan)</source>
@@ -377,7 +377,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Enable conversion from simplified characters to traditional (Hong Kong) characters</source>
-      <translation>Aktivera konvertering från förenklade tecken till traditionella (Hongkong-)tecken</translation>
+      <translation>Aktivera konvertering från förenklade tecken till traditionella (Hongkong) tecken</translation>
     </message>
     <message>
       <source>Traditional (Hong Kong)</source>
@@ -776,7 +776,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Cancel schedule reindex</source>
-      <translation>Avbryt omindexering av schema</translation>
+      <translation>Avbryt schemalagd omindexering</translation>
     </message>
     <message>
       <source>The dictionary has been scheduled for reindexing. The index will be rebuilt on the next application restart.</source>
@@ -792,7 +792,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Failed to schedule the dictionary for reindexing.</source>
-      <translation>Misslyckades med att boka ordboken för omindexering.</translation>
+      <translation>Misslyckades med att schemalägga ordboken för omindexering.</translation>
     </message>
   </context>
   <context>
@@ -938,7 +938,7 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     </message>
     <message>
       <source>Move &amp;Down</source>
-      <translation>Flytta &amp; Ner</translation>
+      <translation>Flytta &amp;Ner</translation>
     </message>
   </context>
   <context>
@@ -2684,7 +2684,7 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
     </message>
     <message>
       <source>Are you sure you want to clear all history items?</source>
-      <translation>Är du säker på att du vill rensa alla historikobjekt?</translation>
+      <translation>Är du säker på att du vill rensa all historik?</translation>
     </message>
     <message>
       <source>Save File</source>
@@ -2700,7 +2700,7 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
     </message>
     <message>
       <source>Now building headwords cache: </source>
-      <translation>Nu bygger vi headwords-cache: </translation>
+      <translation>Bygger för närvarande uppslagsordslagring: </translation>
     </message>
     <message>
       <source>Prefix</source>
@@ -2736,7 +2736,7 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
     </message>
     <message>
       <source>Now building headword index: </source>
-      <translation>Nu bygger vi ett index för huvudord: </translation>
+      <translation>Bygger för närvarande uppslagsordsindex: </translation>
     </message>
   </context>
   <context>
@@ -2754,14 +2754,14 @@ För att hitta &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbol
     <name>MediaWiki::MediaWikiArticleRequest</name>
     <message>
       <source>JSON parse error</source>
-      <translation>JSON parse error</translation>
+      <translation>JSON-analyseringsfel</translation>
     </message>
   </context>
   <context>
     <name>MediaWiki::MediaWikiWordSearchRequest</name>
     <message>
       <source>JSON parse error</source>
-      <translation>JSON parse error</translation>
+      <translation>JSON-analyseringsfel</translation>
     </message>
   </context>
   <context>
@@ -3072,8 +3072,7 @@ minimera fönstret till meddelandefältet istället för att avsluta programmet.
 current, active one. Otherwise, they are added to
 be the last ones.</source>
       <translation>Med den här funktionen öppnas nya flikar precis efter
-aktuell, aktiv. Annars läggs de till
-vara de sista.</translation>
+den nuvarande aktiva. Annars placeras de i slutet.</translation>
     </message>
     <message>
       <source>&amp;Style</source>
@@ -3121,7 +3120,7 @@ vara de sista.</translation>
     </message>
     <message>
       <source>GoldenDict-ng is a dictionary software.</source>
-      <translation>GoldenDict-ng är en ordbok programvara.</translation>
+      <translation>GoldenDict-ng är en ordboksprogramvara.</translation>
     </message>
     <message>
       <source>These fonts will be applied when the fonts specified by a dictionary are not found.</source>
@@ -3179,7 +3178,7 @@ angivna tangenterna är nedtryckta när ordet markeras.</translation>
     </message>
     <message>
       <source>Only track selection when all selected keys are kept pressed:</source>
-      <translation>Endast spårval när alla valda nycklar hålls tryckt:</translation>
+      <translation>Följ endast markering när alla tangenter förblir nedtryckta:</translation>
     </message>
     <message>
       <source>Alt key</source>
@@ -3539,7 +3538,7 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Suppress JavaScript dialogs</source>
-      <translation>Undertrycka JavaScript dialogrutor</translation>
+      <translation>Visa ej JavaScript-dialogrutor</translation>
     </message>
     <message>
       <source>Open website dictionary in separate tab</source>
@@ -3555,11 +3554,11 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Enable JavaScript clipboard access (need restart)</source>
-      <translation>Aktivera åtkomst till JavaScript-urklipp (behöver startas om)</translation>
+      <translation>Aktivera urklippsbehörighet för JavaScript (kräver omstart)</translation>
     </message>
     <message>
       <source>Restart to apply the JavaScript clipboard access change.</source>
-      <translation>Starta om för att tillämpa JavaScript-urklipp åtkomständring.</translation>
+      <translation>Starta om för att tillämpa urklippsbehörigheten för JavaScript.</translation>
     </message>
     <message>
       <source>Hide tab bar when only one tab is open.</source>
@@ -3575,7 +3574,7 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>The audio path will be passed as a command-line argument to the external player. </source>
-      <translation>Ljudsökvägen kommer att skickas som ett kommandoradsargument till den externa spelaren. </translation>
+      <translation>Ljudfilssökvägen kommer att skickas som ett kommandoradsargument till den externa spelaren. </translation>
     </message>
     <message>
       <source>Internal Audio Player:</source>
@@ -3595,7 +3594,7 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>The Dock icon is always shown while the main window is open so that macOS can display the application name and menus. Enable this option to keep the Dock icon visible after the main window is hidden.</source>
-      <translation>Dockikonen visas alltid när huvudfönstret är öppet så att macOS kan visa applikationsnamn och menyer. Aktivera detta alternativ för att hålla dockikonen synlig efter att huvudfönstret är dolt.</translation>
+      <translation>Dockikonen visas alltid när huvudfönstret är öppet så att macOS kan visa applikationsnamnet och menyer. Aktivera detta alternativ för att hålla dockikonen synlig efter att huvudfönstret döljs.</translation>
     </message>
     <message>
       <source>Keep Dock icon visible in background</source>
@@ -3603,11 +3602,11 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Add audio to Anki card when available</source>
-      <translation>Lägg till ljud på Anki-kortet när det finns tillgängligt</translation>
+      <translation>Lägg till ljud på Anki-kort när det finns tillgängligt</translation>
     </message>
     <message>
       <source>When enabled, website dictionaries open in their own tab instead of being embedded in the article view. This avoids iframe layout and scrolling limitations, and enables the per-dictionary Script column in the Dictionaries dialog.</source>
-      <translation>När de är aktiverade öppnas webbplatsordböcker i en egen flik istället för att vara inbäddade i artikelvyn. Detta undviker begränsningar i iframe-layout och scrollning och aktiverar kolumnen Script per ordbok i dialogen för ordböcker.</translation>
+      <translation>Aktiveras detta alternativ öppnas webbplatsordböcker i en egen flik istället för att vara inbäddade i artikelvyn. Detta undviker begränsningar i iframe-layout och rullning, och aktiverar kolumnen Skript per ordbok i dialogen för ordböcker.</translation>
     </message>
     <message>
       <source>Word:</source>
@@ -3767,27 +3766,27 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Save debug messages to gd_log.txt in the config folder.</source>
-      <translation>Spara felsökningsmeddelanden till gd_log.txt i konfigurationsmappen.</translation>
+      <translation>Spara felsökningsmeddelanden till gd_log.txt i konfigurationskatalogen.</translation>
     </message>
     <message>
       <source>Force the word to be translated in Popup.</source>
-      <translation>Tvinga ordet som ska översättas i Popup.</translation>
+      <translation>Tvinga ordet att översättas i extrafönstret.</translation>
     </message>
     <message>
       <source>Force the word to be translated in the mainwindow.</source>
-      <translation>Tvinga ordet som ska översättas i huvudfönstret.</translation>
+      <translation>Tvinga ordet att översättas i huvudfönstret.</translation>
     </message>
     <message>
       <source>Website Url:</source>
-      <translation>Webbadurl:</translation>
+      <translation>Webbplatsadress:</translation>
     </message>
     <message>
       <source>In the Url, &quot;%GDWORD%&quot; will be replaced with the word being searched.</source>
-      <translation>I Url kommer &quot;%GDWORD%&quot; att ersättas med ordet som söks.</translation>
+      <translation>I adressen kommer &quot;%GDWORD%&quot; att ersättas med ordet som söks.</translation>
     </message>
     <message>
       <source>Complete Html (*.html *.htm)</source>
-      <translation>Complete Html (*.html *.htm)</translation>
+      <translation>Fullständig Html (*.html *.htm)</translation>
     </message>
     <message>
       <source>Single Html (*.html *.htm)</source>
@@ -3815,7 +3814,7 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Can&apos;t save article: %1</source>
-      <translation>Kan&apos;t spara artikel: %1</translation>
+      <translation>Kan&apos; ej spara artikel: %1</translation>
     </message>
     <message>
       <source>Save PDF complete</source>
@@ -3823,7 +3822,7 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>Save PDF failed</source>
-      <translation>Kunde inte spara PDF</translation>
+      <translation>Spara PDF misslyckades</translation>
     </message>
     <message>
       <source>Saving article... (%1/%2)</source>
@@ -3861,7 +3860,7 @@ från Stardict, Babylon och GLS ordböcker</translation>
     </message>
     <message>
       <source>the resource would be saved outside of the destination folder.</source>
-      <translation>Resursen sparades utanför destinationsmappen.</translation>
+      <translation>resursen skulle sparas utanför målkatalogen.</translation>
     </message>
   </context>
   <context>
@@ -4226,7 +4225,7 @@ Fullständig lista över tillgängliga språk finns &lt;a href=&quot;https://lin
     </message>
     <message>
       <source>The most widely used method of transcription of Japanese, based on English phonology</source>
-      <translation>Den mest använda metoden av transkription av japanska, baserat på engelsk fonologi</translation>
+      <translation>Den mest använda metoden av transkription för japanska, baserad på engelsk fonologi</translation>
     </message>
     <message>
       <source>Remove selected directories from the list?</source>
@@ -4377,15 +4376,15 @@ Fullständig lista över tillgängliga språk finns &lt;a href=&quot;https://lin
     </message>
     <message>
       <source>Icon file name. Relative to the config directory.</source>
-      <translation>Ikon filnamn. Relativt till konfigurationskatalogen.</translation>
+      <translation>Ikon-filnamn. Relativt till konfigurationskatalogen.</translation>
     </message>
     <message>
       <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Endast tillgängligt när webbplatser öppnas i separata flikar. Kan vara en filsökväg (relativ till konfigurationskatalog eller absolut) eller direkt skriptinnehåll.</translation>
+      <translation>Endast tillgängligt när webbplatser öppnas i separata flikar. Kan vara en filsökväg (relativ till konfigurationskatalogen eller fullständig) eller direkt skriptinnehåll.</translation>
     </message>
     <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
-      <translation>Denna kolumn är inaktiverad eftersom &quot;Öppna webbplatsordlista i separat flik&quot; alternativet är inte aktiverat i inställningar.</translation>
+      <translation>Denna kolumn är inaktiverad eftersom alternativet &quot;Öppna webbplatsordlista i separat flik&quot; inte är aktiverat i inställningarna.</translation>
     </message>
   </context>
   <context>
