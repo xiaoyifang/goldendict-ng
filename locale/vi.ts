@@ -2445,10 +2445,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Bật/tắt giám sát clipboard</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Phát âm (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Phóng to</translation>
     </message>
@@ -2721,6 +2717,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Bây giờ xây dựng chỉ mục từ đầu: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Phát âm từ</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Phát âm từ (%1)</translation>
     </message>
   </context>
   <context>
@@ -3608,6 +3612,14 @@ từ các từ điển Stardict, Babylon và GLS</translation>
       <source>Custom size</source>
       <translation>Kích thước phông chữ tùy chỉnh</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Phát âm từ ngữ tắt:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Phím tắt để phát âm từ hiện tại trong cửa sổ chính và cửa sổ bật lên. Bỏ chọn để vô hiệu hóa phím tắt.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3883,6 +3895,14 @@ từ các từ điển Stardict, Babylon và GLS</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Mở trong &amp; trình duyệt bên ngoài</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Phát âm từ</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Phát âm từ (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3893,14 +3913,6 @@ từ các từ điển Stardict, Babylon và GLS</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3923,6 +3935,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Lưu Bài viết</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Phát âm từ</translation>
     </message>
   </context>
   <context>
