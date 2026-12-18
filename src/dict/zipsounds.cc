@@ -226,6 +226,11 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getArticle( const std::u32s
   vector< char > chunk;
   char * nameBlock;
 
+  // One zip entry can be indexed under several spelling aliases (decodings of
+  // a flag-less name), each with its own chunk. Render it only once, keyed by
+  // the shared central-directory offset; distinct zip entries stay distinct.
+  set< uint32_t > renderedOffsets;
+
   for ( i = mainArticles.begin(); i != mainArticles.end(); ++i ) {
     try {
       QMutexLocker _( &idxMutex );
@@ -248,6 +253,12 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getArticle( const std::u32s
 
     string name( nameBlock, sz );
     nameBlock += sz;
+
+    uint32_t zipOffset;
+    memcpy( &zipOffset, nameBlock, sizeof( uint32_t ) );
+    if ( !renderedOffsets.insert( zipOffset ).second ) {
+      continue; // Another alias of an already-rendered sound
+    }
 
     string displayedName =
       mainArticles.size() + alternateArticles.size() > 1 ? name : Text::toUtf8( stripExtension( name ) );
@@ -291,6 +302,12 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getArticle( const std::u32s
     string name( nameBlock, sz );
     nameBlock += sz;
 
+    uint32_t zipOffset;
+    memcpy( &zipOffset, nameBlock, sizeof( uint32_t ) );
+    if ( !renderedOffsets.insert( zipOffset ).second ) {
+      continue; // Another alias of an already-rendered sound
+    }
+
     string displayedName =
       mainArticles.size() + alternateArticles.size() > 1 ? name : Text::toUtf8( stripExtension( name ) );
 
@@ -330,12 +347,18 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
     return std::make_shared< Dictionary::DataRequestInstant >( false ); // No such resource
   }
 
-  // Find sound
-
+  // Find sound.
+  //
+  // The index stores a key's links in insertion order, which puts a declared
+  // (UTF-8-flagged) filename before another entry's speculative decoding
+  // alias. Scan forward and take the first exact match so that the declared
+  // entry wins the same way IndexedZip::loadFile() does; without an exact
+  // match, fall back to the first link.
   uint32_t dataOffset = 0;
-  for ( int x = chain.size() - 1; x >= 0; x-- ) {
+  bool     firstLink  = true;
+  for ( const auto & link : chain ) {
     vector< char > chunk;
-    char * nameBlock = chunks->getBlock( chain[ x ].articleOffset, chunk );
+    char * nameBlock = chunks->getBlock( link.articleOffset, chunk );
 
     uint16_t sz;
     memcpy( &sz, nameBlock, sizeof( uint16_t ) );
@@ -344,9 +367,16 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
     string fileName( nameBlock, sz );
     nameBlock += sz;
 
-    memcpy( &dataOffset, nameBlock, sizeof( uint32_t ) );
+    uint32_t offset;
+    memcpy( &offset, nameBlock, sizeof( uint32_t ) );
+
+    if ( firstLink ) {
+      dataOffset = offset;
+      firstLink  = false;
+    }
 
     if ( name.compare( fileName ) == 0 ) {
+      dataOffset = offset;
       break;
     }
   }
