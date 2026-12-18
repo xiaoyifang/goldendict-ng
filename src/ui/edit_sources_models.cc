@@ -1470,10 +1470,25 @@ bool HttpServicesModel::setData( const QModelIndex & index, const QVariant & val
         httpServices[ index.row() ].name = value.toString();
         dataChanged( index, index );
         return true;
-      case 3:
-        httpServices[ index.row() ].urlTemplate = value.toString();
+      case 3: {
+        const QString url = value.toString();
+        // Same confirmation the editor dialog applies: credentials in
+        // headers or the body would be sent unencrypted over plain HTTP.
+        if ( QUrl( url ).scheme() == QLatin1String( "http" ) ) {
+          const auto ret = QMessageBox::warning( nullptr,
+                                                 tr( "Insecure URL" ),
+                                                 tr( "The URL template uses plain HTTP. Credentials and lookup text "
+                                                     "will be sent unencrypted. Continue anyway?" ),
+                                                 QMessageBox::Yes | QMessageBox::No,
+                                                 QMessageBox::No );
+          if ( ret != QMessageBox::Yes ) {
+            return false;
+          }
+        }
+        httpServices[ index.row() ].urlTemplate = url;
         dataChanged( index, index );
         return true;
+      }
       case 4:
         httpServices[ index.row() ].iconFilename = value.toString();
         dataChanged( index, index );

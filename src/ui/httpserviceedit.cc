@@ -131,7 +131,9 @@ QSet< QString > HttpServiceEditor::detectParamKeys( const QString & text )
   QSet< QString > keys;
   auto it = paramRx.globalMatch( text );
   while ( it.hasNext() ) {
-    keys.insert( it.next().captured( 1 ) );
+    // Trimmed to match what collectTable() saves, so a template like
+    // "%P: token %" does not create a duplicate row on every edit.
+    keys.insert( it.next().captured( 1 ).trimmed() );
   }
   return keys;
 }

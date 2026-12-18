@@ -44,7 +44,9 @@ QString expandTemplate( const QString & tmpl,
 
     QString value = match.captured( 0 );
     if ( value.startsWith( QLatin1String( "%P:" ) ) ) {
-      const QString key = match.captured( 1 );
+      // Trimmed here so that templates like "%P: token %" match the
+      // parameter keys the editor saves (it trims on collection too).
+      const QString key = match.captured( 1 ).trimmed();
       for ( const auto & p : svc.params ) {
         if ( p.first == key ) {
           value = p.second;
@@ -88,12 +90,17 @@ string decodeBody( const QNetworkReply * reply, const QByteArray & output )
     const QByteArray charsetName = charset.toLatin1();
     QStringDecoder decoder( charsetName.constData() );
     if ( decoder.isValid() ) {
-      const QString decoded = decoder.decode( output );
+      QString decoded = decoder.decode( output );
+      // Embedded NUL bytes would be silently truncated by consumers that
+      // treat the text as a C string (e.g. Html::preformat).
+      decoded.remove( QChar( 0 ) );
       return decoded.toStdString();
     }
   }
 
-  return string( output.constData(), output.size() );
+  QString fallback = QString::fromUtf8( output );
+  fallback.remove( QChar( 0 ) );
+  return fallback.toStdString();
 }
 
 class HttpServiceDictionary: public Dictionary::Class
@@ -272,8 +279,11 @@ void HttpServiceDataRequest::replyFinished()
     // Render remote HTML inside a sandboxed iframe so the response stays
     // isolated from the trusted article document, like website
     // dictionaries do. Scripts are disabled and the iframe gets an opaque
-    // origin (no allow-same-origin / allow-scripts).
-    result = R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" srcdoc=")";
+    // origin (no allow-same-origin / allow-scripts). The data-gd-id
+    // attribute registers the frame with the article activation handler.
+    result = R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" data-gd-id=")";
+    result += Html::escape( svc.id );
+    result += R"(" srcdoc=")";
     result += Html::escape( HttpService::decodeBody( reply, output ) );
     result += R"("></iframe></div>)";
   }
@@ -387,9 +397,12 @@ sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & st
     QUrl url;
     url.setScheme( "gdau" );
     url.setHost( QString::fromUtf8( getId().c_str() ) );
-    // Always prepend a slash: the playback resolver strips exactly one leading
-    // slash from the path, so words starting with '/' round-trip correctly.
-    url.setPath( "/" + word );
+    // Always prepend a slash: the playback resolver strips exactly one
+    // leading slash from the path. The word itself is percent-encoded into
+    // an opaque path token so that filesystem-hostile spellings (leading
+    // slashes, ".." segments, backslashes) can never reach the resource
+    // name validation; getResource() decodes it back.
+    url.setPath( "/" + QString::fromUtf8( QUrl::toPercentEncoding( word ) ) );
 
     string ref = string( "\"" ) + url.toEncoded().data() + "\"";
 
@@ -413,7 +426,11 @@ sptr< DataRequest > HttpServiceDictionary::getResource( const string & name )
     return std::make_shared< DataRequestInstant >( false );
   }
 
-  return std::make_shared< HttpServiceAudioRequest >( QString::fromUtf8( name.data() ), svc, mgr );
+  // The audio link carries the word percent-encoded as an opaque resource
+  // token (see getArticle); decode it back into the actual query word.
+  return std::make_shared< HttpServiceAudioRequest >( QUrl::fromPercentEncoding( QByteArray( name.data(), name.size() ) ),
+                                                      svc,
+                                                      mgr );
 }
 
 } // namespace
