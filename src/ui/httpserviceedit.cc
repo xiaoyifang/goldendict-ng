@@ -12,6 +12,7 @@
 #include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
@@ -66,7 +67,7 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   mainLayout->addWidget( headersTable );
   mainLayout->addLayout( headerButtons );
 
-  mainLayout->addWidget( new QLabel( tr( "Parameters (referenced as %P:key% in templates):" ), this ) );
+  mainLayout->addWidget( new QLabel( tr( "Parameters (auto-detected from %P:key% placeholders in the templates):" ), this ) );
   paramsTable = new QTableWidget( 0, 2, this );
   paramsTable->setHorizontalHeaderLabels( { tr( "Name" ), tr( "Value" ) } );
   paramsTable->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
@@ -86,6 +87,13 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   connect( buttons, &QDialogButtonBox::accepted, this, &HttpServiceEditor::accept );
   connect( buttons, &QDialogButtonBox::rejected, this, &QDialog::reject );
   mainLayout->addWidget( buttons );
+
+  // Auto-detect %P:key% parameters as the templates are edited.
+  paramSyncEnabled = true;
+  connect( urlEdit, &QLineEdit::textChanged, this, &HttpServiceEditor::syncDetectedParams );
+  connect( bodyEdit, &QPlainTextEdit::textChanged, this, &HttpServiceEditor::syncDetectedParams );
+  connect( headersTable, &QTableWidget::itemChanged, this, &HttpServiceEditor::syncDetectedParams );
+  syncDetectedParams();
 }
 
 void HttpServiceEditor::fillTable( QTableWidget * table, const QList< QPair< QString, QString > > & rows )
@@ -113,6 +121,54 @@ QList< QPair< QString, QString > > HttpServiceEditor::collectTable( QTableWidget
     }
   }
   return rows;
+}
+
+QSet< QString > HttpServiceEditor::detectParamKeys( const QString & text )
+{
+  static const QRegularExpression paramRx( QStringLiteral( "%P:([^%]+)%" ) );
+
+  QSet< QString > keys;
+  auto it = paramRx.globalMatch( text );
+  while ( it.hasNext() ) {
+    keys.insert( it.next().captured( 1 ) );
+  }
+  return keys;
+}
+
+void HttpServiceEditor::syncDetectedParams()
+{
+  if ( !paramSyncEnabled ) {
+    return;
+  }
+
+  QSet< QString > keys = detectParamKeys( urlEdit->text() );
+  keys.unite( detectParamKeys( bodyEdit->toPlainText() ) );
+  for ( int i = 0; i < headersTable->rowCount(); ++i ) {
+    if ( headersTable->item( i, 1 ) ) {
+      keys.unite( detectParamKeys( headersTable->item( i, 1 )->text() ) );
+    }
+  }
+
+  // Collect the parameter names already present; only append the missing
+  // ones so existing values (and manually added rows) are preserved.
+  QSet< QString > existing;
+  for ( int i = 0; i < paramsTable->rowCount(); ++i ) {
+    if ( paramsTable->item( i, 0 ) ) {
+      const QString name = paramsTable->item( i, 0 )->text().trimmed();
+      if ( !name.isEmpty() ) {
+        existing.insert( name );
+      }
+    }
+  }
+
+  for ( const QString & key : keys ) {
+    if ( !key.isEmpty() && !existing.contains( key ) ) {
+      int row = paramsTable->rowCount();
+      paramsTable->setRowCount( row + 1 );
+      paramsTable->setItem( row, 0, new QTableWidgetItem( key ) );
+      paramsTable->setItem( row, 1, new QTableWidgetItem() );
+    }
+  }
 }
 
 void HttpServiceEditor::addHeaderRow()

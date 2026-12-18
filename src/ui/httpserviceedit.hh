@@ -5,6 +5,7 @@
 #include "config.hh"
 
 #include <QDialog>
+#include <QSet>
 
 class QComboBox;
 class QLineEdit;
@@ -40,10 +41,22 @@ private:
   QTableWidget * headersTable;
   QTableWidget * paramsTable;
 
+  /// False until every widget is constructed; guards signal handlers that
+  /// run while the dialog is still being built.
+  bool paramSyncEnabled = false;
+
   void fillTable( QTableWidget * table, const QList< QPair< QString, QString > > & rows );
   QList< QPair< QString, QString > > collectTable( QTableWidget * table ) const;
 
+  /// Extracts the %P:key% placeholder names from a template text.
+  static QSet< QString > detectParamKeys( const QString & text );
+
 private slots:
+
+  /// Adds a row to the parameters table for every %P:key% placeholder found
+  /// in the URL template, the body template and the header values. Rows the
+  /// user already filled in (including unreferenced ones) are kept as-is.
+  void syncDetectedParams();
 
   void addHeaderRow();
   void removeHeaderRow();
