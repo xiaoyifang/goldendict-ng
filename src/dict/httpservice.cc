@@ -214,7 +214,8 @@ HttpServiceDataRequest::HttpServiceDataRequest( const QString & word,
   request.setTransferTimeout( 30000 );
 
   for ( const auto & h : svc.headers ) {
-    request.setRawHeader( h.first.toUtf8(), HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
+    request.setRawHeader( h.first.toUtf8(),
+                          HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
   }
 
   if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
@@ -286,7 +287,9 @@ void HttpServiceDataRequest::replyFinished()
   finish();
 }
 
-HttpServiceAudioRequest::HttpServiceAudioRequest( const QString & word, const Config::HttpService & svc, QNetworkAccessManager & mgr )
+HttpServiceAudioRequest::HttpServiceAudioRequest( const QString & word,
+                                                  const Config::HttpService & svc,
+                                                  QNetworkAccessManager & mgr )
 {
   // Take the search bar text at playback time, so %GDSEARCH% works for
   // audio requests as well.
@@ -305,7 +308,8 @@ HttpServiceAudioRequest::HttpServiceAudioRequest( const QString & word, const Co
   request.setTransferTimeout( 30000 );
 
   for ( const auto & h : svc.headers ) {
-    request.setRawHeader( h.first.toUtf8(), HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
+    request.setRawHeader( h.first.toUtf8(),
+                          HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
   }
 
   if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
