@@ -85,7 +85,8 @@ string decodeBody( const QNetworkReply * reply, const QByteArray & output )
       charset = charset.mid( 1, charset.size() - 2 );
     }
 
-    QStringDecoder decoder( charset );
+    const QByteArray charsetName = charset.toLatin1();
+    QStringDecoder decoder( charsetName.constData() );
     if ( decoder.isValid() ) {
       const QString decoded = decoder.decode( output );
       return decoded.toStdString();
