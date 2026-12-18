@@ -281,7 +281,8 @@ void HttpServiceDataRequest::replyFinished()
     // dictionaries do. Scripts are disabled and the iframe gets an opaque
     // origin (no allow-same-origin / allow-scripts). The data-gd-id
     // attribute registers the frame with the article activation handler.
-    result = R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" data-gd-id=")";
+    result =
+      R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" data-gd-id=")";
     result += Html::escape( svc.id );
     result += R"(" srcdoc=")";
     result += Html::escape( HttpService::decodeBody( reply, output ) );
@@ -428,9 +429,10 @@ sptr< DataRequest > HttpServiceDictionary::getResource( const string & name )
 
   // The audio link carries the word percent-encoded as an opaque resource
   // token (see getArticle); decode it back into the actual query word.
-  return std::make_shared< HttpServiceAudioRequest >( QUrl::fromPercentEncoding( QByteArray( name.data(), name.size() ) ),
-                                                      svc,
-                                                      mgr );
+  return std::make_shared< HttpServiceAudioRequest >(
+    QUrl::fromPercentEncoding( QByteArray( name.data(), name.size() ) ),
+    svc,
+    mgr );
 }
 
 } // namespace
