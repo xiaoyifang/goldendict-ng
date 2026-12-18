@@ -752,7 +752,7 @@ struct HttpService
   };
   Type type;
   QString id, name;
-  QString method;    // "GET" or "POST"
+  QString method; // "GET" or "POST"
   QString urlTemplate;
   QString bodyTemplate;
   QString iconFilename;

@@ -24,9 +24,7 @@ class PasswordItemDelegate: public QStyledItemDelegate
 public:
   using QStyledItemDelegate::QStyledItemDelegate;
 
-  QWidget * createEditor( QWidget * parent,
-                          const QStyleOptionViewItem &,
-                          const QModelIndex & ) const override
+  QWidget * createEditor( QWidget * parent, const QStyleOptionViewItem &, const QModelIndex & ) const override
   {
     auto * edit = new QLineEdit( parent );
     edit->setEchoMode( QLineEdit::Password );
@@ -110,7 +108,9 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   mainLayout->addWidget( buttons );
 }
 
-void HttpServiceEditor::fillTable( QTableWidget * table, const QList< QPair< QString, QString > > & rows, bool valueIsSecret )
+void HttpServiceEditor::fillTable( QTableWidget * table,
+                                   const QList< QPair< QString, QString > > & rows,
+                                   bool valueIsSecret )
 {
   table->setRowCount( rows.size() );
   for ( int i = 0; i < rows.size(); ++i ) {
@@ -185,13 +185,13 @@ void HttpServiceEditor::accept()
     return;
   }
 
-  service.name        = nameEdit->text().trimmed();
-  service.type        = (Config::HttpService::Type)( typeCombo->currentData().toInt() );
-  service.method      = methodCombo->currentText();
-  service.urlTemplate = urlEdit->text().trimmed();
+  service.name         = nameEdit->text().trimmed();
+  service.type         = (Config::HttpService::Type)( typeCombo->currentData().toInt() );
+  service.method       = methodCombo->currentText();
+  service.urlTemplate  = urlEdit->text().trimmed();
   service.bodyTemplate = bodyEdit->toPlainText();
-  service.headers     = collectTable( headersTable );
-  service.params      = collectTable( paramsTable );
+  service.headers      = collectTable( headersTable );
+  service.params       = collectTable( paramsTable );
 
   QDialog::accept();
 }

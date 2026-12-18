@@ -721,14 +721,14 @@ Class load()
 
       HttpService s;
 
-      s.id          = hs.attribute( "id" );
-      s.name        = hs.attribute( "name" );
-      s.enabled     = ( hs.attribute( "enabled" ) == "1" );
-      s.type        = (HttpService::Type)( hs.attribute( "type" ).toInt() );
-      s.method      = hs.attribute( "method", "GET" );
-      s.urlTemplate = hs.attribute( "url" );
-      s.iconFilename     = hs.attribute( "icon" );
-      s.bodyTemplate     = hs.namedItem( "body" ).toElement().text();
+      s.id           = hs.attribute( "id" );
+      s.name         = hs.attribute( "name" );
+      s.enabled      = ( hs.attribute( "enabled" ) == "1" );
+      s.type         = (HttpService::Type)( hs.attribute( "type" ).toInt() );
+      s.method       = hs.attribute( "method", "GET" );
+      s.urlTemplate  = hs.attribute( "url" );
+      s.iconFilename = hs.attribute( "icon" );
+      s.bodyTemplate = hs.namedItem( "body" ).toElement().text();
 
       QDomElement headersEl = hs.namedItem( "headers" ).toElement();
       if ( !headersEl.isNull() ) {

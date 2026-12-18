@@ -39,8 +39,8 @@ QString expandTemplate( const QString & tmpl,
     result.replace( "%GDWORD%", percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( word ) ) : word );
   }
   if ( result.indexOf( "%GDSEARCH%" ) >= 0 ) {
-    result.replace( "%GDSEARCH%", percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( searchBarText ) )
-                                                : searchBarText );
+    result.replace( "%GDSEARCH%",
+                    percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( searchBarText ) ) : searchBarText );
   }
 
   return result;
@@ -208,9 +208,7 @@ class HttpServiceAudioRequest: public DataRequest
 
 public:
 
-  HttpServiceAudioRequest( const QString & word,
-                           const Config::HttpService & svc,
-                           QNetworkAccessManager & mgr )
+  HttpServiceAudioRequest( const QString & word, const Config::HttpService & svc, QNetworkAccessManager & mgr )
   {
     QString urlStr = expandTemplate( svc.urlTemplate, word, QString(), svc, true );
 
@@ -323,10 +321,7 @@ sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & st
     return ret;
   }
 
-  return std::make_shared< HttpServiceDataRequest >( word,
-                                                     GlobalBroadcaster::instance()->translateLineText,
-                                                     svc,
-                                                     mgr );
+  return std::make_shared< HttpServiceDataRequest >( word, GlobalBroadcaster::instance()->translateLineText, svc, mgr );
 }
 
 sptr< DataRequest > HttpServiceDictionary::getResource( const string & name )
