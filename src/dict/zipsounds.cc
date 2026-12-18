@@ -355,7 +355,7 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
   // entry wins the same way IndexedZip::loadFile() does; without an exact
   // match, fall back to the first link.
   uint32_t dataOffset = 0;
-  bool     firstLink  = true;
+  bool firstLink      = true;
   for ( const auto & link : chain ) {
     vector< char > chunk;
     char * nameBlock = chunks->getBlock( link.articleOffset, chunk );
