@@ -2460,10 +2460,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Perjungti iškarpinės stebėjimą</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Ištarti žodį (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Padidinti</translation>
     </message>
@@ -2737,6 +2733,14 @@ Norėdami atverti parsisiuntimo puslapį, spauskite &lt;b&gt;Parsisiųsti&lt;/b&
     <message>
       <source>Now building headword index: </source>
       <translation>Dabar kuriant headword indeksą: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Tarti žodį</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Tarti žodį (%1)</translation>
     </message>
   </context>
   <context>
@@ -3629,6 +3633,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Individualus šrifto dydis</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Ištarkite žodžio trumpinį:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Spartusis klavišas, kad pagrindiniame lange ir iššokančiame lange ištarčiau dabartinį žodį. Išvalykite jį, kad išjungtumėte nuorodą.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3904,6 +3916,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>Atidaryti ir išorinėje naršyklėje</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Tarti žodį</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Tarti žodį (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3914,14 +3934,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3944,6 +3956,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Įrašyti straipsnį</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Tarti žodį</translation>
     </message>
   </context>
   <context>

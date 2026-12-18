@@ -2461,10 +2461,6 @@ inter klasika kaj lerneja ortografio en cirila)</translation>
       <translation>Ŝaltigi monitoradon de tondujo</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prononcu Vorton (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zomi</translation>
     </message>
@@ -2737,6 +2733,14 @@ Por trovi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simboloj uz
     <message>
       <source>Now building headword index: </source>
       <translation>Nune konstruas indekson de kapvortoj: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Elparoli vorton</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Elparoli vorton (%1)</translation>
     </message>
   </context>
   <context>
@@ -3632,6 +3636,14 @@ el Stardict, Babylon kaj GLS-vortaroj</translation>
       <source>Custom size</source>
       <translation>Propra tipara grandeco</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Klavkombino por elparoli vorton:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Klavkombino por elparoli la nunan vorton en la ĉefa fenestro kaj ŝprucfenestro. Vakigu ĝin por malŝalti la klavkombinon.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3907,6 +3919,14 @@ el Stardict, Babylon kaj GLS-vortaroj</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Malfermi en &amp;Ekstera Retumilo</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Elparoli vorton</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Elparoli vorton (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3917,14 +3937,6 @@ el Stardict, Babylon kaj GLS-vortaroj</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3947,6 +3959,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Konservi Artikolon</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Elparoli vorton</translation>
     </message>
   </context>
   <context>

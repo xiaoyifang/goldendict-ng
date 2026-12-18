@@ -2461,10 +2461,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Activer/désactiver la surveillance du presse-papiers</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prononcer le mot (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zoomer</translation>
     </message>
@@ -2737,6 +2733,14 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
     <message>
       <source>Now building headword index: </source>
       <translation>Construction actuelle de l’index des mots-têtes : </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Prononcer Word</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Prononcer Word (%1)</translation>
     </message>
   </context>
   <context>
@@ -3629,6 +3633,14 @@ des dictionnaires Stardict, Babylon et GLS</translation>
       <source>Custom size</source>
       <translation>Taille de police personnalisée</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Prononcer raccourci de mot :</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Raccourci pour prononcer le mot actuel dans la fenêtre principale et dans la fenêtre contextuelle. Désactivez-le pour désactiver le raccourci.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3905,6 +3917,14 @@ Erreur lors de l&apos;enregistrement de la ressource :</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Ouvrir dans et navigateur externe</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Prononcer Word</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Prononcer Word (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3915,14 +3935,6 @@ Erreur lors de l&apos;enregistrement de la ressource :</translation>
     <message>
       <source>Forward</source>
       <translation>Transférer</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Mot de Pronounce (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3945,6 +3957,10 @@ pourrait être redimensionnée ou gérée de toute autre manière.</translation>
     <message>
       <source>Save Article</source>
       <translation>Sauver l&apos;article</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Prononcer Word</translation>
     </message>
   </context>
   <context>

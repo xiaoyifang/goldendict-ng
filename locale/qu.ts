@@ -2461,10 +2461,6 @@ chiqan kayninta sumaqyachin)</translation>
       <translation>Portapapeles nisqa qhawayta tikray</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Simita parlachiy (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Jatunyachiy</translation>
     </message>
@@ -2737,6 +2733,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Kunantan qallariypi ñawpa simi índice nisqata ruwachkan: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Rimaylla Simita</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Rimaylla Simita (%1)</translation>
     </message>
   </context>
   <context>
@@ -3626,6 +3630,14 @@ kaqninta Stardict, Babylon chaymanta GLS simi pirwakunamanta</translation>
       <source>Custom size</source>
       <translation>Sapan qillqana-rikch'ay sayaynin</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Simita rimayllapaq ñan:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Hatun t'aqapi chanta t'aqarisqapi kanan simita rimayllapaq pisi ñan. Ama imayuqchu saqiy kay ñanta hark'anapaq.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3901,6 +3913,14 @@ kaqninta Stardict, Babylon chaymanta GLS simi pirwakunamanta</translation>
       <source>Open in &amp;External Browser</source>
       <translation type="unfinished">Open in &amp;External Browser</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Rimaylla Simita</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Rimaylla Simita (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3911,14 +3931,6 @@ kaqninta Stardict, Babylon chaymanta GLS simi pirwakunamanta</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3941,6 +3953,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Articulo nisqata jallch&apos;ay </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Rimaylla Simita</translation>
     </message>
   </context>
   <context>

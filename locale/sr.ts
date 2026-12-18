@@ -2461,10 +2461,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Укључите праћење међуспремника</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Изговори реч (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Увећај</translation>
     </message>
@@ -2738,6 +2734,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Сада градимо индекс главних речи: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Изговори реч</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Изговори реч (%1)</translation>
     </message>
   </context>
   <context>
@@ -3632,6 +3636,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Прилагођена величина фонта</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Пречица за изговор:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Пречица за изговор тренутне речи у главном прозору и искачућем прозору. Обришите је да бисте онемогућили пречицу.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3907,6 +3919,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>Отвори у и спољни претраживач</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Изговори реч</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Изговори реч (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3917,14 +3937,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3947,6 +3959,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Сачувајте овај чланак</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Изговори реч</translation>
     </message>
   </context>
   <context>

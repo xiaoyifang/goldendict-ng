@@ -2460,10 +2460,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>क्लिपबोर्ड मॉनिटरिंग टॉगल करें</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prononcer le mot (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zoomer</translation>
     </message>
@@ -2736,6 +2732,14 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
     <message>
       <source>Now building headword index: </source>
       <translation>अब हेडवर्ड इंडेक्स बना रहा हूँ: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>शब्द का उच्चारण करें</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>शब्द का उच्चारण (%1)</translation>
     </message>
   </context>
   <context>
@@ -3617,6 +3621,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>कस्टम फ़ॉन्ट आकार</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>शब्द शॉर्टकट का उच्चारण करें:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>मुख्य विंडो और पॉपअप में वर्तमान शब्द का उच्चारण करने के लिए शॉर्टकट। शॉर्टकट को अक्षम करने के लिए इसे साफ़ करें।</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3892,6 +3904,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>&amp;बाहरी ब्राउज़र में खोलें</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>शब्द का उच्चारण करें</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>शब्द का उच्चारण (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3902,14 +3922,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3932,6 +3944,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Sauver l&apos;article</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>शब्द का उच्चारण करें</translation>
     </message>
   </context>
   <context>

@@ -2459,10 +2459,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>切換剪貼簿監控</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>朗讀詞條(Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>放大</translation>
     </message>
@@ -2736,6 +2732,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>現在正在建立標題索引： </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>發音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>發音詞（%1)</translation>
     </message>
   </context>
   <context>
@@ -3621,6 +3625,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>自訂字型大小</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>發音詞語捷徑：</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>主視窗和彈出視窗中用來發音當前單字的捷徑。清除它以停用捷徑。</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3896,6 +3908,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>開啟 → 外部瀏覽器</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>發音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>發音詞（%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3906,14 +3926,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>前進</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>朗讀詞條(Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3936,6 +3948,10 @@ could be resized or managed in other ways.</source>
     <message>
       <source>Save Article</source>
       <translation>儲存條目</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>發音</translation>
     </message>
   </context>
   <context>

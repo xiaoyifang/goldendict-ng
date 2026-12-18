@@ -2460,10 +2460,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Ndrysho monitorimin e kujtesës së fragmenteve</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Shqiptoj fjalën (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zmadhoj</translation>
     </message>
@@ -2736,6 +2732,14 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
     <message>
       <source>Now building headword index: </source>
       <translation>Tani po ndërtohet indeksi i fjalëve kryesore: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Shqiptimi i Fjalës</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Shqipto Fjalën (%1)</translation>
     </message>
   </context>
   <context>
@@ -3624,6 +3628,14 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
       <source>Custom size</source>
       <translation>Madhësia e personalizuar e shkronjave</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Shkurtore e shqiptimit të fjalës:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Shkurtore për të shqiptuar fjalën aktuale në dritaren kryesore dhe në dritaren pop-up. Pastroje për të çaktivizuar shkurtoren.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3899,6 +3911,14 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Hap në &amp;Shfletuesin e jashtëm</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Shqiptimi i Fjalës</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Shqipto Fjalën (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3909,14 +3929,6 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3939,6 +3951,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Ruaj artikullin</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Shqiptimi i Fjalës</translation>
     </message>
   </context>
   <context>

@@ -2460,10 +2460,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>클립보드 모니터링 전환</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>발음 듣기(Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>확대</translation>
     </message>
@@ -2736,6 +2732,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>이제 헤드워드 인덱스를 구축하고 있습니다: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>단어를 발음하세요</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>단어 발음 (%1)</translation>
     </message>
   </context>
   <context>
@@ -3628,6 +3632,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>사용자 지정 글꼴 크기</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>단어 단축키 발음:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>메인 창과 팝업에서 현재 단어를 발음하는 단축키. 단축키를 해제하려면 해당 항목을 해제하세요.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3903,6 +3915,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>외부 브라우저에서 열기</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>단어를 발음하세요</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>단어 발음 (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3913,14 +3933,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>어서</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>발음 듣기(Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3943,6 +3955,10 @@ could be resized or managed in other ways.</source>
     <message>
       <source>Save Article</source>
       <translation>검색항목을 저장합니다</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>단어를 발음하세요</translation>
     </message>
   </context>
   <context>

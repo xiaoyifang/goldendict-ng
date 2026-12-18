@@ -2459,10 +2459,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Toggle clipboard monitoring</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Wort aussprechen (ALT+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Ver&amp;grössern</translation>
     </message>
@@ -2735,6 +2731,14 @@ Um folgende Symbole zu finden &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos
     <message>
       <source>Now building headword index: </source>
       <translation>Stichwortindex wird erstellt: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Wort aussprechen</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Wort aussprechen (%1)</translation>
     </message>
   </context>
   <context>
@@ -3620,6 +3624,14 @@ Stardict, Babylon und GLS Wörterbüchern wünschen.</translation>
       <source>Custom size</source>
       <translation>Benutzerdefinierte Schriftgrösse</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Tastenkombination für Wort aussprechen:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Tastenkombination zum Aussprechen des aktuellen Wortes im Hauptfenster und im Pop-up. Zum Deaktivieren der Tastenkombination leer lassen.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3895,6 +3907,14 @@ Stardict, Babylon und GLS Wörterbüchern wünschen.</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Im &amp;externen Browser öffnen</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Wort aussprechen</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Wort aussprechen (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3905,14 +3925,6 @@ Stardict, Babylon und GLS Wörterbüchern wünschen.</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3935,6 +3947,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Artikel speichern</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Wort aussprechen</translation>
     </message>
   </context>
   <context>

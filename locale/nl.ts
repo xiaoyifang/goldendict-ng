@@ -2461,10 +2461,6 @@ traditionele en hedendaagse spelling in het cyrillisch)</translation>
       <translation>Klembordbewaking in-/uitschakelen</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Woord uitspreken (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Vergroten</translation>
     </message>
@@ -2737,6 +2733,14 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
     <message>
       <source>Now building headword index: </source>
       <translation>Nu het opbouwen van een headword-index: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Woord uitspreken</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Uitspreekwoord uit (%1)</translation>
     </message>
   </context>
   <context>
@@ -3629,6 +3633,14 @@ van Stardict, Babylon en GLS woordenboeken</translation>
       <source>Custom size</source>
       <translation>Aangepaste lettertypegrootte</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Woordensneltoets uitspreken:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Sneltoets om het huidige woord uit te spreken in het hoofdvenster en pop-upvenster. Verwijder het om de sneltoets uit te schakelen.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3904,6 +3916,14 @@ van Stardict, Babylon en GLS woordenboeken</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Openen in &amp; Externe Browser</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Woord uitspreken</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Uitspreekwoord uit (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3914,14 +3934,6 @@ van Stardict, Babylon en GLS woordenboeken</translation>
     <message>
       <source>Forward</source>
       <translation>Doorsturen</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce woord (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3944,6 +3956,10 @@ kan op andere manieren worden aangepast of beheerd.</translation>
     <message>
       <source>Save Article</source>
       <translation>Artikel opslaan</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Woord uitspreken</translation>
     </message>
   </context>
   <context>

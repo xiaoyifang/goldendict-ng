@@ -2461,10 +2461,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>تغییر وضعیت نظارت بر کلیپ بورد</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>بیان واژه (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>بزرگ‌نمایی به درون</translation>
     </message>
@@ -2737,6 +2733,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>اکنون در حال ساخت فهرست کلمات سربره: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>کلمه را تلفظ کنید</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>کلمه را تلفظ کنید (%1)</translation>
     </message>
   </context>
   <context>
@@ -3628,6 +3632,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>اندازه فونت سفارشی</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>تلفظ میانبر کلمه:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>میانبر برای تلفظ کلمه فعلی در پنجره اصلی و پنجره پاپ آپ. آن را پاک کنید تا میانبر غیرفعال شود.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3903,6 +3915,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>مرورگر باز در و خارجی</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>کلمه را تلفظ کنید</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>کلمه را تلفظ کنید (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3913,14 +3933,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3943,6 +3955,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>ذخیره بند</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>کلمه را تلفظ کنید</translation>
     </message>
   </context>
   <context>

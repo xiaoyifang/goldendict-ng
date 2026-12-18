@@ -2483,12 +2483,6 @@ Posterior</translation>
       <translation>Toggle portapapeles uñakipaña</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Aru arst&apos;aña (Alt+S)
-
-Pronunciar palabra (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Jach&apos;aptayaña</translation>
     </message>
@@ -2782,6 +2776,14 @@ Error de importación: datos incorrectos en el fichero.</translation>
     <message>
       <source>Now building headword index: </source>
       <translation>Uka sutinchäwixa luraskiwa: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Aymar arun artata</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Aymar arun artata (%1)</translation>
     </message>
   </context>
   <context>
@@ -3722,6 +3724,14 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
       <source>Custom size</source>
       <translation>Sapan tama</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Aymar arun artatatak chika:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Uka aru jach'a utansa ukatakix mä chika utjasiñapa. Ukax janiw munasiti.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3997,6 +4007,14 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
       <source>Open in &amp;External Browser</source>
       <translation>&amp;Anqa Tuyurinxa jist'araña</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Aymar arun artata</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Aymar arun artata (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -4007,14 +4025,6 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -4039,6 +4049,10 @@ could be resized or managed in other ways.</translation>
       <translation>Qillqat imaña
 
 Guardar artículo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Aymar arun artata</translation>
     </message>
   </context>
   <context>

@@ -2460,10 +2460,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Paneli gözegçiligini üýtgediň</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Sözi eşitdirmek (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Ulalt</translation>
     </message>
@@ -2736,6 +2732,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Now building headword index: </source>
       <translation>Häzir headword indeksini gurmak: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sözi dogry aýtmak</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Sözi (%1)</translation>
     </message>
   </context>
   <context>
@@ -3631,6 +3635,14 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
       <source>Custom size</source>
       <translation>Özel şrift ululygy</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Gysgaldylan sözi okaň:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Esasy äpişgede we pop-up içinde häzirki sözi aýtmak üçin Shortcut. Gysgaldylmany öçürmek üçin ony arassala.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3906,6 +3918,14 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Aç &amp; Daşky Brauzer</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sözi dogry aýtmak</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Sözi (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3916,14 +3936,6 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3946,6 +3958,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Ýatda sakla</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sözi dogry aýtmak</translation>
     </message>
   </context>
   <context>
