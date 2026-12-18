@@ -283,7 +283,7 @@ void HttpServiceDataRequest::replyFinished()
     // attribute registers the frame with the article activation handler.
     result =
       R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" data-gd-id=")";
-    result += Html::escape( svc.id );
+    result += Html::escape( svc.id.toStdString() );
     result += R"(" srcdoc=")";
     result += Html::escape( HttpService::decodeBody( reply, output ) );
     result += R"("></iframe></div>)";
