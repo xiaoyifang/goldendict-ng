@@ -351,18 +351,22 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
   // the only unambiguous identity -- use it when present, and keep the plain
   // name lookup (declared-name priority) for requests without one.
   string baseName = name;
-  if ( const auto hash = name.find( '#' ); hash != string::npos ) {
+  // Split on the last '#': a filename may legitimately contain '#' itself,
+  // and only the tail after the final one can be the appended offset.
+  if ( const auto hash = name.rfind( '#' ); hash != string::npos ) {
     bool ok         = false;
     uint32_t offset = QString::fromStdString( name.substr( hash + 1 ) ).toUInt( &ok );
-    baseName        = name.substr( 0, hash );
 
     if ( ok ) {
+      baseName = name.substr( 0, hash );
+
       sptr< Dictionary::DataRequestInstant > dr = std::make_shared< Dictionary::DataRequestInstant >( true );
       if ( zipsFile.loadFile( offset, dr->getData() ) ) {
         return dr;
       }
       // Stale index or bad offset: fall through to the name-based lookup
     }
+    // Not a numeric offset: the '#' belongs to the filename, keep it intact.
   }
 
   // Remove extension for sound files (like in sound dirs)
