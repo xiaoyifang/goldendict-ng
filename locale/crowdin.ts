@@ -1291,6 +1291,14 @@ between classic and school orthography in cyrillic)</source>
         <source>Icon</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Insecure URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Hunspell</name>
