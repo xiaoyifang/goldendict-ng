@@ -356,27 +356,25 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
   // Split on the last '#': a filename may legitimately contain '#' itself,
   // and only the tail after the final one can be the appended offset.
   if ( const auto hash = name.rfind( '#' ); hash != string::npos ) {
-    string tail = name.substr( hash + 1 );
-    // The renderers mark the offset with a leading 'z' so it can never be
-    // mistaken for a filename tail like "track#3"; a bare number is still
-    // accepted for links rendered before the marker was introduced.
+    const string tail = name.substr( hash + 1 );
+    // Only the 'z'-marked form ("#z123") is an offset; a bare number stays
+    // part of the name, so a real filename tail like the "3" in "track#3"
+    // is never mistaken for one.
     if ( !tail.empty() && tail.front() == 'z' ) {
-      tail.erase( tail.begin() );
-    }
+      bool       ok     = false;
+      uint32_t   offset = QString::fromStdString( tail.substr( 1 ) ).toUInt( &ok );
 
-    bool ok         = false;
-    uint32_t offset = QString::fromStdString( tail ).toUInt( &ok );
+      if ( ok ) {
+        baseName = name.substr( 0, hash );
 
-    if ( ok ) {
-      baseName = name.substr( 0, hash );
-
-      sptr< Dictionary::DataRequestInstant > dr = std::make_shared< Dictionary::DataRequestInstant >( true );
-      if ( zipsFile.loadFile( offset, dr->getData() ) ) {
-        return dr;
+        sptr< Dictionary::DataRequestInstant > dr = std::make_shared< Dictionary::DataRequestInstant >( true );
+        if ( zipsFile.loadFile( offset, dr->getData() ) ) {
+          return dr;
+        }
+        // Stale index or bad offset: fall through to the name-based lookup
       }
-      // Stale index or bad offset: fall through to the name-based lookup
     }
-    // Not a numeric offset: the '#' belongs to the filename, keep it intact.
+    // No 'z'-marked numeric tail: the '#' belongs to the filename, keep it intact.
   }
 
   // Remove extension for sound files (like in sound dirs)
