@@ -1,0 +1,27 @@
+<svg width="32" height="32" fill="none" version="1.1" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="httpBookGrad" x1="3.254" x2="21.693" y1="1.8439" y2="20.283" gradientTransform="scale(.92195 1.0847)" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#3d9be9" offset="0"/>
+   <stop stop-color="#144a91" offset="1"/>
+  </linearGradient>
+ </defs>
+ <g stroke-width="1.4748">
+  <path d="m8.0906 1.3337h20.647v29.495h-20.647a4.4243 4.4243 0 0 1-4.4243-4.4243v-20.647a4.4243 4.4243 0 0 1 4.4243-4.4243z" fill="url(#httpBookGrad)"/>
+  <rect x="5.1411" y="10.182" width="23.596" height="11.798" rx="2.2121" fill="#fff"/>
+  <g fill="#fff4b0">
+   <rect x="6.6" y="22.9" width="9.8" height="6.4" rx="1.1" fill="#4a8fd4" opacity=".88487"/>
+   <rect x="4.9" y="23.8" width="9.8" height="6.4" rx="1.1" fill="#d9ecff"/>
+  </g>
+  <g fill="none" opacity=".85" stroke="#144a91" stroke-linecap="round" stroke-width=".55">
+   <circle cx="9.9" cy="27.05" r="2.5"/>
+   <ellipse cx="9.9" cy="27.05" rx="1.2" ry="2.5"/>
+   <path d="m7.4 27.05h5"/>
+  </g>
+  <g fill="none" opacity=".85" stroke="#123f6d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" style="paint-order:fill markers stroke" aria-label="HTTP">
+   <path d="m7.25 12.4v6.8m4.2-6.8v6.8m-4.2-3.4h4.2"/>
+   <path d="m11.9 12.4h4.2m-2.1 0v6.8"/>
+   <path d="m17.4 12.4h4.2m-2.1 0v6.8"/>
+   <path d="m22.9 19.2v-6.8h2.7a2.2 2.2 0 0 1 0 4.4h-2.7"/>
+  </g>
+ </g>
+</svg>

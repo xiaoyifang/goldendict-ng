@@ -461,7 +461,7 @@ of the appropriate groups to use them.</string>
      <widget class="QWidget" name="httpServicesTab">
       <attribute name="icon">
        <iconset resource="../../resources.qrc">
-        <normaloff>:/icons/network.svg</normaloff>:/icons/network.svg</iconset>
+        <normaloff>:/icons/icon32_http.svg</normaloff>:/icons/icon32_http.svg</iconset>
       </attribute>
       <attribute name="title">
        <string>HTTP Services</string>

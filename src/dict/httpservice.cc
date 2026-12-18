@@ -404,7 +404,7 @@ void HttpServiceDictionary::loadIcon() noexcept
     }
   }
   if ( dictionaryIcon.isNull() ) {
-    dictionaryIcon = QIcon( ":/icons/network.svg" );
+    dictionaryIcon = QIcon( ":/icons/icon32_http.svg" );
   }
   dictionaryIconLoaded = true;
 }
