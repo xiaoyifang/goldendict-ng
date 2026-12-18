@@ -1395,9 +1395,14 @@ void ArticleView::playAudio( const QUrl & url )
     if ( Utils::Url::isWebAudioUrl( url ) ) {
       sptr< Dictionary::DataRequest > req = std::make_shared< Dictionary::WebMultimediaDownload >( url, articleNetMgr );
 
-      connect( req.get(), &Dictionary::Request::finished, this, [ req, this ]() {
-        audioDownloadFinished( req );
-      }, Qt::SingleShotConnection );
+      connect(
+        req.get(),
+        &Dictionary::Request::finished,
+        this,
+        [ req, this ]() {
+          audioDownloadFinished( req );
+        },
+        Qt::SingleShotConnection );
     }
     else if ( url.scheme() == "gdau" ) {
       // Since searches should be limited to current group, we just do them
@@ -1419,9 +1424,14 @@ void ArticleView::playAudio( const QUrl & url )
 
           if ( !req->isFinished() ) {
             // Queued loading
-            connect( req.get(), &Dictionary::Request::finished, this, [ req, this ]() {
-              audioDownloadFinished( req );
-            }, Qt::SingleShotConnection );
+            connect(
+              req.get(),
+              &Dictionary::Request::finished,
+              this,
+              [ req, this ]() {
+                audioDownloadFinished( req );
+              },
+              Qt::SingleShotConnection );
           }
           else {
             // Immediate loading
