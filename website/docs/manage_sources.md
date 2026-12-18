@@ -106,6 +106,12 @@ In the "Icon" column, you can set a custom icon for every application. If you ad
 
     If you cannot access the source code, try enable "Beta: Use Unicode UTF-8 for worldwide language support." in Windows settings.
 
+## HTTP Services
+
+Templated HTTP API services (cloud TTS, online dictionary APIs) configured directly in GoldenDict - no external program needed. Only direct responses are supported: HTML, plain text or raw audio bytes.
+
+See [HTTP Services](topic_http_services.md) for the full configuration guide and examples.
+
 ## Transliteration
 
 Here you can add transliteration algorithms. To add an algorithm to the dictionaries list, just set a mark beside it. When such a dictionary is added to the current dictionaries group, GoldenDict will search for the word in the input line as well as the result of its handling by the corresponding transliteration algorithm.
