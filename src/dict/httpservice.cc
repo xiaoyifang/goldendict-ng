@@ -410,7 +410,7 @@ sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & st
     addAudioLink( url.toEncoded(), getId() );
 
     result += "<a href=" + ref + R"( class="audio-play-icon"></a>)";
-    result += "<a href=" + ref + ">" + Html::escape( str ) + "</a>";
+    result += "<a href=" + ref + ">" + Html::escape( QString::fromStdU32String( str ) ) + "</a>";
     result += "</div></div>";
 
     auto ret = std::make_shared< DataRequestInstant >( true );
