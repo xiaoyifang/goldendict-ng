@@ -361,8 +361,8 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
     // part of the name, so a real filename tail like the "3" in "track#3"
     // is never mistaken for one.
     if ( !tail.empty() && tail.front() == 'z' ) {
-      bool       ok     = false;
-      uint32_t   offset = QString::fromStdString( tail.substr( 1 ) ).toUInt( &ok );
+      bool ok         = false;
+      uint32_t offset = QString::fromStdString( tail.substr( 1 ) ).toUInt( &ok );
 
       if ( ok ) {
         baseName = name.substr( 0, hash );
