@@ -3216,37 +3216,46 @@ table#sv-hooks,
 
 /************* Welcome Page **************/
 
+/* Vertically center the welcome page in the viewport */
+body:has(.welcome-container) {
+  min-height: 100vh;
+  display: flex;
+}
+
 .welcome-container {
-  max-width: 850px;
-  margin: 2em auto;
-  padding: 1.5em 2em;
+  max-width: 800px;
+  margin: auto;
+  padding: 2em 3em;
   line-height: 1.7;
   color: var(--text-color);
-  /* Optional: background and border-radius for a card-like look */
-  /* background-color: var(--container-bg); */
-  /* border-radius: 8px; */
+  background-color: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
 }
-.welcome-container h3,
-.welcome-container h4 {
+.welcome-container h1,
+.welcome-container h2 {
   text-align: center;
   margin-bottom: 1em;
 }
-.welcome-container h3 {
+.welcome-container h1 {
   font-size: 1.6em;
   font-weight: 600;
 }
-.welcome-container h4 {
+.welcome-container h2 {
   font-size: 1.2em;
   font-weight: 500;
-  margin-top: 2em;
+  margin-top: 1em;
 }
 .welcome-container p,
 .welcome-container ul {
+  max-width: 42em;
   margin-bottom: 1.2em;
+  margin-left: auto;
+  margin-right: auto;
 }
 .welcome-container ul {
   list-style: none;
-  padding-left: 20px;
+  padding-left: 0;
 }
 .welcome-container li {
   margin-bottom: 0.5em;
@@ -3275,11 +3284,9 @@ table#sv-hooks,
 }
 
 .menu-path > span {
-  --menu-path-text-color: #3b5998;
-  --menu-path-arrow-color: #8b9dc3;
   font-weight: 600;
   font-style: normal;
-  color: var(--menu-path-text-color);
+  color: var(--link-color);
 }
 .menu-path > span + span::before {
   content: "";
@@ -3288,7 +3295,7 @@ table#sv-hooks,
   height: 1em;
   margin: 0 0.3em;
   vertical-align: -0.15em;
-  background-color: var(--menu-path-arrow-color);
+  background-color: var(--link-color);
   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z"/></svg>');
   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z"/></svg>');
 }
