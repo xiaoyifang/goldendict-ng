@@ -76,7 +76,8 @@ string decodeBody( const QNetworkReply * reply, const QByteArray & output )
   if ( idx >= 0 ) {
     qsizetype start = idx + static_cast< qsizetype >( strlen( "charset=" ) );
     qsizetype end   = start;
-    while ( end < contentType.size() && contentType[ end ] != QLatin1Char( ';' ) && contentType[ end ] != QLatin1Char( ' ' ) ) {
+    while ( end < contentType.size() && contentType[ end ] != QLatin1Char( ';' )
+            && contentType[ end ] != QLatin1Char( ' ' ) ) {
       ++end;
     }
     QString charset = contentType.mid( start, end - start );
