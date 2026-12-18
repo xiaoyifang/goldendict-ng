@@ -155,48 +155,6 @@ sptr< WordSearchRequest > HttpServiceDictionary::prefixMatch( const std::u32stri
   return sr;
 }
 
-sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & str,
-                                                       const vector< std::u32string > & /*alts*/,
-                                                       const std::u32string & /*context*/,
-                                                       bool /*ignoreDiacritics*/ )
-{
-  QString word = QString::fromStdU32String( str );
-
-  if ( svc.type == Config::HttpService::Audio ) {
-    string result = "<div class=\"audio-play\"><div class=\"audio-play-item\">";
-
-    QUrl url;
-    url.setScheme( "gdau" );
-    url.setHost( QString::fromUtf8( getId().c_str() ) );
-    // Always prepend a slash: the playback resolver strips exactly one leading
-    // slash from the path, so words starting with '/' round-trip correctly.
-    url.setPath( "/" + word );
-
-    string ref = string( "\"" ) + url.toEncoded().data() + "\"";
-
-    addAudioLink( url.toEncoded(), getId() );
-
-    result += "<a href=" + ref + R"( class="audio-play-icon"></a>)";
-    result += "<a href=" + ref + ">" + Html::escape( Text::toUtf8( str ) ) + "</a>";
-    result += "</div></div>";
-
-    auto ret = std::make_shared< DataRequestInstant >( true );
-    ret->appendString( result );
-    return ret;
-  }
-
-  return std::make_shared< HttpServiceDataRequest >( word, GlobalBroadcaster::instance()->translateLineText, svc, mgr );
-}
-
-sptr< DataRequest > HttpServiceDictionary::getResource( const string & name )
-{
-  if ( svc.type != Config::HttpService::Audio ) {
-    return std::make_shared< DataRequestInstant >( false );
-  }
-
-  return std::make_shared< HttpServiceAudioRequest >( QString::fromUtf8( name.data() ), svc, mgr );
-}
-
 void HttpServiceDictionary::loadIcon() noexcept
 {
   if ( dictionaryIconLoaded ) {
@@ -433,6 +391,57 @@ private slots:
     finish();
   }
 };
+
+// Reopen the anonymous namespace to define the dictionary methods that
+// instantiate the request classes declared above.
+
+namespace HttpService {
+namespace {
+
+sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & str,
+                                                       const vector< std::u32string > & /*alts*/,
+                                                       const std::u32string & /*context*/,
+                                                       bool /*ignoreDiacritics*/ )
+{
+  QString word = QString::fromStdU32String( str );
+
+  if ( svc.type == Config::HttpService::Audio ) {
+    string result = "<div class=\"audio-play\"><div class=\"audio-play-item\">";
+
+    QUrl url;
+    url.setScheme( "gdau" );
+    url.setHost( QString::fromUtf8( getId().c_str() ) );
+    // Always prepend a slash: the playback resolver strips exactly one leading
+    // slash from the path, so words starting with '/' round-trip correctly.
+    url.setPath( "/" + word );
+
+    string ref = string( "\"" ) + url.toEncoded().data() + "\"";
+
+    addAudioLink( url.toEncoded(), getId() );
+
+    result += "<a href=" + ref + R"( class="audio-play-icon"></a>)";
+    result += "<a href=" + ref + ">" + Html::escape( Text::toUtf8( str ) ) + "</a>";
+    result += "</div></div>";
+
+    auto ret = std::make_shared< DataRequestInstant >( true );
+    ret->appendString( result );
+    return ret;
+  }
+
+  return std::make_shared< HttpServiceDataRequest >( word, GlobalBroadcaster::instance()->translateLineText, svc, mgr );
+}
+
+sptr< DataRequest > HttpServiceDictionary::getResource( const string & name )
+{
+  if ( svc.type != Config::HttpService::Audio ) {
+    return std::make_shared< DataRequestInstant >( false );
+  }
+
+  return std::make_shared< HttpServiceAudioRequest >( QString::fromUtf8( name.data() ), svc, mgr );
+}
+
+} // namespace
+} // namespace HttpService
 
 // automoc include for Q_OBJECT should be at the very end of source code file, not inside a namespace
 #include "httpservice.moc"
