@@ -192,205 +192,176 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const Config::HttpServices
 
 } // namespace HttpService
 
-// The Q_OBJECT request classes live at global scope: moc cannot generate
-// compilable code for classes inside an anonymous namespace.
+// Out-of-line definitions for the request classes declared in
+// httpservice.hh.
 
-/// Performs the templated HTTP request and produces an article for
-/// Html/PlainText service types.
-class HttpServiceDataRequest: public Dictionary::DataRequest
+HttpServiceDataRequest::HttpServiceDataRequest( const QString & word,
+                                                const QString & searchBarText,
+                                                const Config::HttpService & svc_,
+                                                QNetworkAccessManager & mgr ):
+  svc( svc_ )
 {
-  Q_OBJECT
+  QString urlStr = HttpService::expandTemplate( svc.urlTemplate, word, searchBarText, svc, true );
 
-  Config::HttpService svc;
-  QNetworkReply * reply = nullptr;
-
-public:
-
-  HttpServiceDataRequest( const QString & word,
-                          const QString & searchBarText,
-                          const Config::HttpService & svc_,
-                          QNetworkAccessManager & mgr ):
-    svc( svc_ )
-  {
-    QString urlStr = HttpService::expandTemplate( svc.urlTemplate, word, searchBarText, svc, true );
-
-    QUrl url( urlStr );
-    if ( !url.isValid() ) {
-      setErrorString( QObject::tr( "Invalid URL: " ) + urlStr );
-      finish();
-      return;
-    }
-
-    QNetworkRequest request( url );
-    request.setTransferTimeout( 30000 );
-
-    for ( const auto & h : svc.headers ) {
-      request.setRawHeader( h.first.toUtf8(),
-                            HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
-    }
-
-    if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
-      QByteArray body = HttpService::expandTemplate( svc.bodyTemplate, word, searchBarText, svc, false ).toUtf8();
-      reply           = mgr.post( request, body );
-    }
-    else {
-      reply = mgr.get( request );
-    }
-
-    connect( reply, &QNetworkReply::finished, this, &HttpServiceDataRequest::replyFinished );
-  }
-
-  ~HttpServiceDataRequest() override
-  {
-    if ( reply ) {
-      reply->deleteLater();
-    }
-  }
-
-  void cancel() override
-  {
-    if ( reply ) {
-      disconnect( reply, &QNetworkReply::finished, this, &HttpServiceDataRequest::replyFinished );
-      reply->abort();
-      reply->deleteLater();
-      reply = nullptr;
-    }
+  QUrl url( urlStr );
+  if ( !url.isValid() ) {
+    setErrorString( QObject::tr( "Invalid URL: " ) + urlStr );
     finish();
+    return;
   }
 
-private slots:
+  QNetworkRequest request( url );
+  request.setTransferTimeout( 30000 );
 
-  void replyFinished()
-  {
-    if ( isFinished() ) {
-      return;
-    }
-
-    if ( reply->error() != QNetworkReply::NoError ) {
-      setErrorString( reply->errorString() );
-      finish();
-      return;
-    }
-
-    QByteArray output = reply->readAll();
-
-    std::string result;
-    if ( svc.type == Config::HttpService::PlainText ) {
-      result = R"(<div class="http_plaintext">)";
-      result += Html::preformat( HttpService::decodeBody( reply, output ) );
-      result += "</div>";
-    }
-    else {
-      // Render remote HTML inside a sandboxed iframe so the response stays
-      // isolated from the trusted article document, like website
-      // dictionaries do. Scripts are disabled and the iframe gets an opaque
-      // origin (no allow-same-origin / allow-scripts).
-      result = R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" srcdoc=")";
-      result += Html::escape( HttpService::decodeBody( reply, output ) );
-      result += R"("></iframe></div>)";
-    }
-
-    {
-      QMutexLocker _( &dataMutex );
-      data.resize( result.size() );
-      memcpy( data.data(), result.data(), data.size() );
-      hasAnyData = true;
-    }
-
-    finish();
+  for ( const auto & h : svc.headers ) {
+    request.setRawHeader( h.first.toUtf8(), HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
   }
-};
 
-/// Performs the templated HTTP request and yields raw audio bytes, used by
-/// the Audio service type when the user clicks the audio link.
-class HttpServiceAudioRequest: public Dictionary::DataRequest
+  if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
+    QByteArray body = HttpService::expandTemplate( svc.bodyTemplate, word, searchBarText, svc, false ).toUtf8();
+    reply           = mgr.post( request, body );
+  }
+  else {
+    reply = mgr.get( request );
+  }
+
+  connect( reply, &QNetworkReply::finished, this, &HttpServiceDataRequest::replyFinished );
+}
+
+HttpServiceDataRequest::~HttpServiceDataRequest()
 {
-  Q_OBJECT
+  if ( reply ) {
+    reply->deleteLater();
+  }
+}
 
-  QNetworkReply * reply = nullptr;
+void HttpServiceDataRequest::cancel()
+{
+  if ( reply ) {
+    disconnect( reply, &QNetworkReply::finished, this, &HttpServiceDataRequest::replyFinished );
+    reply->abort();
+    reply->deleteLater();
+    reply = nullptr;
+  }
+  finish();
+}
 
-public:
-
-  HttpServiceAudioRequest( const QString & word, const Config::HttpService & svc, QNetworkAccessManager & mgr )
-  {
-    // Take the search bar text at playback time, so %GDSEARCH% works for
-    // audio requests as well.
-    const QString searchBarText = GlobalBroadcaster::instance()->translateLineText;
-
-    QString urlStr = HttpService::expandTemplate( svc.urlTemplate, word, searchBarText, svc, true );
-
-    QUrl url( urlStr );
-    if ( !url.isValid() ) {
-      setErrorString( QObject::tr( "Invalid URL: " ) + urlStr );
-      finish();
-      return;
-    }
-
-    QNetworkRequest request( url );
-    request.setTransferTimeout( 30000 );
-
-    for ( const auto & h : svc.headers ) {
-      request.setRawHeader( h.first.toUtf8(),
-                            HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
-    }
-
-    if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
-      QByteArray body = HttpService::expandTemplate( svc.bodyTemplate, word, searchBarText, svc, false ).toUtf8();
-      reply           = mgr.post( request, body );
-    }
-    else {
-      reply = mgr.get( request );
-    }
-
-    connect( reply, &QNetworkReply::finished, this, &HttpServiceAudioRequest::replyFinished );
+void HttpServiceDataRequest::replyFinished()
+{
+  if ( isFinished() ) {
+    return;
   }
 
-  ~HttpServiceAudioRequest() override
-  {
-    if ( reply ) {
-      reply->deleteLater();
-    }
-  }
-
-  void cancel() override
-  {
-    if ( reply ) {
-      disconnect( reply, &QNetworkReply::finished, this, &HttpServiceAudioRequest::replyFinished );
-      reply->abort();
-      reply->deleteLater();
-      reply = nullptr;
-    }
+  if ( reply->error() != QNetworkReply::NoError ) {
+    setErrorString( reply->errorString() );
     finish();
+    return;
   }
 
-private slots:
+  QByteArray output = reply->readAll();
 
-  void replyFinished()
+  std::string result;
+  if ( svc.type == Config::HttpService::PlainText ) {
+    result = R"(<div class="http_plaintext">)";
+    result += Html::preformat( HttpService::decodeBody( reply, output ) );
+    result += "</div>";
+  }
+  else {
+    // Render remote HTML inside a sandboxed iframe so the response stays
+    // isolated from the trusted article document, like website
+    // dictionaries do. Scripts are disabled and the iframe gets an opaque
+    // origin (no allow-same-origin / allow-scripts).
+    result = R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" srcdoc=")";
+    result += Html::escape( HttpService::decodeBody( reply, output ) );
+    result += R"("></iframe></div>)";
+  }
+
   {
-    if ( isFinished() ) {
-      return;
-    }
-
-    if ( reply->error() != QNetworkReply::NoError ) {
-      setErrorString( reply->errorString() );
-      finish();
-      return;
-    }
-
-    QByteArray output = reply->readAll();
-
-    {
-      QMutexLocker _( &dataMutex );
-      data.resize( output.size() );
-      if ( !output.isEmpty() ) {
-        memcpy( data.data(), output.constData(), output.size() );
-      }
-      hasAnyData = !output.isEmpty();
-    }
-
-    finish();
+    QMutexLocker _( &dataMutex );
+    data.resize( result.size() );
+    memcpy( data.data(), result.data(), data.size() );
+    hasAnyData = true;
   }
-};
+
+  finish();
+}
+
+HttpServiceAudioRequest::HttpServiceAudioRequest( const QString & word, const Config::HttpService & svc, QNetworkAccessManager & mgr )
+{
+  // Take the search bar text at playback time, so %GDSEARCH% works for
+  // audio requests as well.
+  const QString searchBarText = GlobalBroadcaster::instance()->translateLineText;
+
+  QString urlStr = HttpService::expandTemplate( svc.urlTemplate, word, searchBarText, svc, true );
+
+  QUrl url( urlStr );
+  if ( !url.isValid() ) {
+    setErrorString( QObject::tr( "Invalid URL: " ) + urlStr );
+    finish();
+    return;
+  }
+
+  QNetworkRequest request( url );
+  request.setTransferTimeout( 30000 );
+
+  for ( const auto & h : svc.headers ) {
+    request.setRawHeader( h.first.toUtf8(), HttpService::expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
+  }
+
+  if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
+    QByteArray body = HttpService::expandTemplate( svc.bodyTemplate, word, searchBarText, svc, false ).toUtf8();
+    reply           = mgr.post( request, body );
+  }
+  else {
+    reply = mgr.get( request );
+  }
+
+  connect( reply, &QNetworkReply::finished, this, &HttpServiceAudioRequest::replyFinished );
+}
+
+HttpServiceAudioRequest::~HttpServiceAudioRequest()
+{
+  if ( reply ) {
+    reply->deleteLater();
+  }
+}
+
+void HttpServiceAudioRequest::cancel()
+{
+  if ( reply ) {
+    disconnect( reply, &QNetworkReply::finished, this, &HttpServiceAudioRequest::replyFinished );
+    reply->abort();
+    reply->deleteLater();
+    reply = nullptr;
+  }
+  finish();
+}
+
+void HttpServiceAudioRequest::replyFinished()
+{
+  if ( isFinished() ) {
+    return;
+  }
+
+  if ( reply->error() != QNetworkReply::NoError ) {
+    setErrorString( reply->errorString() );
+    finish();
+    return;
+  }
+
+  QByteArray output = reply->readAll();
+
+  {
+    QMutexLocker _( &dataMutex );
+    data.resize( output.size() );
+    if ( !output.isEmpty() ) {
+      memcpy( data.data(), output.constData(), output.size() );
+    }
+    hasAnyData = !output.isEmpty();
+  }
+
+  finish();
+}
 
 // Reopen the anonymous namespace to define the dictionary methods that
 // instantiate the request classes declared above.
@@ -442,6 +413,3 @@ sptr< DataRequest > HttpServiceDictionary::getResource( const string & name )
 
 } // namespace
 } // namespace HttpService
-
-// automoc include for Q_OBJECT should be at the very end of source code file, not inside a namespace
-#include "httpservice.moc"
