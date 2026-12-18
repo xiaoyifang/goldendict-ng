@@ -67,7 +67,8 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   mainLayout->addWidget( headersTable );
   mainLayout->addLayout( headerButtons );
 
-  mainLayout->addWidget( new QLabel( tr( "Parameters (auto-detected from %P:key% placeholders in the templates):" ), this ) );
+  mainLayout->addWidget(
+    new QLabel( tr( "Parameters (auto-detected from %P:key% placeholders in the templates):" ), this ) );
   paramsTable = new QTableWidget( 0, 2, this );
   paramsTable->setHorizontalHeaderLabels( { tr( "Name" ), tr( "Value" ) } );
   paramsTable->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
