@@ -8,20 +8,13 @@
  <g stroke-width="1.4748">
   <path d="m8.0906 1.3337h20.647v29.495h-20.647a4.4243 4.4243 0 0 1-4.4243-4.4243v-20.647a4.4243 4.4243 0 0 1 4.4243-4.4243z" fill="url(#httpBookGrad)"/>
   <rect x="5.1411" y="10.182" width="23.596" height="11.798" rx="2.2121" fill="#fff"/>
-  <g fill="#fff4b0">
-   <rect x="6.6" y="22.9" width="9.8" height="6.4" rx="1.1" fill="#4a8fd4" opacity=".88487"/>
-   <rect x="4.9" y="23.8" width="9.8" height="6.4" rx="1.1" fill="#d9ecff"/>
-  </g>
+  <rect x="6.6" y="22.9" width="9.8" height="6.4" rx="1.1" fill="#4a8fd4" opacity=".88487"/>
+  <rect x="4.9" y="23.8" width="9.8" height="6.4" rx="1.1" fill="#d9ecff"/>
   <g fill="none" opacity=".85" stroke="#144a91" stroke-linecap="round" stroke-width=".55">
    <circle cx="9.9" cy="27.05" r="2.5"/>
    <ellipse cx="9.9" cy="27.05" rx="1.2" ry="2.5"/>
    <path d="m7.4 27.05h5"/>
   </g>
-  <g fill="none" opacity=".85" stroke="#123f6d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" style="paint-order:fill markers stroke" aria-label="HTTP">
-   <path d="m7.25 12.4v6.8m4.2-6.8v6.8m-4.2-3.4h4.2"/>
-   <path d="m11.9 12.4h4.2m-2.1 0v6.8"/>
-   <path d="m17.4 12.4h4.2m-2.1 0v6.8"/>
-   <path d="m22.9 19.2v-6.8h2.7a2.2 2.2 0 0 1 0 4.4h-2.7"/>
-  </g>
+  <path d="m10.787 19.21h-1.5112v-2.5816h-2.2314v2.5816h-1.5112v-5.8598h1.5112v2.1448h2.2314v-2.1448h1.5112zm6.0802-4.7264h-1.83v4.7264h-1.5112v-4.7264h-1.83v-1.1334h5.1711zm5.4938 0h-1.83v4.7264h-1.5112v-4.7264h-1.83v-1.1334h5.1711zm5.7457 0.71624q0 0.39354-0.13774 0.77134-0.13774 0.37386-0.39354 0.62966-0.35025 0.34631-0.78314 0.52341-0.42896 0.17709-1.0704 0.17709h-0.94056v1.9087h-1.5112v-5.8598h2.4872q0.55882 0 0.94056 0.09838 0.38567 0.09445 0.68082 0.28728 0.35418 0.23219 0.53915 0.59424 0.1889 0.36206 0.1889 0.86972zm-1.5623 0.03542q0-0.24793-0.1338-0.42502-0.1338-0.18103-0.3109-0.25186-0.23612-0.09445-0.46044-0.10232-0.22432-0.01181-0.59818-0.01181h-0.25974v1.7552h0.43289q0.38567 0 0.6336-0.04723 0.25186-0.04722 0.42109-0.1889 0.14561-0.12593 0.20858-0.29909 0.0669-0.17709 0.0669-0.42896z" fill="#15487a" fill-rule="evenodd" opacity=".85417" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6312" style="paint-order:fill markers stroke" aria-label="HTTP"/>
  </g>
 </svg>
