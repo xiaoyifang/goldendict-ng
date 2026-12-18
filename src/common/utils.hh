@@ -10,6 +10,7 @@
 #include <QTextDocument>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QRegularExpression>
 #include <QFileInfo>
 #include <QDir>
 #include <QStringList>
@@ -328,6 +329,19 @@ inline QString resourceNameFromUrl( const QUrl & url )
     name += '#' + url.fragment( QUrl::FullyDecoded );
   }
   return name;
+}
+
+/// Strips a trailing zip-entry offset suffix ("#z123", or the legacy
+/// unmarked "#123") from a restored resource name. The offset is a routing
+/// marker the dictionary strips again in getResource(), so it must not reach
+/// name-based consumers such as extension/MIME detection, where "mp3#z123"
+/// would no longer report "mp3". A tail that is not purely numeric (after an
+/// optional 'z') is part of the name and stays untouched.
+inline QString stripOffsetSuffix( const QString & name )
+{
+  static const QRegularExpression offsetRx( "#z?[0-9]+$" );
+  const auto match = offsetRx.match( name );
+  return match.hasMatch() ? name.left( match.capturedStart() ) : name;
 }
 
 inline void setFragment( QUrl & url, const QString & fragment )
