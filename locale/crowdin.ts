@@ -293,6 +293,10 @@
         <source>Open Article in External &amp;Browser</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>ERROR: Audio download failed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ArticleWebView</name>
@@ -1222,10 +1226,6 @@ between classic and school orthography in cyrillic)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Parameters (referenced as %P:key% in templates):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1235,6 +1235,18 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
         <source>The URL template is empty.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insecure URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
