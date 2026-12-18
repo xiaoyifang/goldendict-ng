@@ -283,7 +283,7 @@ void HttpServiceDataRequest::replyFinished()
     // attribute registers the frame with the article activation handler.
     result =
       R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" data-gd-id=")";
-    result += Html::escape( svc.id.toStdString() );
+    result += Html::escape( svc.id );
     result += R"(" srcdoc=")";
     result += Html::escape( HttpService::decodeBody( reply, output ) );
     result += R"("></iframe></div>)";
@@ -410,7 +410,7 @@ sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & st
     addAudioLink( url.toEncoded(), getId() );
 
     result += "<a href=" + ref + R"( class="audio-play-icon"></a>)";
-    result += "<a href=" + ref + ">" + Html::escape( Text::toUtf8( str ) ) + "</a>";
+    result += "<a href=" + ref + ">" + Html::escape( str ) + "</a>";
     result += "</div></div>";
 
     auto ret = std::make_shared< DataRequestInstant >( true );

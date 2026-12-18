@@ -18,6 +18,13 @@ using std::string;
 // to make the result suitable for inserting as attributes' values.
 string escape( const string & );
 
+// The same, for convenience, for QString (encoded as UTF-8 first).
+inline string escape( const QString & s )
+{
+  const QByteArray utf8 = s.toUtf8();
+  return escape( std::string( utf8.constData(), utf8.size() ) );
+}
+
 // Converts the given preformatted text to html. Each end of line is replaced by
 // <br>, each leading space is converted to &nbsp;.
 string preformat( const string &, bool baseRightToLeft = false );
