@@ -372,14 +372,27 @@ void Sources::on_removeProgram_clicked()
 
 void Sources::on_addHttpService_clicked()
 {
-  httpServicesModel.addNewService();
+  Config::HttpService s;
+  s.enabled     = true;
+  s.id          = Dictionary::generateRandomDictionaryId();
+  s.type        = Config::HttpService::Audio;
+  s.method      = "GET";
+  s.urlTemplate = "https://";
+
+  HttpServiceEditor editor( this, s );
+
+  if ( editor.exec() != QDialog::Accepted ) {
+    // Nothing is inserted so a cancelled edit leaves no placeholder row.
+    return;
+  }
+
+  s = editor.getService();
+  httpServicesModel.addService( s );
 
   QModelIndex result = httpServicesModel.index( httpServicesModel.rowCount( QModelIndex() ) - 1, 2, QModelIndex() );
 
   ui.httpServices->scrollTo( result );
   ui.httpServices->setCurrentIndex( result );
-
-  editHttpServiceAt( result );
 }
 
 void Sources::on_editHttpService_clicked()
@@ -1316,18 +1329,10 @@ HttpServicesModel::HttpServicesModel( QWidget * parent, const Config::HttpServic
 {
 }
 
-void HttpServicesModel::addNewService()
+void HttpServicesModel::addService( const Config::HttpService & service )
 {
-  Config::HttpService s;
-
-  s.enabled     = true;
-  s.id          = Dictionary::generateRandomDictionaryId();
-  s.type        = Config::HttpService::Audio;
-  s.method      = "GET";
-  s.urlTemplate = "https://";
-
   beginInsertRows( QModelIndex(), httpServices.size(), httpServices.size() );
-  httpServices.push_back( s );
+  httpServices.push_back( service );
   endInsertRows();
 }
 

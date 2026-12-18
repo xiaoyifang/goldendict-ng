@@ -165,5 +165,17 @@ void HttpServiceEditor::accept()
   service.headers      = collectTable( headersTable );
   service.params       = collectTable( paramsTable );
 
+  if ( QUrl( service.urlTemplate ).scheme() == QLatin1String( "http" ) ) {
+    const auto ret = QMessageBox::warning( this,
+                                           tr( "Insecure URL" ),
+                                           tr( "The URL template uses plain HTTP. Credentials and lookup text "
+                                               "will be sent unencrypted. Continue anyway?" ),
+                                           QMessageBox::Yes | QMessageBox::No,
+                                           QMessageBox::No );
+    if ( ret != QMessageBox::Yes ) {
+      return;
+    }
+  }
+
   QDialog::accept();
 }

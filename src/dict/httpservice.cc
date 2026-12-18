@@ -4,12 +4,13 @@
 #include "audiolink.hh"
 #include "htmlescape.hh"
 #include "text.hh"
-#include "utils.hh"
 #include "globalbroadcaster.hh"
 
 #include <QUrl>
 #include <QNetworkRequest>
 #include <QNetworkReply>
+#include <QRegularExpression>
+#include <QStringDecoder>
 #include <QDir>
 #include <QFileInfo>
 
@@ -21,29 +22,76 @@ using std::vector;
 
 namespace {
 
-/// Expand %P:key%, %GDWORD% and %GDSEARCH% placeholders. When percentEncode
-/// is set (URL templates), the query word gets percent-encoded.
+/// Expand %P:key%, %GDWORD% and %GDSEARCH% placeholders in a single pass over
+/// the original template, so that replacement values are never rescanned.
+/// When percentEncode is set (URL templates), the query word and the search
+/// text get percent-encoded. Unknown parameter keys are left untouched.
 QString expandTemplate( const QString & tmpl,
                         const QString & word,
                         const QString & searchBarText,
                         const Config::HttpService & svc,
                         bool percentEncode )
 {
-  QString result = tmpl;
+  static const QRegularExpression placeholderRx( QStringLiteral( "%P:([^%]+)%|%GDWORD%|%GDSEARCH%" ) );
 
-  for ( const auto & p : svc.params ) {
-    result.replace( "%P:" + p.first + "%", p.second );
+  QString result;
+  qsizetype pos = 0;
+
+  auto it = placeholderRx.globalMatch( tmpl );
+  while ( it.hasNext() ) {
+    auto match = it.next();
+    result += tmpl.mid( pos, match.capturedStart() - pos );
+
+    QString value = match.captured( 0 );
+    if ( value.startsWith( QLatin1String( "%P:" ) ) ) {
+      const QString key = match.captured( 1 );
+      for ( const auto & p : svc.params ) {
+        if ( p.first == key ) {
+          value = p.second;
+          break;
+        }
+      }
+    }
+    else if ( value == QLatin1String( "%GDWORD%" ) ) {
+      value = percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( word ) ) : word;
+    }
+    else {
+      value = percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( searchBarText ) ) : searchBarText;
+    }
+
+    result += value;
+    pos = match.capturedEnd();
   }
 
-  if ( result.indexOf( "%GDWORD%" ) >= 0 ) {
-    result.replace( "%GDWORD%", percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( word ) ) : word );
-  }
-  if ( result.indexOf( "%GDSEARCH%" ) >= 0 ) {
-    result.replace( "%GDSEARCH%",
-                    percentEncode ? QString::fromUtf8( QUrl::toPercentEncoding( searchBarText ) ) : searchBarText );
-  }
-
+  result += tmpl.mid( pos );
   return result;
+}
+
+/// Decode the response body to UTF-8 text according to the charset declared
+/// in the Content-Type header; fall back to the raw bytes (assumed UTF-8).
+string decodeBody( const QNetworkReply * reply, const QByteArray & output )
+{
+  const QByteArray contentType = reply->header( QNetworkRequest::ContentTypeHeader ).toByteArray();
+  const qsizetype idx          = contentType.indexOf( "charset=", 0, Qt::CaseInsensitive );
+  if ( idx >= 0 ) {
+    qsizetype start = idx + static_cast< qsizetype >( strlen( "charset=" ) );
+    qsizetype end   = start;
+    while ( end < contentType.size() && contentType[ end ] != ';' && contentType[ end ] != ' ' ) {
+      ++end;
+    }
+    QByteArray charset = contentType.mid( start, end - start );
+    if ( charset.startsWith( '"' ) && charset.endsWith( '"' ) && charset.size() >= 2 ) {
+      charset = charset.mid( 1, charset.size() - 2 );
+    }
+
+    QStringDecoder decoder( charset );
+    if ( decoder.isValid() ) {
+      const QString decoded = decoder.decode( output );
+      return decoded.toStdString();
+    }
+  }
+
+  return string( output.constData(), output.size() );
 }
 
 class HttpServiceDictionary: public Dictionary::Class
@@ -178,13 +226,17 @@ private slots:
     string result;
     if ( svc.type == Config::HttpService::PlainText ) {
       result = R"(<div class="http_plaintext">)";
-      result += Html::preformat( output.data() );
+      result += Html::preformat( decodeBody( reply, output ) );
       result += "</div>";
     }
     else {
-      result = R"(<div class="http_html">)";
-      result += output.data();
-      result += "</div>";
+      // Render remote HTML inside a sandboxed iframe so the response stays
+      // isolated from the trusted article document, like website
+      // dictionaries do. Scripts are disabled and the iframe gets an opaque
+      // origin (no allow-same-origin / allow-scripts).
+      result = R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" srcdoc=")";
+      result += Html::escape( decodeBody( reply, output ) );
+      result += R"("></iframe></div>)";
     }
 
     {
@@ -210,7 +262,11 @@ public:
 
   HttpServiceAudioRequest( const QString & word, const Config::HttpService & svc, QNetworkAccessManager & mgr )
   {
-    QString urlStr = expandTemplate( svc.urlTemplate, word, QString(), svc, true );
+    // Take the search bar text at playback time, so %GDSEARCH% works for
+    // audio requests as well.
+    const QString searchBarText = GlobalBroadcaster::instance()->translateLineText;
+
+    QString urlStr = expandTemplate( svc.urlTemplate, word, searchBarText, svc, true );
 
     QUrl url( urlStr );
     if ( !url.isValid() ) {
@@ -223,11 +279,11 @@ public:
     request.setTransferTimeout( 30000 );
 
     for ( const auto & h : svc.headers ) {
-      request.setRawHeader( h.first.toUtf8(), expandTemplate( h.second, word, QString(), svc, false ).toUtf8() );
+      request.setRawHeader( h.first.toUtf8(), expandTemplate( h.second, word, searchBarText, svc, false ).toUtf8() );
     }
 
     if ( svc.method.compare( QLatin1String( "POST" ), Qt::CaseInsensitive ) == 0 ) {
-      QByteArray body = expandTemplate( svc.bodyTemplate, word, QString(), svc, false ).toUtf8();
+      QByteArray body = expandTemplate( svc.bodyTemplate, word, searchBarText, svc, false ).toUtf8();
       reply           = mgr.post( request, body );
     }
     else {
@@ -306,7 +362,9 @@ sptr< DataRequest > HttpServiceDictionary::getArticle( const std::u32string & st
     QUrl url;
     url.setScheme( "gdau" );
     url.setHost( QString::fromUtf8( getId().c_str() ) );
-    url.setPath( Utils::Url::ensureLeadingSlash( word ) );
+    // Always prepend a slash: the playback resolver strips exactly one leading
+    // slash from the path, so words starting with '/' round-trip correctly.
+    url.setPath( "/" + word );
 
     string ref = string( "\"" ) + url.toEncoded().data() + "\"";
 

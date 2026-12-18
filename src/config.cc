@@ -1770,7 +1770,8 @@ void save( const Class & c )
 
       if ( !service.bodyTemplate.isEmpty() ) {
         QDomElement body = dd.createElement( "body" );
-        body.appendChild( dd.createCDATASection( service.bodyTemplate ) );
+        // A text node round-trips "]]>" unchanged; CDATA does not.
+        body.appendChild( dd.createTextNode( service.bodyTemplate ) );
         hs.appendChild( body );
       }
 

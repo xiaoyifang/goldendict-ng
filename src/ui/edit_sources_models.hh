@@ -190,7 +190,7 @@ public:
 
   HttpServicesModel( QWidget * parent, const Config::HttpServices & );
 
-  void addNewService();
+  void addService( const Config::HttpService & );
 
   void remove( const QModelIndexList & );
 

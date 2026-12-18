@@ -46,8 +46,8 @@ If a service wraps its payload in JSON (for example Google Cloud TTS returns bas
 | --- | --- |
 | Type | `Audio` |
 | Method | `POST` |
-| URL template | `https://%P:region%.api.cognitive.microsoft.com/cognitiveservices/v1` |
-| Headers | `Ocp-Apim-Subscription-Key: %P:key%` <br> `Content-Type: application/ssml+xml` |
+| URL template | `https://%P:region%.tts.speech.microsoft.com/cognitiveservices/v1` |
+| Headers | `Ocp-Apim-Subscription-Key: %P:key%` <br> `Content-Type: application/ssml+xml` <br> `X-Microsoft-OutputFormat: audio-24khz-48kbitrate-mono-mp3` |
 | Body | `<speak version='1.0' xml:lang='en-US'><voice name='%P:voice%'>%GDWORD%</voice></speak>` |
 | Parameters | `region=eastus`, `key=<your key>`, `voice=en-US-LunaNeural` |
 

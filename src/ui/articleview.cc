@@ -1397,7 +1397,7 @@ void ArticleView::playAudio( const QUrl & url )
 
       connect( req.get(), &Dictionary::Request::finished, this, [ req, this ]() {
         audioDownloadFinished( req );
-      } );
+      }, Qt::SingleShotConnection );
     }
     else if ( url.scheme() == "gdau" ) {
       // Since searches should be limited to current group, we just do them
@@ -1421,7 +1421,7 @@ void ArticleView::playAudio( const QUrl & url )
             // Queued loading
             connect( req.get(), &Dictionary::Request::finished, this, [ req, this ]() {
               audioDownloadFinished( req );
-            } );
+            }, Qt::SingleShotConnection );
           }
           else {
             // Immediate loading
@@ -2201,6 +2201,9 @@ void ArticleView::audioDownloadFinished( const sptr< Dictionary::DataRequest > &
   }
   else {
     qWarning() << "audio download finished with no data:" << req->getErrorString();
+    emit statusBarMessage( tr( "ERROR: Audio download failed: %1" ).arg( req->getErrorString() ),
+                           10000,
+                           QPixmap( ":/icons/error.svg" ) );
   }
 }
 

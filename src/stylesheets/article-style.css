@@ -753,6 +753,15 @@ div.xdxf {
   max-height: 800px;
   min-height: 550px;
 }
+
+.http-html-frame {
+  overflow: auto;
+  width: 100%;
+  display: block;
+  border: none;
+  max-height: 800px;
+  min-height: 120px;
+}
 /************* Forvo **************/
 
 .forvo_headword {
