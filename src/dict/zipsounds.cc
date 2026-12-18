@@ -271,8 +271,9 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getArticle( const std::u32s
     url.setPath( Utils::Url::ensureLeadingSlash( QString::fromUtf8( name.c_str() ) ) );
     // Carry the zip entry's identity: two distinct entries can end up with the
     // same spelling once flag-less aliases are indexed, and the name alone then
-    // no longer determines which sound to load (see getResource()).
-    url.setFragment( QString::number( zipOffset ) );
+    // no longer determines which sound to load (see getResource()). The 'z'
+    // marker keeps the offset apart from a filename tail like "track#3".
+    url.setFragment( "z" + QString::number( zipOffset ) );
 
     string ref = string( "\"" ) + url.toEncoded().data() + "\"";
 
@@ -323,8 +324,9 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getArticle( const std::u32s
     url.setPath( Utils::Url::ensureLeadingSlash( QString::fromUtf8( name.c_str() ) ) );
     // Carry the zip entry's identity: two distinct entries can end up with the
     // same spelling once flag-less aliases are indexed, and the name alone then
-    // no longer determines which sound to load (see getResource()).
-    url.setFragment( QString::number( zipOffset ) );
+    // no longer determines which sound to load (see getResource()). The 'z'
+    // marker keeps the offset apart from a filename tail like "track#3".
+    url.setFragment( "z" + QString::number( zipOffset ) );
 
     string ref = string( "\"" ) + url.toEncoded().data() + "\"";
 
@@ -354,8 +356,16 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
   // Split on the last '#': a filename may legitimately contain '#' itself,
   // and only the tail after the final one can be the appended offset.
   if ( const auto hash = name.rfind( '#' ); hash != string::npos ) {
+    string tail = name.substr( hash + 1 );
+    // The renderers mark the offset with a leading 'z' so it can never be
+    // mistaken for a filename tail like "track#3"; a bare number is still
+    // accepted for links rendered before the marker was introduced.
+    if ( !tail.empty() && tail.front() == 'z' ) {
+      tail.erase( tail.begin() );
+    }
+
     bool ok         = false;
-    uint32_t offset = QString::fromStdString( name.substr( hash + 1 ) ).toUInt( &ok );
+    uint32_t offset = QString::fromStdString( tail ).toUInt( &ok );
 
     if ( ok ) {
       baseName = name.substr( 0, hash );

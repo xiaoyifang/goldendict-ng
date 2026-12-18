@@ -105,7 +105,9 @@ QByteArray getMimeTypeWithFallback( const QUrl & url, const QByteArray & data )
   //    text/plain (and render as raw source) in QtWebEngine.
   //    Use the restored resource name: with "pic?name.png", QUrl parses the
   //    extension into the query, so url.path() alone would report no suffix.
-  const QString resourceName = Utils::Url::resourceNameFromUrl( url );
+  //    The zip-entry offset suffix is a routing marker, not part of the name,
+  //    and would poison the extension ("mp3#z123"), so strip it here.
+  const QString resourceName = Utils::Url::stripOffsetSuffix( Utils::Url::resourceNameFromUrl( url ) );
   const QString ext          = QFileInfo( resourceName ).suffix().toLower();
   const QByteArray extMime   = lookupMimeByExtension( ext );
   if ( !extMime.isEmpty() ) {
