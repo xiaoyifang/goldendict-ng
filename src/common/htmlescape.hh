@@ -25,6 +25,13 @@ inline string escape( const QString & s )
   return escape( std::string( utf8.constData(), utf8.size() ) );
 }
 
+// Exact-match overload so that plain char pointers (e.g. QByteArray::data())
+// are not ambiguous between the string and QString versions above.
+inline string escape( const char * s )
+{
+  return escape( string( s ) );
+}
+
 // Converts the given preformatted text to html. Each end of line is replaced by
 // <br>, each leading space is converted to &nbsp;.
 string preformat( const string &, bool baseRightToLeft = false );
