@@ -184,66 +184,97 @@ bool IndexedZip::indexFile( BtreeIndexing::IndexedWords & zipFileNames, quint32 
     *filesCount = 0;
   }
 
+  struct Entry
+  {
+    QByteArray name;
+    uint32_t offset;
+    bool declaredInUtf8;
+  };
+  std::vector< Entry > entries;
+
   while ( ZipFile::readNextEntry( zip, entry ) ) {
     if ( entry.compressionMethod == ZipFile::Unsupported ) {
       qWarning() << "Zip warning: compression method unsupported -- skipping file" << entry.fileName.data();
       continue;
     }
+    entries.push_back( { entry.fileName, entry.centralHeaderOffset, entry.fileNameInUTF8 } );
+  }
 
-    if ( entry.fileNameInUTF8 ) {
-      zipFileNames.addSingleWord( Text::toUtf32( entry.fileName.data() ), entry.centralHeaderOffset );
+  /// Converts the raw name with the given encoding, accepting the result only
+  /// when the whole byte sequence was consumed: Iconv::convert stops at the
+  /// first invalid byte and returns the decoded prefix, which must not become
+  /// an index key. libiconv's UTF-8 is also strict about overlong forms and
+  /// surrogates, which Text::toUtf32 would accept.
+  const auto decodeFully = []( const char * encoding, const QByteArray & bytes ) -> std::u32string {
+    try {
+      Iconv ic( encoding );
+      const void * in = bytes.constData();
+      size_t left     = bytes.size();
+      QString out     = ic.convert( in, left );
+      if ( left != 0 || out.isEmpty() ) {
+        return {};
+      }
+      return out.toStdU32String();
+    }
+    catch ( Iconv::Ex & ) {
+      return {};
+    }
+  };
+
+  // Index the declared UTF-8 names first: loadFile() takes the first link of
+  // a key's chain, so a real filename must always win over another entry's
+  // speculative decoding alias, whatever the archive entry order is.
+  for ( const Entry & e : entries ) {
+    if ( e.declaredInUtf8 ) {
+      zipFileNames.addSingleWord( Text::toUtf32( std::string( e.name.constData(), e.name.size() ) ), e.offset );
       if ( filesCount ) {
         *filesCount += 1;
       }
     }
-    else {
-      // The archive does not declare the name's encoding, and most legacy code
-      // pages (OEM, Windows ANSI) map every byte "validly", so a single
-      // candidate can't be picked reliably. Index every plausible decoding
-      // instead; all keys point at the same central-directory offset, so a
-      // lookup hits whichever spelling the dictionary text happens to use.
-      std::set< std::u32string > candidates;
+  }
 
-      // Strict UTF-8: many archivers write UTF-8 bytes without setting the flag.
-      try {
-        candidates.insert( Text::toUtf32( std::string( entry.fileName.constData(), entry.fileName.size() ) ) );
-      }
-      catch ( Text::exCantDecode & ) {
-        // Not valid UTF-8 -- other candidates may still decode it
-      }
+  for ( const Entry & e : entries ) {
+    if ( e.declaredInUtf8 ) {
+      continue;
+    }
 
-      // The two common Russian code pages and the zip specification default.
-      static const char * const legacyEncodings[] = { "CP866", "CP1251", "IBM437" };
-      for ( const char * encoding : legacyEncodings ) {
-        try {
-          std::u32string decoded = Iconv::toWstring( encoding, entry.fileName.constData(), entry.fileName.size() );
-          if ( !decoded.empty() ) {
-            candidates.insert( decoded );
-          }
-        }
-        catch ( Iconv::Ex & ) {
-          // Encoding unavailable or decoding failed
-        }
-      }
+    // The archive does not declare the name's encoding, and most legacy code
+    // pages (OEM, Windows ANSI) map every byte "validly", so a single
+    // candidate can't be picked reliably. Index every plausible decoding
+    // instead; all keys point at the same central-directory offset, so a
+    // lookup hits whichever spelling the dictionary text happens to use.
+    std::set< std::u32string > candidates;
 
-      // The system locale's 8-bit encoding (e.g. CP1251 on a Russian Windows).
-      QString localName = QString::fromLocal8Bit( entry.fileName.constData(), entry.fileName.size() );
-      if ( !localName.isEmpty() && !localName.contains( QChar( 0xFFFD ) ) ) {
-        candidates.insert( localName.toStdU32String() );
-      }
+    // Strict UTF-8: many archivers write UTF-8 bytes without setting the flag.
+    if ( std::u32string utf8Name = decodeFully( "UTF-8", e.name ); !utf8Name.empty() ) {
+      candidates.insert( utf8Name );
+    }
 
-      if ( candidates.empty() ) {
-        qWarning() << "Zip warning: failed to decode file name -- skipping file" << entry.fileName.data();
-        continue;
+    // The two common Russian code pages and the zip specification default.
+    static const char * const legacyEncodings[] = { "CP866", "CP1251", "IBM437" };
+    for ( const char * encoding : legacyEncodings ) {
+      if ( std::u32string decoded = decodeFully( encoding, e.name ); !decoded.empty() ) {
+        candidates.insert( decoded );
       }
+    }
 
-      for ( const std::u32string & name : candidates ) {
-        zipFileNames.addSingleWord( name, entry.centralHeaderOffset );
-      }
-      // Count archive entries, not the duplicate keys generated for them.
-      if ( filesCount ) {
-        *filesCount += 1;
-      }
+    // The system locale's 8-bit encoding (e.g. CP1251 on a Russian Windows).
+    QString localName = QString::fromLocal8Bit( e.name.constData(), e.name.size() );
+    if ( !localName.isEmpty() && !localName.contains( QChar( 0xFFFD ) ) ) {
+      candidates.insert( localName.toStdU32String() );
+    }
+
+    if ( candidates.empty() ) {
+      qWarning() << "Zip warning: failed to decode file name -- skipping file" << e.name.data();
+      continue;
+    }
+
+    for ( const std::u32string & name : candidates ) {
+      zipFileNames.addSingleWord( name, e.offset );
+    }
+    // Count archive entries, not the duplicate keys generated for them.
+    if ( filesCount ) {
+      *filesCount += 1;
     }
   }
   return true;
