@@ -352,9 +352,9 @@ sptr< Dictionary::DataRequest > ZipSoundsDictionary::getResource( const string &
   // name lookup (declared-name priority) for requests without one.
   string baseName = name;
   if ( const auto hash = name.find( '#' ); hash != string::npos ) {
-    bool ok          = false;
-    uint32_t offset  = QString::fromStdString( name.substr( hash + 1 ) ).toUInt( &ok );
-    baseName         = name.substr( 0, hash );
+    bool ok         = false;
+    uint32_t offset = QString::fromStdString( name.substr( hash + 1 ) ).toUInt( &ok );
+    baseName        = name.substr( 0, hash );
 
     if ( ok ) {
       sptr< Dictionary::DataRequestInstant > dr = std::make_shared< Dictionary::DataRequestInstant >( true );
