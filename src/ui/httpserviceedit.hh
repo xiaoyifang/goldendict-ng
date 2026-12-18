@@ -40,7 +40,7 @@ private:
   QTableWidget * headersTable;
   QTableWidget * paramsTable;
 
-  void fillTable( QTableWidget * table, const QList< QPair< QString, QString > > & rows, bool valueIsSecret );
+  void fillTable( QTableWidget * table, const QList< QPair< QString, QString > > & rows );
   QList< QPair< QString, QString > > collectTable( QTableWidget * table ) const;
 
 private slots:

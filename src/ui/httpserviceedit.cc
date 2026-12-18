@@ -12,27 +12,8 @@
 #include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
-#include <QStyledItemDelegate>
 #include <QTableWidget>
 #include <QVBoxLayout>
-
-namespace {
-
-/// Masks secret values (API keys etc.) while editing.
-class PasswordItemDelegate: public QStyledItemDelegate
-{
-public:
-  using QStyledItemDelegate::QStyledItemDelegate;
-
-  QWidget * createEditor( QWidget * parent, const QStyleOptionViewItem &, const QModelIndex & ) const override
-  {
-    auto * edit = new QLineEdit( parent );
-    edit->setEchoMode( QLineEdit::Password );
-    return edit;
-  }
-};
-
-} // namespace
 
 HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpService & service_ ):
   QDialog( parent ),
@@ -73,7 +54,7 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   headersTable = new QTableWidget( 0, 2, this );
   headersTable->setHorizontalHeaderLabels( { tr( "Name" ), tr( "Value" ) } );
   headersTable->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
-  fillTable( headersTable, service.headers, false );
+  fillTable( headersTable, service.headers );
   auto * headerButtons = new QHBoxLayout();
   auto * addHeader     = new QPushButton( tr( "Add" ), this );
   auto * delHeader     = new QPushButton( tr( "Remove" ), this );
@@ -89,8 +70,7 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   paramsTable = new QTableWidget( 0, 2, this );
   paramsTable->setHorizontalHeaderLabels( { tr( "Name" ), tr( "Value" ) } );
   paramsTable->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
-  fillTable( paramsTable, service.params, true );
-  paramsTable->setItemDelegateForColumn( 1, new PasswordItemDelegate( paramsTable ) );
+  fillTable( paramsTable, service.params );
   auto * paramButtons = new QHBoxLayout();
   auto * addParam     = new QPushButton( tr( "Add" ), this );
   auto * delParam     = new QPushButton( tr( "Remove" ), this );
@@ -108,20 +88,12 @@ HttpServiceEditor::HttpServiceEditor( QWidget * parent, const Config::HttpServic
   mainLayout->addWidget( buttons );
 }
 
-void HttpServiceEditor::fillTable( QTableWidget * table,
-                                   const QList< QPair< QString, QString > > & rows,
-                                   bool valueIsSecret )
+void HttpServiceEditor::fillTable( QTableWidget * table, const QList< QPair< QString, QString > > & rows )
 {
   table->setRowCount( rows.size() );
   for ( int i = 0; i < rows.size(); ++i ) {
     table->setItem( i, 0, new QTableWidgetItem( rows[ i ].first ) );
     table->setItem( i, 1, new QTableWidgetItem( rows[ i ].second ) );
-    if ( valueIsSecret && !rows[ i ].second.isEmpty() ) {
-      QTableWidgetItem * item = table->item( i, 1 );
-      // QTableWidget has no per-item echo mode; mark secret values visually
-      // instead of masking them.
-      item->setToolTip( tr( "Secret values (API keys etc.) are stored in plain text in the configuration file." ) );
-    }
   }
 }
 
