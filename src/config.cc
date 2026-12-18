@@ -711,6 +711,47 @@ Class load()
     c.webSites = makeDefaultWebSites();
   }
 
+  QDomNode hss = root.namedItem( "httpServices" );
+
+  if ( !hss.isNull() ) {
+    QDomNodeList nl = hss.toElement().elementsByTagName( "httpService" );
+
+    for ( int x = 0; x < nl.length(); ++x ) {
+      QDomElement hs = nl.item( x ).toElement();
+
+      HttpService s;
+
+      s.id          = hs.attribute( "id" );
+      s.name        = hs.attribute( "name" );
+      s.enabled     = ( hs.attribute( "enabled" ) == "1" );
+      s.type        = (HttpService::Type)( hs.attribute( "type" ).toInt() );
+      s.method      = hs.attribute( "method", "GET" );
+      s.urlTemplate = hs.attribute( "url" );
+      s.iconFilename     = hs.attribute( "icon" );
+      s.bodyTemplate     = hs.namedItem( "body" ).toElement().text();
+
+      QDomElement headersEl = hs.namedItem( "headers" ).toElement();
+      if ( !headersEl.isNull() ) {
+        QDomNodeList hnl = headersEl.elementsByTagName( "header" );
+        for ( int y = 0; y < hnl.length(); ++y ) {
+          QDomElement h = hnl.item( y ).toElement();
+          s.headers.push_back( qMakePair( h.attribute( "k" ), h.attribute( "v" ) ) );
+        }
+      }
+
+      QDomElement paramsEl = hs.namedItem( "params" ).toElement();
+      if ( !paramsEl.isNull() ) {
+        QDomNodeList pnl = paramsEl.elementsByTagName( "param" );
+        for ( int y = 0; y < pnl.length(); ++y ) {
+          QDomElement p = pnl.item( y ).toElement();
+          s.params.push_back( qMakePair( p.attribute( "k" ), p.attribute( "v" ) ) );
+        }
+      }
+
+      c.httpServices.push_back( s );
+    }
+  }
+
   QDomNode dss = root.namedItem( "dictservers" );
 
   if ( !dss.isNull() ) {
@@ -1688,6 +1729,80 @@ void save( const Class & c )
       QDomAttr icon = dd.createAttribute( "icon" );
       icon.setValue( program.iconFilename );
       p.setAttributeNode( icon );
+    }
+  }
+
+  {
+    QDomElement httpServices = dd.createElement( "httpServices" );
+    root.appendChild( httpServices );
+
+    for ( const auto & service : c.httpServices ) {
+      QDomElement hs = dd.createElement( "httpService" );
+      httpServices.appendChild( hs );
+
+      QDomAttr id = dd.createAttribute( "id" );
+      id.setValue( service.id );
+      hs.setAttributeNode( id );
+
+      QDomAttr name = dd.createAttribute( "name" );
+      name.setValue( service.name );
+      hs.setAttributeNode( name );
+
+      QDomAttr enabled = dd.createAttribute( "enabled" );
+      enabled.setValue( service.enabled ? "1" : "0" );
+      hs.setAttributeNode( enabled );
+
+      QDomAttr type = dd.createAttribute( "type" );
+      type.setValue( QString::number( service.type ) );
+      hs.setAttributeNode( type );
+
+      QDomAttr method = dd.createAttribute( "method" );
+      method.setValue( service.method );
+      hs.setAttributeNode( method );
+
+      QDomAttr url = dd.createAttribute( "url" );
+      url.setValue( service.urlTemplate );
+      hs.setAttributeNode( url );
+
+      QDomAttr icon = dd.createAttribute( "icon" );
+      icon.setValue( service.iconFilename );
+      hs.setAttributeNode( icon );
+
+      if ( !service.bodyTemplate.isEmpty() ) {
+        QDomElement body = dd.createElement( "body" );
+        body.appendChild( dd.createCDATASection( service.bodyTemplate ) );
+        hs.appendChild( body );
+      }
+
+      if ( !service.headers.isEmpty() ) {
+        QDomElement headersEl = dd.createElement( "headers" );
+        hs.appendChild( headersEl );
+        for ( const auto & h : service.headers ) {
+          QDomElement header = dd.createElement( "header" );
+          headersEl.appendChild( header );
+          QDomAttr k = dd.createAttribute( "k" );
+          k.setValue( h.first );
+          header.setAttributeNode( k );
+          QDomAttr v = dd.createAttribute( "v" );
+          v.setValue( h.second );
+          header.setAttributeNode( v );
+        }
+      }
+
+      if ( !service.params.isEmpty() ) {
+        QDomElement paramsEl = dd.createElement( "params" );
+        hs.appendChild( paramsEl );
+        for ( const auto & p : service.params ) {
+          QDomElement param = dd.createElement( "param" );
+          paramsEl.appendChild( param );
+          QDomAttr k = dd.createAttribute( "k" );
+          k.setValue( p.first );
+          param.setAttributeNode( k );
+          QDomAttr v = dd.createAttribute( "v" );
+          v.setValue( p.second );
+          param.setAttributeNode( v );
+        }
+      }
     }
   }
 #ifdef TTS_SUPPORT
