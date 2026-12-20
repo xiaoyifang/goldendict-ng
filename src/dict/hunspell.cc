@@ -706,10 +706,11 @@ void getSuggestionsForExpression( const std::u32string & expression,
         resultStr = results.at( j );
         for ( int k = 0; k < suggNum; k++ ) {
           if ( k == 0 ) {
-            results[ j ].append( currentWord );
+            results[ j ] += U' ';
+            results[ j ] += currentWord;
           }
           else {
-            results.push_back( resultStr + sugg.at( k - 1 ) );
+            results.push_back( resultStr + U' ' + sugg.at( k - 1 ) );
           }
         }
       }
