@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Открыть статью во внешнем и браузере</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ОШИБКА: Аудиозагрузка не удалась: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1181,6 +1185,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Размер журнала: %1 записей из %2 максимально допустимых</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Редактировать HTTP-службу</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Текст</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Название:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Тип:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Метод:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Шаблон URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Шаблон тела запроса (только для POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Заголовки:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Название</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Стоимость</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Добавить</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Удалить</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Ошибка</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Название сервиса пусто.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Шаблон URL пуст.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Параметры (автоматически определяются из %PЗаполнители :key% в шаблонах):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Небезопасный URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Шаблон URL использует обычный HTTP. Учетные данные и текст для поиска будут отправлены незашифрованными. Продолжать всё равно?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Текст</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Неизвестно</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Включено</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Тип</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Название</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Шаблон URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Значок</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Небезопасный URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Шаблон URL использует обычный HTTP. Учетные данные и текст для поиска будут отправлены незашифрованными. Продолжать всё равно?</translation>
     </message>
   </context>
   <context>
@@ -3846,6 +3983,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Сохранение статьи... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL службы HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>В запросе, &quot;%GDWORD%&quot; будет заменено словом, которое ищется, &quot;%GDSEARCH%&quot; с текстом в строке поиска и &quot;%P:key%&quot; с соответствующим значением из таблицы параметров.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Недопустимый URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4271,6 +4420,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Удалить программы %1 из списка?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP-сервисы</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Шаблонные HTTP-службы (облачные TTS, онлайн-API словаря). В запросе — строка %GDWORD% будет заменено словом запроса, %GDSEARCH% с текстом в строке поиска и %P:key% с значением из таблицы параметров. Поддерживаются только прямые ответы: HTML, обычный текст или необработанные аудиобайты.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Редактировать...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Удалить %1 Услуги из списка?</translation>
     </message>
   </context>
   <context>
