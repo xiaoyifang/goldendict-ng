@@ -9,6 +9,7 @@
 #include "htmlescape.hh"
 #include "langcoder.hh"
 #include "utils.hh"
+#include <QDate>
 #include <QDir>
 #include <QFile>
 #include <QTextDocumentFragment>
@@ -331,7 +332,9 @@ string ArticleMaker::makeWelcomeHtml() const
         <div class="welcome-footer-license">)";
   result += tr(
               "Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG "
-              "Community. Licensed under GPLv3 or later." )
+              "Community (%1-%2). Licensed under GPLv3 or later." )
+              .arg( 2021 )
+              .arg( QDate::currentDate().year() )
               .toUtf8()
               .data();
   result += R"(</div>
