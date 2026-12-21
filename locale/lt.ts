@@ -1220,7 +1220,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Request body template (POST only):</source>
-      <translation>Prašymo šablonas (tik ĮRAŠAS):</translation>
+      <translation>Užklausos turinio šablonas (tik POST):</translation>
     </message>
     <message>
       <source>Headers:</source>
