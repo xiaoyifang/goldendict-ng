@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Aperter li articul in extern &amp;Navigator</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ERRORE: Deschica de audio fallit: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ between classic and school orthography in cyrillic)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Elementes in li diarium: %1, %2 max</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Redacter Service HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Plain Text</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Nómine:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tip:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metode:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Avise de URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Avise del regustre de demande (solmen POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Cap-línes:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nómine</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Valore</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Adjunter</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Remover</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Errore</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Li nómine del service es vacui.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Li avise de URL es vacui.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametres (auto-detetat ex li loc-prenentes %P:key% in li avises):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Insecur URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Li avise de URL usa HTTP simplic. Li credentiales e li textu de sercha va esser misset sin ciffrada. Continuar mem sic?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Plain Text</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Ínconosset</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Activ</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tip</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nómine</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Avise de URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Icone</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Insecur URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Li avise de URL usa HTTP simplic. Li credentiales e li textu de sercha va esser misset sin ciffrada. Continuar mem sic?</translation>
     </message>
   </context>
   <context>
@@ -3840,6 +3977,18 @@ from Stardict, Babylon and GLS dictionaries</translation>
       <source>Saving article... (%1/%2)</source>
       <translation type="unfinished">Saving article... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL de servicie HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>In li demande, &quot;%GDWORD%&quot; va esser substituet per li parol serchat, &quot;%GDSEARCH%&quot; per li textu in li barra de sercha e &quot;%P:key%&quot; per li valore correspondent ex li tabelle de parametres.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL nevalid: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4262,6 +4411,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation type="unfinished">Remove %1 programs from the list?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Services HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Services HTTP con avises (TTS de nubes, APIs de dictionarium online). In li demande, un catena %GDWORD% va esser substituet per li parol de demanda, %GDSEARCH% per li textu de barra de sercha, e %P:key% per un valore ex li tabelle de parametres. Solmen responses direct es suportat: HTML, textu simplic o bytes de audio rud.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;R&amp;edacter...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Remover %1 services ex li liste?</translation>
     </message>
   </context>
   <context>
