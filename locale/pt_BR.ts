@@ -1257,7 +1257,7 @@ entre clássico e ortografia escolar em cirílico)</translation>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>Parâmetros (detectados automaticamente a partir de %Pmarcadores de posição :key% nos templates):</translation>
+      <translation>Parâmetros (detectados automaticamente a partir de marcadores de posição %P:key% nos templates):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
