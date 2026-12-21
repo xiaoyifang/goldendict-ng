@@ -103,6 +103,27 @@ string decodeBody( const QNetworkReply * reply, const QByteArray & output )
   return fallback.toStdString();
 }
 
+/// Strip active content from a remote HTML fragment before it is inserted
+/// into the article document: <script> elements (the article view executes
+/// JavaScript, so untrusted scripts must never reach its context), inline
+/// event-handler attributes and javascript: URLs. Passive markup (styles,
+/// images, nested iframes) is kept.
+string sanitizeHtml( const string & html )
+{
+  static const QRegularExpression scriptRx( QStringLiteral( "<script\\b[^>]*>[\\s\\S]*?</script>|<script\\b[^>]*/?>" ),
+                                            QRegularExpression::CaseInsensitiveOption );
+  static const QRegularExpression onAttrRx( QStringLiteral( "\\son\\w+\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)" ),
+                                            QRegularExpression::CaseInsensitiveOption );
+  static const QRegularExpression jsUrlRx( QStringLiteral( "href\\s*=\\s*(\"|')\\s*javascript:[^\"']*(\"|')" ),
+                                           QRegularExpression::CaseInsensitiveOption );
+
+  QString text = QString::fromStdString( html );
+  text.remove( scriptRx );
+  text.remove( onAttrRx );
+  text.replace( jsUrlRx, QStringLiteral( "href=\"#\"" ) );
+  return text.toStdString();
+}
+
 class HttpServiceDictionary: public Dictionary::Class
 {
   Config::HttpService svc;
@@ -276,17 +297,12 @@ void HttpServiceDataRequest::replyFinished()
     result += "</div>";
   }
   else {
-    // Render remote HTML inside a sandboxed iframe so the response stays
-    // isolated from the trusted article document, like website
-    // dictionaries do. Scripts are disabled and the iframe gets an opaque
-    // origin (no allow-same-origin / allow-scripts). The data-gd-id
-    // attribute registers the frame with the article activation handler.
-    result =
-      R"(<div class="http_html"><iframe class="http-html-frame" sandbox="allow-popups allow-forms" data-gd-id=")";
-    result += Html::escape( svc.id );
-    result += R"(" srcdoc=")";
-    result += Html::escape( HttpService::decodeBody( reply, output ) );
-    result += R"("></iframe></div>)";
+    // Insert the response HTML directly into the article so that it inherits
+    // article-wide features (DarkReader, zoom, selection). Active content is
+    // stripped first -- see HttpService::sanitizeHtml().
+    result = R"(<div class="http_html">)";
+    result += HttpService::sanitizeHtml( HttpService::decodeBody( reply, output ) );
+    result += "</div>";
   }
 
   {
