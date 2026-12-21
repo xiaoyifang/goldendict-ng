@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>افتح المقالة في &amp;متصفح خارجي</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>خطأ: فشل تنزيل الصوت: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1178,6 +1182,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>حجم التأريخ: %1 من المدخلات من أصل %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>تحرير خدمة HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>نص مجرّد</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>الصوت</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>الاسم:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>النّوع:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>الطريقة:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>قالب URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>قالب نص الطلب (POST فقط):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>الرؤوس:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>الاسم</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>القيمة</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>أضف</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>إزالة</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>خطأ</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>اسم الخدمة فارغ.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>قالب عنوان URL فارغ.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>المعلمات (يتم اكتشافها تلقائيا من %P:عناصر المفتاح ٪ في القوالب):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>عنوان URL غير الآمن</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>قالب الرابط يستخدم HTTP عادي. سيتم إرسال بيانات الاعتماد ونص البحث بدون تشفير. هل تتابع على أي حال؟</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>الصوت</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>نص مجرّد</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>غير معروف</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>ممكن</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>النوع</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>الاسم</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>قالب عنوان URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>أيقونة</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>عنوان URL غير الآمن</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>قالب الرابط يستخدم HTTP عادي. سيتم إرسال بيانات الاعتماد ونص البحث بدون تشفير. هل تتابع على أي حال؟</translation>
     </message>
   </context>
   <context>
@@ -3838,6 +3975,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>حفظ المقال... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>رابط خدمة HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>في الطلب، &quot;%GDWORD%&quot; سيتم استبداله بالكلمة التي يتم البحث عنها، &quot;%GDSEARCH%&quot; مع النص في شريط البحث و &quot;%P:key٪&quot; مع القيمة المقابلة من جدول المعلمات.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>عنوان URL غير صالح: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4261,6 +4410,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>إزالة برامج %1 من القائمة؟</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>خدمات HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>خدمات HTTP القالب (TTS سحابي، واجهات برمجة تطبيقات القاموس عبر الإنترنت). في الطلب، نص نصي %GDWORD% سيتم استبداله بكلمة الاستعلام، %GDSEARCH% مع نص شريط البحث، و %P:key٪ مع قيمة من جدول المعلمات. يتم دعم الردود المباشرة فقط: HTML، النص العادي أو بايتات الصوت الخام.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;تعديل...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>إزالة %1 خدمات من القائمة؟</translation>
     </message>
   </context>
   <context>
