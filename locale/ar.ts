@@ -1256,7 +1256,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>المعلمات (يتم اكتشافها تلقائيا من %P:عناصر المفتاح ٪ في القوالب):</translation>
+      <translation>المعلمات (يتم اكتشافها تلقائيا من العناصر النائبة %P:key% في القوالب):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
@@ -3981,7 +3981,7 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
-      <translation>في الطلب، &quot;%GDWORD%&quot; سيتم استبداله بالكلمة التي يتم البحث عنها، &quot;%GDSEARCH%&quot; مع النص في شريط البحث و &quot;%P:key٪&quot; مع القيمة المقابلة من جدول المعلمات.</translation>
+      <translation>في الطلب، &quot;%GDWORD%&quot; سيتم استبداله بالكلمة التي يتم البحث عنها، &quot;%GDSEARCH%&quot; مع النص في شريط البحث و &quot;%P:key%&quot; مع القيمة المقابلة من جدول المعلمات.</translation>
     </message>
     <message>
       <source>Invalid URL: </source>
@@ -4417,7 +4417,7 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     </message>
     <message>
       <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
-      <translation>خدمات HTTP القالب (TTS سحابي، واجهات برمجة تطبيقات القاموس عبر الإنترنت). في الطلب، نص نصي %GDWORD% سيتم استبداله بكلمة الاستعلام، %GDSEARCH% مع نص شريط البحث، و %P:key٪ مع قيمة من جدول المعلمات. يتم دعم الردود المباشرة فقط: HTML، النص العادي أو بايتات الصوت الخام.</translation>
+      <translation>خدمات HTTP القالب (TTS سحابي، واجهات برمجة تطبيقات القاموس عبر الإنترنت). في الطلب، نص نصي %GDWORD% سيتم استبداله بكلمة الاستعلام، %GDSEARCH% مع نص شريط البحث، و %P:key% مع قيمة من جدول المعلمات. يتم دعم الردود المباشرة فقط: HTML، النص العادي أو بايتات الصوت الخام.</translation>
     </message>
     <message>
       <source>&amp;Edit...</source>
