@@ -738,6 +738,51 @@ struct Program
 
 using Programs = QList< Program >;
 
+/// A configurable HTTP-based dictionary/TTS service. The request shape is
+/// fully templated; placeholders %GDWORD% / %GDSEARCH% / %P:key% are expanded
+/// at query time. Only direct responses are supported: HTML, plain text or
+/// raw audio bytes.
+struct HttpService
+{
+  bool enabled;
+  enum Type {
+    Html      = 0,
+    PlainText = 1,
+    Audio     = 2,
+  };
+  Type type;
+  QString id, name;
+  QString method; // "GET" or "POST"
+  QString urlTemplate;
+  QString bodyTemplate;
+  QString iconFilename;
+
+  using Param = QPair< QString, QString >;
+  QList< Param > headers;
+  QList< Param > params;
+
+  HttpService():
+    enabled( false ),
+    type( Html ),
+    method( "GET" )
+  {
+  }
+
+  bool operator==( const HttpService & other ) const
+  {
+    return enabled == other.enabled && type == other.type && id == other.id && name == other.name
+      && method == other.method && urlTemplate == other.urlTemplate && bodyTemplate == other.bodyTemplate
+      && iconFilename == other.iconFilename && headers == other.headers && params == other.params;
+  }
+
+  bool operator!=( const HttpService & other ) const
+  {
+    return !operator==( other );
+  }
+};
+
+using HttpServices = QList< HttpService >;
+
 #ifdef TTS_SUPPORT
 struct VoiceEngine
 {
@@ -831,6 +876,7 @@ struct Class
   Lingua lingua;
   Forvo forvo;
   Programs programs;
+  HttpServices httpServices;
 
   // Flag indicating whether configuration has been modified, only need to save when dirty
   bool dirty = false;

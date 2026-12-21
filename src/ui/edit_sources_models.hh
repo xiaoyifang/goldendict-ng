@@ -165,6 +165,59 @@ public:
   void setType( int );
 };
 
+class HttpServiceTypeEditor: public QComboBox
+{
+  Q_OBJECT
+  Q_PROPERTY( int type READ getType WRITE setType USER true )
+
+public:
+  explicit HttpServiceTypeEditor( QWidget * widget = nullptr );
+
+  // Returns localized name for the given service type
+  static QString getNameForType( int );
+
+public:
+  int getType() const;
+  void setType( int );
+};
+
+/// A model to be projected into the httpServices view, according to Qt's MVC model
+class HttpServicesModel: public QAbstractTableModel
+{
+  Q_OBJECT
+
+public:
+
+  HttpServicesModel( QWidget * parent, const Config::HttpServices & );
+
+  void addService( const Config::HttpService & );
+
+  void remove( const QModelIndexList & );
+
+  /// Returns the services the model currently has listed
+  const Config::HttpServices & getCurrentHttpServices() const
+  {
+    return httpServices;
+  }
+
+  /// Returns a mutable reference to the service at the given row
+  Config::HttpService & serviceAt( int row )
+  {
+    return httpServices[ row ];
+  }
+
+  Qt::ItemFlags flags( const QModelIndex & index ) const override;
+  int rowCount( const QModelIndex & parent ) const override;
+  int columnCount( const QModelIndex & parent ) const override;
+  QVariant headerData( int section, Qt::Orientation orientation, int role ) const override;
+  QVariant data( const QModelIndex & index, int role ) const override;
+  bool setData( const QModelIndex & index, const QVariant & value, int role ) override;
+
+private:
+
+  Config::HttpServices httpServices;
+};
+
 /// A model to be projected into the paths view, according to Qt's MVC model
 class PathsModel: public QAbstractTableModel
 {
@@ -298,6 +351,11 @@ public:
   {
     return programsModel.getCurrentPrograms();
   }
+
+  const Config::HttpServices & getHttpServices() const
+  {
+    return httpServicesModel.getCurrentHttpServices();
+  }
 #ifdef TTS_SUPPORT
   Config::VoiceEngines getVoiceEngines() const;
 #endif
@@ -326,11 +384,15 @@ private:
   QItemDelegate * itemDelegate;
   QScopedPointer< QItemEditorFactory > itemEditorFactory;
 
+  QItemDelegate * httpServiceDelegate;
+  QScopedPointer< QItemEditorFactory > httpServiceEditorFactory;
+
   MediaWikisModel mediawikisModel;
 
   WebSitesModel webSitesModel;
   DictServersModel dictServersModel;
   ProgramsModel programsModel;
+  HttpServicesModel httpServicesModel;
   PathsModel pathsModel;
   SoundDirsModel soundDirsModel;
   HunspellDictsModel hunspellDictsModel;
@@ -360,6 +422,12 @@ private slots:
 
   void on_addProgram_clicked();
   void on_removeProgram_clicked();
+
+  void on_addHttpService_clicked();
+  void on_editHttpService_clicked();
+  void on_removeHttpService_clicked();
+
+  void editHttpServiceAt( const QModelIndex & index );
 
   void on_rescan_clicked();
 };

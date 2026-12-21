@@ -458,6 +458,82 @@ of the appropriate groups to use them.</string>
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="httpServicesTab">
+      <attribute name="icon">
+       <iconset resource="../../resources.qrc">
+        <normaloff>:/icons/icon32_http.svg</normaloff>:/icons/icon32_http.svg</iconset>
+      </attribute>
+      <attribute name="title">
+       <string>HTTP Services</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayoutHttpServices">
+       <item>
+        <widget class="QLabel" name="labelHttpServices">
+         <property name="text">
+          <string>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayoutHttpServices">
+         <item>
+          <widget class="QTableView" name="httpServices">
+           <property name="selectionMode">
+            <enum>QAbstractItemView::ExtendedSelection</enum>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <attribute name="horizontalHeaderStretchLastSection">
+            <bool>true</bool>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayoutHttpServicesButtons">
+           <item>
+            <widget class="QPushButton" name="addHttpService">
+             <property name="text">
+              <string>&amp;Add...</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="editHttpService">
+             <property name="text">
+              <string>&amp;Edit...</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="removeHttpService">
+             <property name="text">
+              <string>&amp;Remove</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="verticalSpacerHttpServices">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="tab_lingua">
       <attribute name="icon">
        <iconset resource="../../resources.qrc">

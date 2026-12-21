@@ -2,6 +2,7 @@
  * Part of GoldenDict. Licensed under GPLv3 or later, see the LICENSE file */
 
 #include "edit_sources_models.hh"
+#include "httpserviceedit.hh"
 #include "globalbroadcaster.hh"
 #include <QFileDialog>
 #include <QGuiApplication>
@@ -24,10 +25,13 @@ Sources::Sources( QWidget * parent, const Config::Class & cfg ):
 #endif
   itemDelegate( new QItemDelegate( this ) ),
   itemEditorFactory( new QItemEditorFactory() ),
+  httpServiceDelegate( new QItemDelegate( this ) ),
+  httpServiceEditorFactory( new QItemEditorFactory() ),
   mediawikisModel( this, cfg.mediawikis ),
   webSitesModel( this, cfg.webSites ),
   dictServersModel( this, cfg.dictServers ),
   programsModel( this, cfg.programs ),
+  httpServicesModel( this, cfg.httpServices ),
   pathsModel( this, cfg.paths ),
   soundDirsModel( this, cfg.soundDirs ),
   hunspellDictsModel( this, cfg.hunspell )
@@ -44,6 +48,11 @@ Sources::Sources( QWidget * parent, const Config::Class & cfg ):
   itemEditorFactory->registerEditor( QMetaType::Int, new QStandardItemEditorCreator< ProgramTypeEditor >() );
 
   itemDelegate->setItemEditorFactory( itemEditorFactory.get() );
+
+  // httpServiceEditorFactory owns the HttpServiceTypeEditor
+  httpServiceEditorFactory->registerEditor( QMetaType::Int, new QStandardItemEditorCreator< HttpServiceTypeEditor >() );
+
+  httpServiceDelegate->setItemEditorFactory( httpServiceEditorFactory.get() );
 
   ui.mediaWikis->setTabKeyNavigation( true );
   ui.mediaWikis->setModel( &mediawikisModel );
@@ -88,6 +97,20 @@ Sources::Sources( QWidget * parent, const Config::Class & cfg ):
   ui.programs->setItemDelegate( itemDelegate );
   ui.programs->setSelectionMode( QAbstractItemView::ExtendedSelection );
   ui.programs->setSelectionBehavior( QAbstractItemView::SelectRows );
+
+  ui.httpServices->setTabKeyNavigation( true );
+  ui.httpServices->setModel( &httpServicesModel );
+  ui.httpServices->resizeColumnToContents( 0 );
+  ui.httpServices->setColumnWidth(
+    1,
+    QFontMetrics( QFont() ).horizontalAdvance( HttpServiceTypeEditor::getNameForType( Config::HttpService::Audio ) )
+      + 16 );
+  ui.httpServices->resizeColumnToContents( 2 );
+  ui.httpServices->resizeColumnToContents( 3 );
+  ui.httpServices->resizeColumnToContents( 4 );
+  ui.httpServices->setItemDelegate( httpServiceDelegate );
+  ui.httpServices->setSelectionMode( QAbstractItemView::ExtendedSelection );
+  ui.httpServices->setSelectionBehavior( QAbstractItemView::SelectRows );
 
   ui.paths->setTabKeyNavigation( true );
   ui.paths->setModel( &pathsModel );
@@ -345,6 +368,81 @@ void Sources::on_removeProgram_clicked()
   }
 
   programsModel.remove( selected );
+}
+
+void Sources::on_addHttpService_clicked()
+{
+  Config::HttpService s;
+  s.enabled     = true;
+  s.id          = Dictionary::generateRandomDictionaryId();
+  s.type        = Config::HttpService::Audio;
+  s.method      = "GET";
+  s.urlTemplate = "https://";
+
+  HttpServiceEditor editor( this, s );
+
+  if ( editor.exec() != QDialog::Accepted ) {
+    // Nothing is inserted so a cancelled edit leaves no placeholder row.
+    return;
+  }
+
+  s = editor.getService();
+  httpServicesModel.addService( s );
+
+  QModelIndex result = httpServicesModel.index( httpServicesModel.rowCount( QModelIndex() ) - 1, 2, QModelIndex() );
+
+  ui.httpServices->scrollTo( result );
+  ui.httpServices->setCurrentIndex( result );
+}
+
+void Sources::on_editHttpService_clicked()
+{
+  QModelIndexList selected = ui.httpServices->selectionModel()->selectedRows();
+
+  if ( selected.isEmpty() ) {
+    return;
+  }
+
+  editHttpServiceAt( selected.first() );
+}
+
+void Sources::on_removeHttpService_clicked()
+{
+  QModelIndexList selected = ui.httpServices->selectionModel()->selectedRows();
+
+  if ( selected.isEmpty() ) {
+    return;
+  }
+
+  QString message = tr( "Remove %1 services from the list?" ).arg( selected.size() );
+
+  if ( QMessageBox::question( this,
+                              tr( "Confirm removal" ),
+                              message,
+                              QMessageBox::Yes | QMessageBox::No,
+                              QMessageBox::No )
+       != QMessageBox::Yes ) {
+    return;
+  }
+
+  httpServicesModel.remove( selected );
+}
+
+void Sources::editHttpServiceAt( const QModelIndex & index )
+{
+  if ( !index.isValid() ) {
+    return;
+  }
+
+  Config::HttpService & service = httpServicesModel.serviceAt( index.row() );
+
+  HttpServiceEditor editor( this, service );
+
+  if ( editor.exec() == QDialog::Accepted ) {
+    service = editor.getService();
+    httpServicesModel.dataChanged( httpServicesModel.index( index.row(), 0 ),
+                                   httpServicesModel.index( index.row(), 4 ) );
+  }
 }
 
 #ifdef TTS_SUPPORT
@@ -1219,6 +1317,218 @@ int ProgramTypeEditor::getType() const
 }
 
 void ProgramTypeEditor::setType( int t )
+{
+  setCurrentIndex( t );
+}
+
+////////// HttpServicesModel
+
+HttpServicesModel::HttpServicesModel( QWidget * parent, const Config::HttpServices & httpServices_ ):
+  QAbstractTableModel( parent ),
+  httpServices( httpServices_ )
+{
+}
+
+void HttpServicesModel::addService( const Config::HttpService & service )
+{
+  beginInsertRows( QModelIndex(), httpServices.size(), httpServices.size() );
+  httpServices.push_back( service );
+  endInsertRows();
+}
+
+void HttpServicesModel::remove( const QModelIndexList & indexes )
+{
+  beginResetModel();
+  QList< qsizetype > rows;
+  rows.reserve( indexes.size() );
+
+  for ( auto & i : std::as_const( indexes ) ) {
+    rows.push_back( i.row() );
+  }
+
+  decltype( httpServices ) newServices;
+  for ( auto i = 0; i < httpServices.size(); ++i ) {
+    if ( !rows.contains( i ) ) {
+      newServices.push_back( httpServices[ i ] );
+    }
+  }
+  httpServices.swap( newServices );
+  endResetModel();
+}
+
+Qt::ItemFlags HttpServicesModel::flags( const QModelIndex & index ) const
+{
+  Qt::ItemFlags result = QAbstractTableModel::flags( index );
+
+  if ( index.isValid() ) {
+    if ( !index.column() ) {
+      result |= Qt::ItemIsUserCheckable;
+    }
+    else {
+      result |= Qt::ItemIsEditable;
+    }
+  }
+
+  return result;
+}
+
+int HttpServicesModel::rowCount( const QModelIndex & parent ) const
+{
+  if ( parent.isValid() ) {
+    return 0;
+  }
+  else {
+    return httpServices.size();
+  }
+}
+
+int HttpServicesModel::columnCount( const QModelIndex & parent ) const
+{
+  if ( parent.isValid() ) {
+    return 0;
+  }
+  else {
+    return 5;
+  }
+}
+
+QVariant HttpServicesModel::headerData( int section, Qt::Orientation /*orientation*/, int role ) const
+{
+  if ( role == Qt::DisplayRole ) {
+    switch ( section ) {
+      case 0:
+        return tr( "Enabled" );
+      case 1:
+        return tr( "Type" );
+      case 2:
+        return tr( "Name" );
+      case 3:
+        return tr( "URL Template" );
+      case 4:
+        return tr( "Icon" );
+      default:
+        return QVariant();
+    }
+  }
+
+  return QVariant();
+}
+
+QVariant HttpServicesModel::data( const QModelIndex & index, int role ) const
+{
+  if ( index.row() >= httpServices.size() ) {
+    return QVariant();
+  }
+
+  if ( role == Qt::DisplayRole || role == Qt::EditRole ) {
+    switch ( index.column() ) {
+      case 1:
+        if ( role == Qt::DisplayRole ) {
+          return HttpServiceTypeEditor::getNameForType( httpServices[ index.row() ].type );
+        }
+        else {
+          return QVariant( (int)httpServices[ index.row() ].type );
+        }
+      case 2:
+        return httpServices[ index.row() ].name;
+      case 3:
+        return httpServices[ index.row() ].urlTemplate;
+      case 4:
+        return httpServices[ index.row() ].iconFilename;
+      default:
+        return QVariant();
+    }
+  }
+
+  if ( role == Qt::CheckStateRole && !index.column() ) {
+    return httpServices[ index.row() ].enabled ? Qt::Checked : Qt::Unchecked;
+  }
+
+  return QVariant();
+}
+
+bool HttpServicesModel::setData( const QModelIndex & index, const QVariant & value, int role )
+{
+  if ( index.row() >= httpServices.size() ) {
+    return false;
+  }
+
+  if ( role == Qt::CheckStateRole && !index.column() ) {
+    httpServices[ index.row() ].enabled = !httpServices[ index.row() ].enabled;
+
+    dataChanged( index, index );
+    return true;
+  }
+
+  if ( role == Qt::DisplayRole || role == Qt::EditRole ) {
+    switch ( index.column() ) {
+      case 1:
+        httpServices[ index.row() ].type = Config::HttpService::Type( value.toInt() );
+        dataChanged( index, index );
+        return true;
+      case 2:
+        httpServices[ index.row() ].name = value.toString();
+        dataChanged( index, index );
+        return true;
+      case 3: {
+        const QString url = value.toString();
+        // Same confirmation the editor dialog applies: credentials in
+        // headers or the body would be sent unencrypted over plain HTTP.
+        if ( QUrl( url ).scheme() == QLatin1String( "http" ) ) {
+          const auto ret = QMessageBox::warning( nullptr,
+                                                 tr( "Insecure URL" ),
+                                                 tr( "The URL template uses plain HTTP. Credentials and lookup text "
+                                                     "will be sent unencrypted. Continue anyway?" ),
+                                                 QMessageBox::Yes | QMessageBox::No,
+                                                 QMessageBox::No );
+          if ( ret != QMessageBox::Yes ) {
+            return false;
+          }
+        }
+        httpServices[ index.row() ].urlTemplate = url;
+        dataChanged( index, index );
+        return true;
+      }
+      case 4:
+        httpServices[ index.row() ].iconFilename = value.toString();
+        dataChanged( index, index );
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  return false;
+}
+
+QString HttpServiceTypeEditor::getNameForType( int v )
+{
+  switch ( v ) {
+    case Config::HttpService::Audio:
+      return tr( "Audio" );
+    case Config::HttpService::PlainText:
+      return tr( "Plain Text" );
+    case Config::HttpService::Html:
+      return tr( "Html" );
+    default:
+      return tr( "Unknown" );
+  }
+}
+
+HttpServiceTypeEditor::HttpServiceTypeEditor( QWidget * widget ):
+  QComboBox( widget )
+{
+  addItem( getNameForType( Config::HttpService::Html ) );
+  addItem( getNameForType( Config::HttpService::PlainText ) );
+  addItem( getNameForType( Config::HttpService::Audio ) );
+}
+
+int HttpServiceTypeEditor::getType() const
+{
+  return currentIndex();
+}
+
+void HttpServiceTypeEditor::setType( int t )
 {
   setCurrentIndex( t );
 }
