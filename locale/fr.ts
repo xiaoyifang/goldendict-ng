@@ -1257,7 +1257,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>Paramètres (détectés automatiquement depuis %Pplaceholders :key % dans les modèles) :</translation>
+      <translation>Paramètres (détectés automatiquement depuis les espaces réservés %P:key% dans les modèles) :</translation>
     </message>
     <message>
       <source>Insecure URL</source>
@@ -3980,7 +3980,7 @@ des dictionnaires Stardict, Babylon et GLS</translation>
     </message>
     <message>
       <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
-      <translation>Dans la demande, &quot;%GDWORD%&quot; sera remplacé par le mot recherché, &quot;%GDSEARCH%&quot; avec le texte dans la barre de recherche et &quot;%P:key %&quot; avec la valeur correspondante provenant du tableau des paramètres.</translation>
+      <translation>Dans la demande, &quot;%GDWORD%&quot; sera remplacé par le mot recherché, &quot;%GDSEARCH%&quot; avec le texte dans la barre de recherche et &quot;%P:key%&quot; avec la valeur correspondante provenant du tableau des paramètres.</translation>
     </message>
     <message>
       <source>Invalid URL: </source>
@@ -4414,7 +4414,7 @@ La liste complète des langues disponibles peut être trouvée &lt;a href=&quot;
     </message>
     <message>
       <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
-      <translation>Services HTTP modélisés (TTS cloud, API de dictionnaires en ligne). Dans la requête, une chaîne %GDWORD% sera remplacé par le mot de requête, %GDSEARCH% avec le texte de la barre de recherche, et %P:key % avec une valeur provenant du tableau des paramètres. Seules les réponses directes sont prises en charge : HTML, texte simple ou octets audio bruts.</translation>
+      <translation>Services HTTP modélisés (TTS cloud, API de dictionnaires en ligne). Dans la requête, une chaîne %GDWORD% sera remplacé par le mot de requête, %GDSEARCH% avec le texte de la barre de recherche, et %P:key% avec une valeur provenant du tableau des paramètres. Seules les réponses directes sont prises en charge : HTML, texte simple ou octets audio bruts.</translation>
     </message>
     <message>
       <source>&amp;Edit...</source>
