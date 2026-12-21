@@ -246,6 +246,10 @@ string ArticleMaker::makeWelcomeHtml() const
 {
   string result = makeHtmlHeader( welcomeWord(), QString(), cfg.alwaysExpandOptionalParts );
 
+  // The welcome page ships its own stylesheet so article-style.css stays
+  // dictionary-agnostic.
+  result += R"(<link href="qrc:///article-style-welcome.css"  media="all" rel="stylesheet" type="text/css">)";
+
   auto menuPathHtml = []( const QString & menu, const QString & item ) {
     return QString( R"(<span class="menu-path"><span>%1</span><span>%2</span></span>)" ).arg( menu, item );
   };
@@ -259,7 +263,8 @@ string ArticleMaker::makeWelcomeHtml() const
   const QString dictionariesPath = menuPathHtml( tr( "Edit" ), tr( "Dictionaries" ) );
   const QString preferencesPath  = menuPathHtml( tr( "Edit" ), tr( "Preferences" ) );
 
-  const QString forumLink   = linkHtml( "https://github.com/xiaoyifang/goldendict-ng/discussions", tr( "Community Forum" ) );
+  const QString forumLink =
+    linkHtml( "https://github.com/xiaoyifang/goldendict-ng/discussions", tr( "Community Forum" ) );
   const QString websiteLink = linkHtml( "https://github.com/xiaoyifang/goldendict-ng", tr( "Official Website" ) );
 
   result += R"(    <div class="welcome-container">
@@ -276,8 +281,9 @@ string ArticleMaker::makeWelcomeHtml() const
   result += tr( "Configure your dictionaries" ).toUtf8().data();
   result += R"(</h3>
             <p>)";
-  result += tr( "GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online "
-                "sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups." )
+  result += tr(
+              "GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online "
+              "sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups." )
               .arg( dictionariesPath )
               .toUtf8()
               .data();
@@ -323,8 +329,9 @@ string ArticleMaker::makeWelcomeHtml() const
   result += forumLink + " | " + websiteLink;
   result += R"(</div>
         <div class="welcome-footer-license">)";
-  result += tr( "Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG "
-                "Community. Licensed under GPLv3 or later." )
+  result += tr(
+              "Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG "
+              "Community. Licensed under GPLv3 or later." )
               .toUtf8()
               .data();
   result += R"(</div>
