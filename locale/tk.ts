@@ -1256,11 +1256,11 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>Parametrler (otomatik anyklanylýar %P:Şablonlarda key% ýer tutucular):</translation>
+      <translation>Parametrler (otomatik anyklanylýar %P:key% ýer tutucular):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
-      <translation>Howpsuz URL</translation>
+      <translation>Howpsuz däl URL</translation>
     </message>
     <message>
       <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
@@ -1310,7 +1310,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Insecure URL</source>
-      <translation>Howpsuz URL</translation>
+      <translation>Howpsuz däl URL</translation>
     </message>
     <message>
       <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
