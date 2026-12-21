@@ -1257,7 +1257,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>پارامترها (به طور خودکار شناسایی شده از %P:Key٪ جایگزین ها در قالب ها):</translation>
+      <translation>پارامترها (به طور خودکار شناسایی شده از جایگزین های %P:key% در قالب ها):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
@@ -3979,7 +3979,7 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
-      <translation>در درخواست، &quot;%GDWORD%&quot; با کلمه در حال جستجو جایگزین خواهد شد، &quot;%GDSEARCH%&quot; با متن در نوار جستجو و &quot;%P:کلید٪&quot; با مقدار متناظر از جدول پارامترها.</translation>
+      <translation>در درخواست، &quot;%GDWORD%&quot; با کلمه در حال جستجو جایگزین خواهد شد، &quot;%GDSEARCH%&quot; با متن در نوار جستجو و &quot;%P:key%&quot; با مقدار متناظر از جدول پارامترها.</translation>
     </message>
     <message>
       <source>Invalid URL: </source>
@@ -4414,7 +4414,7 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     </message>
     <message>
       <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
-      <translation>خدمات HTTP قالب بندی شده (TTS ابری، APIهای دیکشنری آنلاین). در درخواست، یک رشته %GDWORD% با کلمه پرس وجو جایگزین خواهد شد، %GDSEARCH% با متن نوار جستجو، و %P:key٪ با مقداری از جدول پارامترها. فقط پاسخ های مستقیم پشتیبانی می شوند: HTML، متن ساده یا بایت های صوتی خام.</translation>
+      <translation>خدمات HTTP قالب بندی شده (TTS ابری، APIهای دیکشنری آنلاین). در درخواست، یک رشته %GDWORD% با کلمه پرس وجو جایگزین خواهد شد، %GDSEARCH% با متن نوار جستجو، و %P:key% با مقداری از جدول پارامترها. فقط پاسخ های مستقیم پشتیبانی می شوند: HTML، متن ساده یا بایت های صوتی خام.</translation>
     </message>
     <message>
       <source>&amp;Edit...</source>
