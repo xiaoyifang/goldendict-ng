@@ -1256,7 +1256,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>매개변수(자동 감지됨) %P:템플릿 내 key% 플레이스홀더):</translation>
+      <translation>매개변수(템플릿의 %P:key% 자리표시자에서 자동 감지):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
