@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Otvoriť článok v externom a prehliadači</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>CHYBA: Stiahnutie zvuku zlyhalo: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Veľkosť histórie: %1 položiek z maxima %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Upraviť službu HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Obyčajný text</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Zvuk</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Meno:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Typ:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metóda:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Šablóna URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Šablóna tela žiadosti (len POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Hlavičky:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Hodnota</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Pridať</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Odstrániť</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Chyba</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Názov služby je prázdny.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Šablóna URL je prázdna.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametre (automaticky detegované z %P:key% zástupné symboly v šablónach):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nezabezpečená URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Šablóna URL používa obyčajné HTTP. Prihlasovacie údaje a vyhľadávací text budú odoslané nešifrované. Pokračovať napriek tomu?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Zvuk</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Obyčajný text</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Neznámy</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Povolené</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Typ</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Šablóna URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikona</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nezabezpečená URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Šablóna URL používa obyčajné HTTP. Prihlasovacie údaje a vyhľadávací text budú odoslané nešifrované. Pokračovať napriek tomu?</translation>
     </message>
   </context>
   <context>
@@ -3831,6 +3968,18 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Ukladá sa článok... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL HTTP služby:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>V žiadosti, &quot;%GDWORD%&quot; bude nahradené slovom, ktoré sa vyhľadáva, &quot;%GDSEARCH%&quot; s textom vo vyhľadávacom poli a &quot;%P:key%&quot; s príslušnou hodnotou z tabuľky parametrov.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Neplatná URL adresa: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4251,6 +4400,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Odstrániť %1 programov zo zoznamu?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP služby</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Šablónové HTTP služby (cloud TTS, online slovníkové API). V požiadavke reťazec %GDWORD% bude nahradené dotazovacím slovom, %GDSEARCH% s textom vyhľadávacieho poľa, a %P:key% s hodnotou z tabuľky parametrov. Podporované sú iba priame odpovede: HTML, obyčajný text alebo surové audio bajty.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Upraviť...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Odstrániť %1 Služby zo zoznamu?</translation>
     </message>
   </context>
   <context>
