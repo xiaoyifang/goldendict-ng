@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>外部ブラウザで記事を開く(&amp;B)</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>エラー:音声ダウンロードに失敗しました: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1177,6 +1181,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>履歴サイズ：最大%2件中%1件</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTPサービスを編集</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>音楽</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>名前:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>種類:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>方法:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URLテンプレート:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>本文テンプレートのリクエスト(POSTのみ):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>ヘッダー:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>価値</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>追加</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>削除</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>エラー</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>サービス名が空です。</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URLテンプレートが空です。</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>パラメータ(自動検出)から %P:テンプレート内のキー%プレースホルダー):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>安全でないURL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URLテンプレートはプレーンHTTPを使用します。認証情報とルックアップテキストは暗号化されていないまま送信されます。それでも続けますか?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>音楽</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>不明</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>有効</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>タイプ</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URLテンプレート</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>アイコン</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>安全でないURL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URLテンプレートはプレーンHTTPを使用します。認証情報とルックアップテキストは暗号化されていないまま送信されます。それでも続けますか?</translation>
     </message>
   </context>
   <context>
@@ -3833,6 +3970,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>記事を保存している… (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>HttpサービスURL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>申請書の中で、 &quot;%GDWORD%&quot; 検索している単語に置き換えられる。 &quot;%GDSEARCH%&quot; 検索バー内のテキストと &quot;%P:key%&quot; パラメータテーブルに対応する値で。</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>無効な URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4252,6 +4401,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>リストから%1個のプログラムを削除しますか？</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTPサービス</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>テンプレート化されたHTTPサービス(クラウドTTS、オンライン辞書API)。リクエスト内には文字列があります %GDWORD% クエリワードに置き換えられます。 %GDSEARCH% 検索バーのテキストとともに、 %Pパラメータテーブルの値に:key%を指定します。直接応答のみ対応:HTML、プレーンテキスト、または生のオーディオバイト。</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;編集...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>削除 %1 リストのサービス?</translation>
     </message>
   </context>
   <context>
