@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Avaa artikkeli ulkoisessa &amp;selaimessa</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>VIRHE: Äänen lataus epäonnistui: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Historian koko: %1 kirjausta maksimistaan %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Muokkaa HTTP-palvelua</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Pelkkä teksti</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ääni</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Nimi:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tyyppi:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Menetelmä:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL-malli:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Pyynnön runkopohja (vain POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Otsikot:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nimi</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Arvo</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Lisää</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Poista</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Virhe</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Palvelun nimi on tyhjä.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL-malli on tyhjä.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrit (automaattisesti havaittu %P:key% -paikkamerkit malleissa):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Turvaton URL-osoite</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL-malli käyttää pelkkää HTTP:ää. Tunnistetiedot ja hakuteksti lähetetään salaamattomina. Jatkaa silti?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ääni</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Pelkkä teksti</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Tuntematon</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Käytössä</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tyyppi</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nimi</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL-malli</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikoni</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Turvaton URL-osoite</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL-malli käyttää pelkkää HTTP:ää. Tunnistetiedot ja hakuteksti lähetetään salaamattomina. Jatkaa silti?</translation>
     </message>
   </context>
   <context>
@@ -3840,6 +3977,18 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Tallennetaan artikkelia... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http-palvelun URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Pyynnössä, &quot;%GDWORD%&quot; korvataan haettavalla sanalla, &quot;%GDSEARCH%&quot; hakupalkin teksti ja &quot;%P:key%&quot; vastaavalla arvolla parametritaulukosta.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Virheellinen URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4262,6 +4411,22 @@ Täydellinen luettelo saatavilla olevista kielistä löytyy &lt;a href=&quot;htt
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Poistetaanko %1 ohjelmat listalta?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP-palvelut</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Mallipohjaiset HTTP-palvelut (pilvi TTS, online-sanakirjarajapinnat). Pyynnössä merkkijono %GDWORD% korvataan hakusanalla, %GDSEARCH% hakupalkin tekstin kanssa, ja %P:key% parametritaulukon arvolla. Tuetaan vain suoria vastauksia: HTML, pelkkää tekstiä tai raakaäänitavuja.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Muokkaa...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Poista %1 Palvelut listalta?</translation>
     </message>
   </context>
   <context>
