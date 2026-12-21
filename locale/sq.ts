@@ -1220,7 +1220,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Request body template (POST only):</source>
-      <translation>Kërko modelin e trupit (vetëm POSTIM):</translation>
+      <translation>Shablloni i trupit të kërkesës (vetëm POST):</translation>
     </message>
     <message>
       <source>Headers:</source>
