@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Άνοιγμα Άρθρου σε Εξωτερικό &amp;Περιηγητή</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ΣΦΑΛΜΑ: Η λήψη ήχου απέτυχε: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1181,6 +1185,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Μέγεθος ιστορικού: %1 λήμματα από μέγιστο αριθμό %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Επεξεργασία Υπηρεσίας HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Απλό κείμενο</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ήχος</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Όνομα:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Τύπος:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Μέθοδος:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Πρότυπο URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Πρότυπο σώματος αιτήματος (μόνο POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Επικεφαλίδες:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Όνομα</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Αξία</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Προσθήκη</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Αφαίρεση</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Σφάλμα</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Το όνομα της υπηρεσίας είναι κενό.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Το πρότυπο URL είναι κενό.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Παράμετροι (αυτόματη ανίχνευση από %P:key% placeholders στα πρότυπα):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Μη ασφαλές URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Το πρότυπο URL χρησιμοποιεί απλό HTTP. Τα διαπιστευτήρια και το κείμενο αναζήτησης θα αποστέλλονται χωρίς κρυπτογράφηση. Να συνεχίσω ούτως ή άλλως;</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ήχος</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Απλό κείμενο</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Άγνωστο</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Ενεργοποιημένο</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Τύπος</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Όνομα</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Πρότυπο URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Εικονίδιο</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Μη ασφαλές URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Το πρότυπο URL χρησιμοποιεί απλό HTTP. Τα διαπιστευτήρια και το κείμενο αναζήτησης θα αποστέλλονται χωρίς κρυπτογράφηση. Να συνεχίσω ούτως ή άλλως;</translation>
     </message>
   </context>
   <context>
@@ -3841,6 +3978,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Αποθήκευση άρθρου... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL υπηρεσίας HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Στο αίτημα, &quot;%GDWORD%&quot; θα αντικατασταθεί με τη λέξη που αναζητείται, &quot;%GDSEARCH%&quot; με το κείμενο στη γραμμή αναζήτησης και &quot;%P:key%&quot; με την αντίστοιχη τιμή από τον πίνακα παραμέτρων.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Μη έγκυρο URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4262,6 +4411,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Κατάργηση προγραμμάτων %1 από τη λίστα?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Υπηρεσίες HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Προτυποποιημένες υπηρεσίες HTTP (cloud TTS, online dictionary APIs). Στο αίτημα, μια συμβολοσειρά %GDWORD% θα αντικατασταθεί με τη λέξη-ερώτημα, %GDSEARCH% με το κείμενο της γραμμής αναζήτησης, και %P:key% με μια τιμή από τον πίνακα παραμέτρων. Υποστηρίζονται μόνο άμεσες απαντήσεις: HTML, απλό κείμενο ή ακατέργαστα bytes ήχου.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Επεξεργασία...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Αφαίρεση %1 Υπηρεσίες από τη λίστα;</translation>
     </message>
   </context>
   <context>

@@ -294,6 +294,10 @@ No se ha encontrado la palabra en el grupo &lt;b&gt;%1&lt;/b&gt;.</translation>
       <source>Open Article in External &amp;Browser</source>
       <translation>Qillqata Jawt'a &amp;Browser-na Jist'araña</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>PANQAYIRIPA: Audio apsuniriw janiw puriñkipiti: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1191,6 +1195,139 @@ Abrir una lista de grupos</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Qawqhas aru thaqhatanakax: %1 arunak %2 ukjaki</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP Yanapt'awimay Phuqhasiñataki</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Q&apos;ala qillqa</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ist&apos;añataki</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Suti:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Kasta:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Método:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL plantilla:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Plantilla de cuerpo de solicitud (sólo POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Encabezados:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Suti</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Valor</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>&amp;Yapaña</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Chhakjaña</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Pantja</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Servicio sutixa ch'usawa.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL plantillaixa ch'usawa.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Kachkatapata (%P:key% templates ukanakansa uñstata):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Inseguro URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL plantillaixa jan qhana HTTP apnaqi. Credenciales ukhamarak qhanañchäwi arunaka jan jark'atjam apayatawa. ¿Sartaskakiti?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ist&apos;añataki</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Q&apos;ala qillqa</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Jan uñt&apos;ata</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Naktata</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Kasta</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Suti</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL Plantilla</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Salta</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Inseguro URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL plantillaixa jan qhana HTTP apnaqi. Credenciales ukhamarak qhanañchäwi arunaka jan jark'atjam apayatawa. ¿Sartaskakiti?</translation>
     </message>
   </context>
   <context>
@@ -3928,6 +4065,18 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
       <source>Saving article... (%1/%2)</source>
       <translation>Qillqata imasiñana... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>HTTP Serviciun URL-apa:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Yatichäwixan, &quot;%GDWORD%&quot; sutixti thaqhat arumpi mayjt'ayatawa, &quot;%GDSEARCH%&quot; thaqhäw uta arumpi ukhamarak &quot;%P:key%&quot; parametruxanakata valorampi.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Jan wadi URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4358,6 +4507,22 @@ Taqi lista utjki uka arunakax &lt;a href=&quot;https://lingualibre.org/wiki/Ling
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>%1 programanaka tantat apaqt'añ munasmati?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP Serviciunaka</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Templated HTTP serviciunaka (cloud TTS, online dictionary APIs). Yatichäwixan, %GDWORD% sutixti thaqhat arumpi mayjt'ayatawa, %GDSEARCH% thaqhäw uta arumpi ukhamarak %P:key% parametruxanakata valorampi. HTML, qhana arunaka jan ukax raw audio bytes ukak uñt'ayasi.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Askichaña...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>¿%1 serviciunaka tantat chhaqtayañ muntati?</translation>
     </message>
   </context>
   <context>

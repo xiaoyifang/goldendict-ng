@@ -307,6 +307,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>在外部瀏覽器中開啟條目(&amp;B)</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>錯誤：音訊下載失敗： %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1177,6 +1181,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>歷史記錄的大小： %1 個詞條，最多 %2 個</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>編輯 HTTP 服務</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>純文字</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>音訊</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>名稱：</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>類型：</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>方法：</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL 範本：</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>請求主體範本（僅限 POST）：</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>標頭：</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名稱</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>值</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>新增</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>移除(&amp;R)</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>錯誤</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>服務名稱為空。</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL 範本為空。</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>參數（從範本中的 %P:key% 預留位置自動偵測）：</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>不安全的 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 範本使用純 HTTP。憑證與查詢文字將以未加密方式傳送。是否仍要繼續？</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>音訊</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>純文字</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>啟用</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>類型</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名稱</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL 範本</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>圖示</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>不安全的 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 範本使用純 HTTP。憑證與查詢文字將以未加密方式傳送。是否仍要繼續？</translation>
     </message>
   </context>
   <context>
@@ -3829,6 +3966,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>正在儲存文章…（%1/%2）</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>HTTP 服務網址：</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>在請求中，&quot;%GDWORD%&quot; 將被替換為正在搜尋的單字，&quot;%GDSEARCH%&quot; 將被替換為搜尋列中的文字，而 &quot;%P:key%&quot; 將被替換為參數表格中的對應值。</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>無效的 URL： </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4249,6 +4398,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>是否從清單中移除 %1 程式？</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP 服務</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>範本化 HTTP 服務（雲端 TTS、線上詞典 API）。在請求中，字串 %GDWORD% 將被替換為查詢字詞，%GDSEARCH% 將被替換為搜尋列文字，%P:key% 將被替換為參數表格中的值。僅支援直接回應：HTML、純文字或原始音訊位元組。</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>編輯(&amp;E)……</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>是否從列表中移除 %1 個服務？</translation>
     </message>
   </context>
   <context>

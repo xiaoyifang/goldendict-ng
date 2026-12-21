@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Open artikel in Extern &amp;Browser</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>FOUT: Audiodownload mislukt: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ traditionele en hedendaagse spelling in het cyrillisch)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Geschiedenisgrootte: %1 items uit maximum van %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP-service bewerken</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Tekst zonder opmaak</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Geluid</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Naam:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Type</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Methode:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL-sjabloon:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Verzoek-hoofdsjabloon (alleen POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Headers:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Naam</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Waarde</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Toevoegen</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Verwijderen</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Fout</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>De servicenaam is leeg.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Het URL-sjabloon is leeg.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parameters (automatisch gedetecteerd van %P:key% placeholders in de sjablonen):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Onveilige URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Het URL-sjabloon gebruikt gewoon HTTP. Inloggegevens en opzoektekst worden onversleuteld verzonden. Toch doorgaan?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Geluid</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Tekst zonder opmaak</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Onbekend</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Ingeschakeld</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Type</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Naam</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL-sjabloon</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Pictogram</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Onveilige URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Het URL-sjabloon gebruikt gewoon HTTP. Inloggegevens en opzoektekst worden onversleuteld verzonden. Toch doorgaan?</translation>
     </message>
   </context>
   <context>
@@ -3837,6 +3974,18 @@ van Stardict, Babylon en GLS woordenboeken</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Artikel opslaan... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http-service-URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>In het verzoek, &quot;%GDWORD%&quot; zal worden vervangen door het woord dat wordt doorzocht, &quot;%GDSEARCH%&quot; met de tekst in de zoekbalk en &quot;%P:key%&quot; met de bijbehorende waarde uit de parametertabel.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Ongeldige URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4259,6 +4408,22 @@ De volledige lijst met beschikbare talen vindt u &lt;a href=&quot;https://lingua
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>%1 programma's uit de lijst verwijderen?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP-diensten</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Templated HTTP-services (cloud TTS, online woordenboek-API's). In het verzoek is een string %GDWORD% wordt vervangen door het querywoord, %GDSEARCH% met de tekst van de zoekbalk, en %P:key% met een waarde uit de parametertabel. Alleen directe antwoorden worden ondersteund: HTML, platte tekst of ruwe audiobytes.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Verwijderen %1 Diensten van de lijst?</translation>
     </message>
   </context>
   <context>

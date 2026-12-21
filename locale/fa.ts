@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>باز کردن مقاله در مرورگر خارجی</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>خطا: دانلود صوتی ناموفق بود: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>اندازه پیشینه: %1 ورودی فراتر از بیشینه %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>ویرایش سرویس HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>متن ساده</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>شنیداری</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>نام:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>نوع:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>روش:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>قالب URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>قالب بدنه درخواست (فقط POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>سربرگ ها:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>نام</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>ارزش</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>اضافه کردن</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>حذف</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>خطا</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>نام سرویس خالی است.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>قالب URL خالی است.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>پارامترها (به طور خودکار شناسایی شده از جایگزین های %P:key% در قالب ها):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL ناامن</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>قالب URL از HTTP ساده استفاده می کند. اطلاعات ورود و متن جستجو بدون رمزگذاری ارسال می شوند. ادامه دادن؟</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>شنیداری</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>متن ساده</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>ناشناخته</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>به‌کار افتاده</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>نوع</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>نام</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>قالب URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>نشانه</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL ناامن</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>قالب URL از HTTP ساده استفاده می کند. اطلاعات ورود و متن جستجو بدون رمزگذاری ارسال می شوند. ادامه دادن؟</translation>
     </message>
   </context>
   <context>
@@ -3836,6 +3973,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>در حال ذخیره مقاله... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>آدرس سرویس HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>در درخواست، &quot;%GDWORD%&quot; با کلمه در حال جستجو جایگزین خواهد شد، &quot;%GDSEARCH%&quot; با متن در نوار جستجو و &quot;%P:key%&quot; با مقدار متناظر از جدول پارامترها.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL نامعتبر: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4258,6 +4407,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>آیا %1 برنامه از لیست حذف شوند؟</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>خدمات HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>خدمات HTTP قالب بندی شده (TTS ابری، APIهای دیکشنری آنلاین). در درخواست، یک رشته %GDWORD% با کلمه پرس وجو جایگزین خواهد شد، %GDSEARCH% با متن نوار جستجو، و %P:key% با مقداری از جدول پارامترها. فقط پاسخ های مستقیم پشتیبانی می شوند: HTML، متن ساده یا بایت های صوتی خام.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>ویرایش...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>حذف %1 خدمات از لیست؟</translation>
     </message>
   </context>
   <context>

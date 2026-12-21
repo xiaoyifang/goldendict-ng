@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Мақоларо дар &amp;браузери беруна кушоед</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>XATO: Боргиيريи аудио қатъ шуд: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Андозаи таърих: %1 аз %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Вироиши хидмати HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Матни оддӣ</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Ном:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Намуд:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Усул:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Қолаби URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Қолаби моҳияти дархост (танҳо POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Сарлавҳаҳо:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ном</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Қимат</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Илова</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Тоза кардан</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Хато</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Номи хизматрасонӣ холӣ аст.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Қолаби URL холӣ аст.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Параметрҳо (аз ҷойгиркунакҳои %P:key% дар қолабҳо ба таври худкор муайян карда мешаванд):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL-и ноэмин</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Қолаби URL протоколи оддии HTTP-ро истифода мебарад. Маълумоти корбар ва матни ҷустуҷӯӣ рамзгузорӣ намешаванд. Ба ҳар ҳол идома медиҳед?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Матни оддӣ</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Номаълум</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Фаъол аст</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Намуд</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ном</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Қолаби URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Нишон</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL-и ноэмин</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Қолаби URL протоколи оддии HTTP-ро истифода мебарад. Маълумоти корбар ва матни ҷустуҷӯӣ рамзгузорӣ намешаванд. Ба ҳар ҳол идома медиҳед?</translation>
     </message>
   </context>
   <context>
@@ -3839,6 +3976,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Захиракунии мақола... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL-и хидматрасонии HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Дар дархост, &quot;%GDWORD%&quot; бо калимаи ҷустуҷӯшаванда, &quot;%GDSEARCH%&quot; бо матни сатри ҷустуҷӯ ва &quot;%P:key%&quot; бо қимати мувофиқ аз ҷадвали параметрҳо иваз карда мешаванд.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL-и нодуруст: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4261,6 +4410,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>%1 барномаро аз рӯйхат хориҷ мекунед?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Хизматрасониҳои HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Хизматрасониҳои HTTP-и қолабӣ (TTS-и абрӣ, API-ҳои луғати онлайн). Дар дархост, сатри %GDWORD% бо калимаи дархост, %GDSEARCH% бо матни сатри ҷустуҷӯ ва %P:key% бо қимати ҷадвали параметрҳо иваз карда мешаванд. Танҳо ҷавобҳои мустақим дастгирӣ мешаванд: HTML, матни одӣ ё байтҳои аудиои хом.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Таҳрир...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Хизматрасониҳои %1 аз рӯйхат тоза карда шаванд?</translation>
     </message>
   </context>
   <context>

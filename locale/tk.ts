@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Makalany Daşky &amp;Brauzerde Aç</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>HATA: Audio ýüklemek başa barmady: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1178,6 +1182,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Geçmişde görkeziljek terjimeleriň göwrümi: %1 girizmeler maksimum %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP Hyzmatyny Edit</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz tekst</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Ady:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tip:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Usuly:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL şablony:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Haýyş beden şablony (diňe POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Başlyklar:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ady</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Gymmaty</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Goş</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Aýyrmak</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Ýalňyş</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Hyzmatyň ady boş.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL şablony boş.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrler (otomatik anyklanylýar %P:key% ýer tutucular):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Howpsuz däl URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablony ýönekeý HTTP ulanýar. Kimlik maglumaty we agtarma teksti şifrlenmän iberiler. Dowam etmelimi?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz tekst</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Näbelli</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Işledilen</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tip</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ady</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL şablony</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Nyşan</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Howpsuz däl URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablony ýönekeý HTTP ulanýar. Kimlik maglumaty we agtarma teksti şifrlenmän iberiler. Dowam etmelimi?</translation>
     </message>
   </context>
   <context>
@@ -3839,6 +3976,18 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Makalany gaýd etmek... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http hyzmat url:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Haýyşda, &quot;%GDWORD%&quot; agtarylýan söz bilen çalşyrylýar, &quot;%GDSEARCH%&quot; agtarma zolakyndaky metin bilen we &quot;%P:key%&quot; parametrler tablisasyndan degişli mykdar bilen.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Nädogry URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4259,6 +4408,22 @@ tapyp bilersiňiz &lt;/a&gt;</translation>
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Aýyrmak %1 sanawdaky programmalar?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP Hyzmatlary</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Şablonly HTTP hyzmatlary (bulut TTS, onlaýn sözlük APIs). Haýyşda string %GDWORD% sorag sözi bilen çalşar, %GDSEARCH% agtarma zolaky teksti bilen, we %P:key% parametrler tablisasyndan bir gymmat bilen. Diňe göni jogaplar goldanylýar: HTML, ýönekeý tekst ýa-da raw audio baytlar.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Aýyrmak %1 Listedäki hyzmatlar?</translation>
     </message>
   </context>
   <context>

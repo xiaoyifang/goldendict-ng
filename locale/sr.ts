@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Отвори чланак у спољном &amp;прегледачу</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ГРЕШКА : Преузимање аудио записа није успело: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Величина историје: %1 уноса од максималних %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Измени ХТТП сервис</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Хтмл</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Текст</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Назив:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Тип:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Метод:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>УРЛ шаблон:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Шаблон тела захтева (само ПОСТ):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Заглавља:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Назив</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Вредност</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Додати</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Уклони</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Грешка</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Име сервиса је празно.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>УРЛ шаблон је празан.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Параметри (аутоматски детектовани из %P:кеy % резервисана места у шаблонима):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Несигуран УРЛ</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>УРЛ шаблон користи обичан ХТТП. Подаци за пријаву и текст за претрагу биће послати нешифровани. Наставити ипак?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Текст</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Хтмл</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Непознато</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Укључено</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Тип</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Назив</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>УРЛ шаблон</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Икона</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Несигуран УРЛ</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>УРЛ шаблон користи обичан ХТТП. Подаци за пријаву и текст за претрагу биће послати нешифровани. Наставити ипак?</translation>
     </message>
   </context>
   <context>
@@ -3840,6 +3977,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Чување чланка... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>УРЛ ХТТП сервиса:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>У захтеву, &quot;%GDWORD%&quot; биће замењено речју која се претражује, &quot;%GDSEARCH%&quot; са текстом у траци за претрагу и &quot;%P:кеy%&quot; са одговарајућом вредношћу из табеле параметара.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Неважећи УРЛ: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4264,6 +4413,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Уклонити %1 програма са листе?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>ХТТП сервиси</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Шаблонски ХТТП сервиси (цлоуд ТТС, онлине речнички АПИ-ји). У захтеву, стринг %GDWORD% биће замењено упитном речју, %GDSEARCH% са текстом траке за претрагу, и %P:кеy % са вредношћу из табеле параметара. Подржани су само директни одговори: ХТМЛ, обичан текст или сирови аудио бајтови.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Измена...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Уклони %1 Услуге са листе?</translation>
     </message>
   </context>
   <context>

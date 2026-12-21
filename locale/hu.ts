@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Cikk megnyitása külső &amp; böngészőben</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>HIBA: A hang letöltése sikertelen: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ a klasszikus és az iskolai helyesírás közt cirillben)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Előzmények hossza: %1 szócikk, maximum: %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP szolgáltatás szerkesztése</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Egyszerű szöveg</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Hang</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Név:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Típus:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Módszer:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL sablon:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Kérelem törzs sablon (csak POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Fejlécek:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Név</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Érték</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Hozzáadás</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Eltávolítás</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hiba</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>A szolgáltatás neve üres.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Az URL sablon üres.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Paraméterek (automatikusan észlelve %P:key% helyőrzők a sablonokban):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Insecure URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Az URL sablon egyszerű HTTP-t használ. A hitelesítő adatok és a kereső szöveg titkosítatlanul kerül elküldésre. Folytatni mégis?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Hang</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Egyszerű szöveg</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Ismeretlen</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Bekapcsolva</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Típus</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Név</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL sablon</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikon</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Insecure URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Az URL sablon egyszerű HTTP-t használ. A hitelesítő adatok és a kereső szöveg titkosítatlanul kerül elküldésre. Folytatni mégis?</translation>
     </message>
   </context>
   <context>
@@ -3839,6 +3976,18 @@ is felhasználja további szócikkek felfedezéséhez</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Mentés cikk... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http szolgáltatás URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>A kérelemben, &quot;%GDWORD%&quot; helyette a keresett szó kerül helyettesítésre, &quot;%GDSEARCH%&quot; a keresősávban lévő szöveggel és &quot;%P:kulcs%&quot; a paramétertáblázat megfelelő értékével.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Érvénytelen URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4261,6 +4410,22 @@ Az elérhető nyelvek teljes listája megtalálható &lt;a href=&quot;https://li
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Távolítsd el %1 A listáról származó programok?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP szolgáltatások</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Sablonos HTTP szolgáltatások (felhő TTS, online szótár API-k). A kérésben egy karakterlánc %GDWORD% a lekérdezés szó lesz helyettesítve, %GDSEARCH% a keresősáv szövegével, és %P:key% értékkel a paraméterek táblából. Csak közvetlen válaszok támogatottak: HTML, egyszerű szöveg vagy nyers hangbájtok.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Szerkesztés...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Eltávolítás %1 Szolgáltatások a listán?</translation>
     </message>
   </context>
   <context>

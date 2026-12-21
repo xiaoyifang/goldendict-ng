@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Makaleyi Harici &amp;Tarayıcıda Aç</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>HATA: Ses indirme başarısız oldu: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ arasındaki farkı giderir)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Geçmiş boyutu:En fazla %2 girdiden %1 tanesi</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP Servisini Düzenle</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz Metin</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Ad:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tür:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Yöntem:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL şablonu:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Talep gövde şablonu (sadece POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Başlıklar:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ad</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Değer</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Ekle</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Kaldır</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hata</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Hizmet adı boş.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL şablonu boş.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametreler (şablonlardaki %P:key% yer tutucularından otomatik algılanır):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Güvensiz URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablonu düz HTTP kullanır. Kimlik bilgileri ve arama metni şifrelenmeden gönderilir. Yine de devam etmek mi?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz Metin</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Bilinmeyen</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Etkin</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tür</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ad</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL Şablonu</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Simge</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Güvensiz URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablonu düz HTTP kullanır. Kimlik bilgileri ve arama metni şifrelenmeden gönderilir. Yine de devam etmek mi?</translation>
     </message>
   </context>
   <context>
@@ -3836,6 +3973,18 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
       <source>Saving article... (%1/%2)</source>
       <translation>Maddeyi kaydediyorum... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http Servis URL'si:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Talepte, &quot;%GDWORD%&quot; aranan kelime ile değiştirilecektir, &quot;%GDSEARCH%&quot; arama çubuğundaki metin ile ve &quot;%P:key%&quot; Parametreler tablosundaki karşılık gelen değerle.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Geçersiz URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4257,6 +4406,22 @@ Mevcut dillerin tam listesi burada bulunabilir &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Kaldır %1 Listedeki programlar mı?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP Hizmetleri</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Şablonlu HTTP servisleri (bulut TTS, çevrimiçi sözlük API'leri). İstekte bir dize %GDWORD% sorgu kelimesiyle değiştirilecektir, %GDSEARCH% arama çubuğu metni ile ve %P:key% ile parametreler tablosundan bir değer sunar. Yalnızca doğrudan yanıtlar desteklenir: HTML, düz metin veya ham ses baytları.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Düzenle...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Kaldır %1 Listedeki hizmetler?</translation>
     </message>
   </context>
   <context>

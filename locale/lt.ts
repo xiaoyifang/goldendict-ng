@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Atidaryti straipsnį išorinėje &amp;naršyklėje</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>KLAIDA: Garso atsisiuntimas nepavyko: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1178,6 +1182,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Žurnalo dydis įrašais: %1 iš %2 galimų</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Redaguoti HTTP paslaugą</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Paprastas tekstas</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Garsas</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Pavadinimas:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tipas:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metodas:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL šablonas:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Užklausos turinio šablonas (tik POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Antraštės:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Vardas</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Vertė</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Pridėti</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Pašalinti</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Klaida</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Tarnybos pavadinimas tuščias.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL šablonas tuščias.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrai (automatiškai aptikta iš %P:key% vietos užpildai šablonuose):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nesaugus URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL šablonas naudoja paprastą HTTP. Prisijungimo duomenys ir paieškos tekstas bus siunčiami nešifruoti. Tęsti vis tiek?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Garsas</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Paprastas tekstas</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Nežinoma</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Įgalinta</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tipas</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Vardas</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL šablonas</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ženkliukas</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nesaugus URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL šablonas naudoja paprastą HTTP. Prisijungimo duomenys ir paieškos tekstas bus siunčiami nešifruoti. Tęsti vis tiek?</translation>
     </message>
   </context>
   <context>
@@ -3837,6 +3974,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Taupomas straipsnis... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http Service Url:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Prašyme, &quot;%GDWORD%&quot; bus pakeistas žodžiu, kurio ieškoma, &quot;%GDSEARCH%&quot; su tekstu paieškos juostoje ir &quot;%P:key%&quot; su atitinkama reikšme iš parametrų lentelės.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Neteisingas URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4258,6 +4407,22 @@ visą galimų kalbų sąrašą rasite &lt;a href=&quot;https://lingualibre.org/w
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Pašalinti %1 programų iš sąrašo?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP paslaugos</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Šabloninės HTTP paslaugos (debesų TTS, internetiniai žodynų API). Užklausoje yra eilutė %GDWORD% bus pakeistas užklausos žodžiu, %GDSEARCH% su paieškos juostos tekstu, ir %P:key% su reikšme iš parametrų lentelės. Palaikomi tik tiesioginiai atsakymai: HTML, paprastas tekstas arba žali garso baitai.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;redaguota...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Pašalinti %1 Paslaugos iš sąrašo?</translation>
     </message>
   </context>
   <context>
