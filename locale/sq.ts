@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Hap artikullin në &amp;shfletues të jashtëm</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>GABIM: Shkarkimi i audios dështoi: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1178,6 +1182,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Masa e historikut: %1 njësi jashtë maksimumit %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Shërbimi Edit HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Tekst i thjeshtë</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Emri:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Lloji:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metoda:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Shablloni i URL-së:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Kërko modelin e trupit (vetëm POSTIM):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Titujt:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Emri</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Vlera</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Shtoni</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Hiq</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Gabim</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Emri i shërbimit është bosh.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Shablloni i URL-së është bosh.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrat (të detektuar automatikisht nga %P:key% vendmbajtës në template):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL e pasigurt</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Modeli i URL-së përdor HTTP të thjeshtë. Kredencialet dhe teksti i kërkimit do të dërgohen të paenkriptuara. Vazhdo gjithsesi?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Tekst i thjeshtë</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>E panjohur</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Aktiv</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Lloji</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Emri</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Shablloni i URL-së</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikona</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL e pasigurt</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Modeli i URL-së përdor HTTP të thjeshtë. Kredencialet dhe teksti i kërkimit do të dërgohen të paenkriptuara. Vazhdo gjithsesi?</translation>
     </message>
   </context>
   <context>
@@ -3832,6 +3969,18 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Duke ruajtur artikullin... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http Service Url:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Në kërkesë, &quot;%GDWORD%&quot; do të zëvendësohet me fjalën që kërkohet, &quot;%GDSEARCH%&quot; me tekstin në shiritin e kërkimit dhe &quot;%P:key%&quot; me vlerën përkatëse nga tabela e parametrave.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL e pavlefshme: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4253,6 +4402,22 @@ Lista e plotë e gjuhëve të disponueshme mund të gjendet &lt;a href=&quot;htt
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Të hiqen %1 programe nga lista?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Shërbimet HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Shërbime HTTP të template-uara (cloud TTS, API fjalorësh online). Në kërkesë, një varg %GDWORD% do të zëvendësohet me fjalën e pyetjes, %GDSEARCH% me tekstin e shiritit të kërkimit, dhe %P:key% me një vlerë nga tabela e parametrave. Mbështeten vetëm përgjigjet direkte: HTML, tekst i thjeshtë ose bajte audio të papërpunuara.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Hiq %1 Shërbimet nga lista?</translation>
     </message>
   </context>
   <context>
