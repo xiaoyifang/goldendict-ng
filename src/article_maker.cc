@@ -250,60 +250,84 @@ string ArticleMaker::makeWelcomeHtml() const
     return QString( R"(<span class="menu-path"><span>%1</span><span>%2</span></span>)" ).arg( menu, item );
   };
   auto linkHtml = []( const QString & url, const QString & text ) {
-    return QString( "<a href=\"%1\">%2</a>" ).arg( url, text );
+    return QString( "<a href=\"%1\" rel=\"noopener\">%2</a>" ).arg( url, text );
+  };
+  auto actionButtonHtml = []( const QString & action, const QString & text ) {
+    return QString( "<a class=\"welcome-button\" href=\"gdinternal://action/%1\">%2</a>" ).arg( action, text );
   };
 
   const QString dictionariesPath = menuPathHtml( tr( "Edit" ), tr( "Dictionaries" ) );
   const QString preferencesPath  = menuPathHtml( tr( "Edit" ), tr( "Preferences" ) );
-  const QString shortcutsPath    = menuPathHtml( tr( "Help" ), tr( "Keyboard Shortcuts" ) );
 
-  const QString scanPopupLink = linkHtml( "https://xiaoyifang.github.io/goldendict-ng/ui_popup/",
-                                          tr( "from other applications using the Scan Popup" ) );
-  const QString forumLink     = linkHtml( "https://github.com/xiaoyifang/goldendict-ng/discussions", tr( "forum" ) );
-  const QString websiteLink   = linkHtml( "https://github.com/xiaoyifang/goldendict-ng", tr( "website" ) );
+  const QString forumLink   = linkHtml( "https://github.com/xiaoyifang/goldendict-ng/discussions", tr( "Community Forum" ) );
+  const QString websiteLink = linkHtml( "https://github.com/xiaoyifang/goldendict-ng", tr( "Official Website" ) );
 
   result += R"(    <div class="welcome-container">
       <h1>)";
-  result += tr( "Welcome to %1!" ).arg( "<strong>GoldenDict-ng</strong>" ).toUtf8().data();
+  result += tr( "Welcome to GoldenDict-ng" ).toUtf8().data();
   result += R"(</h1>
       <section>
         <h2>)";
   result += tr( "To get started" ).toUtf8().data();
   result += R"(</h2>
-        <ul>
-          <li>)";
-  result += tr( "Go to %1 to add your dictionary files, set up online sources like Wikipedia, and organize them into groups." )
+        <ol class="welcome-steps">
+          <li>
+            <h3>)";
+  result += tr( "Configure your dictionaries" ).toUtf8().data();
+  result += R"(</h3>
+            <p>)";
+  result += tr( "GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online "
+                "sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups." )
               .arg( dictionariesPath )
               .toUtf8()
               .data();
-  result += R"(</li>
-          <li>)";
-  result += tr( "Once set up, you can look up words in this window or %1." ).arg( scanPopupLink ).toUtf8().data();
-  result += R"(</li>
-          <li>)";
-  result += tr( "To customize the program, explore the settings in %1. All settings have tooltips if anything is unclear." )
+  result += R"(</p>
+            <p class="welcome-actions">)";
+  result += actionButtonHtml( "dictionaries", tr( "Open Dictionaries" ) ).toUtf8().data();
+  result += R"(</p>
+          </li>
+          <li>
+            <h3>)";
+  result += tr( "Customize the experience" ).toUtf8().data();
+  result += R"(</h3>
+            <p>)";
+  result += tr( "Explore settings for the Scan Popup, pronunciation, and interface in %1." )
               .arg( preferencesPath )
               .toUtf8()
               .data();
-  result += R"(</li>
-          <li>)";
-  result += tr( "Check %1 to work faster." ).arg( shortcutsPath ).toUtf8().data();
-  result += R"(</li>
-        </ul>
-      </section>
-      <p>)";
-  result += tr( "For help, questions, or suggestions, you are welcome to visit the %1 or the %2." )
-              .arg( forumLink, websiteLink )
+  result += R"(</p>
+            <p class="welcome-actions">)";
+  result += actionButtonHtml( "preferences", tr( "Open Preferences" ) ).toUtf8().data();
+  result += R"(</p>
+          </li>
+          <li>
+            <h3>)";
+  result += tr( "Start searching" ).toUtf8().data();
+  result += R"(</h3>
+            <p>)";
+  result += tr( "Type a word in the search bar, or %1 to translate selected text in any application." )
+              .arg( linkHtml( "https://xiaoyifang.github.io/goldendict-ng/ui_popup/", tr( "use the Scan Popup" ) ) )
               .toUtf8()
               .data();
   result += R"(</p>
-      <footer class="welcome-footer">
-        <small>)";
-  result += tr( "Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained and developed by the "
-                "GoldenDict-NG Community. Licensed under GPLv3 or later." )
+            <p class="welcome-note">)";
+  result += tr( "Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions." )
               .toUtf8()
               .data();
-  result += R"(</small>
+  result += R"(</p>
+          </li>
+        </ol>
+      </section>
+      <footer class="welcome-footer">
+        <div class="welcome-footer-links">)";
+  result += forumLink + " | " + websiteLink;
+  result += R"(</div>
+        <div class="welcome-footer-license">)";
+  result += tr( "Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG "
+                "Community. Licensed under GPLv3 or later." )
+              .toUtf8()
+              .data();
+  result += R"(</div>
       </footer>
     </div>)";
 

@@ -1377,6 +1377,11 @@ void ArticleView::openLink( const QUrl & url, const QUrl & ref, const QString & 
             || Utils::Url::isAudioUrl( url ) ) {
     playAudio( url );
   }
+  else if ( url.scheme() == "gdinternal" && url.host() == "action" ) {
+    // Command links from internal pages (e.g. the welcome page). The path
+    // carries the action name: gdinternal://action/preferences.
+    emit nativeActionRequested( url.path( QUrl::FullyDecoded ).mid( 1 ) );
+  }
   else if ( Utils::isExternalLink( url ) ) {
     // Use the system handler for the conventional external links
     QDesktopServices::openUrl( url );

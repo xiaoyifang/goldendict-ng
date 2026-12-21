@@ -2352,6 +2352,7 @@ ArticleView * MainWindow::createNewTab( bool switchToIt, const QString & name )
   connect( view, &ArticleView::zoomOut, this, &MainWindow::zoomout );
   connect( view, &ArticleView::saveBookmarkSignal, this, &MainWindow::addBookmarkToFavorite );
   connect( view, &ArticleView::translateSelectedText, this, &MainWindow::handleTranslateSelectedText );
+  connect( view, &ArticleView::nativeActionRequested, this, &MainWindow::handleNativeAction );
 
   connect( ui.searchInPageAction, &QAction::triggered, view, [ this, view ]() {
 #ifdef Q_OS_MACOS
@@ -2731,6 +2732,16 @@ void MainWindow::applyPronounceShortcut()
 
   if ( scanPopup ) {
     scanPopup->applyPronounceShortcut();
+  }
+}
+
+void MainWindow::handleNativeAction( const QString & action )
+{
+  if ( action == "dictionaries" ) {
+    editDictionaries();
+  }
+  else if ( action == "preferences" ) {
+    editPreferences();
   }
 }
 

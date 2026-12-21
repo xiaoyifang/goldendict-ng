@@ -414,6 +414,9 @@ private slots:
   void editCurrentGroup();
   void editPreferences();
 
+  /// Handles native actions requested from internal pages (welcome page).
+  void handleNativeAction( const QString & action );
+
   void currentGroupChanged( int );
   void translateInputChanged( const QString & );
   void translateInputFinished( bool checkModifiers );
