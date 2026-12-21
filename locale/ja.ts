@@ -1255,7 +1255,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>パラメータ(自動検出)から %P:テンプレート内のキー%プレースホルダー):</translation>
+      <translation>パラメータ（テンプレート内の %P:key% プレースホルダーから自動検出）:</translation>
     </message>
     <message>
       <source>Insecure URL</source>
@@ -4408,7 +4408,7 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     </message>
     <message>
       <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
-      <translation>テンプレート化されたHTTPサービス(クラウドTTS、オンライン辞書API)。リクエスト内には文字列があります %GDWORD% クエリワードに置き換えられます。 %GDSEARCH% 検索バーのテキストとともに、 %Pパラメータテーブルの値に:key%を指定します。直接応答のみ対応:HTML、プレーンテキスト、または生のオーディオバイト。</translation>
+      <translation>テンプレート化されたHTTPサービス(クラウドTTS、オンライン辞書API)。リクエスト内には文字列があります %GDWORD% クエリワードに置き換えられます。 %GDSEARCH% 検索バーのテキストとともに、 %P:key% パラメータテーブルの値に置き換えられます。直接応答のみ対応:HTML、プレーンテキスト、または生のオーディオバイト。</translation>
     </message>
     <message>
       <source>&amp;Edit...</source>
