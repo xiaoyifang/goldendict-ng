@@ -1259,7 +1259,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>Параметры (автоматически определяются из %PЗаполнители :key% в шаблонах):</translation>
+      <translation>Параметры (автоматически определяются из заполнителей %P:key% в шаблонах):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
