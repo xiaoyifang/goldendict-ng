@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Öppna artikel i extern &amp;webbläsare</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>FEL: Ljudnedladdning misslyckades: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ klassisk rättstavning och skolrättstavning i kyrillisk skrift)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Historikstorlek: %1 poster av maximalt %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Redigera HTTP-tjänst</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Oformaterad text</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ljud</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Namn:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Typ:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metod:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL-mall:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Begäran om huvudmall (endast POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Rubriker:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Namn</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Värde</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Lägg till</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Ta bort</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Fel</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Tjänstenamnet är tomt.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL-mallen är tom.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrar (automatiskt detekteras från %P:nyckel% platshållare i mallarna):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Osäker URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL-mallen använder ren HTTP. Inloggningsuppgifter och uppslagstext skickas okrypterat. Fortsätta ändå?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ljud</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Oformaterad text</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Okänd</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Aktiverad</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Typ</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Namn</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL-mall</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikon</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Osäker URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL-mallen använder ren HTTP. Inloggningsuppgifter och uppslagstext skickas okrypterat. Fortsätta ändå?</translation>
     </message>
   </context>
   <context>
@@ -3840,6 +3977,18 @@ från Stardict, Babylon och GLS ordböcker</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Sparar artikel... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http-tjänstens URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>I begäran, &quot;%GDWORD%&quot; kommer att ersättas med ordet som söks, &quot;%GDSEARCH%&quot; med texten i sökfältet och &quot;%P:key%&quot; med motsvarande värde från parametertabellen.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Ogiltig URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4262,6 +4411,22 @@ Fullständig lista över tillgängliga språk finns &lt;a href=&quot;https://lin
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Ta bort %1 program från listan?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP-tjänster</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Mallade HTTP-tjänster (moln-TTS, online-ordboks-API:er). I förfrågan finns en sträng %GDWORD% kommer att ersättas med frågeordet, %GDSEARCH% med texten i sökfältet, och %P:key% med ett värde från parametertabellen. Endast direkta svar stöds: HTML, ren text eller rå ljudbytes.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Ta bort %1 Tjänster från listan?</translation>
     </message>
   </context>
   <context>
