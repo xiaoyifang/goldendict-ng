@@ -307,6 +307,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>외부 브라우저에서 문서 열기(&amp;B)</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>오류: 오디오 다운로드에 실패했습니다: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1178,6 +1182,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>총 검색기록: 최대 %2 중  %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP 서비스 편집</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>텍스트</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>오디오</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>이름:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>종류:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>방법:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL 템플릿:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>본문 템플릿 요청(POST 전용):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>헤더:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>이름</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>가치</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>추가하다</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>제거</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>오류</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>서비스 이름이 비어 있습니다.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL 템플릿이 비어 있습니다.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>매개변수(자동 감지됨) %P:템플릿 내 key% 플레이스홀더):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>보안이 취약한 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 템플릿은 일반 HTTP를 사용합니다. 자격 증명과 조회 텍스트는 암호화되지 않은 상태로 전송됩니다. 그래도 계속하시겠습니까?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>오디오</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>텍스트</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>모름</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>활성</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>종류</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>이름</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL 템플릿</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>아이콘</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>보안이 취약한 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 템플릿은 일반 HTTP를 사용합니다. 자격 증명과 조회 텍스트는 암호화되지 않은 상태로 전송됩니다. 그래도 계속하시겠습니까?</translation>
     </message>
   </context>
   <context>
@@ -3836,6 +3973,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>구원할 만한 기사... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http 서비스 URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>요청서에서, &quot;%GDWORD%&quot; 검색하는 단어로 대체될 것입니다. &quot;%GDSEARCH%&quot; 검색창에 텍스트가 있고 &quot;%P:key%&quot; 매개변수 표에 있는 해당 값과 함께</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>잘못된 URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4262,6 +4411,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>제거 %1 목록에 있는 프로그램인가요?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP 서비스</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>템플릿화된 HTTP 서비스(클라우드 TTS, 온라인 사전 API). 요청 내에, 문자열 %GDWORD% 쿼리 단어로 대체됩니다. %GDSEARCH% 검색 창 텍스트와 함께 %P:key%에 매개변수 테이블의 값이 포함됩니다. 직접 응답만 지원됩니다: HTML, 일반 텍스트 또는 원시 오디오 바이트.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;편집...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>제거 %1 목록에 있는 서비스?</translation>
     </message>
   </context>
   <context>
