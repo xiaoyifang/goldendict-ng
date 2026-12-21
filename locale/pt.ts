@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Abrir artigo no Navegador Externo</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ERRO: Download de áudio falhou: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1179,6 +1183,139 @@ entre ortografia clássica e escolar em ciílico)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Tamanho do histórico: %1 entradas fora do máximo de %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Editar Serviço HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Texto sem Formatação</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Áudio</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Nome:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tipo:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Método:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Modelo de URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Modelo de corpo do pedido (apenas POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Cabeçalhos:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nome:</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Valor</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Adicionar</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Remover</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>ERRO</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>O nome do serviço está vazio.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>O modelo de URL está vazio.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parâmetros (detetados automaticamente a partir de %Pmarcadores de posição :key% nos modelos):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL inseguro</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>O modelo de URL usa HTTP simples. As credenciais e o texto de consulta serão enviados sem encriptação. Continuar mesmo assim?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Áudio</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Texto sem Formatação</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Desconhecido</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Ativado</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>tipo</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nome:</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Modelo de URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ícone</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL inseguro</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>O modelo de URL usa HTTP simples. As credenciais e o texto de consulta serão enviados sem encriptação. Continuar mesmo assim?</translation>
     </message>
   </context>
   <context>
@@ -3840,6 +3977,18 @@ no Stardict, Babilônia e dicionários GLS</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Salvando artigo... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL do serviço Http:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>No pedido, &quot;%GDWORD%&quot; será substituído pela palavra que está a ser pesquisada, &quot;%GDSEARCH%&quot; com o texto na barra de pesquisa e &quot;%P:key%&quot; com o valor correspondente da tabela de parâmetros.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL inválido: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4262,6 +4411,22 @@ A lista completa de idiomas disponíveis pode ser encontrada &lt;a href=&quot;ht
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Remover programas %1 da lista?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Serviços HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Serviços HTTP com template (TTS na cloud, APIs de dicionário online). No pedido, uma string %GDWORD% será substituída pela palavra de consulta, %GDSEARCH% com o texto da barra de pesquisa, e %P:key% com um valor da tabela de parâmetros. São suportadas apenas respostas diretas: HTML, texto simples ou bytes de áudio brutos.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Remover %1 Serviços da lista?</translation>
     </message>
   </context>
   <context>
