@@ -1257,7 +1257,7 @@ arasındaki farkı giderir)</translation>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>Parametreler (otomatik algılanan %P:şablonlardaki key% yer tutucuları):</translation>
+      <translation>Parametreler (şablonlardaki %P:key% yer tutucularından otomatik algılanır):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
