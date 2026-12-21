@@ -308,6 +308,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>लेख को बाहरी ब्राउज़र में खोलें</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>त्रुटि: ऑडियो डाउनलोड विफल: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1178,6 +1182,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>इतिहासाकार: %1 प्रविष्टियाँ अधिकतम %2 प्रविष्टियों में से</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP सेवा संपादित करें</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>एच.टी.एम.एल</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>सादा पाठ</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>श्रव्य</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>नाम:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>प्रकार:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>विधि:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL टेम्पलेट:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>बॉडी टेम्पलेट का अनुरोध करें (केवल POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>हेडर:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>नाम</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>मूल्य</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>जोड़ना</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>हटाएं</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>त्रुटि</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>सेवा का नाम खाली है।</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL टेम्पलेट खाली है।</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>पैरामीटर (से स्वचालित रूप से पता लगाया गया %P:टेम्पलेट्स में की% प्लेसहोल्डर):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>असुरक्षित URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL टेम्पलेट साधारण HTTP का उपयोग करता है। क्रेडेंशियल्स और लुकअप टेक्स्ट बिना एन्क्रिप्ट के भेजे जाएंगे। फिर भी जारी रखेंगे?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>श्रव्य</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>सादा पाठ</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>एच.टी.एम.एल</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>अज्ञात</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>सक्रिय</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>प्रकार</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>नाम</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL टेम्पलेट</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>चित्रक</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>असुरक्षित URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL टेम्पलेट साधारण HTTP का उपयोग करता है। क्रेडेंशियल्स और लुकअप टेक्स्ट बिना एन्क्रिप्ट के भेजे जाएंगे। फिर भी जारी रखेंगे?</translation>
     </message>
   </context>
   <context>
@@ -3825,6 +3962,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>लेख सहेज रहा है... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http सेवा URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>अनुरोध में, &quot;%GDWORD%&quot; खोजे जा रहे शब्द से बदल दिया जाएगा, &quot;%GDSEARCH%&quot; खोज बार में टेक्स्ट के साथ और &quot;%P:key%&quot; पैरामीटर तालिका से संबंधित मान के साथ।</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>अमान्य URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4242,6 +4391,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>हटाना %1 सूची से कार्यक्रम?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP सेवाएं</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>टेम्पलेट किए गए HTTP सेवाएं (क्लाउड TTS, ऑनलाइन डिक्शनरी APIs)। अनुरोध में, एक स्ट्रिंग %GDWORD% क्वेरी शब्द से बदल दिया जाएगा, %GDSEARCH% सर्च बार टेक्स्ट के साथ, और %P:key% पैरामीटर तालिका से मान के साथ। केवल सीधे प्रतिक्रियाएं समर्थित हैं: HTML, सादा पाठ या कच्चा ऑडियो बाइट्स।</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;. संपादित करें...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>हटाएं %1 सूची में से सेवाएँ?</translation>
     </message>
   </context>
   <context>
