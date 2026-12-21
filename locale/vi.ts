@@ -293,6 +293,10 @@
       <source>Open Article in External &amp;Browser</source>
       <translation>Mở bài viết trong trình duyệt &amp;bên ngoài</translation>
     </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>LỖI: Tải xuống âm thanh thất bại: %1</translation>
+    </message>
   </context>
   <context>
     <name>ArticleWebView</name>
@@ -1163,6 +1167,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Số lịch sử: %1 mục trên tối đa %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Chỉnh sửa Dịch vụ HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Văn bản thuần</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Âm thanh</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Tên:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Kiểu:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Phương thức:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Mẫu URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Mẫu nội dung yêu cầu (chỉ POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Tiêu đề:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Tên</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Giá trị</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Thêm vào</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Xóa</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Lỗi</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Tên dịch vụ đang trống.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Mẫu URL đang trống.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Tham số (tự động phát hiện từ các placeholder %P:key% trong mẫu):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL không bảo mật</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Mẫu URL sử dụng HTTP thuần. Thông tin đăng nhập và văn bản tra cứu sẽ được gửi dưới dạng không mã hóa. Vẫn tiếp tục chứ?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Âm thanh</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Văn bản thuần</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Không biết</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Bật</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Loại</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Tên</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Mẫu URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Biểu tượng</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL không bảo mật</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Mẫu URL sử dụng HTTP thuần. Thông tin đăng nhập và văn bản tra cứu sẽ được gửi dưới dạng không mã hóa. Vẫn tiếp tục chứ?</translation>
     </message>
   </context>
   <context>
@@ -3816,6 +3953,18 @@ từ các từ điển Stardict, Babylon và GLS</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Đang lưu bài viết... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL dịch vụ HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Trong yêu cầu, &quot;%GDWORD%&quot; sẽ được thay thế bằng từ đang tìm kiếm, &quot;%GDSEARCH%&quot; bằng văn bản trên thanh tìm kiếm và &quot;%P:key%&quot; bằng giá trị tương ứng từ bảng tham số.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL không hợp lệ: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -4237,6 +4386,22 @@ Có thể tìm thấy danh sách đầy đủ các ngôn ngữ khả dụng &lt;
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Xóa %1 chương trình khỏi danh sách?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Dịch vụ HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Dịch vụ HTTP theo mẫu (TTS đám mây, API từ điển trực tuyến). Trong yêu cầu, chuỗi %GDWORD% sẽ được thay thế bằng từ truy vấn, %GDSEARCH% bằng văn bản trên thanh tìm kiếm, và %P:key% bằng giá trị từ bảng tham số. Chỉ hỗ trợ phản hồi trực tiếp: HTML, văn bản thuần túy hoặc dữ liệu âm thanh thô.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Sửa...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Xóa %1 dịch vụ khỏi danh sách?</translation>
     </message>
   </context>
   <context>
