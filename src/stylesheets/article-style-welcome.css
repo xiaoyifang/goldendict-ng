@@ -1,12 +1,13 @@
 /* Styles for the built-in Welcome page (article_maker.cc makeWelcomeHtml).
    Loaded only by the welcome document, so it may freely retheme the page.
-   All colors come from the variables below so they can also be injected
-   from C++ if needed. */
+   The base palette below is light, like dictionary articles; dark values are
+   provided by article-style-darkmode.css (loaded when dark reader mode is on)
+   so the page follows the app's dark mode in every scenario. The variables
+   can also be injected from C++ if needed. */
 
 body:has(.welcome-container) {
   min-height: 100vh;
   display: flex;
-  color-scheme: light dark;
 }
 
 .welcome-container {
@@ -31,17 +32,6 @@ body:has(.welcome-container) {
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     "Noto Sans CJK SC", sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  .welcome-container {
-    --welcome-text: #ddd;
-    --welcome-secondary: #aaa;
-    --welcome-accent: #6cb2f5;
-    --welcome-on-accent: #1b1b1b;
-    --welcome-bg: #2b2b2b;
-    --welcome-border: #444;
-  }
 }
 
 .welcome-container h1 {

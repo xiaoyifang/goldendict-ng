@@ -2,3 +2,14 @@
   color: initial;
   background: rgb(0, 102, 184);
 }
+
+/* Welcome page: DarkReader cannot resolve var() colors, so provide the dark
+   palette explicitly via the same variables the base stylesheet uses. */
+.welcome-container {
+  --welcome-text: #ddd;
+  --welcome-secondary: #aaa;
+  --welcome-accent: #6cb2f5;
+  --welcome-on-accent: #1b1b1b;
+  --welcome-bg: #2b2b2b;
+  --welcome-border: #444;
+}
