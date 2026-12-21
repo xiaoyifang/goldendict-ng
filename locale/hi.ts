@@ -1256,7 +1256,7 @@ between classic and school orthography in cyrillic)</source>
     </message>
     <message>
       <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
-      <translation>पैरामीटर (से स्वचालित रूप से पता लगाया गया %P:टेम्पलेट्स में की% प्लेसहोल्डर):</translation>
+      <translation>पैरामीटर (टेम्पलेट्स में %P:key% प्लेसहोल्डर से स्वचालित रूप से पता लगाए गए):</translation>
     </message>
     <message>
       <source>Insecure URL</source>
