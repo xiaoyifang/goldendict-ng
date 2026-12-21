@@ -19,7 +19,7 @@ body:has(.welcome-container) {
   --welcome-bg: #f9f9f9;
   --welcome-border: #e3e3e3;
   box-sizing: border-box;
-  max-width: 680px;
+  max-width: 780px;
   margin: auto;
   padding: 2.5em 3em;
   line-height: 1.7;
