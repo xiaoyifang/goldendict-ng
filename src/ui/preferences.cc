@@ -814,11 +814,12 @@ void Preferences::setupDarkReaderPreview()
   preview->setFixedHeight( 160 );
   preview->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
 
-  // Preview template — darkreader.js referenced directly in the HTML (same
-  // pattern as article_maker.cc produces). A tiny inline bootstrap waits for
-  // the script to load and then calls enable/disable according to the
-  // current dialog state. This guarantees window.DarkReader exists before
-  // we ever try to call it.
+  // Preview template. A static <script src="qrc:///..."> tag does NOT work
+  // here: setHtml() gives the page an opaque origin, and QWebEngine blocks
+  // qrc:// sub-resources from such pages. Instead the inline bootstrap only
+  // registers two helpers; darkreader.js itself is injected dynamically
+  // from C++ after loadFinished (the same verified pattern as
+  // ArticleView::injectDarkModeJavaScript).
   const QString previewHtml = QStringLiteral( R"(
 <!doctype html>
 <html><head><meta charset="utf-8"/>
@@ -830,33 +831,48 @@ void Preferences::setupDarkReaderPreview()
   .img { display: inline-block; width: 28px; height: 28px; background: #eee;
          border: 1px solid #ccc; vertical-align: middle; margin-right: 4px; }
 </style>
-<script src="qrc:///scripts/darkreader.js"></script>
 <script>
-  // Bootstrap: wait for DarkReader to be defined, then register a helper on
-  // window that C++ can call directly. setFetchMethod with no-cors mirrors
-  // what ArticleView::injectDarkModeJavaScript does for website tabs.
-  (function waitForDR() {
-    if (window.DarkReader) {
-      if (typeof DarkReader.setFetchMethod !== 'undefined') {
-        DarkReader.setFetchMethod((url, options) => {
-          const fetchOptions = Object.assign({}, options, { mode: 'no-cors' });
-          return window.fetch(url, fetchOptions);
+  (function() {
+    // Latest config pushed from C++. Kept across the DarkReader load window
+    // so slider tweaks made before the script is ready are not lost.
+    window.__gdPendingCfg = null;
+    window.__gdSyncPreview = function(cfg) {
+      window.__gdPendingCfg = cfg;
+      applyCfg();
+    };
+    function applyCfg() {
+      if ( !window.DarkReader || !window.__gdPendingCfg ) return;
+      var c = window.__gdPendingCfg;
+      if ( c.mode === 'off' ) {
+        DarkReader.disable();
+      } else {
+        // 'on' — 'auto' is already resolved to on/off in C++.
+        DarkReader.enable({
+          brightness: c.brightness,
+          contrast: c.contrast,
+          sepia: c.sepia,
+          grayscale: c.grayscale
         });
       }
-      window.__gdSyncPreview = function(cfg) {
-        if (cfg.mode === 'off') { DarkReader.disable(); return; }
-        // cfg.mode === 'on' | 'auto' — for auto we already resolved system
-        // dark theme in C++ before calling here, so just enable when told.
-        DarkReader.enable({
-          brightness: cfg.brightness,
-          contrast: cfg.contrast,
-          sepia: cfg.sepia,
-          grayscale: cfg.grayscale
-        });
-      };
-    } else {
-      setTimeout(waitForDR, 20);
     }
+    // Inject darkreader.js the same way ArticleView does for website tabs.
+    window.__gdInjectDarkReader = function() {
+      if ( window.DarkReader ) { applyCfg(); return; }
+      var s = document.createElement( 'script' );
+      s.type = 'text/javascript';
+      s.src = 'qrc:///scripts/darkreader.js';
+      s.onload = function() {
+        if ( window.DarkReader && typeof window.DarkReader.setFetchMethod !== 'undefined' ) {
+          var customFetch = function( url, options ) {
+            var o = Object.assign( {}, options || {}, { mode: 'no-cors' } );
+            return window.fetch( url, o );
+          };
+          window.DarkReader.setFetchMethod( customFetch );
+        }
+        applyCfg();
+      };
+      document.head.appendChild( s );
+    };
   })();
 </script>
 </head><body>
@@ -908,13 +924,13 @@ void Preferences::setupDarkReaderPreview()
   connect( ui.drGrayscale, &QSlider::valueChanged, this, syncPreview );
   connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, syncPreview );
 
-  // Initial sync — darkreader.js might not have finished loading when the
-  // page's first loadFinished fires (race between HTML parsing and qrc://
-  // script fetch). Our on-page bootstrap loops until DarkReader is ready,
-  // so it's safe to call syncPreview before or after the page is done.
-  connect( page, &QWebEnginePage::loadFinished, this, [ syncPreview ]( bool ok ) {
+  // After the page loads, inject darkreader.js dynamically — the only way
+  // qrc:// scripts load from a setHtml() page. The on-page bootstrap caches
+  // the latest config and applies it in the script's onload callback.
+  connect( page, &QWebEnginePage::loadFinished, this, [ this, preview ]( bool ok ) {
     if ( ok ) {
-      syncPreview();
+      preview->page()->runJavaScript(
+        QStringLiteral( "if (window.__gdInjectDarkReader) window.__gdInjectDarkReader();" ) );
     }
   } );
 
