@@ -844,7 +844,7 @@ void Preferences::setupDarkReaderPreview()
   drScript.setWorldId( QWebEngineScript::MainWorld );
 
   auto * page = preview->page();
-  page->scripts()->insert( drScript );
+  page->scripts().insert( drScript );
   page->setHtml( previewHtml );
 
   // Helper: push current slider values into the preview's DarkReader, or
