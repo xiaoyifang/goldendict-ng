@@ -3741,24 +3741,6 @@ void MainWindow::showTranslationForDicts( const QString & inWord,
                         ignoreDiacritics );
 }
 
-#ifdef Q_OS_WIN
-/// Windows only lets the foreground process - or one that was recently granted
-/// the right, as WM_HOTKEY does - hand the foreground to another window. Hotkeys
-/// routed through the WH_KEYBOARD_LL hook (pass-through sequences such as
-/// Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot raise
-/// itself with a plain SetForegroundWindow. SwitchToThisWindow performs the
-/// switch without attaching to the foreground thread's input queue, so a hung
-/// foreground thread cannot block our GUI thread (issue #3253).
-static void acquireForeground( QWidget * window )
-{
-  const HWND hwnd = reinterpret_cast< HWND >( window->winId() );
-  SetForegroundWindow( hwnd );
-  if ( GetForegroundWindow() != hwnd ) {
-    SwitchToThisWindow( hwnd, TRUE );
-  }
-}
-#endif
-
 void MainWindow::toggleMainWindow( bool ensureShow )
 {
   bool shown = false;
@@ -3779,9 +3761,7 @@ void MainWindow::toggleMainWindow( bool ensureShow )
   if ( !isVisible() ) {
     show();
 
-#ifdef Q_OS_WIN
-    acquireForeground( this );
-#endif
+    Utils::Widget::acquireForeground( this );
     activateWindow();
     raise();
     shown = true;
@@ -3793,17 +3773,13 @@ void MainWindow::toggleMainWindow( bool ensureShow )
     else {
       showNormal();
     }
-#ifdef Q_OS_WIN
-    acquireForeground( this );
-#endif
+    Utils::Widget::acquireForeground( this );
     activateWindow();
     raise();
     shown = true;
   }
   else if ( !isActiveWindow() ) {
-#ifdef Q_OS_WIN
-    acquireForeground( this );
-#endif
+    Utils::Widget::acquireForeground( this );
     activateWindow();
     if ( cfg.preferences.raiseWindowOnSearch ) {
       raise();
