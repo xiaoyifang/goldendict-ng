@@ -870,9 +870,9 @@ void ArticleView::injectDarkModeJavaScript()
     return;
   }
 
-  const auto & dr = cfg.preferences.darkReader;
+  const auto & dr         = cfg.preferences.darkReader;
   QString injectionScript = QStringLiteral(
-    R"(
+                              R"(
     (function() {
       // Prevent duplicate injection
       if (window.gdDarkModeInjected) return;
