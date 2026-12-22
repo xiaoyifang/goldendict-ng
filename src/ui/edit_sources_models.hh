@@ -416,6 +416,7 @@ private slots:
 
   void on_addWebSite_clicked();
   void on_removeWebSite_clicked();
+  void webSitesContextMenu( const QPoint & pos );
 
   void on_removeDictServer_clicked();
   void on_addDictServer_clicked();

@@ -4,11 +4,43 @@
 #include "edit_sources_models.hh"
 #include "httpserviceedit.hh"
 #include "globalbroadcaster.hh"
+#include <QDesktopServices>
+#include <QDir>
+#include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QGuiApplication>
+#include <QMenu>
 #include <QMessageBox>
 #include <QStandardItemModel>
 #include <QStyleHints>
+#include <QUrl>
+
+namespace {
+
+// Inline scripts longer than this are externalized to websites/script/<id>.js
+constexpr qsizetype websiteScriptExternalizeThreshold = 2048;
+
+QString webSiteScriptDirPath()
+{
+  return QDir( Config::getConfigDir() ).filePath( "websites/script" );
+}
+
+// Resolve a script config value as a file path (relative to the config dir or
+// absolute). Returns the absolute path when the file exists, otherwise empty.
+QString resolveWebSiteScriptFile( const QString & scriptValue )
+{
+  if ( scriptValue.isEmpty() ) {
+    return {};
+  }
+  QFileInfo info( scriptValue );
+  if ( info.isRelative() ) {
+    info.setFile( QDir( Config::getConfigDir() ), scriptValue );
+  }
+  return info.isFile() ? info.absoluteFilePath() : QString();
+}
+
+} // namespace
 
 #ifdef MAKE_CHINESE_CONVERSION_SUPPORT
   #include "chineseconversion.hh"
@@ -71,6 +103,8 @@ Sources::Sources( QWidget * parent, const Config::Class & cfg ):
   ui.webSites->resizeColumnToContents( 2 );
   ui.webSites->resizeColumnToContents( 3 );
   ui.webSites->resizeColumnToContents( 4 );
+  ui.webSites->setContextMenuPolicy( Qt::CustomContextMenu );
+  connect( ui.webSites, &QWidget::customContextMenuRequested, this, &Sources::webSitesContextMenu );
 
   ui.dictServers->setTabKeyNavigation( true );
   ui.dictServers->setModel( &dictServersModel );
@@ -308,6 +342,60 @@ void Sources::on_removeWebSite_clicked()
   }
 
   webSitesModel.remove( selected );
+}
+
+void Sources::webSitesContextMenu( const QPoint & pos )
+{
+  QModelIndex index = ui.webSites->indexAt( pos );
+  if ( !index.isValid() ) {
+    return;
+  }
+  index = index.siblingAtColumn( 4 );
+
+  const QString script     = webSitesModel.data( index, Qt::DisplayRole ).toString();
+  const QString scriptFile = resolveWebSiteScriptFile( script );
+
+  QMenu menu( ui.webSites );
+  QAction * exportAction = menu.addAction( tr( "Export script to file..." ) );
+  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty() );
+  QAction * openAction = menu.addAction( tr( "Open script file" ) );
+  openAction->setEnabled( !scriptFile.isEmpty() );
+
+  QAction * action = menu.exec( ui.webSites->viewport()->mapToGlobal( pos ) );
+
+  if ( action == exportAction ) {
+    QDir scriptDir( webSiteScriptDirPath() );
+    if ( !scriptDir.exists() ) {
+      QDir().mkpath( scriptDir.absolutePath() );
+    }
+
+    const auto & sites   = webSitesModel.getCurrentWebSites();
+    QString     fileName = QFileDialog::getSaveFileName( this,
+                                                     tr( "Export script to file" ),
+                                                     scriptDir.filePath( sites[ index.row() ].id + ".js" ),
+                                                     tr( "JavaScript (*.js)" ) );
+    if ( fileName.isEmpty() ) {
+      return;
+    }
+
+    QFile file( fileName );
+    if ( !file.open( QIODevice::WriteOnly | QIODevice::Truncate ) ) {
+      QMessageBox::warning( this, tr( "Export script to file" ), tr( "Failed to write file: %1" ).arg( fileName ) );
+      return;
+    }
+    file.write( script.toUtf8() );
+    file.close();
+
+    // Store relative to the config dir when possible, otherwise the absolute path.
+    QString stored = QDir( Config::getConfigDir() ).relativeFilePath( fileName );
+    if ( stored.startsWith( ".." ) ) {
+      stored = fileName;
+    }
+    webSitesModel.setData( index, stored, Qt::EditRole );
+  }
+  else if ( action == openAction ) {
+    QDesktopServices::openUrl( QUrl::fromLocalFile( scriptFile ) );
+  }
 }
 
 void Sources::on_addDictServer_clicked()
@@ -796,7 +884,7 @@ QVariant WebSitesModel::headerData( int section, Qt::Orientation orientation, in
         return tr( "Icon file name. Relative to the config directory." );
       case 4:
         return tr(
-          "Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content." );
+          "Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/<id>.js and the config stores the file path instead." );
       default:
         return QVariant();
     }
@@ -889,10 +977,31 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
         webSites[ index.row() ].iconFilename = value.toString();
         dataChanged( index, index );
         return true;
-      case 4:
-        webSites[ index.row() ].script = value.toString();
+      case 4: {
+        QString script = value.toString();
+
+        // Externalize long scripts to a file next to the config to keep
+        // config.xml small; the config then stores the file path instead.
+        if ( script.size() > websiteScriptExternalizeThreshold && !webSites[ index.row() ].id.isEmpty() ) {
+          QDir scriptDir( webSiteScriptDirPath() );
+          if ( !scriptDir.exists() ) {
+            QDir().mkpath( scriptDir.absolutePath() );
+          }
+
+          QFile scriptFile( scriptDir.filePath( webSites[ index.row() ].id + ".js" ) );
+          if ( scriptFile.open( QIODevice::WriteOnly | QIODevice::Truncate ) ) {
+            scriptFile.write( script.toUtf8() );
+            scriptFile.close();
+            // Store the path relative to the config dir, same convention as iconFilename.
+            script = QDir( Config::getConfigDir() ).relativeFilePath( scriptFile.fileName() );
+          }
+          // On write failure, fall back to storing the content inline.
+        }
+
+        webSites[ index.row() ].script = script;
         dataChanged( index, index );
         return true;
+      }
       default:
         return false;
     }
