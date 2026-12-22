@@ -150,10 +150,11 @@ std::string ArticleMaker::makeHtmlHeader( const QString & word,
   bool darkReaderModeEnabled = GlobalBroadcaster::instance()->isDarkReaderModeEnabled();
 
   if ( darkReaderModeEnabled ) {
-    //only enable this darkmode on modern style.
-    if ( cfg.displayStyle == "modern" ) {
-      result += R"(<link href="qrc:///article-style-darkmode.css"  media="all" rel="stylesheet" type="text/css">)";
-    }
+    // Always load the dark palette overrides. The file is now small
+    // (welcome variables + a single hard-coded dict-name color) and its
+    // explicit dark values improve DarkReader's inverse, especially on
+    // classic style where DarkReader alone mis-colors unthemed body areas.
+    result += R"(<link href="qrc:///article-style-darkmode.css"  media="all" rel="stylesheet" type="text/css">)";
 
     // #242525 because Darkreader will invert pure white to this value
     result += R"(
