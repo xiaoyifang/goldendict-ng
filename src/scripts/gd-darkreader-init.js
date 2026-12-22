@@ -45,10 +45,13 @@
   // mode: 1 = Filter mode. brightness/contrast/sepia/grayscale are
   // filter-mode parameters; DarkReader's default dynamic mode ignores
   // them entirely, so user-configured values would have no effect.
-  const settings = { mode: 1, ...(window.gdDarkReaderSettings || {
-    brightness: 100,
-    contrast: 90,
-    sepia: 10,
-  }) };
+  const settings = {
+    mode: 1,
+    ...(window.gdDarkReaderSettings || {
+      brightness: 100,
+      contrast: 90,
+      sepia: 10,
+    }),
+  };
   DarkReader.enable(settings);
 })();
