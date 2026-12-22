@@ -82,59 +82,59 @@
     </message>
     <message>
       <source>Official Website</source>
-      <translation type="unfinished">Official Website</translation>
+      <translation>Site officiel</translation>
     </message>
     <message>
       <source>Welcome to GoldenDict-ng</source>
-      <translation type="unfinished">Welcome to GoldenDict-ng</translation>
+      <translation>Bienvenue sur GoldenDict-ng</translation>
     </message>
     <message>
       <source>To get started</source>
-      <translation type="unfinished">To get started</translation>
+      <translation>Pour commencer</translation>
     </message>
     <message>
       <source>Configure your dictionaries</source>
-      <translation type="unfinished">Configure your dictionaries</translation>
+      <translation>Configurez vos dictionnaires</translation>
     </message>
     <message>
       <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
-      <translation type="unfinished">GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</translation>
+      <translation>GoldenDict-ng prend en charge les formats hors ligne populaires comme MDX, DSL et StarDict, ainsi que les sources en ligne telles que Wikipédia. Aller à %1 pour ajouter des fichiers de dictionnaire et les organiser en groupes.</translation>
     </message>
     <message>
       <source>Open Dictionaries</source>
-      <translation type="unfinished">Open Dictionaries</translation>
+      <translation>Dictionnaires ouverts</translation>
     </message>
     <message>
       <source>Customize the experience</source>
-      <translation type="unfinished">Customize the experience</translation>
+      <translation>Personnaliser l’expérience</translation>
     </message>
     <message>
       <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
-      <translation type="unfinished">Explore settings for the Scan Popup, pronunciation, and interface in %1.</translation>
+      <translation>Explorez les paramètres pour la fenêtre contextuelle Scan, la prononciation et l’interface dans %1.</translation>
     </message>
     <message>
       <source>Open Preferences</source>
-      <translation type="unfinished">Open Preferences</translation>
+      <translation>Ouvrir les préférences</translation>
     </message>
     <message>
       <source>Start searching</source>
-      <translation type="unfinished">Start searching</translation>
+      <translation>Commencez la recherche</translation>
     </message>
     <message>
       <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
-      <translation type="unfinished">Type a word in the search bar, or %1 to translate selected text in any application.</translation>
+      <translation>Tapez un mot dans la barre de recherche, ou %1 pour traduire le texte sélectionné dans n’importe quelle application.</translation>
     </message>
     <message>
       <source>use the Scan Popup</source>
-      <translation type="unfinished">use the Scan Popup</translation>
+      <translation>utilisez la fenêtre pop-up Scan</translation>
     </message>
     <message>
       <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
-      <translation type="unfinished">Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</translation>
+      <translation>Note : sur certains systèmes (par exemple Wayland ou l’accessibilité de macOS), Scan Popup nécessite des permissions supplémentaires.</translation>
     </message>
     <message>
       <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
-      <translation type="unfinished">Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</translation>
+      <translation>Basé sur le GoldenDict original de Konstantin Isakov (2008-2013). Maintenu par la communauté GoldenDict-NG (%1-%2). Agréé sous licence GPLv3 ou ultérieure.</translation>
     </message>
   </context>
   <context>
