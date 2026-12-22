@@ -13,6 +13,12 @@ with the standard `QTWEBENGINE_CHROMIUM_FLAGS` environment variable.
 
 ## Workarounds
 
+The executable name depends on the platform and install method: `goldendict.exe`
+under the install folder on Windows (e.g. `C:\Program Files\GoldenDict-ng`),
+`goldendict` on Linux (or `goldendict-ng` for builds with
+`USE_ALTERNATIVE_NAME`, e.g. the Flatpak/parallel-install package), and
+`GoldenDict-ng.app/Contents/MacOS/GoldenDict-ng` inside the macOS bundle.
+
 ### 1. Disable GPU rasterization (recommended first try)
 
 Keeps GPU compositing, but moves tile rasterization (the part responsible for
@@ -21,6 +27,7 @@ the slow selection highlight) to the CPU:
 === "Windows (cmd)"
 
     ```cmd
+    cd "C:\Program Files\GoldenDict-ng"
     set QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization
     goldendict.exe
     ```
@@ -31,16 +38,22 @@ the slow selection highlight) to the CPU:
     setx QTWEBENGINE_CHROMIUM_FLAGS "--disable-gpu-rasterization"
     ```
 
+    `setx` only affects processes started afterwards: open a **new** terminal
+    window (or re-login) and launch GoldenDict-ng from there.
+
 === "Linux"
 
     ```bash
     QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization goldendict
     ```
 
+    If your build uses the alternative name, run
+    `QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization goldendict-ng`.
+
 === "macOS"
 
     ```bash
-    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization /Applications/GoldenDict-ng.app/Contents/MacOS/goldendict
+    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization /Applications/GoldenDict-ng.app/Contents/MacOS/GoldenDict-ng
     ```
 
 ### 2. Disable GPU acceleration entirely
@@ -50,6 +63,7 @@ If the above is not enough, try full software rendering:
 === "Windows (cmd)"
 
     ```cmd
+    cd "C:\Program Files\GoldenDict-ng"
     set QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu
     goldendict.exe
     ```
@@ -60,16 +74,21 @@ If the above is not enough, try full software rendering:
     setx QTWEBENGINE_CHROMIUM_FLAGS "--disable-gpu"
     ```
 
+    Open a **new** terminal window after `setx`, then launch GoldenDict-ng.
+
 === "Linux"
 
     ```bash
     QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu goldendict
     ```
 
+    If your build uses the alternative name, run
+    `QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu goldendict-ng`.
+
 === "macOS"
 
     ```bash
-    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu /Applications/GoldenDict-ng.app/Contents/MacOS/goldendict
+    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu /Applications/GoldenDict-ng.app/Contents/MacOS/GoldenDict-ng
     ```
 
 Note: full software rendering increases CPU usage during scrolling/animation.
