@@ -65,38 +65,76 @@
       <translation>(छवि)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;में आपका स्वागत है &lt;strong&gt;गोल्डनडिक्ट-एनजी&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;शुरू करने के लिए&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;यहाँ जाओ &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;संपादित करें&lt;/span&gt;&lt;span&gt;शब्दकोश&lt;/span&gt;&lt;/span&gt; अपनी शब्दकोश फ़ाइलों को जोड़ने के लिए, विकिपीडिया जैसे ऑनलाइन स्रोत सेट करें, और उन्हें समूहों में व्यवस्थित करें।&lt;/li&gt;
-          &lt;li&gt;एक बार सेट हो जाने के बाद, आप इस विंडो में शब्दों को देख सकते हैं या &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;स्कैन पॉपअप का उपयोग करने वाले अन्य अनुप्रयोगों से&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;प्रोग्राम को अनुकूलित करने के लिए, सेटिंग्स का अन्वेषण करें &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;संपादित करें&lt;/span&gt;&lt;span&gt;प्राथमिकताएं&lt;/span&gt;&lt;/span&gt;. सभी सेटिंग्स में टूलटिप्स हैं, इसलिए यदि कुछ भी अस्पष्ट है तो उन्हें पढ़ना सुनिश्चित करें।&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;यदि आपको और सहायता की आवश्यकता है, कोई प्रश्न या सुझाव है, तो कार्यक्रम में आपका स्वागत है&apos;दक्षिणी &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;फ़ोरम&lt;/a&gt; तथा &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;वेबसाइट&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;कॉन्स्टेंटिन इसाकोव (सी) 2008-2013 द्वारा मूल गोल्डनडिक्ट पर आधारित। GoldenDict-NG समुदाय द्वारा बनाए रखा और विकसित। GPLv3 या बाद के संस्करण के तहत लाइसेंस प्राप्त।&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>संपादन</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>शब्दकोश</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>प्राथमिकताएं</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>सामुदायिक मंच</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>आधिकारिक वेबसाइट</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng में आपका स्वागत है</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>शुरू करने के लिए</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>अपने शब्दकोशों को कॉन्फ़िगर करें</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng लोकप्रिय ऑफलाइन फॉर्मेट्स जैसे MDX, DSL, और StarDict के साथ-साथ विकिपीडिया जैसे ऑनलाइन स्रोतों का समर्थन करता है। यहाँ जाओ %1 शब्दकोश फ़ाइलें जोड़ने और उन्हें समूहों में व्यवस्थित करने के लिए।</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>ओपन डिक्शनरी</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>अनुभव को अनुकूलित करें</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Scan Popup, उच्चारण, और इंटरफ़ेस के लिए सेटिंग्स एक्सप्लोर करें %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>ओपन प्रेफरेंस</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>खोज शुरू करें</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>सर्च बार में कोई शब्द टाइप करें, या %1 किसी भी एप्लिकेशन में चयनित टेक्स्ट का अनुवाद करने के लिए।</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Scan Popup का उपयोग करें</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>ध्यान दें: कुछ सिस्टम्स (जैसे Wayland, या macOS एक्सेसिबिलिटी) पर, Scan Popup को अतिरिक्त अनुमतियों की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>कोंस्टेंटिन इसाकोव (2008-2013) के मूल गोल्डनडिक्ट पर आधारित। गोल्डनडिक्ट-एनजी समुदाय द्वारा बनाए रखा गया (%1-%2). GPLv3 या बाद के संस्करण के तहत लाइसेंस प्राप्त।</translation>
     </message>
   </context>
   <context>
