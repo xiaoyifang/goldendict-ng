@@ -31,19 +31,46 @@ the slow selection highlight) to the CPU:
     setx QTWEBENGINE_CHROMIUM_FLAGS "--disable-gpu-rasterization"
     ```
 
-=== "Linux/macOS"
+=== "Linux"
 
     ```bash
     QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization goldendict
+    ```
+
+=== "macOS"
+
+    ```bash
+    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization /Applications/GoldenDict-ng.app/Contents/MacOS/goldendict
     ```
 
 ### 2. Disable GPU acceleration entirely
 
 If the above is not enough, try full software rendering:
 
-```bash
-QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu goldendict
-```
+=== "Windows (cmd)"
+
+    ```cmd
+    set QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu
+    goldendict.exe
+    ```
+
+=== "Windows (persistent)"
+
+    ```cmd
+    setx QTWEBENGINE_CHROMIUM_FLAGS "--disable-gpu"
+    ```
+
+=== "Linux"
+
+    ```bash
+    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu goldendict
+    ```
+
+=== "macOS"
+
+    ```bash
+    QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu /Applications/GoldenDict-ng.app/Contents/MacOS/goldendict
+    ```
 
 Note: full software rendering increases CPU usage during scrolling/animation.
 
@@ -56,11 +83,13 @@ appears only with dark mode enabled, test with Dark Reader disabled
 
 ## Verifying
 
-After setting the environment variable, start GoldenDict-ng and open a large
-entry, then drag to select text. If the selection highlight now appears
-instantly, GPU rasterization was the cause. Memory usage of the
-`QtWebEngineCompositorProcess` / `QtWebEngineRendererProcess` (visible in Task
-Manager on Windows) should also drop noticeably.
+GoldenDict-ng is single-instance: launching it again just forwards the request
+to the already running process, which does **not** pick up the new environment
+variable. Fully quit any existing instance first (including the tray icon),
+then start it again with the flag and open a large entry, and drag to select
+text. If the selection highlight now appears instantly, GPU rasterization was
+the cause. Memory usage of `QtWebEngineProcess.exe` (visible in Task Manager
+on Windows) should also drop noticeably.
 
 ## References
 

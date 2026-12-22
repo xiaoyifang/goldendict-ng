@@ -22,6 +22,8 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.keys
   - pymdownx.smartsymbols
+  - pymdownx.tabbed:
+      alternate_style: true
 
 nav:
   - Getting started: index.md
