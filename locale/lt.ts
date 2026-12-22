@@ -82,59 +82,59 @@
     </message>
     <message>
       <source>Official Website</source>
-      <translation type="unfinished">Official Website</translation>
+      <translation>Oficiali svetainė</translation>
     </message>
     <message>
       <source>Welcome to GoldenDict-ng</source>
-      <translation type="unfinished">Welcome to GoldenDict-ng</translation>
+      <translation>Sveiki atvykę į GoldenDict-ng</translation>
     </message>
     <message>
       <source>To get started</source>
-      <translation type="unfinished">To get started</translation>
+      <translation>Pradžiai</translation>
     </message>
     <message>
       <source>Configure your dictionaries</source>
-      <translation type="unfinished">Configure your dictionaries</translation>
+      <translation>Sukonfigūruokite savo žodynus</translation>
     </message>
     <message>
       <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
-      <translation type="unfinished">GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</translation>
+      <translation>GoldenDict-ng palaiko populiarius neprisijungus veikiančius formatus, tokius kaip MDX, DSL ir StarDict, taip pat internetinius šaltinius, tokius kaip Vikipedija. Eiti į %1 pridėti žodynų failus ir suskirstyti juos į grupes.</translation>
     </message>
     <message>
       <source>Open Dictionaries</source>
-      <translation type="unfinished">Open Dictionaries</translation>
+      <translation>Atviri žodynai</translation>
     </message>
     <message>
       <source>Customize the experience</source>
-      <translation type="unfinished">Customize the experience</translation>
+      <translation>Pritaikykite patirtį</translation>
     </message>
     <message>
       <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
-      <translation type="unfinished">Explore settings for the Scan Popup, pronunciation, and interface in %1.</translation>
+      <translation>Išnagrinėkite skenavimo iškylančiojo mygtuko, tarimo ir sąsajos nustatymus %1.</translation>
     </message>
     <message>
       <source>Open Preferences</source>
-      <translation type="unfinished">Open Preferences</translation>
+      <translation>Atviros nuostatos</translation>
     </message>
     <message>
       <source>Start searching</source>
-      <translation type="unfinished">Start searching</translation>
+      <translation>Pradėkite paiešką</translation>
     </message>
     <message>
       <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
-      <translation type="unfinished">Type a word in the search bar, or %1 to translate selected text in any application.</translation>
+      <translation>Įveskite žodį paieškos juostoje, arba %1 kad būtų galima išversti pasirinktą tekstą bet kurioje programoje.</translation>
     </message>
     <message>
       <source>use the Scan Popup</source>
-      <translation type="unfinished">use the Scan Popup</translation>
+      <translation>naudokite skenavimo iššokantį langą</translation>
     </message>
     <message>
       <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
-      <translation type="unfinished">Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</translation>
+      <translation>Pastaba: kai kuriose sistemose (pvz., Wayland ar macOS prieinamume) Scan Popup reikalauja papildomų leidimų.</translation>
     </message>
     <message>
       <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
-      <translation type="unfinished">Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</translation>
+      <translation>Remiantis originaliu Konstantino Isakovo (2008–2013) GoldenDict. Prižiūrima GoldenDict-NG bendruomenės (%1-%2). Licencijuota pagal GPLv3 ar naujesnę licenciją.</translation>
     </message>
   </context>
   <context>
