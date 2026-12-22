@@ -1277,12 +1277,15 @@ void ArticleView::linkClicked( const QUrl & url_ )
   // path. These are synthetic commands, not document links, so opening them
   // in a new tab would fail anyway.
   if ( url.scheme() == "gdinternal" && url.host() == "action" ) {
-    // Only trusted (application-owned) documents may trigger native actions.
-    // A malicious dictionary article or external page must not be able to
+    // Only the application-owned welcome page may trigger native actions.
+    // Third-party dictionary articles and external pages must not be able to
     // pop up native dialogs through injected gdinternal://action links.
-    if ( isTrustedDocumentScheme( webview->url() ) ) {
+    const QUrl current = webview->url();
+    const bool fromWelcome = current.scheme() == "gdinternal" && current.host() == "welcome-page";
+    if ( fromWelcome ) {
       emit nativeActionRequested( url.path( QUrl::FullyDecoded ).mid( 1 ) );
     }
+    webview->resetMidButtonPressed();
     return;
   }
 
@@ -1309,6 +1312,18 @@ void ArticleView::openLink( const QUrl & url, const QUrl & ref, const QString & 
 {
   audioPlayer->stop();
   qDebug() << "open link url:" << url;
+
+  // Native action links may be reached through the context-menu "Follow Link"
+  // path as well as the normal click path. Dispatch them here too so they
+  // never silently drop out of a context-menu navigation.
+  if ( url.scheme() == "gdinternal" && url.host() == "action" ) {
+    const QUrl current = webview->url();
+    const bool fromWelcome = current.scheme() == "gdinternal" && current.host() == "welcome-page";
+    if ( fromWelcome ) {
+      emit nativeActionRequested( url.path( QUrl::FullyDecoded ).mid( 1 ) );
+    }
+    return;
+  }
 
   auto [ valid, word ] = Utils::Url::getQueryWord( url );
   if ( valid && word.isEmpty() ) {
