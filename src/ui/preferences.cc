@@ -843,6 +843,10 @@ void Preferences::setupDarkReaderPreview()
     sync: function( c ) {
       if ( c.mode === 'off' ) { DarkReader.disable(); return; }
       // 'on' — 'auto' is already resolved to on/off in C++.
+      // DarkReader.enable() is a no-op while already enabled (upstream
+      // guard), so a fresh disable/enable cycle is required for the new
+      // values to take effect.
+      DarkReader.disable();
       DarkReader.enable( {
         brightness: c.brightness,
         contrast: c.contrast,
