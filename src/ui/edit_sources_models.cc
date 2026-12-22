@@ -388,9 +388,10 @@ void Sources::commitWebSiteScripts()
   if ( webSitesModel.commitStagedScripts() ) {
     return;
   }
-  QMessageBox::warning( this,
-                        tr( "Script export failed" ),
-                        tr( "Failed to write some website script files. The affected scripts were kept as inline content." ) );
+  QMessageBox::warning(
+    this,
+    tr( "Script export failed" ),
+    tr( "Failed to write some website script files. The affected scripts were kept as inline content." ) );
 }
 
 void Sources::on_addDictServer_clicked()
