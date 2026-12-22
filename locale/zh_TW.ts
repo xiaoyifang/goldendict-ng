@@ -122,19 +122,19 @@
     </message>
     <message>
       <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
-      <translation type="unfinished">Type a word in the search bar, or %1 to translate selected text in any application.</translation>
+      <translation>在搜尋欄輸入一個字，或 %1 翻譯任何應用程式中所選文字。</translation>
     </message>
     <message>
       <source>use the Scan Popup</source>
-      <translation type="unfinished">use the Scan Popup</translation>
+      <translation>使用掃描彈出視窗</translation>
     </message>
     <message>
       <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
-      <translation type="unfinished">Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</translation>
+      <translation>注意：在某些系統（例如 Wayland 或 macOS 無障礙功能）上，掃描彈出視窗需要額外的權限。</translation>
     </message>
     <message>
       <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
-      <translation type="unfinished">Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</translation>
+      <translation>基於 Konstantin Isakov（2008-2013）的原始 GoldenDict。由 GoldenDict-NG 社群維護（%1-%2).授權為 GPLv3 或更新版本。</translation>
     </message>
   </context>
   <context>
