@@ -1,3 +1,13 @@
+/* Neutralise the body before DarkReader inverts it. The classic article
+   style ships a warm #fefdeb body that, when inverted and tinted by
+   DarkReader's sepia:10, turns into a sickly mustard-yellow. Override
+   with a neutral light gray so DarkReader produces a clean dark.
+   This only runs when dark-mode is enabled, so the user's chosen style
+   body colour stays intact in light mode. */
+body {
+  background-color: #f5f5f5;
+}
+
 .gdactivearticle .gddictname {
   color: initial;
   background: rgb(0, 102, 184);
