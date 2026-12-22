@@ -920,19 +920,19 @@ Class load()
       // contract.
       bool ok = false;
       if ( !dr.namedItem( "brightness" ).isNull() ) {
-        int v = dr.namedItem( "brightness" ).toElement().text().toInt( &ok );
+        int v                               = dr.namedItem( "brightness" ).toElement().text().toInt( &ok );
         c.preferences.darkReader.brightness = ok ? qBound( 0, v, 200 ) : 100;
       }
       if ( !dr.namedItem( "contrast" ).isNull() ) {
-        int v = dr.namedItem( "contrast" ).toElement().text().toInt( &ok );
+        int v                             = dr.namedItem( "contrast" ).toElement().text().toInt( &ok );
         c.preferences.darkReader.contrast = ok ? qBound( 0, v, 200 ) : 90;
       }
       if ( !dr.namedItem( "sepia" ).isNull() ) {
-        int v = dr.namedItem( "sepia" ).toElement().text().toInt( &ok );
+        int v                          = dr.namedItem( "sepia" ).toElement().text().toInt( &ok );
         c.preferences.darkReader.sepia = ok ? qBound( 0, v, 100 ) : 10;
       }
       if ( !dr.namedItem( "grayscale" ).isNull() ) {
-        int v = dr.namedItem( "grayscale" ).toElement().text().toInt( &ok );
+        int v                              = dr.namedItem( "grayscale" ).toElement().text().toInt( &ok );
         c.preferences.darkReader.grayscale = ok ? qBound( 0, v, 100 ) : 0;
       }
     }
