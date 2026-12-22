@@ -103,16 +103,22 @@ QByteArray getMimeTypeWithFallback( const QUrl & url, const QByteArray & data )
   //    shared-mime-info database, which is absent on some minimal Linux
   //    installations and would otherwise make these resources fall back to
   //    text/plain (and render as raw source) in QtWebEngine.
-  const QString ext        = QFileInfo( url.path() ).suffix().toLower();
-  const QByteArray extMime = lookupMimeByExtension( ext );
+  //    Use the restored resource name: with "pic?name.png", QUrl parses the
+  //    extension into the query, so url.path() alone would report no suffix.
+  //    The zip-entry offset suffix is a routing marker, not part of the name,
+  //    and would poison the extension ("mp3#z123"), so strip it here.
+  const QString resourceName = Utils::Url::stripOffsetSuffix( Utils::Url::resourceNameFromUrl( url ) );
+  const QString ext          = QFileInfo( resourceName ).suffix().toLower();
+  const QByteArray extMime   = lookupMimeByExtension( ext );
   if ( !extMime.isEmpty() ) {
     return extMime;
   }
 
-  // 3. System MIME database (URL/extension based).
+  // 3. System MIME database (resource-name/extension based).
   QMimeDatabase mimeDb;
-  QMimeType urlMime = mimeDb.mimeTypeForUrl( url );
-  QString mimeName  = ( urlMime.isValid() && !urlMime.isDefault() ) ? urlMime.name() : QString();
+  QMimeType urlMime =
+    resourceName.isEmpty() ? QMimeType() : mimeDb.mimeTypeForFile( resourceName, QMimeDatabase::MatchExtension );
+  QString mimeName = ( urlMime.isValid() && !urlMime.isDefault() ) ? urlMime.name() : QString();
 
   // 4. Content-based detection when the URL yielded nothing usable.
   if ( mimeName.isEmpty() && !data.isEmpty() ) {
@@ -292,7 +298,7 @@ sptr< Dictionary::DataRequest > handleDictionaryResource(
         return ico;
       }
       try {
-        const QString resourceName = Utils::Url::path( url ).mid( 1 );
+        const QString resourceName = Utils::Url::resourceNameFromUrl( url );
 
         // Every backend joins this name onto the dictionary's own folder (or
         // looks it up inside its resource archive), so any ".." segment would

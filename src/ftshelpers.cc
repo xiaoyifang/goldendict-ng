@@ -112,6 +112,15 @@ bool ftsIndexIsOldOrBad( BtreeIndexing::BtreeDictionary * dict )
 
 void makeFTSIndex( BtreeIndexing::BtreeDictionary * dict, QAtomicInt & isCancelled )
 {
+  // Dictionaries with deferred initialization (DSL, MDX) open their btree
+  // index there, which may not have happened yet when the background FTS
+  // indexer runs. The traversal below needs the index, so wait for the init
+  // to complete and bail out if it failed.
+  if ( !dict->ensureInitDone().empty() ) {
+    qWarning( "makeFTSIndex: dictionary init failed, skipping \"%s\"", dict->getName().c_str() );
+    return;
+  }
+
   const QMutexLocker _( &dict->getFtsMutex() );
 
   //check the index again.

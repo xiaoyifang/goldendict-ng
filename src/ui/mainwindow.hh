@@ -6,6 +6,7 @@
 #include <QSystemTrayIcon>
 #include <QSignalBlocker>
 #include <QSet>
+#include <QShortcut>
 #include <QWebEngineProfile>
 #include <QWebEngineDownloadRequest>
 #include <QWebEngineSettings>
@@ -129,6 +130,7 @@ private:
   QToolBar * navToolbar;
   MainStatusBar * mainStatusBar;
   QAction *navBack, *navForward, *navPronounce, *enableScanningAction;
+  QShortcut * pronounceShortcut = nullptr;
   QAction * beforeOptionsSeparator;
   QAction *zoomIn, *zoomOut, *zoomBase;
   QAction *addToFavorites, *beforeAddToFavoritesSeparator;
@@ -243,6 +245,9 @@ private:
 
   void updatePronounceAvailability();
 
+  /// Applies the configured pronounce shortcut (main window and popup).
+  void applyPronounceShortcut();
+
   void updateBackForwardButtons();
 
   void updateWindowTitle();
@@ -355,6 +360,7 @@ private slots:
 
   void showFTSIndexingName( const QString & name );
   void showHeadwordsCacheIndexingName( const QString & name );
+  void showHeadwordsXapianIndexingName( const QString & name );
   void openWebsiteInNewTab( QString name, QString url, QString dictId, bool isPopup, QString word = QString() );
 
   void handleAddToFavoritesButton();
@@ -407,6 +413,9 @@ private slots:
   /// Edits current group when triggered from the dictionary bar.
   void editCurrentGroup();
   void editPreferences();
+
+  /// Handles native actions requested from internal pages (welcome page).
+  void handleNativeAction( const QString & action );
 
   void currentGroupChanged( int );
   void translateInputChanged( const QString & );

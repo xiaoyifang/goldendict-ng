@@ -65,37 +65,76 @@
       <translation>(그림)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>&lt;div class=&quot;welcome-container&quot;&gt;
-&lt;h3&gt;GoldenDict-ng에 오신 것을 환영합니다!&lt;/h3&gt;
-&lt;section&gt;
-&lt;h4&gt;시작하기&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;사전 파일을 추가하고, 위키피디아와 같은 온라인 소스를 설정하고, 그룹으로 정리하려면 &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;사전 편집&lt;/span&gt;&lt;span&gt;사전&lt;/span&gt;&lt;/span&gt;으로 이동하세요.&lt;/li&gt;
-&lt;li&gt;설정이 완료되면 이 창이나 &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;스캔 팝업&lt;/a&gt;을 사용하여 다른 응용 프로그램에서 단어를 검색할 수 있습니다.&lt;/li&gt;
-&lt;li&gt;프로그램을 사용자 지정하려면 &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;환경 설정 편집&lt;/span&gt;&lt;span&gt;설정&lt;/span&gt;&lt;/span&gt;을 살펴보세요. 모든 설정에는 툴팁이 있으므로, 이해가 안 되는 부분이 있으면 툴팁을 꼭 읽어보세요.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/section&gt;
-&lt;p&gt;추가적인 도움이 필요하거나 질문, 또는 제안 사항이 있으시면 프로그램의 &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;포럼&lt;/a&gt;과 &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;웹사이트&lt;/a&gt;를 방문해 주세요.&lt;/p&gt;
-&lt;footer class=&quot;welcome-footer&quot;&gt;
-&lt;small&gt;Konstantin Isakov의 GoldenDict 원본(c) 2008-2013을 기반으로 합니다. GoldenDict-NG 커뮤니티에서 유지 관리 및 개발합니다. GPLv3 이상 라이선스가 적용됩니다.&lt;/small&gt;
-&lt;/footer&gt;
-&lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>수정</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>사전</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>설정</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>커뮤니티 포럼</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>공식 웹사이트</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng에 오신 것을 환영합니다</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>시작하려면</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>사전 구성</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng는 MDX, DSL, StarDict와 같은 인기 있는 오프라인 형식뿐만 아니라 위키백과와 같은 온라인 소스도 지원합니다. 로 이동 %1 사전 파일을 추가하고 그룹으로 정리하려면</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>오픈 사전들</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>경험을 맞춤 설정하세요</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>스캔 팝업, 발음 및 인터페이스 설정을 탐색하세요. %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>환경 설정 여기</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>검색을 시작하세요</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>검색창에 단어를 입력하거나, %1 어떤 애플리케이션에서든 선택한 텍스트를 번역하기 위해.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>스캔 팝업 사용하기</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>참고: 일부 시스템(예: Wayland, macOS 접근성)에서는 스캔 팝업에 추가 권한이 필요합니다.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov(2008-2013)의 오리지널 GoldenDict를 기반으로 합니다. GoldenDict-NG 커뮤니티에서 유지 관리합니다 (%1-%2). GPLv3 이상으로 라이선스가 부여되어 있습니다.</translation>
     </message>
   </context>
   <context>
@@ -306,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>외부 브라우저에서 문서 열기(&amp;B)</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>오류: 오디오 다운로드에 실패했습니다: %1</translation>
     </message>
   </context>
   <context>
@@ -931,6 +974,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>명백한 페이버릿</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>이동 및 위로</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>이동 &amp; 아래로</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1170,6 +1221,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>총 검색기록: 최대 %2 중  %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP 서비스 편집</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>텍스트</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>오디오</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>이름:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>종류:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>방법:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL 템플릿:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>본문 템플릿 요청(POST 전용):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>헤더:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>이름</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>가치</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>추가하다</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>제거</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>오류</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>서비스 이름이 비어 있습니다.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL 템플릿이 비어 있습니다.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>매개변수(템플릿의 %P:key% 자리표시자에서 자동 감지):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>보안이 취약한 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 템플릿은 일반 HTTP를 사용합니다. 자격 증명과 조회 텍스트는 암호화되지 않은 상태로 전송됩니다. 그래도 계속하시겠습니까?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>오디오</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>텍스트</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>모름</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>활성</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>종류</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>이름</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL 템플릿</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>아이콘</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>보안이 취약한 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 템플릿은 일반 HTTP를 사용합니다. 자격 증명과 조회 텍스트는 암호화되지 않은 상태로 전송됩니다. 그래도 계속하시겠습니까?</translation>
     </message>
   </context>
   <context>
@@ -2452,10 +2636,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>클립보드 모니터링 전환</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>발음 듣기(Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>확대</translation>
     </message>
@@ -2720,6 +2900,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;로그 파일</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>키보드 단축키</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>이제 헤드워드 인덱스를 구축하고 있습니다: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>단어를 발음하세요</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>단어 발음 (%1)</translation>
     </message>
   </context>
   <context>
@@ -3612,6 +3808,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>사용자 지정 글꼴 크기</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>단어 단축키 발음:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>메인 창과 팝업에서 현재 단어를 발음하는 단축키. 단축키를 해제하려면 해당 항목을 해제하세요.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3808,6 +4012,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>구원할 만한 기사... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http 서비스 URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>요청서에서, &quot;%GDWORD%&quot; 검색하는 단어로 대체될 것입니다. &quot;%GDSEARCH%&quot; 검색창에 텍스트가 있고 &quot;%P:key%&quot; 매개변수 표에 있는 해당 값과 함께</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>잘못된 URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3887,6 +4103,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>외부 브라우저에서 열기</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>단어를 발음하세요</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>단어 발음 (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3897,14 +4121,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>어서</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>발음 듣기(Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3927,6 +4143,10 @@ could be resized or managed in other ways.</source>
     <message>
       <source>Save Article</source>
       <translation>검색항목을 저장합니다</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>단어를 발음하세요</translation>
     </message>
   </context>
   <context>
@@ -4230,6 +4450,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>제거 %1 목록에 있는 프로그램인가요?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP 서비스</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>템플릿화된 HTTP 서비스(클라우드 TTS, 온라인 사전 API). 요청 내에, 문자열 %GDWORD% 쿼리 단어로 대체됩니다. %GDSEARCH% 검색 창 텍스트와 함께 %P:key%에 매개변수 테이블의 값이 포함됩니다. 직접 응답만 지원됩니다: HTML, 일반 텍스트 또는 원시 오디오 바이트.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;편집...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>제거 %1 목록에 있는 서비스?</translation>
     </message>
   </context>
   <context>

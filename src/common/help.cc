@@ -19,6 +19,9 @@ void openHelpWebpage( section sec )
     case section::ui_popup:
       url = QUrl( main_url + QStringLiteral( "ui_popup" ) );
       break;
+    case section::ui_shortcuts:
+      url = QUrl( main_url + QStringLiteral( "ui_shortcuts" ) );
+      break;
     case section::manage_groups:
       url = QUrl( main_url + QStringLiteral( "manage_groups" ) );
       break;

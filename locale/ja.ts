@@ -65,38 +65,76 @@
       <translation>(画像)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-&lt;div class=&quot;welcome-container&quot;&gt;
-&lt;h3&gt;&lt;strong&gt;GoldenDict-ng&lt;/strong&gt;へようこそ！&lt;/h3&gt;
-&lt;section&gt;
-&lt;h4&gt;使い始めるには&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;編集&lt;/span&gt; > &lt;span&gt;辞書&lt;/span&gt;&lt;/span&gt; に進み、辞書ファイルの追加、Wikipediaなどのオンラインソースの設定、およびグループへの整理を行ってください。&lt;/li&gt;
-&lt;li&gt;設定が完了すると、このウィンドウ内で単語を検索できるほか、&lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;「スキャンポップアップ」機能を使って他のアプリケーションで検索する&lt;/a&gt;ことも可能になります。&lt;/li&gt;
-&lt;li&gt;プログラムをカスタマイズするには、&lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;編集&lt;/span&gt; > &lt;span&gt;環境設定&lt;/span&gt;&lt;/span&gt; から各種設定項目をご確認ください。すべての設定にはツールチップによる説明が付いていますので、不明な点があればぜひご参照ください。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/section&gt;
-&lt;p&gt;さらに詳しいヘルプが必要な場合や、ご質問・ご提案などがございましたら、本プログラムの&lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;フォーラム&lt;/a&gt;または&lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;公式サイト&lt;/a&gt;をご利用ください。&lt;/p&gt;
-&lt;footer class=&quot;welcome-footer&quot;&gt;
-&lt;small&gt;Konstantin Isakov氏によるオリジナル版GoldenDict (c) 2008-2013 をベースとしています。GoldenDict-NGコミュニティによって保守・開発が行われています。ライセンスはGPLv3以降のバージョンに準拠します。&lt;/small&gt;
-&lt;/footer&gt;
-&lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>編集</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>辞書</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>環境設定</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>コミュニティフォーラム</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>公式ウェブサイト</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ngへようこそ</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>始めるには</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>辞書の設定</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ngはMDX、DSL、StarDictなどの人気のオフライン形式や、Wikipediaなどのオンラインソースをサポートしています。へ %1 辞書ファイルを追加し、グループに整理するには。</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>オープン辞書</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>体験をカスタマイズする</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>スキャンポップアップの設定、発音、インターフェイスを探る %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>環境設定を開く</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>検索を始めてください</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>検索バーに単語を入力する、または %1 任意のアプリケーションで選択したテキストを翻訳します。</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>スキャンポップアップを使用する</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>注:一部のシステム(例:WaylandやmacOSアクセシビリティ)では、スキャンポップアップに追加の権限が必要です。</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov(2008-2013)によるオリジナルのGoldenDictを基にしています。GoldenDict-NGコミュニティによって維持されています(%1-%2).GPLv3以降でライセンスされています。</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>外部ブラウザで記事を開く(&amp;B)</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>エラー:音声ダウンロードに失敗しました: %1</translation>
     </message>
   </context>
   <context>
@@ -930,6 +972,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>お気に入りをクリア</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>移動&amp;アップ</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>移動&amp;下へ</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1169,6 +1219,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>履歴サイズ：最大%2件中%1件</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTPサービスを編集</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>音楽</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>名前:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>種類:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>方法:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URLテンプレート:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>本文テンプレートのリクエスト(POSTのみ):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>ヘッダー:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>価値</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>追加</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>削除</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>エラー</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>サービス名が空です。</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URLテンプレートが空です。</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>パラメータ（テンプレート内の %P:key% プレースホルダーから自動検出）:</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>安全でないURL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URLテンプレートはプレーンHTTPを使用します。認証情報とルックアップテキストは暗号化されていないまま送信されます。それでも続けますか?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>音楽</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>不明</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>有効</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>タイプ</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URLテンプレート</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>アイコン</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>安全でないURL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URLテンプレートはプレーンHTTPを使用します。認証情報とルックアップテキストは暗号化されていないまま送信されます。それでも続けますか?</translation>
     </message>
   </context>
   <context>
@@ -2451,10 +2634,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>クリップボード監視の切り替え</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>単語の発音 (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>拡大</translation>
     </message>
@@ -2719,6 +2898,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;ログファイル</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>キーボードショートカット</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>現在、ヘッドワード索引を作成しています: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>発音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>発音(%1)</translation>
     </message>
   </context>
   <context>
@@ -3609,6 +3804,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>カスタムフォントサイズ</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>単語の発音:ショートカット:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>メインウィンドウとポップアップで現在の単語を発音するためのショートカット。ショートカットを無効にするにはこれをオフにします。</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3805,6 +4008,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>記事を保存している… (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>HttpサービスURL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>申請書の中で、 &quot;%GDWORD%&quot; 検索している単語に置き換えられる。 &quot;%GDSEARCH%&quot; 検索バー内のテキストと &quot;%P:key%&quot; パラメータテーブルに対応する値で。</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>無効な URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3884,6 +4099,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>外部ブラウザで開く(&amp;E)</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>発音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>発音(%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3894,14 +4117,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>進む</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>ワードを発音（Alt+S）</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3924,6 +4139,10 @@ could be resized or managed in other ways.</source>
     <message>
       <source>Save Article</source>
       <translation>記事の保存</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>発音</translation>
     </message>
   </context>
   <context>
@@ -4220,6 +4439,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>リストから%1個のプログラムを削除しますか？</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTPサービス</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>テンプレート化されたHTTPサービス(クラウドTTS、オンライン辞書API)。リクエスト内には文字列があります %GDWORD% クエリワードに置き換えられます。 %GDSEARCH% 検索バーのテキストとともに、 %P:key% パラメータテーブルの値に置き換えられます。直接応答のみ対応:HTML、プレーンテキスト、または生のオーディオバイト。</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;編集...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>削除 %1 リストのサービス?</translation>
     </message>
   </context>
   <context>

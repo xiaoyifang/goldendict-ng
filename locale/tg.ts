@@ -65,38 +65,76 @@
       <translation>(тасвир)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class="welcome-container">
-      &lt;h3>Хуш омадед ба &lt;strong>GoldenDict-ng&lt;/strong>!&lt;/h3>
-      &lt;section>
-        &lt;h4>Барои оғоз кардан&lt;/h4>
-        &lt;ul>
-          &lt;li>Ба &lt;span class="menu-path">&lt;span>Таҳрир&lt;/span>&lt;span>Луғатҳо&lt;/span>&lt;/span> гузаред, то файлҳои луғати худро илова кунед, манбаъҳои онлайнӣ, ба монанди Википедияро танзим кунед ва онҳоро ба гурӯҳҳо тақсим кунед.&lt;/li>
-          &lt;li>Пас аз танзим, шумо метавонед калимаҳоро дар ин равзана ё &lt;a href="https://xiaoyifang.github.io/goldendict-ng/ui_popup/">аз дигар барномаҳо бо истифода аз равзанаи поп-апи скан&lt;/a> ҷустуҷӯ кунед.&lt;/li>
-          &lt;li>Барои танзими барнома, танзимотро дар &lt;span class="menu-path">&lt;span>Таҳрир&lt;/span>&lt;span>Афзалиятҳо&lt;/span>&lt;/span> омӯзед. Ҳама танзимот дорои маслиҳатҳо мебошанд, бинобар ин, агар чизе норавшан бошад, ҳатман онҳоро хонед.&lt;/li>
-        &lt;/ul>
-      &lt;/section>
-      &lt;p>Агар ба шумо кӯмаки иловагӣ, саволҳо ё пешниҳодҳо лозим бошад, шумо ба &lt;a href="https://github.com/xiaoyifang/goldendict-ng/discussions">форум&lt;/a> ва &lt;a href="https://github.com/xiaoyifang/goldendict-ng">вебсайти&lt;/a> барнома хуш омадед.&lt;/p>
-      &lt;footer class="welcome-footer">
-        &lt;small>Дар асоси GoldenDict-и аслии Константин Исаков (c) 2008-2013. Нигоҳдорӣ ва таҳия аз ҷониби Ҷамъияти GoldenDict-NG. Иҷозатномаи GPLv3 ё дертар.&lt;/small>
-      &lt;/footer>
-    &lt;/div></translation>
+      <source>Edit</source>
+      <translation>Вироиш</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Луғатҳо</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Хусусиятҳо</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Форуми ҷомеа</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Сомонаи расмӣ</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Ба GoldenDict-ng хуш омадед</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Барои оғоз кардан</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Луғатҳои худро танзим кунед</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng форматҳои маъмули офлайнӣ ба монанди MDX, DSL ва StarDict, инчунин манбаъҳои онлайниро ба монанди Wikipedia дастгирӣ мекунад. Барои илова кардани файлҳои луғат ва тартиб додани онҳо ба гурӯҳҳо ба %1 гузаред.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Кушодани луғатҳо</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Мутобиқсозии таҷриба</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Танзимоти равзанаи сканеркунӣ, талаффуз ва интерфейсро дар %1 омӯзед.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Кушодани танзимот</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Оғози ҷустуҷӯ</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Калимаро дар сатри ҷустуҷӯ ворид кунед ё %1 барои тарҷумаи матни интихобшуда дар ҳар барнома.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>равзанаи сканеркуниро истифода баред</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Эзоҳ: дар баъзе системаҳо (масалан, Wayland ё дастрасии macOS), равзанаи сканеркунӣ иҷозатҳои иловагӣ талаб мекунад.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Дар асоси GoldenDict-и аслӣ аз Константин Исаков (2008-2013). Аз ҷониби ҷомеаи GoldenDict-NG нигоҳдорӣ мешавад (%1-%2). Таҳти лисензияи GPLv3 ё дертар.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Мақоларо дар &amp;браузери беруна кушоед</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>XATO: Боргиيريи аудио қатъ шуд: %1</translation>
     </message>
   </context>
   <context>
@@ -932,6 +974,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Пок кардани дӯстдоштаҳо</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Бо&amp;ло</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Поён &amp;овардан</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1171,6 +1221,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Андозаи таърих: %1 аз %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Вироиши хидмати HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Матни оддӣ</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Ном:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Намуд:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Усул:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Қолаби URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Қолаби моҳияти дархост (танҳо POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Сарлавҳаҳо:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ном</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Қимат</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Илова</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Тоза кардан</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Хато</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Номи хизматрасонӣ холӣ аст.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Қолаби URL холӣ аст.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Параметрҳо (аз ҷойгиркунакҳои %P:key% дар қолабҳо ба таври худкор муайян карда мешаванд):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL-и ноэмин</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Қолаби URL протоколи оддии HTTP-ро истифода мебарад. Маълумоти корбар ва матни ҷустуҷӯӣ рамзгузорӣ намешаванд. Ба ҳар ҳол идома медиҳед?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Аудио</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Матни оддӣ</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Номаълум</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Фаъол аст</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Намуд</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ном</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Қолаби URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Нишон</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL-и ноэмин</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Қолаби URL протоколи оддии HTTP-ро истифода мебарад. Маълумоти корбар ва матни ҷустуҷӯӣ рамзгузорӣ намешаванд. Ба ҳар ҳол идома медиҳед?</translation>
     </message>
   </context>
   <context>
@@ -2453,10 +2636,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Мониторинги буферро иваз кунед</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Калимаро талаффуз кардан (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Бузург кардан</translation>
     </message>
@@ -2721,6 +2900,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Сабти файл</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Миёнбурҳои клавиатура</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Акнун индеksi сарлавҳа сохта истодааст: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Таaffuz кардани калима</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Таaffuz кардани калима (%1)</translation>
     </message>
   </context>
   <context>
@@ -3615,6 +3810,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Андозаи шрифти фармоишӣ</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Миёнбур барои таaffuz кардани калима:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Миёнбур барои талаффузи калимаи ҷорӣ дар равзанаи асосӣ ва равзанаи ҷаҳида. Барои ғайрифаъол кардани миёнбур онро тоза кунед.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3811,6 +4014,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Захиракунии мақола... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL-и хидматрасонии HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Дар дархост, &quot;%GDWORD%&quot; бо калимаи ҷустуҷӯшаванда, &quot;%GDSEARCH%&quot; бо матни сатри ҷустуҷӯ ва &quot;%P:key%&quot; бо қимати мувофиқ аз ҷадвали параметрҳо иваз карда мешаванд.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL-и нодуруст: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3890,6 +4105,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation type="unfinished">Open in &amp;External Browser</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Таaffuz кардани калима</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Таaffuz кардани калима (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3900,14 +4123,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3930,6 +4145,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Мақоларо захира кардан</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Таaffuz кардани калима</translation>
     </message>
   </context>
   <context>
@@ -4229,6 +4448,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>%1 барномаро аз рӯйхат хориҷ мекунед?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Хизматрасониҳои HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Хизматрасониҳои HTTP-и қолабӣ (TTS-и абрӣ, API-ҳои луғати онлайн). Дар дархост, сатри %GDWORD% бо калимаи дархост, %GDSEARCH% бо матни сатри ҷустуҷӯ ва %P:key% бо қимати ҷадвали параметрҳо иваз карда мешаванд. Танҳо ҷавобҳои мустақим дастгирӣ мешаванд: HTML, матни одӣ ё байтҳои аудиои хом.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Таҳрир...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Хизматрасониҳои %1 аз рӯйхат тоза карда шаванд?</translation>
     </message>
   </context>
   <context>

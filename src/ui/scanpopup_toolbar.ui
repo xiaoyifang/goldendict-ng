@@ -90,14 +90,11 @@
    <item>
     <widget class="QToolButton" name="pronounceButton">
      <property name="toolTip">
-      <string>Pronounce Word (Alt+S)</string>
+      <string>Pronounce Word</string>
      </property>
      <property name="icon">
       <iconset resource="../../resources.qrc">
        <normaloff>:/icons/playsound_full.png</normaloff>:/icons/playsound_full.png</iconset>
-     </property>
-     <property name="shortcut">
-      <string>Alt+S</string>
      </property>
      <property name="autoRaise">
       <bool>false</bool>

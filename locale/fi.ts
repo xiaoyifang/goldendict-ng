@@ -65,38 +65,76 @@
       <translation>(kuva)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Tervetuloa &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Aloittaaksesi&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Siirry &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Muokkaa&lt;/span&gt;&lt;span&gt;sanakirjoja&lt;/span&gt;&lt;/span&gt; lisätäksesi sanakirjatiedostojasi, perustaa online-lähteitä, kuten Wikipediaa, ja järjestää ne ryhmiin.&lt;/li&gt;
-          &lt;li&gt;Kun asetus on asetettu, voit etsiä sanoja tässä ikkunassa tai &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;muista sovelluksista käyttämällä Skannaa ponnahdusikkuna&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;mukauttaaksesi ohjelmaa, tutki asetuksia &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Muokkaa&lt;/span&gt;&lt;span&gt;Asetukset&lt;/span&gt;&lt;/span&gt;. Kaikissa asetuksissa on työkaluvihjeitä, joten muista lukea ne, jos jokin on epäselvä.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Jos tarvitset lisäapua, sinulla on kysyttävää tai ehdotuksia, olet tervetullut ohjelmaan&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;foorumi&lt;/a&gt; ja &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;verkkosivuilla&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Perustuu Konstantin Isakovin alkuperäiseen GoldenDictiin (c) 2008-2013. GoldenDict-NG yhteisön ylläpitämä ja kehittämä. Lisenssi GPLv3 tai uudempi.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Muokkaus</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Sanakirjat</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Asetukset</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Yhteisöfoorumi</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Virallinen verkkosivusto</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Tervetuloa GoldenDict-ngiin</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Aloittaaksesi</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Määritä sanakirjasi</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng tukee suosittuja offline-formaatteja kuten MDX, DSL ja StarDict, sekä verkkolähteitä kuten Wikipedia. Mennä %1 lisätäksesi sanakirjatiedostoja ja järjestääksesi ne ryhmiin.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Avoimet sanakirjat</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Mukauta kokemusta</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Tutustu Scan-ponnahdusikkunan, ääntämisen ja käyttöliittymän asetuksiin %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Avaa asetukset</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Aloita haku</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Kirjoita sana hakupalkkiin, tai %1 Kääntääksesi valitun tekstin missä tahansa sovelluksessa.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>käytä Scan ponnahdusikkunaa</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Huomautus: joillakin järjestelmillä (esim. Wayland tai macOS:n esteettömyys) Scan Popup tarvitsee lisäkäyttöoikeuksia.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Perustuu alkuperäiseen GoldenDict-teokseen, jonka on kirjoittanut Konstantin Isakov (2008–2013). Ylläpitää GoldenDict-NG-yhteisö (%1-%2). Lisensoitu GPLv3:lla tai uudemmalla versiolla.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Avaa artikkeli ulkoisessa &amp;selaimessa</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>VIRHE: Äänen lataus epäonnistui: %1</translation>
     </message>
   </context>
   <context>
@@ -932,6 +974,14 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
       <source>Clear Favorites</source>
       <translation>Tyhjennä Suosikit</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Siirrä ja ylös</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Siirrä &amp; alas</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1171,6 +1221,139 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Historian koko: %1 kirjausta maksimistaan %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Muokkaa HTTP-palvelua</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Pelkkä teksti</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ääni</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Nimi:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tyyppi:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Menetelmä:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL-malli:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Pyynnön runkopohja (vain POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Otsikot:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nimi</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Arvo</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Lisää</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Poista</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Virhe</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Palvelun nimi on tyhjä.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL-malli on tyhjä.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrit (automaattisesti havaittu %P:key% -paikkamerkit malleissa):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Turvaton URL-osoite</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL-malli käyttää pelkkää HTTP:ää. Tunnistetiedot ja hakuteksti lähetetään salaamattomina. Jatkaa silti?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ääni</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Pelkkä teksti</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Tuntematon</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Käytössä</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tyyppi</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nimi</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL-malli</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikoni</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Turvaton URL-osoite</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL-malli käyttää pelkkää HTTP:ää. Tunnistetiedot ja hakuteksti lähetetään salaamattomina. Jatkaa silti?</translation>
     </message>
   </context>
   <context>
@@ -2453,10 +2636,6 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
       <translation>Vaihda leikepöydän valvontaa</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prounce Word (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Lähennä</translation>
     </message>
@@ -2721,6 +2900,22 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Lokitiedosto</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Pikanäppäimet</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyt rakennetaan otsikkosanojen indeksiä: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sanan lausuminen</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Ääntä sana (%1)</translation>
     </message>
   </context>
   <context>
@@ -3616,6 +3811,14 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
       <source>Custom size</source>
       <translation>Mukautettu kirjasinkoko</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Lausutaan sanan pikakuvake:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Pikakuvake nykyisen sanan lausumiseen pääikkunassa ja ponnahdusikkunassa. Tyhjennä se poistaaksesi pikakuvakkeen käytöstä.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3812,6 +4015,18 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Tallennetaan artikkelia... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http-palvelun URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Pyynnössä, &quot;%GDWORD%&quot; korvataan haettavalla sanalla, &quot;%GDSEARCH%&quot; hakupalkin teksti ja &quot;%P:key%&quot; vastaavalla arvolla parametritaulukosta.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Virheellinen URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3891,6 +4106,14 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Avaa sisään &amp; ulkoinen selain</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sanan lausuminen</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Ääntä sana (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3901,14 +4124,6 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
     <message>
       <source>Forward</source>
       <translation>Eteenpäin</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3931,6 +4146,10 @@ voidaan muuttaa tai hallita muulla tavoin.</translation>
     <message>
       <source>Save Article</source>
       <translation>Tallenna artikkeli</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sanan lausuminen</translation>
     </message>
   </context>
   <context>
@@ -4230,6 +4449,22 @@ Täydellinen luettelo saatavilla olevista kielistä löytyy &lt;a href=&quot;htt
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Poistetaanko %1 ohjelmat listalta?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP-palvelut</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Mallipohjaiset HTTP-palvelut (pilvi TTS, online-sanakirjarajapinnat). Pyynnössä merkkijono %GDWORD% korvataan hakusanalla, %GDSEARCH% hakupalkin tekstin kanssa, ja %P:key% parametritaulukon arvolla. Tuetaan vain suoria vastauksia: HTML, pelkkää tekstiä tai raakaäänitavuja.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Muokkaa...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Poista %1 Palvelut listalta?</translation>
     </message>
   </context>
   <context>

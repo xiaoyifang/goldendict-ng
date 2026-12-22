@@ -65,38 +65,76 @@
       <translation>(kép)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Üdvözlünk &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Hogy elkezdjük&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Nézz ki &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Szerkesztés&lt;/span&gt;&lt;span&gt;Szótárak&lt;/span&gt;&lt;/span&gt; a szótárfájlok hozzáadásához állíts be online forrásokat, például a Wikipédia, és csoportosítsd őket.&lt;/li&gt;
-          &lt;li&gt;Miután beállítottad, megkeresheted a szavakat ebben az ablakban vagy &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;más alkalmazásokból a Scan Popup használatával&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;A program testreszabásához fedezd fel a beállításokat &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Szerkesztés&lt;/span&gt;&lt;span&gt;Preferenciák&lt;/span&gt;&lt;/span&gt;. Minden beállításnak vannak tippjei, szóval ha valami egyértelmű, mindenképp olvasd el őket.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Ha további segítségre van szükséged, kérdésed vagy javaslatod van, szívesen látunk a programon&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;Fórum&lt;/a&gt; és &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;Weboldal&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Konstantin Isakov (kb) eredeti GoldenDict-je alapján (kb) 2008-2013. A GoldenDict-NG közösség tartja és fejlesztette. GPLv3 vagy újabb licenc alatt van.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Szerkesztés</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Szótárak</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Beállítások</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Közösségi Fórum</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Hivatalos weboldal</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Üdvözlünk a GoldenDict-ng-ben</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>A kezdéshez</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Állítsa be szótárait</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>A GoldenDict-ng támogatja a népszerű offline formátumokat, mint az MDX, DSL és StarDict, valamint online forrásokat, például a Wikipédiát. Ugrás %1 Szótárfájlok hozzáadásához és csoportokba rendezéséhez.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Nyílt szótárak</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Testreszabhatja az élményt</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Fedezze fel a Scan felugró ablak, a kiejtés és a felület beállításait %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Beállítások megnyitása</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Kezdj el keresni</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Írjon be egy szót a keresősávba, vagy %1 A kijelölt szöveg bármely alkalmazásban történő fordításához.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>használja a Vizsgálat felugró ablakot</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Megjegyzés: egyes rendszereken (pl. Wayland vagy macOS akadálymentesség) a Scan Popup extra jogosultságokat igényel.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov eredeti GoldenDict (2008-2013) alapján készült. Fenntartja a GoldenDict-NG közösség (%1-%2). GPLv3 vagy újabb licenc alatt van.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Cikk megnyitása külső &amp; böngészőben</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>HIBA: A hang letöltése sikertelen: %1</translation>
     </message>
   </context>
   <context>
@@ -932,6 +974,14 @@ a klasszikus és az iskolai helyesírás közt cirillben)</translation>
       <source>Clear Favorites</source>
       <translation>Egyértelmű kedvencek</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mozgatás és feljebb</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mozgás &amp; Lefelé</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1171,6 +1221,139 @@ a klasszikus és az iskolai helyesírás közt cirillben)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Előzmények hossza: %1 szócikk, maximum: %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP szolgáltatás szerkesztése</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Egyszerű szöveg</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Hang</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Név:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Típus:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Módszer:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL sablon:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Kérelem törzs sablon (csak POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Fejlécek:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Név</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Érték</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Hozzáadás</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Eltávolítás</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hiba</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>A szolgáltatás neve üres.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Az URL sablon üres.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Paraméterek (automatikusan észlelve %P:key% helyőrzők a sablonokban):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Insecure URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Az URL sablon egyszerű HTTP-t használ. A hitelesítő adatok és a kereső szöveg titkosítatlanul kerül elküldésre. Folytatni mégis?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Hang</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Egyszerű szöveg</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Ismeretlen</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Bekapcsolva</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Típus</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Név</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL sablon</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikon</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Insecure URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Az URL sablon egyszerű HTTP-t használ. A hitelesítő adatok és a kereső szöveg titkosítatlanul kerül elküldésre. Folytatni mégis?</translation>
     </message>
   </context>
   <context>
@@ -2453,10 +2636,6 @@ a klasszikus és az iskolai helyesírás közt cirillben)</translation>
       <translation>Vágólap-figyelés be- és kikapcsolása</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Szó kiejtése (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Nagyítás</translation>
     </message>
@@ -2721,6 +2900,22 @@ A &apos;*&apos;, &apos;?&apos;, &apos;[&apos; és &apos;]&apos; karakterek keres
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Naplófájl</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Billentyűparancsok</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Most építjük a fejszavak indexét: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kiejtse a szót</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kiejtsd a szót (%1)</translation>
     </message>
   </context>
   <context>
@@ -3615,6 +3810,14 @@ is felhasználja további szócikkek felfedezéséhez</translation>
       <source>Custom size</source>
       <translation>Egyedi betűméret</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Kiejtsd a shortcut szót:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Parancsikon, amely kiejti az aktuális szót a főablakban és a felugró ablakban. Törölje a parancsot a parancsikon letiltásához.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3811,6 +4014,18 @@ is felhasználja további szócikkek felfedezéséhez</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Mentés cikk... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http szolgáltatás URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>A kérelemben, &quot;%GDWORD%&quot; helyette a keresett szó kerül helyettesítésre, &quot;%GDSEARCH%&quot; a keresősávban lévő szöveggel és &quot;%P:kulcs%&quot; a paramétertáblázat megfelelő értékével.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Érvénytelen URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3890,6 +4105,14 @@ is felhasználja további szócikkek felfedezéséhez</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Nyisd meg és Külső böngésző</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kiejtse a szót</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kiejtsd a szót (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3900,14 +4123,6 @@ is felhasználja további szócikkek felfedezéséhez</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3930,6 +4145,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Szócikk mentése</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kiejtse a szót</translation>
     </message>
   </context>
   <context>
@@ -4229,6 +4448,22 @@ Az elérhető nyelvek teljes listája megtalálható &lt;a href=&quot;https://li
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Távolítsd el %1 A listáról származó programok?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP szolgáltatások</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Sablonos HTTP szolgáltatások (felhő TTS, online szótár API-k). A kérésben egy karakterlánc %GDWORD% a lekérdezés szó lesz helyettesítve, %GDSEARCH% a keresősáv szövegével, és %P:key% értékkel a paraméterek táblából. Csak közvetlen válaszok támogatottak: HTML, egyszerű szöveg vagy nyers hangbájtok.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Szerkesztés...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Eltávolítás %1 Szolgáltatások a listán?</translation>
     </message>
   </context>
   <context>

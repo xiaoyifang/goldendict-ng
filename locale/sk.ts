@@ -65,38 +65,76 @@
       <translation>(obrázok)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Vitajte v &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Na začiatok&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Prejdite do &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Upraviť&lt;/span&gt;&lt;span&gt;Slovníky&lt;/span&gt;&lt;/span&gt;, aby ste pridali súbory slovníkov, nastavili online zdroje ako Wikipédia a usporiadali ich do skupín.&lt;/li&gt;
-          &lt;li&gt;Po nastavení môžete vyhľadávať slová v tomto okne alebo &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;z iných aplikácií pomocou vyskakovacieho okna Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Ak chcete prispôsobiť program, preskúmajte nastavenia v &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Upraviť&lt;/span&gt;&lt;span&gt;Predvoľby&lt;/span&gt;&lt;/span&gt;. Všetky nastavenia majú popisky, takže si ich prečítajte, ak je niečo nejasné.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Ak potrebujete ďalšiu pomoc, máte akékoľvek otázky alebo návrhy, ste vítaní na &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;fóre&lt;/a&gt; a &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webovej stránke&lt;/a&gt; programu.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Založené na pôvodnom GoldenDict od Konstantina Isakova (c) 2008-2013. Udržiavané a vyvíjané komunitou GoldenDict-NG. Licencované pod GPLv3 alebo novšou.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Upraviť</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Slovníky</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Nastavenia</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Komunitné fórum</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Oficiálna webová stránka</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Vitajte v GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Na začiatok</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Nakonfigurujte svoje slovníky</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng podporuje populárne offline formáty ako MDX, DSL a StarDict, ako aj online zdroje ako Wikipedia. Prejdite na %1 na pridanie slovníkových súborov a ich usporiadanie do skupín.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Otvorené slovníky</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Prispôsobte si zážitok</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Preskúmajte nastavenia vyskakovacieho okna Skenovanie, výslovnosti a rozhrania v %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Otvorte Predvoľby</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Začnite hľadať</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Zadajte slovo do vyhľadávacieho poľa, alebo %1 na preklad vybraného textu v akejkoľvek aplikácii.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>použite vyskakovacie okno Skenovanie</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Poznámka: na niektorých systémoch (napr. prístupnosť Wayland alebo macOS) vyžaduje Skenovacie vyskakovacie okno dodatočné oprávnenia.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Na základe pôvodného GoldenDict od Konstantina Isakova (2008-2013). Spravuje komunita GoldenDict-NG (%1-%2). Licencované pod GPLv3 alebo novším.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Otvoriť článok v externom a prehliadači</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>CHYBA: Stiahnutie zvuku zlyhalo: %1</translation>
     </message>
   </context>
   <context>
@@ -932,6 +974,14 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
       <source>Clear Favorites</source>
       <translation>Vymazať obľúbené</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Presunúť a nadol</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1171,6 +1221,139 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Veľkosť histórie: %1 položiek z maxima %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Upraviť službu HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Obyčajný text</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Zvuk</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Meno:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Typ:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metóda:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Šablóna URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Šablóna tela žiadosti (len POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Hlavičky:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Hodnota</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Pridať</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Odstrániť</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Chyba</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Názov služby je prázdny.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Šablóna URL je prázdna.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametre (automaticky detegované z %P:key% zástupné symboly v šablónach):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nezabezpečená URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Šablóna URL používa obyčajné HTTP. Prihlasovacie údaje a vyhľadávací text budú odoslané nešifrované. Pokračovať napriek tomu?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Zvuk</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Obyčajný text</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Neznámy</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Povolené</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Typ</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Názov</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Šablóna URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikona</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nezabezpečená URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Šablóna URL používa obyčajné HTTP. Prihlasovacie údaje a vyhľadávací text budú odoslané nešifrované. Pokračovať napriek tomu?</translation>
     </message>
   </context>
   <context>
@@ -2453,10 +2636,6 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
       <translation>Prepnúť monitorovanie schránky</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Vysloviť slovo (Alt + S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Priblížiť</translation>
     </message>
@@ -2722,6 +2901,22 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Log súbor</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klávesové skratky</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Teraz budujeme index hlavičiek: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Vyslovujte slovo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Vyslovujte slovo (%1)</translation>
     </message>
   </context>
   <context>
@@ -3607,6 +3802,14 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
       <source>Custom size</source>
       <translation>Vlastná veľkosť písma</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Skratka pre výslovnosť:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Skratka na výslovnosť aktuálneho slova v hlavnom okne a vyskakovacom okne. Zrušte ju na deaktiváciu skratky.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3803,6 +4006,18 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Ukladá sa článok... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL HTTP služby:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>V žiadosti, &quot;%GDWORD%&quot; bude nahradené slovom, ktoré sa vyhľadáva, &quot;%GDSEARCH%&quot; s textom vo vyhľadávacom poli a &quot;%P:key%&quot; s príslušnou hodnotou z tabuľky parametrov.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Neplatná URL adresa: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3882,6 +4097,14 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Otvoriť v a externý prehliadač</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Vyslovujte slovo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Vyslovujte slovo (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3892,14 +4115,6 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3922,6 +4137,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Uložiť článok</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Vyslovujte slovo</translation>
     </message>
   </context>
   <context>
@@ -4219,6 +4438,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Odstrániť %1 programov zo zoznamu?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP služby</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Šablónové HTTP služby (cloud TTS, online slovníkové API). V požiadavke reťazec %GDWORD% bude nahradené dotazovacím slovom, %GDSEARCH% s textom vyhľadávacieho poľa, a %P:key% s hodnotou z tabuľky parametrov. Podporované sú iba priame odpovede: HTML, obyčajný text alebo surové audio bajty.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Upraviť...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Odstrániť %1 Služby zo zoznamu?</translation>
     </message>
   </context>
   <context>

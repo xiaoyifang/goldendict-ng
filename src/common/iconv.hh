@@ -35,8 +35,6 @@ public:
   static std::string toUtf8( const char * fromEncoding, std::u32string_view str );
 
   static QString toQString( const char * fromEncoding, const void * fromData, size_t dataSize );
-  // tries to find a valid encoding from the given list of encodings.
-  static QString findValidEncoding( const QStringList & encodings );
   // Copying/assigning isn't supported
   Q_DISABLE_COPY_MOVE( Iconv );
 };

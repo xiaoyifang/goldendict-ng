@@ -25,7 +25,7 @@ GoldenDict-ng is an advanced dictionary lookup program, supporting [many formats
 - support highdpi screen resolution
 - built with xapian as fulltext engine
 - support latest Qt6
-- performance optimization(eg. >10000000 headwords support) 
+- scalable index architecture: B-tree headword cache + Xapian suffix indexing, handling tens of millions of entries with sub-second lookup and incremental full-text rebuild
 - Anki integration
 - dark theme
 - daily auto release support

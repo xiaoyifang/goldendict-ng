@@ -65,38 +65,76 @@
       <translation>(figurë)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Mirësevini në &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Për të filluar&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Shkoni te &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redakto&lt;/span&gt;&lt;span&gt;Fjalorë&lt;/span&gt;&lt;/span&gt; për të shtuar skedarët tuaj të fjalorit, konfiguroni burime online si Wikipedia dhe organizojini ato në grupe.&lt;/li&gt;
-          &lt;li&gt;Pasi të konfigurohet, mund të kërkoni fjalë në këtë dritare ose &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;nga aplikacione të tjera duke përdorur dritaren kërcyese të skanimit&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Për të personalizuar programin, eksploroni cilësimet te &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redakto&lt;/span&gt;&lt;span&gt;Preferenca&lt;/span&gt;&lt;/span&gt;. Të gjitha cilësimet kanë shpjegime, prandaj sigurohuni t'i lexoni nëse diçka është e paqartë.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Nëse keni nevojë për ndihmë të mëtejshme, keni pyetje ose sugjerime, jeni të mirëpritur në &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forumin&lt;/a&gt; dhe &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;faqen e internetit&lt;/a&gt; të programit.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Bazuar në GoldenDict origjinal nga Konstantin Isakov (c) 2008-2013. Mirëmbajtur dhe zhvilluar nga Komuniteti GoldenDict-NG. Licencuar nën GPLv3 ose më vonë.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Redaktim</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Fjalorët</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Preferencat</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Forumi i Komunitetit</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Faqja zyrtare</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Mirësevini në GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Për të filluar</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Konfiguroni fjalorët tuaj</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng mbështet formate të njohura offline si MDX, DSL dhe StarDict, si dhe burime online si Wikipedia. Shko në %1 për të shtuar skedarë fjalori dhe për t'i organizuar në grupe.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Fjalorët e Hapur</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Personalizoni përvojën</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Eksploroni cilësimet për Scan Popup, shqiptimin dhe ndërfaqen %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Preferencat e Hapura</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Filloni kërkimin</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Shkruani një fjalë në shiritin e kërkimit, ose %1 për të përkthyer tekstin e përzgjedhur në çdo aplikacion.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>përdor Scan Popup-in</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Shënim: në disa sisteme (p.sh. Wayland, ose aksesueshmëria në macOS), Scan Popup kërkon leje shtesë.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Bazuar në GoldenDict-in origjinal nga Konstantin Isakov (2008-2013). Mirëmbajtur nga Komuniteti GoldenDict-NG (%1-%2). I licencuar nën GPLv3 ose më të ri.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Hap artikullin në &amp;shfletues të jashtëm</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>GABIM: Shkarkimi i audios dështoi: %1</translation>
     </message>
   </context>
   <context>
@@ -931,6 +973,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Pastro të preferuarat</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Lëviz dhe Lart</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Lëviz dhe Poshtë</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1170,6 +1220,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Masa e historikut: %1 njësi jashtë maksimumit %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Shërbimi Edit HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Tekst i thjeshtë</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Emri:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Lloji:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metoda:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Shablloni i URL-së:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Shablloni i trupit të kërkesës (vetëm POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Titujt:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Emri</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Vlera</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Shtoni</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Hiq</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Gabim</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Emri i shërbimit është bosh.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Shablloni i URL-së është bosh.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrat (të detektuar automatikisht nga %P:key% vendmbajtës në template):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL e pasigurt</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Modeli i URL-së përdor HTTP të thjeshtë. Kredencialet dhe teksti i kërkimit do të dërgohen të paenkriptuara. Vazhdo gjithsesi?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Tekst i thjeshtë</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>E panjohur</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Aktiv</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Lloji</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Emri</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Shablloni i URL-së</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ikona</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL e pasigurt</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Modeli i URL-së përdor HTTP të thjeshtë. Kredencialet dhe teksti i kërkimit do të dërgohen të paenkriptuara. Vazhdo gjithsesi?</translation>
     </message>
   </context>
   <context>
@@ -2452,10 +2635,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Ndrysho monitorimin e kujtesës së fragmenteve</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Shqiptoj fjalën (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zmadhoj</translation>
     </message>
@@ -2720,6 +2899,22 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
     <message>
       <source>&amp;Log File</source>
       <translation>&amp; Log File</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Shkurtoret e tastierës</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Tani po ndërtohet indeksi i fjalëve kryesore: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Shqiptimi i Fjalës</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Shqipto Fjalën (%1)</translation>
     </message>
   </context>
   <context>
@@ -3608,6 +3803,14 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
       <source>Custom size</source>
       <translation>Madhësia e personalizuar e shkronjave</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Shkurtore e shqiptimit të fjalës:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Shkurtore për të shqiptuar fjalën aktuale në dritaren kryesore dhe në dritaren pop-up. Pastroje për të çaktivizuar shkurtoren.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3804,6 +4007,18 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Duke ruajtur artikullin... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http Service Url:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Në kërkesë, &quot;%GDWORD%&quot; do të zëvendësohet me fjalën që kërkohet, &quot;%GDSEARCH%&quot; me tekstin në shiritin e kërkimit dhe &quot;%P:key%&quot; me vlerën përkatëse nga tabela e parametrave.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL e pavlefshme: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3883,6 +4098,14 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Hap në &amp;Shfletuesin e jashtëm</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Shqiptimi i Fjalës</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Shqipto Fjalën (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3893,14 +4116,6 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3923,6 +4138,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Ruaj artikullin</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Shqiptimi i Fjalës</translation>
     </message>
   </context>
   <context>
@@ -4221,6 +4440,22 @@ Lista e plotë e gjuhëve të disponueshme mund të gjendet &lt;a href=&quot;htt
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Të hiqen %1 programe nga lista?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Shërbimet HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Shërbime HTTP të template-uara (cloud TTS, API fjalorësh online). Në kërkesë, një varg %GDWORD% do të zëvendësohet me fjalën e pyetjes, %GDSEARCH% me tekstin e shiritit të kërkimit, dhe %P:key% me një vlerë nga tabela e parametrave. Mbështeten vetëm përgjigjet direkte: HTML, tekst i thjeshtë ose bajte audio të papërpunuara.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Hiq %1 Shërbimet nga lista?</translation>
     </message>
   </context>
   <context>

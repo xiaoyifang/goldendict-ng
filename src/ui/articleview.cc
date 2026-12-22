@@ -547,21 +547,18 @@ bool ArticleView::fetchAnkiAudioAndSend( const QString & word,
   }
 
   try {
-    // Mirror playAudio(): append "#"+fragment to the resource path when
-    // present, so dictionaries that key audio behind a fragment resolve it.
-    QString requestUrlPath = audioUrl.path();
-    if ( audioUrl.hasFragment() ) {
-      requestUrlPath = audioUrl.path() + "#" + audioUrl.fragment();
-    }
+    // Mirror playAudio(): restore '?'/'#' that QUrl may have parsed out of
+    // the resource name, so dictionaries that key audio behind them resolve.
+    const QString resourceName = Utils::Url::resourceNameFromUrl( audioUrl );
 
-    if ( !Utils::isSafeResourceName( requestUrlPath.mid( 1 ) ) ) {
+    if ( !Utils::isSafeResourceName( resourceName ) ) {
       qWarning() << "sendToAnki: blocked unsafe audio resource path" << audioUrl;
       return false;
     }
 
     qDebug() << "sendToAnki: fetching audio resource for" << word << "from" << audioUrl;
 
-    sptr< Dictionary::DataRequest > req = dict->getResource( requestUrlPath.mid( 1 ).toUtf8().data() );
+    sptr< Dictionary::DataRequest > req = dict->getResource( resourceName.toUtf8().data() );
 
     // Terminal dispatch must call ankiConnector directly, never re-enter
     // ArticleView::sendToAnki(): doing so with empty bytes would loop back
@@ -1276,6 +1273,22 @@ void ArticleView::linkClicked( const QUrl & url_ )
 
   tryMangleWebsiteClickedUrl( url, contexts );
 
+  // Dispatch native actions directly, bypassing the modifier-based new-tab
+  // path. These are synthetic commands, not document links, so opening them
+  // in a new tab would fail anyway.
+  if ( url.scheme() == "gdinternal" && url.host() == "action" ) {
+    // Only the application-owned welcome page may trigger native actions.
+    // Third-party dictionary articles and external pages must not be able to
+    // pop up native dialogs through injected gdinternal://action links.
+    const QUrl current     = webview->url();
+    const bool fromWelcome = current.scheme() == "gdinternal" && current.host() == "welcome-page";
+    if ( fromWelcome ) {
+      emit nativeActionRequested( url.path( QUrl::FullyDecoded ).mid( 1 ) );
+    }
+    webview->resetMidButtonPressed();
+    return;
+  }
+
   if ( !popupView && ( webview->isMidButtonPressed() || ( kmod & ( Qt::ControlModifier | Qt::ShiftModifier ) ) )
        && !isAudioLink( url ) ) {
     // Mid button or Control/Shift is currently pressed - open the link in new tab
@@ -1299,6 +1312,18 @@ void ArticleView::openLink( const QUrl & url, const QUrl & ref, const QString & 
 {
   audioPlayer->stop();
   qDebug() << "open link url:" << url;
+
+  // Native action links may be reached through the context-menu "Follow Link"
+  // path as well as the normal click path. Dispatch them here too so they
+  // never silently drop out of a context-menu navigation.
+  if ( url.scheme() == "gdinternal" && url.host() == "action" ) {
+    const QUrl current     = webview->url();
+    const bool fromWelcome = current.scheme() == "gdinternal" && current.host() == "welcome-page";
+    if ( fromWelcome ) {
+      emit nativeActionRequested( url.path( QUrl::FullyDecoded ).mid( 1 ) );
+    }
+    return;
+  }
 
   auto [ valid, word ] = Utils::Url::getQueryWord( url );
   if ( valid && word.isEmpty() ) {
@@ -1398,9 +1423,14 @@ void ArticleView::playAudio( const QUrl & url )
     if ( Utils::Url::isWebAudioUrl( url ) ) {
       sptr< Dictionary::DataRequest > req = std::make_shared< Dictionary::WebMultimediaDownload >( url, articleNetMgr );
 
-      connect( req.get(), &Dictionary::Request::finished, this, [ req, this ]() {
-        audioDownloadFinished( req );
-      } );
+      connect(
+        req.get(),
+        &Dictionary::Request::finished,
+        this,
+        [ req, this ]() {
+          audioDownloadFinished( req );
+        },
+        Qt::SingleShotConnection );
     }
     else if ( url.scheme() == "gdau" ) {
       // Since searches should be limited to current group, we just do them
@@ -1411,23 +1441,25 @@ void ArticleView::playAudio( const QUrl & url )
 
       if ( dict ) {
         try {
-          QString requestUrlPath = url.path();
-          if ( url.hasFragment() ) {
-            requestUrlPath = url.path() + "#" + url.fragment();
-          }
+          const QString resourceName = Utils::Url::resourceNameFromUrl( url );
 
-          if ( !Utils::isSafeResourceName( requestUrlPath.mid( 1 ) ) ) {
+          if ( !Utils::isSafeResourceName( resourceName ) ) {
             qWarning() << "playAudio: blocked unsafe audio resource path" << url;
             return;
           }
 
-          sptr< Dictionary::DataRequest > req = dict->getResource( requestUrlPath.mid( 1 ).toUtf8().data() );
+          sptr< Dictionary::DataRequest > req = dict->getResource( resourceName.toUtf8().data() );
 
           if ( !req->isFinished() ) {
             // Queued loading
-            connect( req.get(), &Dictionary::Request::finished, this, [ req, this ]() {
-              audioDownloadFinished( req );
-            } );
+            connect(
+              req.get(),
+              &Dictionary::Request::finished,
+              this,
+              [ req, this ]() {
+                audioDownloadFinished( req );
+              },
+              Qt::SingleShotConnection );
           }
           else {
             // Immediate loading
@@ -2207,6 +2239,9 @@ void ArticleView::audioDownloadFinished( const sptr< Dictionary::DataRequest > &
   }
   else {
     qWarning() << "audio download finished with no data:" << req->getErrorString();
+    emit statusBarMessage( tr( "ERROR: Audio download failed: %1" ).arg( req->getErrorString() ),
+                           10000,
+                           QPixmap( ":/icons/error.svg" ) );
   }
 }
 
