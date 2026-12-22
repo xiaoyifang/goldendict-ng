@@ -914,14 +914,18 @@ Class load()
 
     if ( !preferences.namedItem( "darkReader" ).isNull() ) {
       const auto dr = preferences.namedItem( "darkReader" ).toElement();
-      if ( !dr.namedItem( "brightness" ).isNull() )
+      if ( !dr.namedItem( "brightness" ).isNull() ) {
         c.preferences.darkReader.brightness = dr.namedItem( "brightness" ).toElement().text().toInt();
-      if ( !dr.namedItem( "contrast" ).isNull() )
+      }
+      if ( !dr.namedItem( "contrast" ).isNull() ) {
         c.preferences.darkReader.contrast = dr.namedItem( "contrast" ).toElement().text().toInt();
-      if ( !dr.namedItem( "sepia" ).isNull() )
+      }
+      if ( !dr.namedItem( "sepia" ).isNull() ) {
         c.preferences.darkReader.sepia = dr.namedItem( "sepia" ).toElement().text().toInt();
-      if ( !dr.namedItem( "grayscale" ).isNull() )
+      }
+      if ( !dr.namedItem( "grayscale" ).isNull() ) {
         c.preferences.darkReader.grayscale = dr.namedItem( "grayscale" ).toElement().text().toInt();
+      }
     }
 
     if ( !preferences.namedItem( "zoomFactor" ).isNull() ) {

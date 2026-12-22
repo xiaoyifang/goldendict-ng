@@ -158,7 +158,7 @@ std::string ArticleMaker::makeHtmlHeader( const QString & word,
 
     // #242525 because Darkreader will invert pure white to this value
     result += QStringLiteral(
-                   R"(
+                R"(
 <script src="qrc:///scripts/darkreader.js"></script>
 <script>
 window.gdDarkReaderSettings = { brightness: %1, contrast: %2, sepia: %3, grayscale: %4 };
@@ -170,11 +170,11 @@ window.gdDarkReaderSettings = { brightness: %1, contrast: %2, sepia: %3, graysca
 }
 </style>
 )" )
-                 .arg( cfg.darkReader.brightness )
-                 .arg( cfg.darkReader.contrast )
-                 .arg( cfg.darkReader.sepia )
-                 .arg( cfg.darkReader.grayscale )
-                 .toStdString();
+                .arg( cfg.darkReader.brightness )
+                .arg( cfg.darkReader.contrast )
+                .arg( cfg.darkReader.sepia )
+                .arg( cfg.darkReader.grayscale )
+                .toStdString();
   }
 
   // load the `article-style.js` in user's config folder

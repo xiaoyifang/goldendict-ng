@@ -246,19 +246,22 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
 
   // Mode combo drives the whole slider container (parent setEnabled cascades)
   connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, [ this ]( int ) {
-    ui.drSettingsContainer->setEnabled(
-      ui.darkReaderMode->currentData().value< Config::Dark >() != Config::Dark::Off );
+    ui.drSettingsContainer->setEnabled( ui.darkReaderMode->currentData().value< Config::Dark >() != Config::Dark::Off );
   } );
 
   // Sliders → numeric label sync
-  connect( ui.drBrightness, &QSlider::valueChanged, ui.drBrightnessVal,
-           [ this ]( int v ) { ui.drBrightnessVal->setText( QString::number( v ) ); } );
-  connect( ui.drContrast, &QSlider::valueChanged, ui.drContrastVal,
-           [ this ]( int v ) { ui.drContrastVal->setText( QString::number( v ) ); } );
-  connect( ui.drSepia, &QSlider::valueChanged, ui.drSepiaVal,
-           [ this ]( int v ) { ui.drSepiaVal->setText( QString::number( v ) ); } );
-  connect( ui.drGrayscale, &QSlider::valueChanged, ui.drGrayscaleVal,
-           [ this ]( int v ) { ui.drGrayscaleVal->setText( QString::number( v ) ); } );
+  connect( ui.drBrightness, &QSlider::valueChanged, ui.drBrightnessVal, [ this ]( int v ) {
+    ui.drBrightnessVal->setText( QString::number( v ) );
+  } );
+  connect( ui.drContrast, &QSlider::valueChanged, ui.drContrastVal, [ this ]( int v ) {
+    ui.drContrastVal->setText( QString::number( v ) );
+  } );
+  connect( ui.drSepia, &QSlider::valueChanged, ui.drSepiaVal, [ this ]( int v ) {
+    ui.drSepiaVal->setText( QString::number( v ) );
+  } );
+  connect( ui.drGrayscale, &QSlider::valueChanged, ui.drGrayscaleVal, [ this ]( int v ) {
+    ui.drGrayscaleVal->setText( QString::number( v ) );
+  } );
 
   // Reset to defaults
   connect( ui.drResetBtn, &QPushButton::clicked, this, [ this ] {
