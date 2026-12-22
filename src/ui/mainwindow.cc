@@ -2833,6 +2833,10 @@ void MainWindow::editPreferences()
 
   preferences.show();
 
+  // Declared before the if-block so it is also visible in the ScanPopup
+  // reload check after the block closes.
+  bool needReload = false;
+
   if ( preferences.exec() == QDialog::Accepted ) {
     Config::Preferences p = preferences.getPreferences();
 
@@ -2842,10 +2846,6 @@ void MainWindow::editPreferences()
     p.hideMenubar    = cfg.preferences.hideMenubar;
     p.searchInDock   = cfg.preferences.searchInDock;
     p.alwaysOnTop    = cfg.preferences.alwaysOnTop;
-
-    // Declared at function scope so we can also decide whether the
-    // ScanPopup's definition tab needs a reload after the block below.
-    bool needReload = false;
 
     p.fts.dialogGeometry = cfg.preferences.fts.dialogGeometry;
 
