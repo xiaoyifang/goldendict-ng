@@ -54,9 +54,12 @@ the slow selection highlight) to the CPU:
 === "Flatpak"
 
     ```bash
-    flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization io.github.xiaoyifang.goldendict_ng
-    flatpak run io.github.xiaoyifang.goldendict_ng
+    flatpak run --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization io.github.xiaoyifang.goldendict_ng
     ```
+
+    Once confirmed working, make it persistent with
+    `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization io.github.xiaoyifang.goldendict_ng`
+    (reset later with `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS= io.github.xiaoyifang.goldendict_ng`).
 
 === "macOS"
 
@@ -97,9 +100,12 @@ If the above is not enough, try full software rendering:
 === "Flatpak"
 
     ```bash
-    flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu io.github.xiaoyifang.goldendict_ng
-    flatpak run io.github.xiaoyifang.goldendict_ng
+    flatpak run --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu io.github.xiaoyifang.goldendict_ng
     ```
+
+    Once confirmed working, make it persistent with
+    `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu io.github.xiaoyifang.goldendict_ng`
+    (reset later with `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS= io.github.xiaoyifang.goldendict_ng`).
 
 === "macOS"
 
