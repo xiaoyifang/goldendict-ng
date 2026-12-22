@@ -697,6 +697,9 @@ void ScanPopup::engagePopup( bool forcePopup, bool giveFocus )
     show();
 
     if ( giveFocus ) {
+      // Hook-based hotkeys (e.g. Ctrl+C+C) never grant the foreground right,
+      // so a background process must acquire it explicitly (issue #3279).
+      Utils::Widget::acquireForeground( this );
       activateWindow();
       raise();
     }
@@ -714,6 +717,7 @@ void ScanPopup::engagePopup( bool forcePopup, bool giveFocus )
     // Pinned-down window isn't always on top, so we need to raise it
     show();
     if ( cfg.preferences.raiseWindowOnSearch ) {
+      Utils::Widget::acquireForeground( this );
       activateWindow();
       raise();
     }

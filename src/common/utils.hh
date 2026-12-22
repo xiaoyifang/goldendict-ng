@@ -528,6 +528,10 @@ QString combine( const QString & path1, const QString & path2 );
 
 namespace Widget {
 void setNoResultColor( QWidget * widget, bool noResult );
+
+/// Activate the window, granting it the foreground even when the application
+/// runs in the background (Windows). A no-op on other platforms.
+void acquireForeground( QWidget * widget );
 }
 
 namespace Html {
