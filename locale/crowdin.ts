@@ -4450,7 +4450,11 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Failed to write file: %1</source>
+        <source>Script export failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to write some website script files. The affected scripts were kept as inline content.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
