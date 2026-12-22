@@ -6,8 +6,11 @@
 #include <QFontDatabase>
 #include <QMessageBox>
 #include <QThread>
+#include <QWebEnginePage>
 #include <QWebEngineProfile>
+#include <QWebEngineScript>
 #include <QWebEngineSettings>
+#include <QWebEngineView>
 #include <QStyleFactory>
 
 Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
@@ -272,6 +275,83 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
     ui.drSepia->setValue( 10 );
     ui.drGrayscale->setValue( 0 );
   } );
+
+  // --- Dark Reader live preview ---
+  auto * preview = new QWebEngineView( this );
+  preview->setFixedHeight( 160 );
+  preview->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
+
+  // Preview template: has title, body text, bold, link, image — so the effect
+  // is visible without loading any actual dictionary content.
+  const QString previewHtml = QStringLiteral( R"(
+<!doctype html>
+<html><head><meta charset="utf-8"/>
+<style>
+  body { font-family: sans-serif; padding: 10px; background: #fff; color: #222; font-size: 13px; margin: 0; }
+  h3   { margin: 0 0 6px 0; font-size: 14px; }
+  p    { margin: 4px 0; line-height: 1.45; }
+  a    { color: #0366d6; }
+  .img { display: inline-block; width: 28px; height: 28px; background: #eee;
+         border: 1px solid #ccc; vertical-align: middle; margin-right: 4px; }
+</style>
+</head><body>
+  <h3>Example Word</h3>
+  <p>This is a <b>bold</b> word with an <a href="#">inline link</a>.</p>
+  <p><span class="img"></span> Some surrounding context to show how
+     <b>Brightness</b>, <b>Contrast</b>, <b>Sepia</b>, and <b>Grayscale</b>
+     change the rendered page in real time.</p>
+</body></html>
+)" );
+
+  // Inject bundled darkreader.js so the preview page has DarkReader available
+  QWebEngineScript drScript;
+  drScript.setSourceUrl( QUrl( QStringLiteral( "qrc:///scripts/darkreader.js" ) ) );
+  drScript.setName( QStringLiteral( "gdDarkReaderForPreview" ) );
+  drScript.setInjectionPoint( QWebEngineScript::DocumentCreation );
+  drScript.setRunsOnSubFrames( false );
+  drScript.setWorldId( QWebEngineScript::MainWorld );
+
+  auto * page = preview->page();
+  page->scripts()->insert( drScript );
+  page->setHtml( previewHtml );
+
+  // Helper: push current slider values into the preview's DarkReader, or
+  // disable it entirely when Mode is Off.
+  auto syncPreview = [ this, preview ]() {
+    const auto drMode = ui.darkReaderMode->currentData().value< Config::Dark >();
+    QString js;
+    if ( drMode == Config::Dark::Off ) {
+      js = QStringLiteral( "if (window.DarkReader) DarkReader.disable();" );
+    }
+    else {
+      js = QStringLiteral(
+             "if (window.DarkReader) DarkReader.enable({"
+             "brightness: %1, contrast: %2, sepia: %3, grayscale: %4"
+             "});" )
+             .arg( ui.drBrightness->value() )
+             .arg( ui.drContrast->value() )
+             .arg( ui.drSepia->value() )
+             .arg( ui.drGrayscale->value() );
+    }
+    preview->page()->runJavaScript( js );
+  };
+
+  // Wire everything up:
+  // - Sliders live-update the preview
+  connect( ui.drBrightness, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.drContrast, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.drSepia, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.drGrayscale, &QSlider::valueChanged, this, syncPreview );
+  // - Mode toggle flips DarkReader on/off
+  connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, syncPreview );
+  // - Initial sync after the preview page and injected script are ready
+  connect( page, &QWebEnginePage::loadFinished, this, [ syncPreview ]( bool ok ) {
+    if ( ok ) {
+      syncPreview();
+    }
+  } );
+
+  ui.darkReaderGroupLayout->addWidget( preview );
 
 
 #ifndef Q_OS_WIN
