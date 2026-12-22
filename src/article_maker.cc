@@ -39,7 +39,10 @@ ArticleMaker::ArticleMaker( const vector< sptr< Dictionary::Class > > & dictiona
 }
 
 
-std::string ArticleMaker::makeHtmlHeader( const QString & word, const QString & icon, bool expandOptionalParts ) const
+std::string ArticleMaker::makeHtmlHeader( const QString & word,
+                                          const QString & icon,
+                                          bool expandOptionalParts,
+                                          bool includeWelcomeCss ) const
 {
   string result = R"(<!DOCTYPE html>
 <html><head>
@@ -137,6 +140,12 @@ std::string ArticleMaker::makeHtmlHeader( const QString & word, const QString & 
   result += R"(<script src="qrc:///scripts/gd-builtin.js"></script>)";
   result += R"(<script src="qrc:///scripts/mark.min.js"></script>)";
 
+  // Welcome base palette must be loaded before dark overrides so that the
+  // darkmode stylesheet can cascade over the light defaults.
+  if ( includeWelcomeCss ) {
+    result += R"(<link href="qrc:///article-style-welcome.css"  media="all" rel="stylesheet" type="text/css">)";
+  }
+
   /// Handling Dark reader mode.
   bool darkReaderModeEnabled = GlobalBroadcaster::instance()->isDarkReaderModeEnabled();
 
@@ -210,11 +219,7 @@ std::string ArticleMaker::makeNotFoundBody( const QString & word, const QString 
 
 string ArticleMaker::makeWelcomeHtml() const
 {
-  string result = makeHtmlHeader( welcomeWord(), QString(), cfg.alwaysExpandOptionalParts );
-
-  // The welcome page ships its own stylesheet so article-style.css stays
-  // dictionary-agnostic.
-  result += R"(<link href="qrc:///article-style-welcome.css"  media="all" rel="stylesheet" type="text/css">)";
+  string result = makeHtmlHeader( welcomeWord(), QString(), cfg.alwaysExpandOptionalParts, true );
 
   auto menuPathHtml = []( const QString & menu, const QString & item ) {
     return QString( R"(<span class="menu-path"><span>%1</span><span>%2</span></span>)" ).arg( menu, item );
@@ -292,7 +297,7 @@ string ArticleMaker::makeWelcomeHtml() const
       </section>
       <footer class="welcome-footer">
         <div class="welcome-footer-links">)";
-  result += forumLink + " | " + websiteLink;
+  result += ( forumLink + " | " + websiteLink ).toStdString();
   result += R"(</div>
         <div class="welcome-footer-license">)";
   result += tr(
