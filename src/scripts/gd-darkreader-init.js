@@ -1,6 +1,9 @@
 // Bootstrap for the Dark Reader library (darkreader.js), loaded right after
 // it by article_maker.cc when dark reader mode is enabled.
 (() => {
+  if (window.gdDarkModeInjected) return;
+  window.gdDarkModeInjected = true;
+
   function gdFetchShim(src) {
     if (src.startsWith("gdlookup://")) {
       // See https://github.com/goldendict/goldendict/issues/363
