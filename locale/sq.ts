@@ -65,38 +65,76 @@
       <translation>(figurë)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Mirësevini në &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Për të filluar&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Shkoni te &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redakto&lt;/span&gt;&lt;span&gt;Fjalorë&lt;/span&gt;&lt;/span&gt; për të shtuar skedarët tuaj të fjalorit, konfiguroni burime online si Wikipedia dhe organizojini ato në grupe.&lt;/li&gt;
-          &lt;li&gt;Pasi të konfigurohet, mund të kërkoni fjalë në këtë dritare ose &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;nga aplikacione të tjera duke përdorur dritaren kërcyese të skanimit&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Për të personalizuar programin, eksploroni cilësimet te &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redakto&lt;/span&gt;&lt;span&gt;Preferenca&lt;/span&gt;&lt;/span&gt;. Të gjitha cilësimet kanë shpjegime, prandaj sigurohuni t'i lexoni nëse diçka është e paqartë.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Nëse keni nevojë për ndihmë të mëtejshme, keni pyetje ose sugjerime, jeni të mirëpritur në &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forumin&lt;/a&gt; dhe &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;faqen e internetit&lt;/a&gt; të programit.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Bazuar në GoldenDict origjinal nga Konstantin Isakov (c) 2008-2013. Mirëmbajtur dhe zhvilluar nga Komuniteti GoldenDict-NG. Licencuar nën GPLv3 ose më vonë.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Redaktim</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Fjalorët</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Preferencat</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Forumi i Komunitetit</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Faqja zyrtare</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Mirësevini në GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Për të filluar</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Konfiguroni fjalorët tuaj</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng mbështet formate të njohura offline si MDX, DSL dhe StarDict, si dhe burime online si Wikipedia. Shko në %1 për të shtuar skedarë fjalori dhe për t'i organizuar në grupe.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Fjalorët e Hapur</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Personalizoni përvojën</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Eksploroni cilësimet për Scan Popup, shqiptimin dhe ndërfaqen %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Preferencat e Hapura</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Filloni kërkimin</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Shkruani një fjalë në shiritin e kërkimit, ose %1 për të përkthyer tekstin e përzgjedhur në çdo aplikacion.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>përdor Scan Popup-in</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Shënim: në disa sisteme (p.sh. Wayland, ose aksesueshmëria në macOS), Scan Popup kërkon leje shtesë.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Bazuar në GoldenDict-in origjinal nga Konstantin Isakov (2008-2013). Mirëmbajtur nga Komuniteti GoldenDict-NG (%1-%2). I licencuar nën GPLv3 ose më të ri.</translation>
     </message>
   </context>
   <context>

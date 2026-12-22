@@ -65,38 +65,76 @@
       <translation>(obrázok)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Vitajte v &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Na začiatok&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Prejdite do &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Upraviť&lt;/span&gt;&lt;span&gt;Slovníky&lt;/span&gt;&lt;/span&gt;, aby ste pridali súbory slovníkov, nastavili online zdroje ako Wikipédia a usporiadali ich do skupín.&lt;/li&gt;
-          &lt;li&gt;Po nastavení môžete vyhľadávať slová v tomto okne alebo &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;z iných aplikácií pomocou vyskakovacieho okna Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Ak chcete prispôsobiť program, preskúmajte nastavenia v &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Upraviť&lt;/span&gt;&lt;span&gt;Predvoľby&lt;/span&gt;&lt;/span&gt;. Všetky nastavenia majú popisky, takže si ich prečítajte, ak je niečo nejasné.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Ak potrebujete ďalšiu pomoc, máte akékoľvek otázky alebo návrhy, ste vítaní na &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;fóre&lt;/a&gt; a &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webovej stránke&lt;/a&gt; programu.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Založené na pôvodnom GoldenDict od Konstantina Isakova (c) 2008-2013. Udržiavané a vyvíjané komunitou GoldenDict-NG. Licencované pod GPLv3 alebo novšou.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Upraviť</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Slovníky</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Nastavenia</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Komunitné fórum</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Oficiálna webová stránka</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Vitajte v GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Na začiatok</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Nakonfigurujte svoje slovníky</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng podporuje populárne offline formáty ako MDX, DSL a StarDict, ako aj online zdroje ako Wikipedia. Prejdite na %1 na pridanie slovníkových súborov a ich usporiadanie do skupín.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Otvorené slovníky</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Prispôsobte si zážitok</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Preskúmajte nastavenia vyskakovacieho okna Skenovanie, výslovnosti a rozhrania v %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Otvorte Predvoľby</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Začnite hľadať</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Zadajte slovo do vyhľadávacieho poľa, alebo %1 na preklad vybraného textu v akejkoľvek aplikácii.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>použite vyskakovacie okno Skenovanie</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Poznámka: na niektorých systémoch (napr. prístupnosť Wayland alebo macOS) vyžaduje Skenovacie vyskakovacie okno dodatočné oprávnenia.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Na základe pôvodného GoldenDict od Konstantina Isakova (2008-2013). Spravuje komunita GoldenDict-NG (%1-%2). Licencované pod GPLv3 alebo novším.</translation>
     </message>
   </context>
   <context>

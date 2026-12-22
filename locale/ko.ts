@@ -65,37 +65,76 @@
       <translation>(그림)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>&lt;div class=&quot;welcome-container&quot;&gt;
-&lt;h3&gt;GoldenDict-ng에 오신 것을 환영합니다!&lt;/h3&gt;
-&lt;section&gt;
-&lt;h4&gt;시작하기&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;사전 파일을 추가하고, 위키피디아와 같은 온라인 소스를 설정하고, 그룹으로 정리하려면 &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;사전 편집&lt;/span&gt;&lt;span&gt;사전&lt;/span&gt;&lt;/span&gt;으로 이동하세요.&lt;/li&gt;
-&lt;li&gt;설정이 완료되면 이 창이나 &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;스캔 팝업&lt;/a&gt;을 사용하여 다른 응용 프로그램에서 단어를 검색할 수 있습니다.&lt;/li&gt;
-&lt;li&gt;프로그램을 사용자 지정하려면 &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;환경 설정 편집&lt;/span&gt;&lt;span&gt;설정&lt;/span&gt;&lt;/span&gt;을 살펴보세요. 모든 설정에는 툴팁이 있으므로, 이해가 안 되는 부분이 있으면 툴팁을 꼭 읽어보세요.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/section&gt;
-&lt;p&gt;추가적인 도움이 필요하거나 질문, 또는 제안 사항이 있으시면 프로그램의 &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;포럼&lt;/a&gt;과 &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;웹사이트&lt;/a&gt;를 방문해 주세요.&lt;/p&gt;
-&lt;footer class=&quot;welcome-footer&quot;&gt;
-&lt;small&gt;Konstantin Isakov의 GoldenDict 원본(c) 2008-2013을 기반으로 합니다. GoldenDict-NG 커뮤니티에서 유지 관리 및 개발합니다. GPLv3 이상 라이선스가 적용됩니다.&lt;/small&gt;
-&lt;/footer&gt;
-&lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>수정</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>사전</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>설정</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>커뮤니티 포럼</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>공식 웹사이트</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng에 오신 것을 환영합니다</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>시작하려면</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>사전 구성</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng는 MDX, DSL, StarDict와 같은 인기 있는 오프라인 형식뿐만 아니라 위키백과와 같은 온라인 소스도 지원합니다. 로 이동 %1 사전 파일을 추가하고 그룹으로 정리하려면</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>오픈 사전들</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>경험을 맞춤 설정하세요</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>스캔 팝업, 발음 및 인터페이스 설정을 탐색하세요. %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>환경 설정 여기</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>검색을 시작하세요</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>검색창에 단어를 입력하거나, %1 어떤 애플리케이션에서든 선택한 텍스트를 번역하기 위해.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>스캔 팝업 사용하기</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>참고: 일부 시스템(예: Wayland, macOS 접근성)에서는 스캔 팝업에 추가 권한이 필요합니다.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov(2008-2013)의 오리지널 GoldenDict를 기반으로 합니다. GoldenDict-NG 커뮤니티에서 유지 관리합니다 (%1-%2). GPLv3 이상으로 라이선스가 부여되어 있습니다.</translation>
     </message>
   </context>
   <context>

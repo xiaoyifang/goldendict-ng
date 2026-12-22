@@ -65,38 +65,76 @@
       <translation>(тасвир)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class="welcome-container">
-      &lt;h3>Хуш омадед ба &lt;strong>GoldenDict-ng&lt;/strong>!&lt;/h3>
-      &lt;section>
-        &lt;h4>Барои оғоз кардан&lt;/h4>
-        &lt;ul>
-          &lt;li>Ба &lt;span class="menu-path">&lt;span>Таҳрир&lt;/span>&lt;span>Луғатҳо&lt;/span>&lt;/span> гузаред, то файлҳои луғати худро илова кунед, манбаъҳои онлайнӣ, ба монанди Википедияро танзим кунед ва онҳоро ба гурӯҳҳо тақсим кунед.&lt;/li>
-          &lt;li>Пас аз танзим, шумо метавонед калимаҳоро дар ин равзана ё &lt;a href="https://xiaoyifang.github.io/goldendict-ng/ui_popup/">аз дигар барномаҳо бо истифода аз равзанаи поп-апи скан&lt;/a> ҷустуҷӯ кунед.&lt;/li>
-          &lt;li>Барои танзими барнома, танзимотро дар &lt;span class="menu-path">&lt;span>Таҳрир&lt;/span>&lt;span>Афзалиятҳо&lt;/span>&lt;/span> омӯзед. Ҳама танзимот дорои маслиҳатҳо мебошанд, бинобар ин, агар чизе норавшан бошад, ҳатман онҳоро хонед.&lt;/li>
-        &lt;/ul>
-      &lt;/section>
-      &lt;p>Агар ба шумо кӯмаки иловагӣ, саволҳо ё пешниҳодҳо лозим бошад, шумо ба &lt;a href="https://github.com/xiaoyifang/goldendict-ng/discussions">форум&lt;/a> ва &lt;a href="https://github.com/xiaoyifang/goldendict-ng">вебсайти&lt;/a> барнома хуш омадед.&lt;/p>
-      &lt;footer class="welcome-footer">
-        &lt;small>Дар асоси GoldenDict-и аслии Константин Исаков (c) 2008-2013. Нигоҳдорӣ ва таҳия аз ҷониби Ҷамъияти GoldenDict-NG. Иҷозатномаи GPLv3 ё дертар.&lt;/small>
-      &lt;/footer>
-    &lt;/div></translation>
+      <source>Edit</source>
+      <translation>Вироиш</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Луғатҳо</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Хусусиятҳо</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Форуми ҷомеа</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Сомонаи расмӣ</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Ба GoldenDict-ng хуш омадед</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Барои оғоз кардан</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Луғатҳои худро танзим кунед</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng форматҳои маъмули офлайнӣ ба монанди MDX, DSL ва StarDict, инчунин манбаъҳои онлайниро ба монанди Wikipedia дастгирӣ мекунад. Барои илова кардани файлҳои луғат ва тартиб додани онҳо ба гурӯҳҳо ба %1 гузаред.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Кушодани луғатҳо</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Мутобиқсозии таҷриба</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Танзимоти равзанаи сканеркунӣ, талаффуз ва интерфейсро дар %1 омӯзед.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Кушодани танзимот</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Оғози ҷустуҷӯ</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Калимаро дар сатри ҷустуҷӯ ворид кунед ё %1 барои тарҷумаи матни интихобшуда дар ҳар барнома.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>равзанаи сканеркуниро истифода баред</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Эзоҳ: дар баъзе системаҳо (масалан, Wayland ё дастрасии macOS), равзанаи сканеркунӣ иҷозатҳои иловагӣ талаб мекунад.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Дар асоси GoldenDict-и аслӣ аз Константин Исаков (2008-2013). Аз ҷониби ҷомеаи GoldenDict-NG нигоҳдорӣ мешавад (%1-%2). Таҳти лисензияи GPLv3 ё дертар.</translation>
     </message>
   </context>
   <context>

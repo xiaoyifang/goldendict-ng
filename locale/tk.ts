@@ -65,38 +65,76 @@
       <translation>(surat)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Hoş geldiňiz &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Başlamak üçin&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Git &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Sözlükler&lt;/span&gt;&lt;/span&gt; sözlük faýllaryňyzy goşmak üçin Wikipediýa ýaly onlaýn çeşmeleri dörediň we olary toparlara bölüň.&lt;/li&gt;
-          &lt;li&gt;Gurnanyňyzdan soň, şu äpişgeden sözlere seredip bilersiňiz ýa-da &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;Scan Popup ulanýan beýleki programmalardan&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Programmany üýtgetmek üçin &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Tercihler&lt;/span&gt;&lt;/span&gt;. Ähli sazlamalarda tooltipler bar, şonuň üçin bir zat düşnüksiz bolsa, olary okaň.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Eger siz kömege mätäç bolsaňyz, soraglaryňyz ýa-da teklipleriňiz bar bolsa, programma çagyrylyp bilersiňiz&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; we &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;web-saýt&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Konstantin Isakowyň (c) 2008-2013-nji ýyllar aralygynda ýazan "GoldenDict" kitabynyň asyl nusgasyna esaslanýar. GoldenDict-NG jemgyýeti tarapyndan saklanylýar we ösdürilýär. GPLv3 ýa-da ondan soň lisenziýa berilýär.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Edit</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Sözlükler</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Saýlamalar</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Jemgyýetçilik forumy</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Resmi web-saýt</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng-e hoş geldiňiz</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Başlamak üçin</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Sözlükleriňizi bejer</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng MDX, DSL we StarDict ýaly giňden ýaýran offline formatlary, şeýle hem Wikipediýa ýaly onlaýn çeşmeleri goldaýar. Git %1 sözlük faýllaryny goşmak we toparlara bölmek.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Açyk sözlükler</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Tejribäni üýtget</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Skan Popup, aýdylyşy we interfeýsi üçin sazlamalary öwreniň %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Tercihleri Aç</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Gözlemäge başla</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Agtarma zolakyna bir söz ýazyň, ýa-da %1 Saýlanan teksti islendik programmada terjime etmek üçin.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Skan Pop-up uýasyny ullat</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Bellik: käbir sistemalarda (meselem, Wayland ýa-da macOS elýeterliligi) Scan Popup üçin goşmaça rugsat gerek.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakowyň (2008-2013) asyl nusgasyna esaslanýar. GoldenDict-NG jemgyýeti tarapyndan saklanylýar (%1-%2). GPLv3 ýa-da ondan soň lisenziýa berilýär.</translation>
     </message>
   </context>
   <context>

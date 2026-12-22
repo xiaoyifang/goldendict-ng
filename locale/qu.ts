@@ -65,38 +65,76 @@
       <translation>(rikchay)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Kuskachakuy &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;man!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Qallarinapaq&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Puriy &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Qillqa&lt;/span&gt;&lt;span&gt;Simi-pirwakuna&lt;/span&gt;&lt;/span&gt; simi-pirwa willañiqikunata yapayta, Wikipedia hina internetpi qullqakunata churayta, hinaspa huñukunapi wakichayta.&lt;/li&gt;
-          &lt;li&gt;Churasqa kaptinqa, rimaykunata kay rikuchinapi utaq &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;huk llamk'achinakunamanta Scan Popup nisqa llamk'achispa&lt;/a&gt; maskayta atinki.&lt;/li&gt;
-          &lt;li&gt;Llamk'achinata hukman churanapaq, akllanakunata &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Qillqa&lt;/span&gt;&lt;span&gt;Akllanakuna&lt;/span&gt;&lt;/span&gt;pi maskay. Llapa akllanakuna pachanpa sut'inchayninniyuq kanku, chayrayku leey anchata mana sut'ichu kaptinqa.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Sichus astawan yanapata munanki, tapuykunata utaq imaymana ruwanapaqkunata, llamk'achinaq &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;rimana wasinpi&lt;/a&gt; hinaspa &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;web-sitionpi&lt;/a&gt; chaskikunanki.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Konstantin Isakovpa qallariy GoldenDict nisqanpi sayachisqa (c) 2008-2013. GoldenDict-NG Huñupa waqaychasqa hinaspa wiñachisqa. GPLv3 utaq aswan qhipa lisinsiyayuq.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Allinchay</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Simi-pirwakuna</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Aqllanakuna</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Comunidad Huñunakuy</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Kamachikuq Web Putinu</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Allillamanta GoldenDict-ng-man hamusqa</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Qallarinapaq</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Simi-pirwakunata wakichiy</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ngqa MDX, DSL, StarDict hinallataq Wikipedia hina p'anqa rakiykunatam yanapan. %1 nisqaman riy simi-pirwa wampukunata yapamunaykipaq hinallataq huñukunaman t'aqakunaykipaq.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Simi-pirwakunata kichay</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Ruwayta allichay</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Scan Popup, rimay, hinallataq uya t'aqakuna kamachikuykunata %1pi maskay.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Aqllanakunata kichay</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Maskayta qallariy</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Maskana siqipi simita qillqay, icha %1 mayqin apaykachanamantapas akllasqa simita t'ikranaykipaq.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Scan Popup nisqata llamk'achiy</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Yuyaychay: wakin llikachakunapi (Wayland, macOS accessibility hinapi), Scan Popup aswan saqillanakunatam munakun.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov (2008-2013)pa rurasqan qallariy GoldenDict nisqapi sayasqa. GoldenDict-NG Community (%1-%2) kamachisqan. GPLv3 icha qhipaman saqillasqa.</translation>
     </message>
   </context>
   <context>

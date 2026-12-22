@@ -65,38 +65,76 @@
       <translation>(bild)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Välkommen till &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;För att komma igång&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Gå till &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Ordböcker&lt;/span&gt;&lt;/span&gt; för att lägga till dina ordboksfiler, konfigurera onlinekällor som Wikipedia, och organisera dem i grupper.&lt;/li&gt;
-          &lt;li&gt;Väl färdigkonfigurerat så kan du slå up ord i detta fönster eller &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;från andra program med hjälp av skanning-extrafönstret&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;För att anpassa programmet, utforska inställningarna i &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redigera&lt;/span&gt;&lt;span&gt;Inställningar&lt;/span&gt;&lt;/span&gt;. Alla inställningar har inforutor, så se till att läsa dem om något är oklart.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Skulle du behöva ytterligare hjälp, har frågor eller förslag, är du välkommen till programmet&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; och &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;webbplats&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Baserat på den ursprungliga GoldenDict av Konstantin Isakov (c) 2008-2013. Underhålls och utvecklas av GoldenDict-NG gemenskapen. Licensierad under GPLv3 eller senare.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Redigera</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Ordlistor</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Inställningar</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Community Forum</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Officiell webbplats</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Välkommen till GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>För att komma igång</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Konfigurera dina ordböcker</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng stöder populära offline-format som MDX, DSL och StarDict, samt onlinekällor som Wikipedia. Gå till %1 för att lägga till ordboksfiler och organisera dem i grupper.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Öppna ordböcker</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Anpassa upplevelsen</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Utforska inställningar för Scan Popup, uttal och gränssnitt i %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Öppna inställningar</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Börja söka</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Skriv ett ord i sökfältet, eller %1 för att översätta vald text i valfri applikation.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>använd Skanningspopupen</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Observera: på vissa system (t.ex. Wayland eller macOS-tillgänglighet) kräver Scan Popup extra behörigheter.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Baserad på originalet GoldenDict av Konstantin Isakov (2008–2013). Underhållet av GoldenDict-NG-gemenskapen (%1-%2). Licensierad under GPLv3 eller senare.</translation>
     </message>
   </context>
   <context>

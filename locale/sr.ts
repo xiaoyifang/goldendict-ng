@@ -65,38 +65,76 @@
       <translation>(слика)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class="welcome-container">
-      &lt;h3>Добро дошли у &lt;strong>GoldenDict-ng&lt;/strong>!&lt;/h3>
-      &lt;section>
-        &lt;h4>Да бисте почели&lt;/h4>
-        &lt;ul>
-          &lt;li>Идите на &lt;span class="menu-path">&lt;span>Измени&lt;/span>&lt;span>Речници&lt;/span>&lt;/span> да додате своје датотеке речника, подесите онлајн изворе попут Википедије и организујете их у групе.&lt;/li>
-          &lt;li>Када је подешено, можете тражити речи у овом прозору или &lt;a href="https://xiaoyifang.github.io/goldendict-ng/ui_popup/">из других апликација користећи Искачући преглед&lt;/a>.&lt;/li>
-          &lt;li>Да бисте прилагодили програм, истражите подешавања у &lt;span class="menu-path">&lt;span>Измени&lt;/span>&lt;span>Подешавања&lt;/span>&lt;/span>. Сва подешавања имају описе, па их обавезно прочитајте ако нешто није јасно.&lt;/li>
-        &lt;/ul>
-      &lt;/section>
-      &lt;p>Ако вам је потребна додатна помоћ, имате питања или сугестије, добродошли сте на програмски &lt;a href="https://github.com/xiaoyifang/goldendict-ng/discussions">форум&lt;/a> и &lt;a href="https://github.com/xiaoyifang/goldendict-ng">веб-сајт&lt;/a>.&lt;/p>
-      &lt;footer class="welcome-footer">
-        &lt;small>Засновано на оригиналном GoldenDict-у Константина Исакова (c) 2008-2013. Одржавано и развијано од стране GoldenDict-NG заједнице. Лиценцирано под GPLv3 или новијом верзијом.&lt;/small>
-      &lt;/footer>
-    &lt;/div></translation>
+      <source>Edit</source>
+      <translation>Измена</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Речници</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Поставке</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Форум заједнице</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Званични сајт</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Добродошли у ГолденДицт-нг</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>За почетак</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Конфигуришите своје речнике</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>ГолденДицт -нг подржава популарне оффлине формате као што су МДX, ДСЛ и СтарДицт, као и онлајн изворе попут Википедије. Иди на %1 да додате фајлове речника и организујете их у групе.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Отворени речници</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Прилагодите искуство</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Истражите подешавања за Сцан искачући прозор, изговор и интерфејс у %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Отворите подешавања</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Почните са претрагом</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Укуцајте реч у траку за претрагу, или %1 да бисте превели изабрани текст у било којој апликацији.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>користите искачући прозор за скенирање</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Напомена : на неким системима (нпр. Wаyланд или мацОС приступачност), искачући прозор за скенирање захтева додатне дозволе.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>На основу оригиналног ГолденДицт-а Константина Исакова (2008-2013). Одржава ГолденДицт-НГ заједница (%1-%2). Лиценцирано под GPLv3 или новијим.</translation>
     </message>
   </context>
   <context>
