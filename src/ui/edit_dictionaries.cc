@@ -190,6 +190,10 @@ void EditDictionaries::acceptChangedSources( bool rebuildGroups )
   cfg.lingua          = sources.getLingua();
   cfg.forvo           = sources.getForvo();
   cfg.mediawikis      = sources.getMediaWikis();
+  // Write website scripts staged for externalization before the config picks
+  // up their file paths, so accepted edits land on disk together.
+  sources.commitWebSiteScripts();
+
   cfg.webSites        = sources.getWebSites();
   cfg.dictServers     = sources.getDictServers();
   cfg.programs        = sources.getPrograms();
