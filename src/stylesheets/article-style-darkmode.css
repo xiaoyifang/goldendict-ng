@@ -5,7 +5,15 @@
    This only runs when dark-mode is enabled, so the user's chosen style
    body colour stays intact in light mode. */
 body {
-  background-color: #f5f5f5;
+  background: #f5f5f5;
+}
+
+/* Same neutralisation for the article container — classic #fefdeb,
+   lingoes #fffef2, and lingoes-blue #fffef2 are all warm creams that
+   DarkReader inverts into greenish-yellow. The container always sits
+   on top of body, so it is what the user actually sees. */
+.gdarticle {
+  background: #f5f5f5;
 }
 
 .gdactivearticle .gddictname {
