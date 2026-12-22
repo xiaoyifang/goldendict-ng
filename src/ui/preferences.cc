@@ -2,6 +2,7 @@
 #include "language.hh"
 #include "preferences.hh"
 #include "help.hh"
+#include "globalbroadcaster.hh"
 #include <QDir>
 #include <QFontDatabase>
 #include <QMessageBox>
@@ -813,8 +814,11 @@ void Preferences::setupDarkReaderPreview()
   preview->setFixedHeight( 160 );
   preview->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
 
-  // Preview template: has title, body text, bold, link, image — so the effect
-  // is visible without loading any actual dictionary content.
+  // Preview template — darkreader.js referenced directly in the HTML (same
+  // pattern as article_maker.cc produces). A tiny inline bootstrap waits for
+  // the script to load and then calls enable/disable according to the
+  // current dialog state. This guarantees window.DarkReader exists before
+  // we ever try to call it.
   const QString previewHtml = QStringLiteral( R"(
 <!doctype html>
 <html><head><meta charset="utf-8"/>
@@ -826,6 +830,35 @@ void Preferences::setupDarkReaderPreview()
   .img { display: inline-block; width: 28px; height: 28px; background: #eee;
          border: 1px solid #ccc; vertical-align: middle; margin-right: 4px; }
 </style>
+<script src="qrc:///scripts/darkreader.js"></script>
+<script>
+  // Bootstrap: wait for DarkReader to be defined, then register a helper on
+  // window that C++ can call directly. setFetchMethod with no-cors mirrors
+  // what ArticleView::injectDarkModeJavaScript does for website tabs.
+  (function waitForDR() {
+    if (window.DarkReader) {
+      if (typeof DarkReader.setFetchMethod !== 'undefined') {
+        DarkReader.setFetchMethod((url, options) => {
+          const fetchOptions = Object.assign({}, options, { mode: 'no-cors' });
+          return window.fetch(url, fetchOptions);
+        });
+      }
+      window.__gdSyncPreview = function(cfg) {
+        if (cfg.mode === 'off') { DarkReader.disable(); return; }
+        // cfg.mode === 'on' | 'auto' — for auto we already resolved system
+        // dark theme in C++ before calling here, so just enable when told.
+        DarkReader.enable({
+          brightness: cfg.brightness,
+          contrast: cfg.contrast,
+          sepia: cfg.sepia,
+          grayscale: cfg.grayscale
+        });
+      };
+    } else {
+      setTimeout(waitForDR, 20);
+    }
+  })();
+</script>
 </head><body>
   <h3>Example Word</h3>
   <p>This is a <b>bold</b> word with an <a href="#">inline link</a>.</p>
@@ -835,49 +868,50 @@ void Preferences::setupDarkReaderPreview()
 </body></html>
 )" );
 
-  // Inject bundled darkreader.js — same pattern as gd-preferred-color-scheme
-  // in articlewebview.cc:QWebEngineProfile::defaultProfile()->scripts().insert
-  QWebEngineScript drScript;
-  drScript.setSourceUrl( QUrl( QStringLiteral( "qrc:///scripts/darkreader.js" ) ) );
-  drScript.setName( QStringLiteral( "gdDarkReaderForPreview" ) );
-  drScript.setInjectionPoint( QWebEngineScript::DocumentCreation );
-  drScript.setRunsOnSubFrames( false );
-  drScript.setWorldId( QWebEngineScript::MainWorld );
-
   auto * page = preview->page();
-  page->scripts().insert( drScript );
   page->setHtml( previewHtml );
 
-  // Helper: push current slider values into the preview's DarkReader, or
-  // disable it entirely when Mode is Off.
+  // Helper: resolve the user's selected Mode against the system theme and
+  // push the decision + current slider values into the preview page.
   auto syncPreview = [ this, preview ]() {
     const auto drMode = ui.darkReaderMode->currentData().value< Config::Dark >();
-    QString js;
+    QString modeStr;
     if ( drMode == Config::Dark::Off ) {
-      js = QStringLiteral( "if (window.DarkReader) DarkReader.disable();" );
+      modeStr = QStringLiteral( "off" );
     }
-    else {
-      js = QStringLiteral(
-             "if (window.DarkReader) DarkReader.enable({"
-             "brightness: %1, contrast: %2, sepia: %3, grayscale: %4"
-             "});" )
-             .arg( ui.drBrightness->value() )
-             .arg( ui.drContrast->value() )
-             .arg( ui.drSepia->value() )
-             .arg( ui.drGrayscale->value() );
+    else if ( drMode == Config::Dark::On ) {
+      modeStr = QStringLiteral( "on" );
     }
+    else { // Auto — follow system
+      modeStr = GlobalBroadcaster::isSystemDarkTheme() ? QStringLiteral( "on" ) : QStringLiteral( "off" );
+    }
+
+    // Build a JSON-like object and pass it to the page's __gdSyncPreview.
+    // Int values go directly, no quotes — valid JS object literal.
+    const QString js = QStringLiteral(
+                         "if (window.__gdSyncPreview) window.__gdSyncPreview({"
+                         "mode: '%1', brightness: %2, contrast: %3, sepia: %4, grayscale: %5"
+                         "});" )
+                         .arg( modeStr )
+                         .arg( ui.drBrightness->value() )
+                         .arg( ui.drContrast->value() )
+                         .arg( ui.drSepia->value() )
+                         .arg( ui.drGrayscale->value() );
+
     preview->page()->runJavaScript( js );
   };
 
   // Wire everything up:
-  // - Sliders live-update the preview
   connect( ui.drBrightness, &QSlider::valueChanged, this, syncPreview );
   connect( ui.drContrast, &QSlider::valueChanged, this, syncPreview );
   connect( ui.drSepia, &QSlider::valueChanged, this, syncPreview );
   connect( ui.drGrayscale, &QSlider::valueChanged, this, syncPreview );
-  // - Mode toggle flips DarkReader on/off
   connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, syncPreview );
-  // - Initial sync after the preview page and injected script are ready
+
+  // Initial sync — darkreader.js might not have finished loading when the
+  // page's first loadFinished fires (race between HTML parsing and qrc://
+  // script fetch). Our on-page bootstrap loops until DarkReader is ready,
+  // so it's safe to call syncPreview before or after the page is done.
   connect( page, &QWebEnginePage::loadFinished, this, [ syncPreview ]( bool ok ) {
     if ( ok ) {
       syncPreview();

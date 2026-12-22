@@ -914,17 +914,26 @@ Class load()
 
     if ( !preferences.namedItem( "darkReader" ).isNull() ) {
       const auto dr = preferences.namedItem( "darkReader" ).toElement();
+      // Read each child via toInt( &ok ) so values that overflow int
+      // (e.g. hand-edited brightness="99999999999") don't silently become 0
+      // — they fall back to the shipped default, matching the slider's
+      // contract.
+      bool ok = false;
       if ( !dr.namedItem( "brightness" ).isNull() ) {
-        c.preferences.darkReader.brightness = qBound( 0, dr.namedItem( "brightness" ).toElement().text().toInt(), 200 );
+        int v = dr.namedItem( "brightness" ).toElement().text().toInt( &ok );
+        c.preferences.darkReader.brightness = ok ? qBound( 0, v, 200 ) : 100;
       }
       if ( !dr.namedItem( "contrast" ).isNull() ) {
-        c.preferences.darkReader.contrast = qBound( 0, dr.namedItem( "contrast" ).toElement().text().toInt(), 200 );
+        int v = dr.namedItem( "contrast" ).toElement().text().toInt( &ok );
+        c.preferences.darkReader.contrast = ok ? qBound( 0, v, 200 ) : 90;
       }
       if ( !dr.namedItem( "sepia" ).isNull() ) {
-        c.preferences.darkReader.sepia = qBound( 0, dr.namedItem( "sepia" ).toElement().text().toInt(), 100 );
+        int v = dr.namedItem( "sepia" ).toElement().text().toInt( &ok );
+        c.preferences.darkReader.sepia = ok ? qBound( 0, v, 100 ) : 10;
       }
       if ( !dr.namedItem( "grayscale" ).isNull() ) {
-        c.preferences.darkReader.grayscale = qBound( 0, dr.namedItem( "grayscale" ).toElement().text().toInt(), 100 );
+        int v = dr.namedItem( "grayscale" ).toElement().text().toInt( &ok );
+        c.preferences.darkReader.grayscale = ok ? qBound( 0, v, 100 ) : 0;
       }
     }
 

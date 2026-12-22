@@ -2968,6 +2968,11 @@ void MainWindow::editPreferences()
 
   if ( scanPopup ) {
     scanPopup->refresh();
+    // refresh() only re-syncs the background; when Dark Reader adjustments
+    // or mode changed, reload the popup article view so new values apply.
+    if ( needReload ) {
+      scanPopup->definition->reload();
+    }
   }
   installHotKeys();
 
