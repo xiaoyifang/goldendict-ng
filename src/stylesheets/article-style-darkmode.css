@@ -1,9 +1,33 @@
+/* Neutralise the body before DarkReader inverts it. The classic article
+   style ships a warm #fefdeb body that, when inverted and tinted by
+   DarkReader's sepia:10, turns into a sickly mustard-yellow. Override
+   with a neutral light gray so DarkReader produces a clean dark.
+   This only runs when dark-mode is enabled, so the user's chosen style
+   body colour stays intact in light mode. */
+body {
+  background: #f5f5f5;
+}
+
+/* Same neutralisation for the article container — classic #fefdeb,
+   lingoes #fffef2, and lingoes-blue #fffef2 are all warm creams that
+   DarkReader inverts into greenish-yellow. The container always sits
+   on top of body, so it is what the user actually sees. */
+.gdarticle {
+  background: #f5f5f5;
+}
+
 .gdactivearticle .gddictname {
   color: initial;
   background: rgb(0, 102, 184);
 }
 
-.menu-path > span {
-  --menu-path-text-color: #a7c5f3;
-  --menu-path-arrow-color: #7889a4;
+/* Welcome page: DarkReader cannot resolve var() colors, so provide the dark
+   palette explicitly via the same variables the base stylesheet uses. */
+.welcome-container {
+  --welcome-text: #ddd;
+  --welcome-secondary: #aaa;
+  --welcome-accent: #6cb2f5;
+  --welcome-on-accent: #1b1b1b;
+  --welcome-bg: #2b2b2b;
+  --welcome-border: #444;
 }

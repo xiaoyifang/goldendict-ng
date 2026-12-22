@@ -72,7 +72,13 @@ public:
 private:
   std::string readCssFile( const QString & fileName, std::string type ) const;
   /// Makes everything up to and including the opening body tag.
-  std::string makeHtmlHeader( const QString & word, const QString & icon, bool expandOptionalParts ) const;
+  /// When \p includeWelcomeCss is true, the welcome page stylesheet is
+  /// injected before any dark-mode overrides so that palette declarations
+  /// cascade correctly regardless of display style.
+  std::string makeHtmlHeader( const QString & word,
+                              const QString & icon,
+                              bool expandOptionalParts,
+                              bool includeWelcomeCss = false ) const;
 
   /// Makes the html body for makeNotFoundTextFor()
   static std::string makeNotFoundBody( const QString & word, const QString & group );

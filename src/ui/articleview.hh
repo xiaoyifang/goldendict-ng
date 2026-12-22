@@ -347,6 +347,9 @@ signals:
 
   /// Signals that the dictionaries pane was requested to be showed
   void showDictsPane();
+  /// Signals that a native in-app action was requested from an internal page
+  /// (e.g. the welcome page), via gdinternal://action/<name> links.
+  void nativeActionRequested( const QString & action );
   /// Signals that the founded dictionaries ready to be showed
   void updateFoundInDictsList();
 
