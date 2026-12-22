@@ -843,11 +843,7 @@ void Preferences::setupDarkReaderPreview()
     sync: function( c ) {
       if ( c.mode === 'off' ) { DarkReader.disable(); return; }
       // 'on' — 'auto' is already resolved to on/off in C++.
-      // mode: 1 = Filter mode. brightness/contrast/sepia/grayscale are
-      // filter-mode parameters; DarkReader's default dynamic mode
-      // ignores them entirely, so the sliders would have no effect.
       DarkReader.enable( {
-        mode: 1,
         brightness: c.brightness,
         contrast: c.contrast,
         sepia: c.sepia,
