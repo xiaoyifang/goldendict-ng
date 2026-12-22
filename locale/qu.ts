@@ -82,59 +82,59 @@
     </message>
     <message>
       <source>Official Website</source>
-      <translation type="unfinished">Official Website</translation>
+      <translation>Kamachikuq Web Putinu</translation>
     </message>
     <message>
       <source>Welcome to GoldenDict-ng</source>
-      <translation type="unfinished">Welcome to GoldenDict-ng</translation>
+      <translation>Allillamanta GoldenDict-ng-man hamusqa</translation>
     </message>
     <message>
       <source>To get started</source>
-      <translation type="unfinished">To get started</translation>
+      <translation>Qallarinapaq</translation>
     </message>
     <message>
       <source>Configure your dictionaries</source>
-      <translation type="unfinished">Configure your dictionaries</translation>
+      <translation>Simi-pirwakunata wakichiy</translation>
     </message>
     <message>
       <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
-      <translation type="unfinished">GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</translation>
+      <translation>GoldenDict-ngqa MDX, DSL, StarDict hinallataq Wikipedia hina p'anqa rakiykunatam yanapan. %1 nisqaman riy simi-pirwa wampukunata yapamunaykipaq hinallataq huñukunaman t'aqakunaykipaq.</translation>
     </message>
     <message>
       <source>Open Dictionaries</source>
-      <translation type="unfinished">Open Dictionaries</translation>
+      <translation>Simi-pirwakunata kichay</translation>
     </message>
     <message>
       <source>Customize the experience</source>
-      <translation type="unfinished">Customize the experience</translation>
+      <translation>Ruwayta allichay</translation>
     </message>
     <message>
       <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
-      <translation type="unfinished">Explore settings for the Scan Popup, pronunciation, and interface in %1.</translation>
+      <translation>Scan Popup, rimay, hinallataq uya t'aqakuna kamachikuykunata %1pi maskay.</translation>
     </message>
     <message>
       <source>Open Preferences</source>
-      <translation type="unfinished">Open Preferences</translation>
+      <translation>Aqllanakunata kichay</translation>
     </message>
     <message>
       <source>Start searching</source>
-      <translation type="unfinished">Start searching</translation>
+      <translation>Maskayta qallariy</translation>
     </message>
     <message>
       <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
-      <translation type="unfinished">Type a word in the search bar, or %1 to translate selected text in any application.</translation>
+      <translation>Maskana siqipi simita qillqay, icha %1 mayqin apaykachanamantapas akllasqa simita t'ikranaykipaq.</translation>
     </message>
     <message>
       <source>use the Scan Popup</source>
-      <translation type="unfinished">use the Scan Popup</translation>
+      <translation>Scan Popup nisqata llamk'achiy</translation>
     </message>
     <message>
       <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
-      <translation type="unfinished">Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</translation>
+      <translation>Yuyaychay: wakin llikachakunapi (Wayland, macOS accessibility hinapi), Scan Popup aswan saqillanakunatam munakun.</translation>
     </message>
     <message>
       <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
-      <translation type="unfinished">Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</translation>
+      <translation>Konstantin Isakov (2008-2013)pa rurasqan qallariy GoldenDict nisqapi sayasqa. GoldenDict-NG Community (%1-%2) kamachisqan. GPLv3 icha qhipaman saqillasqa.</translation>
     </message>
   </context>
   <context>
