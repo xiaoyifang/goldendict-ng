@@ -814,12 +814,9 @@ void Preferences::setupDarkReaderPreview()
   preview->setFixedHeight( 160 );
   preview->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
 
-  // Preview template. A static <script src="qrc:///..."> tag does NOT work
-  // here: setHtml() gives the page an opaque origin, and QWebEngine blocks
-  // qrc:// sub-resources from such pages. Instead the inline bootstrap only
-  // registers two helpers; darkreader.js itself is injected dynamically
-  // from C++ after loadFinished (the same verified pattern as
-  // ArticleView::injectDarkModeJavaScript).
+  // Preview template — pure content, no <script>. setHtml() gives the page
+  // an opaque origin, so static qrc:// script tags don't load; everything
+  // is injected from C++ after loadFinished as one self-contained module.
   const QString previewHtml = QStringLiteral( R"(
 <!doctype html>
 <html><head><meta charset="utf-8"/>
@@ -831,50 +828,6 @@ void Preferences::setupDarkReaderPreview()
   .img { display: inline-block; width: 28px; height: 28px; background: #eee;
          border: 1px solid #ccc; vertical-align: middle; margin-right: 4px; }
 </style>
-<script>
-  (function() {
-    // Latest config pushed from C++. Kept across the DarkReader load window
-    // so slider tweaks made before the script is ready are not lost.
-    window.__gdPendingCfg = null;
-    window.__gdSyncPreview = function(cfg) {
-      window.__gdPendingCfg = cfg;
-      applyCfg();
-    };
-    function applyCfg() {
-      if ( !window.DarkReader || !window.__gdPendingCfg ) return;
-      var c = window.__gdPendingCfg;
-      if ( c.mode === 'off' ) {
-        DarkReader.disable();
-      } else {
-        // 'on' — 'auto' is already resolved to on/off in C++.
-        DarkReader.enable({
-          brightness: c.brightness,
-          contrast: c.contrast,
-          sepia: c.sepia,
-          grayscale: c.grayscale
-        });
-      }
-    }
-    // Inject darkreader.js the same way ArticleView does for website tabs.
-    window.__gdInjectDarkReader = function() {
-      if ( window.DarkReader ) { applyCfg(); return; }
-      var s = document.createElement( 'script' );
-      s.type = 'text/javascript';
-      s.src = 'qrc:///scripts/darkreader.js';
-      s.onload = function() {
-        if ( window.DarkReader && typeof window.DarkReader.setFetchMethod !== 'undefined' ) {
-          var customFetch = function( url, options ) {
-            var o = Object.assign( {}, options || {}, { mode: 'no-cors' } );
-            return window.fetch( url, o );
-          };
-          window.DarkReader.setFetchMethod( customFetch );
-        }
-        applyCfg();
-      };
-      document.head.appendChild( s );
-    };
-  })();
-</script>
 </head><body>
   <h3>Example Word</h3>
   <p>This is a <b>bold</b> word with an <a href="#">inline link</a>.</p>
@@ -882,6 +835,48 @@ void Preferences::setupDarkReaderPreview()
      <b>Brightness</b>, <b>Contrast</b>, <b>Sepia</b>, and <b>Grayscale</b>
      change the rendered page in real time.</p>
 </body></html>
+)" );
+
+  // One-shot bootstrap. Creates a single window.gdPreview namespace; the
+  // current cfg lives in a closure instead of scattered window globals.
+  // It then loads darkreader.js dynamically — the only way qrc:// scripts
+  // load from a setHtml() page (verified pattern of
+  // ArticleView::injectDarkModeJavaScript). Idempotent: re-running just
+  // re-triggers loadScript, which is a no-op once DarkReader is present.
+  const QString bootstrap = QStringLiteral( R"(
+(function() {
+  if ( window.gdPreview ) { window.gdPreview.loadScript(); return; }
+  var cfg = null;
+  function apply() {
+    if ( !window.DarkReader || !cfg ) return;
+    if ( cfg.mode === 'off' ) { DarkReader.disable(); return; }
+    // 'on' — 'auto' is already resolved to on/off in C++.
+    DarkReader.enable( {
+      brightness: cfg.brightness,
+      contrast: cfg.contrast,
+      sepia: cfg.sepia,
+      grayscale: cfg.grayscale
+    } );
+  }
+  window.gdPreview = {
+    sync: function( c ) { cfg = c; apply(); },
+    loadScript: function() {
+      if ( window.DarkReader ) { apply(); return; }
+      var s = document.createElement( 'script' );
+      s.src = 'qrc:///scripts/darkreader.js';
+      s.onload = function() {
+        if ( typeof DarkReader.setFetchMethod !== 'undefined' ) {
+          DarkReader.setFetchMethod( function( url, options ) {
+            return fetch( url, Object.assign( {}, options || {}, { mode: 'no-cors' } ) );
+          } );
+        }
+        apply();
+      };
+      document.head.appendChild( s );
+    }
+  };
+  window.gdPreview.loadScript();
+})();
 )" );
 
   auto * page = preview->page();
@@ -902,10 +897,10 @@ void Preferences::setupDarkReaderPreview()
       modeStr = GlobalBroadcaster::isSystemDarkTheme() ? QStringLiteral( "on" ) : QStringLiteral( "off" );
     }
 
-    // Build a JSON-like object and pass it to the page's __gdSyncPreview.
+    // Push the resolved mode + slider values into the page module.
     // Int values go directly, no quotes — valid JS object literal.
     const QString js = QStringLiteral(
-                         "if (window.__gdSyncPreview) window.__gdSyncPreview({"
+                         "if (window.gdPreview) window.gdPreview.sync({"
                          "mode: '%1', brightness: %2, contrast: %3, sepia: %4, grayscale: %5"
                          "});" )
                          .arg( modeStr )
@@ -924,13 +919,12 @@ void Preferences::setupDarkReaderPreview()
   connect( ui.drGrayscale, &QSlider::valueChanged, this, syncPreview );
   connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, syncPreview );
 
-  // After the page loads, inject darkreader.js dynamically — the only way
-  // qrc:// scripts load from a setHtml() page. The on-page bootstrap caches
-  // the latest config and applies it in the script's onload callback.
-  connect( page, &QWebEnginePage::loadFinished, this, [ this, preview ]( bool ok ) {
+  // After the page loads, inject the module + darkreader.js — the only way
+  // qrc:// scripts load from a setHtml() page. The module caches the latest
+  // cfg in a closure and applies it once the script's onload fires.
+  connect( page, &QWebEnginePage::loadFinished, this, [ this, preview, bootstrap ]( bool ok ) {
     if ( ok ) {
-      preview->page()->runJavaScript(
-        QStringLiteral( "if (window.__gdInjectDarkReader) window.__gdInjectDarkReader();" ) );
+      preview->page()->runJavaScript( bootstrap );
     }
   } );
 
