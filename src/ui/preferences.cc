@@ -922,7 +922,7 @@ void Preferences::setupDarkReaderPreview()
   // After the page loads, inject the module + darkreader.js — the only way
   // qrc:// scripts load from a setHtml() page. The module caches the latest
   // cfg in a closure and applies it once the script's onload fires.
-  connect( page, &QWebEnginePage::loadFinished, this, [ this, preview, bootstrap ]( bool ok ) {
+  connect( page, &QWebEnginePage::loadFinished, this, [ preview, bootstrap ]( bool ok ) {
     if ( ok ) {
       preview->page()->runJavaScript( bootstrap );
     }
