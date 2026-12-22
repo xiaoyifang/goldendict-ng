@@ -42,9 +42,6 @@
     return fetch(src);
   }
   DarkReader.setFetchMethod(gdFetchShim);
-  DarkReader.enable({
-    brightness: 100,
-    contrast: 90,
-    sepia: 10,
-  });
+  const settings = window.gdDarkReaderSettings || { brightness: 100, contrast: 90, sepia: 10 };
+  DarkReader.enable(settings);
 })();

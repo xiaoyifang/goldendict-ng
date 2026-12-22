@@ -234,6 +234,40 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
     ui.darkReaderMode->setCurrentIndex( i );
   }
 
+  // --- Dark Reader slider init ---
+  const auto & dr = p.darkReader;
+  ui.drBrightness->setValue( dr.brightness );
+  ui.drContrast->setValue( dr.contrast );
+  ui.drSepia->setValue( dr.sepia );
+  ui.drGrayscale->setValue( dr.grayscale );
+
+  // Initial enabled state: disable slider container when mode is Off
+  ui.drSettingsContainer->setEnabled( p.darkReaderMode != Config::Dark::Off );
+
+  // Mode combo drives the whole slider container (parent setEnabled cascades)
+  connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, [ this ]( int ) {
+    ui.drSettingsContainer->setEnabled(
+      ui.darkReaderMode->currentData().value< Config::Dark >() != Config::Dark::Off );
+  } );
+
+  // Sliders → numeric label sync
+  connect( ui.drBrightness, &QSlider::valueChanged, ui.drBrightnessVal,
+           [ this ]( int v ) { ui.drBrightnessVal->setText( QString::number( v ) ); } );
+  connect( ui.drContrast, &QSlider::valueChanged, ui.drContrastVal,
+           [ this ]( int v ) { ui.drContrastVal->setText( QString::number( v ) ); } );
+  connect( ui.drSepia, &QSlider::valueChanged, ui.drSepiaVal,
+           [ this ]( int v ) { ui.drSepiaVal->setText( QString::number( v ) ); } );
+  connect( ui.drGrayscale, &QSlider::valueChanged, ui.drGrayscaleVal,
+           [ this ]( int v ) { ui.drGrayscaleVal->setText( QString::number( v ) ); } );
+
+  // Reset to defaults
+  connect( ui.drResetBtn, &QPushButton::clicked, this, [ this ] {
+    ui.drBrightness->setValue( 100 );
+    ui.drContrast->setValue( 90 );
+    ui.drSepia->setValue( 10 );
+    ui.drGrayscale->setValue( 0 );
+  } );
+
 
 #ifndef Q_OS_WIN
   // For Linux & macOS, the interface darkMode is controlled by the platforms
@@ -542,6 +576,11 @@ Config::Preferences Preferences::getPreferences()
 
   p.darkMode       = ui.darkMode->currentData().value< Config::Dark >();
   p.darkReaderMode = ui.darkReaderMode->currentData().value< Config::Dark >();
+
+  p.darkReader.brightness = ui.drBrightness->value();
+  p.darkReader.contrast   = ui.drContrast->value();
+  p.darkReader.sepia      = ui.drSepia->value();
+  p.darkReader.grayscale  = ui.drGrayscale->value();
 
   p.enableMainWindowHotkey = ui.enableMainWindowHotkey->isChecked();
   p.mainWindowHotkey       = ui.mainWindowHotkey->keySequence();

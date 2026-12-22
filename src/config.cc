@@ -912,6 +912,15 @@ Class load()
         static_cast< Dark >( preferences.namedItem( "darkReaderMode" ).toElement().text().toInt() );
     }
 
+    if ( !preferences.namedItem( "drBrightness" ).isNull() )
+      c.preferences.darkReader.brightness = preferences.namedItem( "drBrightness" ).toElement().text().toInt();
+    if ( !preferences.namedItem( "drContrast" ).isNull() )
+      c.preferences.darkReader.contrast = preferences.namedItem( "drContrast" ).toElement().text().toInt();
+    if ( !preferences.namedItem( "drSepia" ).isNull() )
+      c.preferences.darkReader.sepia = preferences.namedItem( "drSepia" ).toElement().text().toInt();
+    if ( !preferences.namedItem( "drGrayscale" ).isNull() )
+      c.preferences.darkReader.grayscale = preferences.namedItem( "drGrayscale" ).toElement().text().toInt();
+
     if ( !preferences.namedItem( "zoomFactor" ).isNull() ) {
       c.preferences.zoomFactor = preferences.namedItem( "zoomFactor" ).toElement().text().toDouble();
     }
@@ -1968,6 +1977,19 @@ void save( const Class & c )
 
     opt = dd.createElement( "darkReaderMode" );
     opt.appendChild( dd.createTextNode( QString::number( static_cast< int >( c.preferences.darkReaderMode ) ) ) );
+    preferences.appendChild( opt );
+
+    opt = dd.createElement( "drBrightness" );
+    opt.appendChild( dd.createTextNode( QString::number( c.preferences.darkReader.brightness ) ) );
+    preferences.appendChild( opt );
+    opt = dd.createElement( "drContrast" );
+    opt.appendChild( dd.createTextNode( QString::number( c.preferences.darkReader.contrast ) ) );
+    preferences.appendChild( opt );
+    opt = dd.createElement( "drSepia" );
+    opt.appendChild( dd.createTextNode( QString::number( c.preferences.darkReader.sepia ) ) );
+    preferences.appendChild( opt );
+    opt = dd.createElement( "drGrayscale" );
+    opt.appendChild( dd.createTextNode( QString::number( c.preferences.darkReader.grayscale ) ) );
     preferences.appendChild( opt );
 
     opt = dd.createElement( "zoomFactor" );
