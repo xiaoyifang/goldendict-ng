@@ -66,23 +66,76 @@ No se ha encontrado la palabra en el grupo &lt;b&gt;%1&lt;/b&gt;.</translation>
       <translation>(jamuqa)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>&lt;div class=&quot;welcome-container&quot;&gt;&lt;h3&gt;¡&lt;strong&gt;GoldenDict-ng&lt;/strong&gt;-ar qamasa!&lt;/h3&gt;&lt;section&gt;&lt;h4&gt;Qalltañataki&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;&lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Jichhakiptayaña&lt;/span&gt;&lt;span&gt;Aru-pirwanaka&lt;/span&gt;&lt;/span&gt;-ru saraña, juma pachpa aru-pirwa q'ipinaka yapxatañataki, Wikipedia ukham línea uñt'atanaka wakichañataki, ukat qutu-rakinakaru wakichaña.&lt;/li&gt;&lt;li&gt;Wakicht'ata ukhaxa, akax ventana ukan jan ukax &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;yaqha aplicaciónanakan Scan Popup ukamp thaqhañataki&lt;/a&gt; aru-nak thaqhañasa.&lt;/li&gt;&lt;li&gt;Programax juma pachpa wakicht'añataki, &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Jichhakiptayaña&lt;/span&gt;&lt;span&gt;Preferencias&lt;/span&gt;&lt;/span&gt; ukan wakichäwinaka uñjaña. Taqi wakichäwinakax tooltips ukanakawa, ukhamarakiw jiwaki janiw qhanäxchi ukaxa liyt'aña.&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;&lt;p&gt;Juk'amp yanapt'a munapkta, kuna jiskt'anaka jan ukax amtanaka utjapkta, programan &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;foro&lt;/a&gt; ukan jan ukax &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;web utjawi&lt;/a&gt; ukan qamasa.&lt;/p&gt;&lt;footer class=&quot;welcome-footer&quot;&gt;&lt;small&gt;Konstantin Isakov-an (c) 2008-2013 nayra GoldenDict ukar uñtata. GoldenDict-NG Jakhutapan apnaqata ukat luratata. GPLv3 jan ukax juk'amp nayrapamp licencia churatäxiwa.&lt;/small&gt;&lt;/footer&gt;&lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Askichaña</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Aru-pirwanaka</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Ajlliñanaka</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Comunidad Foru</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Uill intirnit</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng ukar ch'amanchata</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Qalltañataki</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Aru-pirwanaka wakichaña</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng ukax MDX, DSL, ukat StarDict ukhamaraki Wikipedia qillqatanak yanapt'i. %1 ukar mantañani aru-pirwa aruskipañanaka uñstayañataki ukat, t'aqanakar jaljañataki.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Aru-pirwanaka jist'araña</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Yachaqañ ch'amanchaña</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Scan Popup, arsuñapataki, ukat lurañatakix %1 ukan uñakiñani.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Ajlliñanaka jist'araña</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Thaqhañ qalltaña</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Aru-pirwaru mä aru qillqataña, jan ukax %1 lurañani.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Scan Popup apnaqaña</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Yatiyawi: yaqha lurañanakan (Wayland, macOS ukhamaraki), Scan Popup juk'amp lurañanak munasi.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov (2008-2013) qillqatan. GoldenDict-NG Community (%1-%2) lurawayi. GPLv3 jan ukax jichhax yatiyañataki.</translation>
     </message>
   </context>
   <context>
