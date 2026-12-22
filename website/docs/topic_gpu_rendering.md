@@ -58,8 +58,11 @@ the slow selection highlight) to the CPU:
     ```
 
     Once confirmed working, make it persistent with
-    `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization io.github.xiaoyifang.goldendict_ng`
-    (reset later with `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS= io.github.xiaoyifang.goldendict_ng`).
+    `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization io.github.xiaoyifang.goldendict_ng`.
+    To undo later, run `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS= io.github.xiaoyifang.goldendict_ng`
+    — note this overwrites the whole variable with an empty value, so if you
+    had other Chromium flags set there before, restore that previous value
+    instead.
 
 === "macOS"
 
@@ -104,8 +107,11 @@ If the above is not enough, try full software rendering:
     ```
 
     Once confirmed working, make it persistent with
-    `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu io.github.xiaoyifang.goldendict_ng`
-    (reset later with `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS= io.github.xiaoyifang.goldendict_ng`).
+    `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu io.github.xiaoyifang.goldendict_ng`.
+    To undo later, run `flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS= io.github.xiaoyifang.goldendict_ng`
+    — note this overwrites the whole variable with an empty value, so if you
+    had other Chromium flags set there before, restore that previous value
+    instead.
 
 === "macOS"
 
