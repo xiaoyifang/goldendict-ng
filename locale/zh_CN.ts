@@ -82,59 +82,59 @@
     </message>
     <message>
       <source>Official Website</source>
-      <translation type="unfinished">Official Website</translation>
+      <translation>官方网站</translation>
     </message>
     <message>
       <source>Welcome to GoldenDict-ng</source>
-      <translation type="unfinished">Welcome to GoldenDict-ng</translation>
+      <translation>欢迎来到 GoldenDict-ng</translation>
     </message>
     <message>
       <source>To get started</source>
-      <translation type="unfinished">To get started</translation>
+      <translation>开始</translation>
     </message>
     <message>
       <source>Configure your dictionaries</source>
-      <translation type="unfinished">Configure your dictionaries</translation>
+      <translation>配置您的词典</translation>
     </message>
     <message>
       <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
-      <translation type="unfinished">GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</translation>
+      <translation>GoldenDict-ng 支持流行的离线格式，如 MDX、DSL 和 StarDict，以及维基百科等在线资源。前往 %1 添加词典文件并将其组织成组。</translation>
     </message>
     <message>
       <source>Open Dictionaries</source>
-      <translation type="unfinished">Open Dictionaries</translation>
+      <translation>开放词典</translation>
     </message>
     <message>
       <source>Customize the experience</source>
-      <translation type="unfinished">Customize the experience</translation>
+      <translation>自定义体验</translation>
     </message>
     <message>
       <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
-      <translation type="unfinished">Explore settings for the Scan Popup, pronunciation, and interface in %1.</translation>
+      <translation>在 中探索 Scan 弹出窗口、发音和界面的设置 %1.</translation>
     </message>
     <message>
       <source>Open Preferences</source>
-      <translation type="unfinished">Open Preferences</translation>
+      <translation>打开首选项</translation>
     </message>
     <message>
       <source>Start searching</source>
-      <translation type="unfinished">Start searching</translation>
+      <translation>开始搜索</translation>
     </message>
     <message>
       <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
-      <translation type="unfinished">Type a word in the search bar, or %1 to translate selected text in any application.</translation>
+      <translation>在搜索栏中输入单词，或 %1 翻译任意应用程序中的选定文本。</translation>
     </message>
     <message>
       <source>use the Scan Popup</source>
-      <translation type="unfinished">use the Scan Popup</translation>
+      <translation>使用扫描弹窗</translation>
     </message>
     <message>
       <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
-      <translation type="unfinished">Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</translation>
+      <translation>注意：在某些系统（例如 Wayland 或 macOS 辅助功能）上，“扫描弹窗”需要额外的权限。</translation>
     </message>
     <message>
       <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
-      <translation type="unfinished">Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</translation>
+      <translation>基于 Konstantin Isakov（2008-2013）的原始 GoldenDict。由 GoldenDict-NG 社区维护（%1-%2).采用GPLv3或更高版本授权。</translation>
     </message>
   </context>
   <context>
