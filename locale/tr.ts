@@ -65,38 +65,76 @@
       <translation>(resim)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Hoş geldiniz &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Başlamak için&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Ziyaret edin &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Düzenleme&lt;/span&gt;&lt;span&gt;Sözlükler&lt;/span&gt;&lt;/span&gt; sözlük dosyalarınızı eklemek için, Wikipedia gibi çevrimiçi kaynaklar oluşturun ve gruplara ayırın.&lt;/li&gt;
-          &lt;li&gt;Kurulum yaptıktan sonra, bu pencerede kelimeleri arayabilir veya &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;Tarama açılır penceresi kullanan diğer uygulamalardan&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Programı özelleştirmek için, aşağıdaki ayarları keşfedin. &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Düzenleme&lt;/span&gt;&lt;span&gt;Tercihler&lt;/span&gt;&lt;/span&gt;. Tüm ayarlarda araç ipuçları var, bu yüzden bir şey belirsizse mutlaka okuyun.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Daha fazla yardıma ihtiyacınız olursa, herhangi bir soru veya öneriniz varsa, programa katılabilirsiniz&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;Forum&lt;/a&gt; ve &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;Web sitesi&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Konstantin Isakov'un (c) 2008-2013 yılları arasında yazdığı orijinal GoldenDict'e dayanmaktadır. GoldenDict-NG Topluluğu tarafından korunmuş ve geliştirilmiştir. GPLv3 veya daha sonrası lisanslı.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Düzenle</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Sözlükler</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Tercihler</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Topluluk Forumu</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Resmi Web Sitesi</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng'e hoş geldiniz</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Başlamak için</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Sözlüklerinizi yapılandırın</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng, MDX, DSL ve StarDict gibi popüler çevrimdışı formatları ve Wikipedia gibi çevrimiçi kaynakları destekler. Şuraya git %1 Sözlük dosyaları eklemek ve gruplara düzenlemek için.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Açık Sözlükler</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Deneyimi özelleştirin</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Tarama Açılır Penceresi, telaffuz ve arayüz ayarlarını keşfedin %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Tercihleri Aç</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Aramaya başlayın</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Arama çubuğuna bir kelime yazın veya %1 Seçili metni herhangi bir uygulamada çevirmek için.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Tarama Açılır Penceresini kullanın</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Not: Bazı sistemlerde (örneğin Wayland veya macOS erişilebilirliği) Tarama Açılır Penceresi ek izinlere ihtiyaç duyar.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov'un (2008-2013) orijinal GoldenDict'ine dayanmaktadır. GoldenDict-NG Topluluğu tarafından sürdürülmektedir (%1-%2). GPLv3 veya daha yeni bir sürüm altında lisanslı.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Makaleyi Harici &amp;Tarayıcıda Aç</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>HATA: Ses indirme başarısız oldu: %1</translation>
     </message>
   </context>
   <context>
@@ -932,6 +974,14 @@ arasındaki farkı giderir)</translation>
       <source>Clear Favorites</source>
       <translation>Açık Favoriler</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Yukarı Hareket Et</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Hareket &amp; Aşağı</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1171,6 +1221,139 @@ arasındaki farkı giderir)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Geçmiş boyutu:En fazla %2 girdiden %1 tanesi</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP Servisini Düzenle</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz Metin</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Ad:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tür:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Yöntem:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL şablonu:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Talep gövde şablonu (sadece POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Başlıklar:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ad</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Değer</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Ekle</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Kaldır</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hata</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Hizmet adı boş.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL şablonu boş.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametreler (şablonlardaki %P:key% yer tutucularından otomatik algılanır):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Güvensiz URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablonu düz HTTP kullanır. Kimlik bilgileri ve arama metni şifrelenmeden gönderilir. Yine de devam etmek mi?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz Metin</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Bilinmeyen</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Etkin</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tür</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ad</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL Şablonu</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Simge</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Güvensiz URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablonu düz HTTP kullanır. Kimlik bilgileri ve arama metni şifrelenmeden gönderilir. Yine de devam etmek mi?</translation>
     </message>
   </context>
   <context>
@@ -2453,10 +2636,6 @@ arasındaki farkı giderir)</translation>
       <translation>Pano izlemeyi aç/kapat</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Sözcüğü Seslendir (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Yaklaştır</translation>
     </message>
@@ -2721,6 +2900,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Günlük Dosyası</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klavye Kısayolları</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Şimdi başkelimeler indeksi oluşturuyor: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kelimeyi Telaffuz Et</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kelimeyi telaffuz et (%1)</translation>
     </message>
   </context>
   <context>
@@ -3612,6 +3807,14 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
       <source>Custom size</source>
       <translation>Özel yazı tipi boyutu</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Kısayolu kelimeyi nasıl telaffuz ediyorsunuz:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Ana pencerede ve açılır pencerede mevcut kelimeyi telaffuz etmek için kısayol. Kısayolu devre dışı bırakmak için temizleyin.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3808,6 +4011,18 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
       <source>Saving article... (%1/%2)</source>
       <translation>Maddeyi kaydediyorum... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http Servis URL'si:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Talepte, &quot;%GDWORD%&quot; aranan kelime ile değiştirilecektir, &quot;%GDSEARCH%&quot; arama çubuğundaki metin ile ve &quot;%P:key%&quot; Parametreler tablosundaki karşılık gelen değerle.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Geçersiz URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3887,6 +4102,14 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
       <source>Open in &amp;External Browser</source>
       <translation>Aç &amp; Dış Tarayıcı</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kelimeyi Telaffuz Et</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Kelimeyi telaffuz et (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3897,14 +4120,6 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3927,6 +4142,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Maddeyi Kaydet</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Kelimeyi Telaffuz Et</translation>
     </message>
   </context>
   <context>
@@ -4225,6 +4444,22 @@ Mevcut dillerin tam listesi burada bulunabilir &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Kaldır %1 Listedeki programlar mı?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP Hizmetleri</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Şablonlu HTTP servisleri (bulut TTS, çevrimiçi sözlük API'leri). İstekte bir dize %GDWORD% sorgu kelimesiyle değiştirilecektir, %GDSEARCH% arama çubuğu metni ile ve %P:key% ile parametreler tablosundan bir değer sunar. Yalnızca doğrudan yanıtlar desteklenir: HTML, düz metin veya ham ses baytları.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Düzenle...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Kaldır %1 Listedeki hizmetler?</translation>
     </message>
   </context>
   <context>

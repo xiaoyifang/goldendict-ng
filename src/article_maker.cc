@@ -9,6 +9,7 @@
 #include "htmlescape.hh"
 #include "langcoder.hh"
 #include "utils.hh"
+#include <QDate>
 #include <QDir>
 #include <QFile>
 #include <QTextDocumentFragment>
@@ -38,7 +39,10 @@ ArticleMaker::ArticleMaker( const vector< sptr< Dictionary::Class > > & dictiona
 }
 
 
-std::string ArticleMaker::makeHtmlHeader( const QString & word, const QString & icon, bool expandOptionalParts ) const
+std::string ArticleMaker::makeHtmlHeader( const QString & word,
+                                          const QString & icon,
+                                          bool expandOptionalParts,
+                                          bool includeWelcomeCss ) const
 {
   string result = R"(<!DOCTYPE html>
 <html><head>
@@ -48,7 +52,7 @@ std::string ArticleMaker::makeHtmlHeader( const QString & word, const QString & 
 
   // add jquery
   {
-    result += R"(<script src="qrc:///scripts/jquery-3.6.0.slim.min.js"></script>)";
+    result += R"(<script src="qrc:///scripts/jquery-3.7.1.slim.min.js"></script>)";
     result += R"(<script> jQuery.noConflict(); </script>)";
 
     result += R"(<script src="qrc:///scripts/gd-custom.js"></script>)";
@@ -136,59 +140,31 @@ std::string ArticleMaker::makeHtmlHeader( const QString & word, const QString & 
   result += R"(<script src="qrc:///scripts/gd-builtin.js"></script>)";
   result += R"(<script src="qrc:///scripts/mark.min.js"></script>)";
 
+  // Welcome base palette must be loaded before dark overrides so that the
+  // darkmode stylesheet can cascade over the light defaults.
+  if ( includeWelcomeCss ) {
+    result += R"(<link href="qrc:///article-style-welcome.css"  media="all" rel="stylesheet" type="text/css">)";
+  }
+
   /// Handling Dark reader mode.
   bool darkReaderModeEnabled = GlobalBroadcaster::instance()->isDarkReaderModeEnabled();
 
   if ( darkReaderModeEnabled ) {
-    //only enable this darkmode on modern style.
-    if ( cfg.displayStyle == "modern" ) {
-      result += R"(<link href="qrc:///article-style-darkmode.css"  media="all" rel="stylesheet" type="text/css">)";
-    }
+    // Always load the dark palette overrides. The file is now small
+    // (welcome variables + a single hard-coded dict-name color) and its
+    // explicit dark values improve DarkReader's inverse, especially on
+    // classic style where DarkReader alone mis-colors unthemed body areas.
+    result += R"(<link href="qrc:///article-style-darkmode.css"  media="all" rel="stylesheet" type="text/css">)";
 
     // #242525 because Darkreader will invert pure white to this value
     result += R"(
 <script src="qrc:///scripts/darkreader.js"></script>
+<script src="qrc:///scripts/gd-darkreader-init.js"></script>
 <style>
 .gdarticlebody img{
   background: white !important;
 }
 </style>
-<script>
-  // This function returns a promise, but it is synchroneous because it does not use await
-  function fetchShim(src) {
-    if (src.startsWith('gdlookup://')) {
-      // See https://github.com/xiaoyifang/goldendict/issues/363
-      console.error('Dark Reader discovered unexpected URL', src);
-      return Promise.resolve({blob: () => new Blob()});
-    }
-    if (src.startsWith('qrcx://') || src.startsWith('qrc://') || src.startsWith('bres://') || src.startsWith('gico://')) {
-      // This is a resource URL, need to fetch and transform
-      return new Promise((resolve) => {
-        const img = document.createElement('img');
-        img.addEventListener('load', () => {
-          // Set willReadFrequently to true to tell engine to store data in RAM-backed buffer and not on GPU
-          const canvas = document.createElement('canvas', {willReadFrequently: true});
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          canvas.toBlob((blob) => {
-            resolve({blob: () => blob});
-          });
-        }, false);
-        img.src = src;
-      });
-    }
-    // This is a standard URL, can fetch it directly
-    return fetch(src);
-  }
-  DarkReader.setFetchMethod(fetchShim);
-  DarkReader.enable({
-    brightness: 100,
-    contrast: 90,
-    sepia: 10
-  });
-</script>
 )";
   }
 
@@ -244,26 +220,97 @@ std::string ArticleMaker::makeNotFoundBody( const QString & word, const QString 
 
 string ArticleMaker::makeWelcomeHtml() const
 {
-  string result = makeHtmlHeader( welcomeWord(), QString(), cfg.alwaysExpandOptionalParts );
+  string result = makeHtmlHeader( welcomeWord(), QString(), cfg.alwaysExpandOptionalParts, true );
 
-  result += tr( R"(
-    <div class="welcome-container">
-      <h3>Welcome to <strong>GoldenDict-ng</strong>!</h3>
+  auto menuPathHtml = []( const QString & menu, const QString & item ) {
+    return QString( R"(<span class="menu-path"><span>%1</span><span>%2</span></span>)" ).arg( menu, item );
+  };
+  auto linkHtml = []( const QString & url, const QString & text ) {
+    return QString( "<a href=\"%1\" rel=\"noopener\">%2</a>" ).arg( url, text );
+  };
+  auto actionButtonHtml = []( const QString & action, const QString & text ) {
+    return QString( "<a class=\"welcome-button\" href=\"gdinternal://action/%1\">%2</a>" ).arg( action, text );
+  };
+
+  const QString dictionariesPath = menuPathHtml( tr( "Edit" ), tr( "Dictionaries" ) );
+  const QString preferencesPath  = menuPathHtml( tr( "Edit" ), tr( "Preferences" ) );
+
+  const QString forumLink =
+    linkHtml( "https://github.com/xiaoyifang/goldendict-ng/discussions", tr( "Community Forum" ) );
+  const QString websiteLink = linkHtml( "https://github.com/xiaoyifang/goldendict-ng", tr( "Official Website" ) );
+
+  result += R"(    <div class="welcome-container">
+      <h1>)";
+  result += tr( "Welcome to GoldenDict-ng" ).toUtf8().data();
+  result += R"(</h1>
       <section>
-        <h4>To get started</h4>
-        <ul>
-          <li>Go to <span class="menu-path"><span>Edit</span><span>Dictionaries</span></span> to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.</li>
-          <li>Once set up, you can look up words in this window or <a href="https://xiaoyifang.github.io/goldendict-ng/ui_popup/">from other applications using the Scan Popup</a>.</li>
-          <li>To customize the program, explore the settings in <span class="menu-path"><span>Edit</span><span>Preferences</span></span>. All settings have tooltips, so be sure to read them if anything is unclear.</li>
-        </ul>
-      </section>
-      <p>Should you need further help, have any questions, or suggestions, you are welcome at the program's <a href="https://github.com/xiaoyifang/goldendict-ng/discussions">forum</a> and <a href="https://github.com/xiaoyifang/goldendict-ng">website</a>.</p>
-      <footer class="welcome-footer">
-        <small>Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.</small>
-      </footer>
-    </div>)" )
+        <h2>)";
+  result += tr( "To get started" ).toUtf8().data();
+  result += R"(</h2>
+        <ol class="welcome-steps">
+          <li>
+            <h3>)";
+  result += tr( "Configure your dictionaries" ).toUtf8().data();
+  result += R"(</h3>
+            <p>)";
+  result += tr(
+              "GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online "
+              "sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups." )
+              .arg( dictionariesPath )
               .toUtf8()
               .data();
+  result += R"(</p>
+            <p class="welcome-actions">)";
+  result += actionButtonHtml( "dictionaries", tr( "Open Dictionaries" ) ).toUtf8().data();
+  result += R"(</p>
+          </li>
+          <li>
+            <h3>)";
+  result += tr( "Customize the experience" ).toUtf8().data();
+  result += R"(</h3>
+            <p>)";
+  result += tr( "Explore settings for the Scan Popup, pronunciation, and interface in %1." )
+              .arg( preferencesPath )
+              .toUtf8()
+              .data();
+  result += R"(</p>
+            <p class="welcome-actions">)";
+  result += actionButtonHtml( "preferences", tr( "Open Preferences" ) ).toUtf8().data();
+  result += R"(</p>
+          </li>
+          <li>
+            <h3>)";
+  result += tr( "Start searching" ).toUtf8().data();
+  result += R"(</h3>
+            <p>)";
+  result += tr( "Type a word in the search bar, or %1 to translate selected text in any application." )
+              .arg( linkHtml( "https://xiaoyifang.github.io/goldendict-ng/ui_popup/", tr( "use the Scan Popup" ) ) )
+              .toUtf8()
+              .data();
+  result += R"(</p>
+            <p class="welcome-note">)";
+  result += tr( "Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions." )
+              .toUtf8()
+              .data();
+  result += R"(</p>
+          </li>
+        </ol>
+      </section>
+      <footer class="welcome-footer">
+        <div class="welcome-footer-links">)";
+  result += ( forumLink + " | " + websiteLink ).toStdString();
+  result += R"(</div>
+        <div class="welcome-footer-license">)";
+  result += tr(
+              "Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG "
+              "Community (%1-%2). Licensed under GPLv3 or later." )
+              .arg( 2021 )
+              .arg( QDate::currentDate().year() )
+              .toUtf8()
+              .data();
+  result += R"(</div>
+      </footer>
+    </div>)";
 
   result += "</body></html>";
 

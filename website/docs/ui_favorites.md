@@ -12,6 +12,8 @@ If a folder is nested, then use `/` as a separator, such as `english/food/spicy`
 
 The entries can be moved simply by dragging and dropping. The entries can be deleted via context menu or by pressing the "Delete" key.
 
+The entries can also be reordered with the `Move Up` / `Move Down` commands of the context menu (`Ctrl+Up` / `Ctrl+Down`). On a [touch screen](ui_touchscreen.md) this is the way to reorder them: a finger drag scrolls the list instead of dragging an entry, and a long press opens the context menu.
+
 ## Import & Export
 
 In addition to adding and removing items to/from the Favorites you can perform the following operations via context menu or the main menu:

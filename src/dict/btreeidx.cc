@@ -1615,12 +1615,13 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
   const std::string cachePath = headwordsCachePath();
   const QFileInfo cacheInfo( QString::fromStdString( cachePath ) );
   if ( !cacheInfo.exists() ) {
+    qWarning() << "makeHeadwordsXapianIndex: headword cache missing for" << QString::fromStdString( getName() );
     return;
   }
 
   const std::string cacheMtime = std::to_string( cacheInfo.lastModified().toMSecsSinceEpoch() );
 
-  // Dictionary changed -> the old index is stale.
+  // Dictionary changed -> the index and its build progress are stale.
   if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
     QDir( QString::fromStdString( finalPath ) ).removeRecursively();
   }
@@ -1630,9 +1631,31 @@ void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
     return;
   }
 
-  qDebug() << "makeHeadwordsXapianIndex: building for" << QString::fromStdString( getName() );
-  if ( HeadwordIndex::buildIndex( cachePath, finalPath, cacheMtime, isCancelled ) ) {
+  const QString name = QString::fromStdString( getName() );
+  qDebug() << "makeHeadwordsXapianIndex: building for" << name;
+
+  // A restarted indexing pass reuses the same dictionary object, so the
+  // notification state of the previous attempt must not suppress the first
+  // progress update of this one.
+  resetHeadwordsXapianProgress();
+
+  const bool built =
+    HeadwordIndex::buildIndex( cachePath,
+                               finalPath,
+                               cacheMtime,
+                               isCancelled,
+                               [ this ]( uint32_t done, uint32_t total ) {
+                                 const int progress =
+                                   total > 0 ? static_cast< int >( static_cast< uint64_t >( done ) * 100 / total ) : 0;
+                                 setIndexedHeadwordsXapianProgress( progress );
+                               } );
+
+  if ( built ) {
     markHeadwordsXapianCompleted();
+    qDebug() << "makeHeadwordsXapianIndex: finished for" << name;
+  }
+  else {
+    qWarning() << "makeHeadwordsXapianIndex: not completed for" << name << "(progress is kept, the next run resumes)";
   }
 }
 
@@ -1646,11 +1669,24 @@ void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
     return;
   }
 
-  // Check stale marker -- wipe if dict changed
+  // Check stale marker -- wipe if dict changed. This must run before the
+  // init guard below: it depends only on the dictionary file names, and a
+  // stale cache would otherwise survive a failed initialization and be
+  // picked up by the Xapian index builder and HeadwordListModel.
   if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
     QFile::remove( QString::fromStdString( finalPath ) );
     QFile::remove( QString::fromStdString( progressPath ) );
     QFile::remove( QString::fromStdString( dataTmpPath ) );
+  }
+
+  // Dictionaries with deferred initialization (DSL, MDX) open their btree
+  // index there, which may not have happened yet when the background cache
+  // builder runs. Using the index before openIndex() would dereference a null
+  // file, so wait for the init to complete and bail out if it failed.
+  const string & initError = ensureInitDone();
+  if ( !initError.empty() ) {
+    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s", getName().c_str(), initError.c_str() );
+    return;
   }
 
   // Already have a valid cache? Skip.

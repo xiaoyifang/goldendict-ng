@@ -65,38 +65,76 @@
       <translation>(paveikslėlis)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Sveiki atvykę į &lt;strong&gt;Auksinis diktas&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Norėdami pradėti&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Eiti į &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redaguoti&lt;/span&gt;&lt;span&gt;Žodynai&lt;/span&gt;&lt;/span&gt; norėdami pridėti žodyno failus, nustatykite internetinius šaltinius, pvz., Vikipediją, ir suskirstykite juos į grupes.&lt;/li&gt;
-          &lt;li&gt;Nustatę galite ieškoti žodžių šiame lange arba &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;iš kitų programų naudodami iššokantįjį nuskaitymo langą&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Norėdami tinkinti programą, naršykite parametrus &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Redaguoti&lt;/span&gt;&lt;span&gt;Nuostatos&lt;/span&gt;&lt;/span&gt;. Visi nustatymai turi patarimus, todėl būtinai perskaitykite juos, jei kas nors neaišku.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Jei jums reikia papildomos pagalbos, turite klausimų ar pasiūlymų, esate laukiami programoje&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;Forumas&lt;/a&gt; ir &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;Svetainė&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Pagal originalų Konstantino Isakovo (c) 2008-2013 m. "GoldenDict". Prižiūri ir plėtoja GoldenDict-NG bendruomenė. Licencijuota pagal GPLv3 arba naujesnę versiją.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Redagavimas</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Žodynai</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Nuostatos</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Bendruomenės forumas</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Oficiali svetainė</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Sveiki atvykę į GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Pradžiai</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Sukonfigūruokite savo žodynus</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng palaiko populiarius neprisijungus veikiančius formatus, tokius kaip MDX, DSL ir StarDict, taip pat internetinius šaltinius, tokius kaip Vikipedija. Eiti į %1 pridėti žodynų failus ir suskirstyti juos į grupes.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Atviri žodynai</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Pritaikykite patirtį</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Išnagrinėkite skenavimo iškylančiojo mygtuko, tarimo ir sąsajos nustatymus %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Atviros nuostatos</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Pradėkite paiešką</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Įveskite žodį paieškos juostoje, arba %1 kad būtų galima išversti pasirinktą tekstą bet kurioje programoje.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>naudokite skenavimo iššokantį langą</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Pastaba: kai kuriose sistemose (pvz., Wayland ar macOS prieinamume) Scan Popup reikalauja papildomų leidimų.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Remiantis originaliu Konstantino Isakovo (2008–2013) GoldenDict. Prižiūrima GoldenDict-NG bendruomenės (%1-%2). Licencijuota pagal GPLv3 ar naujesnę licenciją.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Atidaryti straipsnį išorinėje &amp;naršyklėje</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>KLAIDA: Garso atsisiuntimas nepavyko: %1</translation>
     </message>
   </context>
   <context>
@@ -931,6 +973,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Išvalyti parankinius</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp;Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Move &amp; Down</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1170,6 +1220,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Žurnalo dydis įrašais: %1 iš %2 galimų</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Redaguoti HTTP paslaugą</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Paprastas tekstas</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Garsas</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Pavadinimas:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tipas:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Metodas:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL šablonas:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Užklausos turinio šablonas (tik POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Antraštės:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Vardas</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Vertė</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Pridėti</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Pašalinti</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Klaida</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Tarnybos pavadinimas tuščias.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL šablonas tuščias.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrai (automatiškai aptikta iš %P:key% vietos užpildai šablonuose):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nesaugus URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL šablonas naudoja paprastą HTTP. Prisijungimo duomenys ir paieškos tekstas bus siunčiami nešifruoti. Tęsti vis tiek?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Garsas</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Paprastas tekstas</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>HTML</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Nežinoma</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Įgalinta</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tipas</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Vardas</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL šablonas</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Ženkliukas</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Nesaugus URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL šablonas naudoja paprastą HTTP. Prisijungimo duomenys ir paieškos tekstas bus siunčiami nešifruoti. Tęsti vis tiek?</translation>
     </message>
   </context>
   <context>
@@ -2452,10 +2635,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Perjungti iškarpinės stebėjimą</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Ištarti žodį (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Padidinti</translation>
     </message>
@@ -2721,6 +2900,22 @@ Norėdami atverti parsisiuntimo puslapį, spauskite &lt;b&gt;Parsisiųsti&lt;/b&
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;žurnalo failas</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klaviatūros spartieji klavišai</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Dabar kuriant headword indeksą: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Tarti žodį</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Tarti žodį (%1)</translation>
     </message>
   </context>
   <context>
@@ -3613,6 +3808,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Individualus šrifto dydis</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Ištarkite žodžio trumpinį:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Spartusis klavišas, kad pagrindiniame lange ir iššokančiame lange ištarčiau dabartinį žodį. Išvalykite jį, kad išjungtumėte nuorodą.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3809,6 +4012,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Taupomas straipsnis... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http Service Url:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Prašyme, &quot;%GDWORD%&quot; bus pakeistas žodžiu, kurio ieškoma, &quot;%GDSEARCH%&quot; su tekstu paieškos juostoje ir &quot;%P:key%&quot; su atitinkama reikšme iš parametrų lentelės.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Neteisingas URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3888,6 +4103,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>Atidaryti ir išorinėje naršyklėje</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Tarti žodį</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Tarti žodį (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3898,14 +4121,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3928,6 +4143,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Įrašyti straipsnį</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Tarti žodį</translation>
     </message>
   </context>
   <context>
@@ -4226,6 +4445,22 @@ visą galimų kalbų sąrašą rasite &lt;a href=&quot;https://lingualibre.org/w
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Pašalinti %1 programų iš sąrašo?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP paslaugos</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Šabloninės HTTP paslaugos (debesų TTS, internetiniai žodynų API). Užklausoje yra eilutė %GDWORD% bus pakeistas užklausos žodžiu, %GDSEARCH% su paieškos juostos tekstu, ir %P:key% su reikšme iš parametrų lentelės. Palaikomi tik tiesioginiai atsakymai: HTML, paprastas tekstas arba žali garso baitai.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;redaguota...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Pašalinti %1 Paslaugos iš sąrašo?</translation>
     </message>
   </context>
   <context>

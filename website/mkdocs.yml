@@ -37,9 +37,11 @@ nav:
       - Full Text Search: ui_fulltextsearch.md
       - Tool & Dictionary Bar: ui_toolbar.md
       - Favorites: ui_favorites.md
+      - Touch screen: ui_touchscreen.md
       - Shortcuts: ui_shortcuts.md
   - Advanced Usages:
       - External Programs as Dict: howto/how to add a program as dictionary.md
+      - HTTP Services: topic_http_services.md
       - User Style Customization: topic_userstyle.md
       - Website Scripting: topic_website_scripting.md
       - Website Whitelist: topic_website_whitelist.md

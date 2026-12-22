@@ -65,38 +65,76 @@
       <translation>(imagen)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;¡Bienvenido a &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Para empezar&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Ir a &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Editar&lt;/span&gt;&lt;span&gt;diccionarios&lt;/span&gt;&lt;/span&gt; para añadir tus archivos de diccionario, establecer fuentes en línea como Wikipedia, y organizarlas en grupos.&lt;/li&gt;
-          &lt;li&gt;Una vez configurado, puede buscar palabras en esta ventana o &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;de otras aplicaciones usando la ventana emergente de Escaneo&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Para personalizar el programa explorar la configuración en &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Editar&lt;/span&gt;&lt;span&gt;Preferencias&lt;/span&gt;&lt;/span&gt;. Todos los ajustes tienen consejos de herramientas, así que asegúrese de leerlos si algo no está claro.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;En caso de necesitar más ayuda, tiene cualquier pregunta, o sugerencia, usted es bienvenido en el programa&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;foro&lt;/a&gt; y &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;sitio web&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Basado en el GoldenDict original de Konstantin Isakov (c) 2008-2013. Mantenido y desarrollado por la Comunidad GoldenDict-NG bajo licencia GPLv3 o posterior.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Editar</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Diccionarios</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Preferencias</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Foro Comunitario</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Página web oficial</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Bienvenido a GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Para empezar</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Configura tus diccionarios</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng soporta formatos offline populares como MDX, DSL y StarDict, así como fuentes en línea como Wikipedia. Ir a %1 para añadir archivos de diccionario y organizarlos en grupos.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Diccionarios abiertos</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Personaliza la experiencia</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Explora la configuración para el popup de escaneo, la pronunciación y la interfaz en %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Abrir preferencias</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Empieza a buscar</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Escribe una palabra en la barra de búsqueda, o %1 para traducir el texto seleccionado en cualquier aplicación.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>utilice la ventana emergente de escaneo</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Nota: en algunos sistemas (por ejemplo, Wayland o la accesibilidad de macOS), Scan Popup necesita permisos adicionales.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Basado en el GoldenDict original de Konstantin Isakov (2008-2013). Mantenido por la comunidad GoldenDict-NG (%1-%2). Licenciado bajo GPLv3 o posterior.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Abrir artículo en un &amp;navegador externo</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ERROR: Falló la descarga de audio: %1</translation>
     </message>
   </context>
   <context>
@@ -932,6 +974,14 @@ entre ortografía clásica y escolar en cirílico)</translation>
       <source>Clear Favorites</source>
       <translation>Borrar favoritos</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mover y subir</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mover y Abajo</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1171,6 +1221,139 @@ entre ortografía clásica y escolar en cirílico)</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Tamaño del historial: %1 entradas de un máximo de %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Editar servicio HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Texto sencillo</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Nombre:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tipo:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Método:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Plantilla de URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Plantilla de cuerpo de solicitud (solo POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Encabezados:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nombre</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Valor</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Añadir</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Eliminar</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Error</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>El nombre del servicio está vacío.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>La plantilla de URL está vacía.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parámetros (detectados automáticamente desde los marcadores de posición %P:key% en las plantillas):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL insegura</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>La plantilla de URL utiliza HTTP simple. Las credenciales y el texto de búsqueda se enviarán sin cifrar. ¿Continuar de todos modos?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Audio</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Texto sencillo</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Desconocido</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Habilitado</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tipo</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Nombre</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Plantilla de URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Icono</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>URL insegura</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>La plantilla de URL utiliza HTTP simple. Las credenciales y el texto de búsqueda se enviarán sin cifrar. ¿Continuar de todos modos?</translation>
     </message>
   </context>
   <context>
@@ -2453,10 +2636,6 @@ entre ortografía clásica y escolar en cirílico)</translation>
       <translation>Activar o desactivar la supervisión del portapapeles</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronunciar palabra (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Acercar</translation>
     </message>
@@ -2721,6 +2900,22 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; símbo
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Archivo de registro</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Atajos de teclado</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Ahora construyendo el índice de palabras principales: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Pronunciar palabra</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Pronunciar palabra (%1)</translation>
     </message>
   </context>
   <context>
@@ -3614,6 +3809,14 @@ de diccionarios Stardict, Babylon y GLS</translation>
       <source>Custom size</source>
       <translation>Tamaño de fuente personalizado</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Pronunciar atajo de palabras:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Acceso directo para pronunciar la palabra actual en la ventana principal y en el popup. Desborra para desactivar el acceso directo.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3810,6 +4013,18 @@ de diccionarios Stardict, Babylon y GLS</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Guardando artículo... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL del servicio Http:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>En la solicitud, &quot;%GDWORD%&quot; será sustituida por la palabra que se está buscando, &quot;%GDSEARCH%&quot; con el texto en la barra de búsqueda y &quot;%P:key%&quot; con el valor correspondiente de la tabla de parámetros.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>URL no válida: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3889,6 +4104,14 @@ de diccionarios Stardict, Babylon y GLS</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Abrir en y Navegador externo</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Pronunciar palabra</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Pronunciar palabra (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3899,14 +4122,6 @@ de diccionarios Stardict, Babylon y GLS</translation>
     <message>
       <source>Forward</source>
       <translation>Reenviar</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronunciar palabra (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation>Alt + S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3929,6 +4144,10 @@ podría redimensionarse o gestionarse de otras maneras.</translation>
     <message>
       <source>Save Article</source>
       <translation>Guardar artículo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Pronunciar palabra</translation>
     </message>
   </context>
   <context>
@@ -4228,6 +4447,22 @@ Puede encontrar la lista completa de idiomas disponibles &lt;a href=&quot;https:
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>¿Eliminar programas %1 de la lista?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>Servicios HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Servicios HTTP con plantillas (TTS en la nube, APIs de diccionario en línea). En la solicitud, una cadena %GDWORD% se sustituirá por la palabra de consulta, %GDSEARCH% con el texto de la barra de búsqueda, y %P:key% con un valor de la tabla de parámetros. Solo se admiten respuestas directas: HTML, texto plano o bytes de audio en bruto.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Eliminar %1 ¿Servicios de la lista?</translation>
     </message>
   </context>
   <context>

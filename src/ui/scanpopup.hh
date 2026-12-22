@@ -48,6 +48,9 @@ public:
 
   void saveConfigData() const;
 
+  /// Re-applies the configured pronounce shortcut from preferences.
+  void applyPronounceShortcut();
+
 #ifdef WITH_X11
   /// Interaction with scan flag window
   void showScanFlag();

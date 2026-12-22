@@ -1,4 +1,10 @@
 #include "utils.hh"
+#ifdef Q_OS_WIN
+  #ifndef NOMINMAX
+    #define NOMINMAX
+  #endif
+  #include <windows.h>
+#endif
 #include <QDir>
 #include <QMessageBox>
 #include <string>
@@ -144,6 +150,24 @@ void Utils::Widget::setNoResultColor( QWidget * widget, bool noResult )
   (void)noResult;
   // Italic font for no results is removed in favor of other visual cues like
   // changing the dropdown button color in TranslateBox.
+}
+
+void Utils::Widget::acquireForeground( QWidget * widget )
+{
+#ifdef Q_OS_WIN
+  // Windows only lets the foreground process - or one that was recently granted
+  // the right, as WM_HOTKEY does - hand the foreground to another window.
+  // Hotkeys routed through the WH_KEYBOARD_LL hook (pass-through sequences such
+  // as Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot
+  // raise itself with a plain SetForegroundWindow. SwitchToThisWindow performs
+  // the switch without attaching to the foreground thread's input queue, so a
+  // hung foreground thread cannot block our GUI thread (issue #3253).
+  const HWND hwnd = reinterpret_cast< HWND >( widget->winId() );
+  SetForegroundWindow( hwnd );
+  if ( GetForegroundWindow() != hwnd ) {
+    SwitchToThisWindow( hwnd, TRUE );
+  }
+#endif
 }
 
 std::string Utils::Html::getHtmlCleaner()

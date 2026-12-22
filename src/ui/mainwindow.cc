@@ -44,6 +44,7 @@
 #include <QRunnable>
 #include <QThreadPool>
 #include <QSslConfiguration>
+#include <QSslSocket>
 #include <QStyleFactory>
 #include <QStyleHints>
 #include <QNetworkProxyFactory>
@@ -59,6 +60,7 @@
 
 #include "dictinfo.hh"
 #include "historypanewidget.hh"
+#include "touchscroll.hh"
 #include "utils.hh"
 #include "help.hh"
 #include "resourceschemehandler.hh"
@@ -113,6 +115,10 @@ class InitSSLRunnable: public QRunnable
   {
     /// This action force SSL library initialisation which may continue a few seconds
     QSslConfiguration::setDefaultConfiguration( QSslConfiguration::defaultConfiguration() );
+    /// Log the TLS backends to help diagnose "TLS initialization failed" reports.
+    /// That error means the active backend (e.g. cert-only) does not implement QSslSocket.
+    qDebug() << "TLS backends:" << QSslSocket::availableBackends() << "active:" << QSslSocket::activeBackend()
+             << "supportsSsl:" << QSslSocket::supportsSsl();
   }
 };
 
@@ -376,14 +382,15 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   navToolbar->addSeparator();
 
   // sound
-  navPronounce = navToolbar->addAction( QIcon( ":/icons/playsound_full.png" ), tr( "Pronounce Word (Alt+S)" ) );
+  navPronounce = navToolbar->addAction( QIcon( ":/icons/playsound_full.png" ), tr( "Pronounce Word" ) );
   navPronounce->setEnabled( false );
   navToolbar->widgetForAction( navPronounce )->setObjectName( "soundButton" );
 
-  // Bind Alt+S to the main window instead of the toolbar action, so the
+  // Bind the pronounce shortcut to the main window instead of the toolbar action, so the
   // shortcut keeps working even when the navigation toolbar is hidden.
-  auto pronounceShortcut = new QShortcut( QKeySequence( "Alt+S" ), this );
+  pronounceShortcut = new QShortcut( this );
   connect( pronounceShortcut, &QShortcut::activated, navPronounce, &QAction::trigger );
+  applyPronounceShortcut();
 
   connect( navPronounce, &QAction::triggered, this, [ this ]() {
     getCurrentArticleView()->playSound();
@@ -497,6 +504,10 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   dictsPaneTitleBar.setObjectName( "dictsPaneTitleBar" );
   ui.dictsPane->setTitleBarWidget( &dictsPaneTitleBar );
   ui.dictsList->setContextMenuPolicy( Qt::CustomContextMenu );
+
+  // Touch screens: a finger drag pans these lists instead of selecting entries.
+  enableTouchScrolling( ui.wordList );
+  enableTouchScrolling( ui.dictsList );
 
   connect( ui.dictsPane, &QDockWidget::visibilityChanged, this, &MainWindow::dictsPaneVisibilityChanged );
 
@@ -813,6 +824,9 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( ui.showReference, &QAction::triggered, this, []() {
     Help::openHelpWebpage();
   } );
+  connect( ui.showShortcuts, &QAction::triggered, this, []() {
+    Help::openHelpWebpage( Help::section::ui_shortcuts );
+  } );
 
   connect( groupListInDock, &GroupComboBox::currentIndexChanged, this, &MainWindow::currentGroupChanged );
 
@@ -878,6 +892,12 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
            &HeadwordCache::HeadwordIndexing::newIndexingName,
            this,
            &MainWindow::showHeadwordsCacheIndexingName );
+
+  // Xapian headword index build progress (suffix / multi-word lookups)
+  connect( GlobalBroadcaster::instance(),
+           &GlobalBroadcaster::indexingHeadwordsXapian,
+           this,
+           &MainWindow::showHeadwordsXapianIndexingName );
 
   // When FTS state changes (from DictInfo), stop indexing and schedule restart
   connect( GlobalBroadcaster::instance(), &GlobalBroadcaster::stopFtsIndexing, this, [ this ]() {
@@ -2332,6 +2352,7 @@ ArticleView * MainWindow::createNewTab( bool switchToIt, const QString & name )
   connect( view, &ArticleView::zoomOut, this, &MainWindow::zoomout );
   connect( view, &ArticleView::saveBookmarkSignal, this, &MainWindow::addBookmarkToFavorite );
   connect( view, &ArticleView::translateSelectedText, this, &MainWindow::handleTranslateSelectedText );
+  connect( view, &ArticleView::nativeActionRequested, this, &MainWindow::handleNativeAction );
 
   connect( ui.searchInPageAction, &QAction::triggered, view, [ this, view ]() {
 #ifdef Q_OS_MACOS
@@ -2698,6 +2719,32 @@ void MainWindow::updatePronounceAvailability()
   }
 }
 
+void MainWindow::applyPronounceShortcut()
+{
+  const QKeySequence key( cfg.preferences.pronounceShortcut, QKeySequence::PortableText );
+
+  if ( pronounceShortcut ) {
+    pronounceShortcut->setKey( key );
+  }
+
+  const QString keys = key.toString( QKeySequence::NativeText );
+  navPronounce->setToolTip( keys.isEmpty() ? tr( "Pronounce Word" ) : tr( "Pronounce Word (%1)" ).arg( keys ) );
+
+  if ( scanPopup ) {
+    scanPopup->applyPronounceShortcut();
+  }
+}
+
+void MainWindow::handleNativeAction( const QString & action )
+{
+  if ( action == "dictionaries" ) {
+    editDictionaries();
+  }
+  else if ( action == "preferences" ) {
+    editPreferences();
+  }
+}
+
 void MainWindow::editDictionaries( unsigned editDictionaryGroup )
 {
   hotkeyWrapper.reset(); // No hotkeys while we're editing dictionaries
@@ -2890,6 +2937,8 @@ void MainWindow::editPreferences()
     audioPlayerFactory.setPreferences( cfg.preferences.useInternalPlayer,
                                        cfg.preferences.internalPlayerBackend,
                                        cfg.preferences.audioPlaybackProgram );
+
+    applyPronounceShortcut();
 
     trayIconUpdateOrInit();
     applyProxySettings();
@@ -3287,6 +3336,14 @@ bool MainWindow::eventFilter( QObject * obj, QEvent * ev )
       }
     }
 
+    // On macOS, Option+letter produces accented characters (e.g. Polish ś via ⌥+s, see #3055).
+    // When focus is in a search line edit, accept the override so the character is typed
+    // instead of triggering the Alt+S "Pronounce Word" shortcut.
+    if ( ev->type() == QEvent::ShortcutOverride && ( obj == translateBox->translateLine() || obj == ui.translateLine )
+         && ke->modifiers() == Qt::AltModifier && !ke->text().isEmpty() ) {
+      ev->accept();
+    }
+
     //workaround to fix #660
     if ( obj == this && ev->type() == QEvent::KeyPress
          && ( key == Qt::Key_Up || key == Qt::Key_Down || key == Qt::Key_Space || key == Qt::Key_PageUp
@@ -3436,6 +3493,24 @@ bool MainWindow::eventFilter( QObject * obj, QEvent * ev )
 #if defined( Q_OS_WIN )
 bool MainWindow::event( QEvent * event )
 {
+  // A standby resume re-enumerates the display outputs. Qt keeps the same
+  // QScreen in that case, so screenAdded is not emitted and the window can be
+  // left with a blank client area (frame painted, children not laid out or
+  // repainted). ScreenChangeInternal is delivered on every screen change, so
+  // force a full relayout/repaint of the central area once a primary screen is
+  // available again.
+  if ( event->type() == QEvent::ScreenChangeInternal ) {
+    QTimer::singleShot( 0, this, [ this ]() {
+      if ( QGuiApplication::primaryScreen() ) {
+        if ( ui.centralWidget ) {
+          ui.centralWidget->updateGeometry();
+          ui.centralWidget->update();
+        }
+        update();
+      }
+    } );
+  }
+
   // Handle theme change events on Windows
   if ( event->type() == QEvent::ThemeChange || event->type() == QEvent::ApplicationPaletteChange ) {
     // Update UI appearance
@@ -3686,6 +3761,7 @@ void MainWindow::toggleMainWindow( bool ensureShow )
   if ( !isVisible() ) {
     show();
 
+    Utils::Widget::acquireForeground( this );
     activateWindow();
     raise();
     shown = true;
@@ -3697,11 +3773,13 @@ void MainWindow::toggleMainWindow( bool ensureShow )
     else {
       showNormal();
     }
+    Utils::Widget::acquireForeground( this );
     activateWindow();
     raise();
     shown = true;
   }
   else if ( !isActiveWindow() ) {
+    Utils::Widget::acquireForeground( this );
     activateWindow();
     if ( cfg.preferences.raiseWindowOnSearch ) {
       raise();
@@ -5109,6 +5187,16 @@ void MainWindow::showHeadwordsCacheIndexingName( const QString & name )
   }
   else {
     mainStatusBar->setBackgroundMessage( tr( "Now building headwords cache: " ) + name );
+  }
+}
+
+void MainWindow::showHeadwordsXapianIndexingName( const QString & name )
+{
+  if ( name.isEmpty() ) {
+    mainStatusBar->setBackgroundMessage( QString() );
+  }
+  else {
+    mainStatusBar->setBackgroundMessage( tr( "Now building headword index: " ) + name );
   }
 }
 

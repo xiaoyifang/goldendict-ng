@@ -66,23 +66,76 @@ No se ha encontrado la palabra en el grupo &lt;b&gt;%1&lt;/b&gt;.</translation>
       <translation>(jamuqa)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>&lt;div class=&quot;welcome-container&quot;&gt;&lt;h3&gt;¡&lt;strong&gt;GoldenDict-ng&lt;/strong&gt;-ar qamasa!&lt;/h3&gt;&lt;section&gt;&lt;h4&gt;Qalltañataki&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;&lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Jichhakiptayaña&lt;/span&gt;&lt;span&gt;Aru-pirwanaka&lt;/span&gt;&lt;/span&gt;-ru saraña, juma pachpa aru-pirwa q'ipinaka yapxatañataki, Wikipedia ukham línea uñt'atanaka wakichañataki, ukat qutu-rakinakaru wakichaña.&lt;/li&gt;&lt;li&gt;Wakicht'ata ukhaxa, akax ventana ukan jan ukax &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;yaqha aplicaciónanakan Scan Popup ukamp thaqhañataki&lt;/a&gt; aru-nak thaqhañasa.&lt;/li&gt;&lt;li&gt;Programax juma pachpa wakicht'añataki, &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Jichhakiptayaña&lt;/span&gt;&lt;span&gt;Preferencias&lt;/span&gt;&lt;/span&gt; ukan wakichäwinaka uñjaña. Taqi wakichäwinakax tooltips ukanakawa, ukhamarakiw jiwaki janiw qhanäxchi ukaxa liyt'aña.&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;&lt;p&gt;Juk'amp yanapt'a munapkta, kuna jiskt'anaka jan ukax amtanaka utjapkta, programan &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;foro&lt;/a&gt; ukan jan ukax &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;web utjawi&lt;/a&gt; ukan qamasa.&lt;/p&gt;&lt;footer class=&quot;welcome-footer&quot;&gt;&lt;small&gt;Konstantin Isakov-an (c) 2008-2013 nayra GoldenDict ukar uñtata. GoldenDict-NG Jakhutapan apnaqata ukat luratata. GPLv3 jan ukax juk'amp nayrapamp licencia churatäxiwa.&lt;/small&gt;&lt;/footer&gt;&lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Askichaña</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Aru-pirwanaka</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Ajlliñanaka</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Comunidad Foru</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Uill intirnit</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng ukar ch'amanchata</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Qalltañataki</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Aru-pirwanaka wakichaña</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng ukax MDX, DSL, ukat StarDict ukhamaraki Wikipedia qillqatanak yanapt'i. %1 ukar mantañani aru-pirwa aruskipañanaka uñstayañataki ukat, t'aqanakar jaljañataki.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Aru-pirwanaka jist'araña</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Yachaqañ ch'amanchaña</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Scan Popup, arsuñapataki, ukat lurañatakix %1 ukan uñakiñani.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Ajlliñanaka jist'araña</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Thaqhañ qalltaña</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Aru-pirwaru mä aru qillqataña, jan ukax %1 lurañani.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Scan Popup apnaqaña</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Yatiyawi: yaqha lurañanakan (Wayland, macOS ukhamaraki), Scan Popup juk'amp lurañanak munasi.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakov (2008-2013) qillqatan. GoldenDict-NG Community (%1-%2) lurawayi. GPLv3 jan ukax jichhax yatiyañataki.</translation>
     </message>
   </context>
   <context>
@@ -293,6 +346,10 @@ No se ha encontrado la palabra en el grupo &lt;b&gt;%1&lt;/b&gt;.</translation>
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Qillqata Jawt'a &amp;Browser-na Jist'araña</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>PANQAYIRIPA: Audio apsuniriw janiw puriñkipiti: %1</translation>
     </message>
   </context>
   <context>
@@ -926,6 +983,14 @@ Todos los items seleccionados serán borrados. ¿Quiere continuar?</translation>
       <source>Clear Favorites</source>
       <translation>Munatanaka Q'umachaña</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Jalsu &amp;Waranta</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Jalsu &amp;Khuranta</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1183,6 +1248,139 @@ Abrir una lista de grupos</translation>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Qawqhas aru thaqhatanakax: %1 arunak %2 ukjaki</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP Yanapt'awimay Phuqhasiñataki</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Q&apos;ala qillqa</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ist&apos;añataki</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Suti:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Kasta:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Método:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL plantilla:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Plantilla de cuerpo de solicitud (sólo POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Encabezados:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Suti</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Valor</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>&amp;Yapaña</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Chhakjaña</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Pantja</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Servicio sutixa ch'usawa.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL plantillaixa ch'usawa.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Kachkatapata (%P:key% templates ukanakansa uñstata):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Inseguro URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL plantillaixa jan qhana HTTP apnaqi. Credenciales ukhamarak qhanañchäwi arunaka jan jark'atjam apayatawa. ¿Sartaskakiti?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ist&apos;añataki</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Q&apos;ala qillqa</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Jan uñt&apos;ata</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Naktata</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Kasta</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Suti</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL Plantilla</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Salta</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Inseguro URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL plantillaixa jan qhana HTTP apnaqi. Credenciales ukhamarak qhanañchäwi arunaka jan jark'atjam apayatawa. ¿Sartaskakiti?</translation>
     </message>
   </context>
   <context>
@@ -2475,12 +2673,6 @@ Posterior</translation>
       <translation>Toggle portapapeles uñakipaña</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Aru arst&apos;aña (Alt+S)
-
-Pronunciar palabra (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Jach&apos;aptayaña</translation>
     </message>
@@ -2766,6 +2958,22 @@ Error de importación: datos incorrectos en el fichero.</translation>
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Qillqawi Wayaqa</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Teclado uchakatañampi</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Uka sutinchäwixa luraskiwa: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Aymar arun artata</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Aymar arun artata (%1)</translation>
     </message>
   </context>
   <context>
@@ -3706,6 +3914,14 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
       <source>Custom size</source>
       <translation>Sapan tama</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Aymar arun artatatak chika:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Uka aru jach'a utansa ukatakix mä chika utjasiñapa. Ukax janiw munasiti.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3902,6 +4118,18 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
       <source>Saving article... (%1/%2)</source>
       <translation>Qillqata imasiñana... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>HTTP Serviciun URL-apa:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Yatichäwixan, &quot;%GDWORD%&quot; sutixti thaqhat arumpi mayjt'ayatawa, &quot;%GDSEARCH%&quot; thaqhäw uta arumpi ukhamarak &quot;%P:key%&quot; parametruxanakata valorampi.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Jan wadi URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3981,6 +4209,14 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
       <source>Open in &amp;External Browser</source>
       <translation>&amp;Anqa Tuyurinxa jist'araña</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Aymar arun artata</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Aymar arun artata (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3991,14 +4227,6 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -4023,6 +4251,10 @@ could be resized or managed in other ways.</translation>
       <translation>Qillqat imaña
 
 Guardar artículo</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Aymar arun artata</translation>
     </message>
   </context>
   <context>
@@ -4328,6 +4560,22 @@ Taqi lista utjki uka arunakax &lt;a href=&quot;https://lingualibre.org/wiki/Ling
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>%1 programanaka tantat apaqt'añ munasmati?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP Serviciunaka</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Templated HTTP serviciunaka (cloud TTS, online dictionary APIs). Yatichäwixan, %GDWORD% sutixti thaqhat arumpi mayjt'ayatawa, %GDSEARCH% thaqhäw uta arumpi ukhamarak %P:key% parametruxanakata valorampi. HTML, qhana arunaka jan ukax raw audio bytes ukak uñt'ayasi.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Askichaña...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>¿%1 serviciunaka tantat chhaqtayañ muntati?</translation>
     </message>
   </context>
   <context>

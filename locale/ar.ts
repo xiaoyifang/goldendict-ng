@@ -65,38 +65,76 @@
       <translation>(صورة)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;مرحبا بكم في &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;للبدء&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;اذهب إلى &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;تحرير&lt;/span&gt;&lt;span&gt;القواميس&lt;/span&gt;&lt;/span&gt; لإضافة ملفات القاموس الخاصة بك، إنشاء مصادر على الإنترنت مثل ويكيبيديا، وتنظيمها في مجموعات.&lt;/li&gt;
-          &lt;li&gt;بمجرد الإنشاء، يمكنك البحث عن الكلمات في هذه النافذة أو &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;من التطبيقات الأخرى باستخدام المسح الضوئي للمنبثق&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;لتخصيص البرنامج، استكشاف الإعدادات في &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;تحرير&lt;/span&gt;&lt;span&gt;تفضيلات&lt;/span&gt;&lt;/span&gt;. جميع الإعدادات لديها نصائح أدوات، لذا تأكد من قراءتها إذا كان أي شيء غير واضح.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;إذا كنت بحاجة إلى مزيد من المساعدة. لديك أي أسئلة، أو اقتراحات، نرحب بك في البرنامج&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;Forum&lt;/a&gt; و &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;على الموقع&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;استنادا إلى القالب الذهبي الأصلي الذي أعده كونستانتين إيساكوف (ج) 2008-2013. تمت صيانتها وتطويرها من قبل جماعة GPLv3 أو أحدثها. مرخصة من قبل مجموعة GPLv3 أو لاحقا.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>تعديل</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>قواميس</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>تفضيلات</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>منتدى المجتمع</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>الموقع الرسمي</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>مرحبا بكم في جولدن ديكت-نغ</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>للبدء</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>تكوين قواميسك</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>يدعم GoldenDict-ng الصيغ الشهيرة غير المتصلة بالإنترنت مثل MDX وDSL وStarDict، بالإضافة إلى المصادر الإلكترونية مثل ويكيبيديا. اذهب إلى %1 لإضافة ملفات القاموس وتنظيمها في مجموعات.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>القواميس المفتوحة</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>خصص التجربة</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>استكشف إعدادات نافذة الفحص المنبثقة، النطق، والواجهة في %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>فتح التفضيلات</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>ابدأ البحث</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>اكتب كلمة في شريط البحث، أو %1 لترجمة النص المحدد في أي تطبيق.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>استخدم نافذة الفحص المنبثقة</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>ملاحظة: في بعض الأنظمة (مثل Wayland أو إمكانية الوصول عبر macOS)، يحتاج الفحص المنبثق إلى أفعالات إضافية.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>مبني على الإصدار الأصلي من GoldenDict من تأليف قسطنطين إيساكوف (2008-2013). تمت صيانته من قبل مجتمع GoldenDict-NG (%1-%2). مرخص بموجب GPLv3 أو أحدث.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>افتح المقالة في &amp;متصفح خارجي</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>خطأ: فشل تنزيل الصوت: %1</translation>
     </message>
   </context>
   <context>
@@ -931,6 +973,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>مسح المفضلة</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>التحرك والتقدم</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>التحرك والأسفل</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1170,6 +1220,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>حجم التأريخ: %1 من المدخلات من أصل %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>تحرير خدمة HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>نص مجرّد</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>الصوت</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>الاسم:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>النّوع:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>الطريقة:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>قالب URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>قالب نص الطلب (POST فقط):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>الرؤوس:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>الاسم</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>القيمة</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>أضف</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>إزالة</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>خطأ</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>اسم الخدمة فارغ.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>قالب عنوان URL فارغ.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>المعلمات (يتم اكتشافها تلقائيا من العناصر النائبة %P:key% في القوالب):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>عنوان URL غير الآمن</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>قالب الرابط يستخدم HTTP عادي. سيتم إرسال بيانات الاعتماد ونص البحث بدون تشفير. هل تتابع على أي حال؟</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>الصوت</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>نص مجرّد</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>غير معروف</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>ممكن</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>النوع</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>الاسم</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>قالب عنوان URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>أيقونة</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>عنوان URL غير الآمن</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>قالب الرابط يستخدم HTTP عادي. سيتم إرسال بيانات الاعتماد ونص البحث بدون تشفير. هل تتابع على أي حال؟</translation>
     </message>
   </context>
   <context>
@@ -2452,10 +2635,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Toggle clipboard monitoring</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>انطق الكلمة (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>قرّب</translation>
     </message>
@@ -2720,6 +2899,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;ملف السجل</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>اختصارات لوحة المفاتيح</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>الآن بناء مؤشر الكلمات الرئيسية: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>نطق الكلمة</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>نطق الكلمة (%1)</translation>
     </message>
   </context>
   <context>
@@ -3614,6 +3809,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>حجم الخط المخصص</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>اختصار نطق الكلمة:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>اختصار لنطق الكلمة الحالية في النافذة الرئيسية والنافذة المنبثقة. قم بمسح المفتاح لتعطيل الاختصار.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3810,6 +4013,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>حفظ المقال... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>رابط خدمة HTTP:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>في الطلب، &quot;%GDWORD%&quot; سيتم استبداله بالكلمة التي يتم البحث عنها، &quot;%GDSEARCH%&quot; مع النص في شريط البحث و &quot;%P:key%&quot; مع القيمة المقابلة من جدول المعلمات.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>عنوان URL غير صالح: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3889,6 +4104,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>افتح في متصفّح &amp;خارجي</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>نطق الكلمة</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>نطق الكلمة (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3899,14 +4122,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>تقدّم</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>انطق الكلمة (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3929,6 +4144,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>احفظ المقالة</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>نطق الكلمة</translation>
     </message>
   </context>
   <context>
@@ -4229,6 +4448,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>إزالة برامج %1 من القائمة؟</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>خدمات HTTP</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>خدمات HTTP القالب (TTS سحابي، واجهات برمجة تطبيقات القاموس عبر الإنترنت). في الطلب، نص نصي %GDWORD% سيتم استبداله بكلمة الاستعلام، %GDSEARCH% مع نص شريط البحث، و %P:key% مع قيمة من جدول المعلمات. يتم دعم الردود المباشرة فقط: HTML، النص العادي أو بايتات الصوت الخام.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;تعديل...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>إزالة %1 خدمات من القائمة؟</translation>
     </message>
   </context>
   <context>

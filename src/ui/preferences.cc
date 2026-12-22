@@ -157,7 +157,7 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
   ui.displayStyle->addItem( QIcon( ":/icons/programicon.png" ), tr( "Default" ), QString() );
   ui.displayStyle->addItem( QIcon( ":/icons/programicon_old.png" ), tr( "Classic" ), QString( "classic" ) );
   ui.displayStyle->addItem( QIcon( ":/icons/programicon.png" ), tr( "Modern" ), QString( "modern" ) );
-  ui.displayStyle->addItem( QIcon( ":/icons/icon32_dsl.png" ), tr( "Lingvo" ), QString( "lingvo" ) );
+  ui.displayStyle->addItem( QIcon( ":/icons/icon32_dsl.svg" ), tr( "Lingvo" ), QString( "lingvo" ) );
   ui.displayStyle->addItem( QIcon( ":/icons/icon32_bgl.png" ), tr( "Babylon" ), QString( "babylon" ) );
   ui.displayStyle->addItem( QIcon( ":/icons/icon32_lingoes.png" ), tr( "Lingoes" ), QString( "lingoes" ) );
   ui.displayStyle->addItem( QIcon( ":/icons/icon32_lingoes.png" ), tr( "Lingoes-Blue" ), QString( "lingoes-blue" ) );
@@ -323,6 +323,7 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
 
   ui.pronounceOnLoadMain->setChecked( p.pronounceOnLoadMain );
   ui.pronounceOnLoadPopup->setChecked( p.pronounceOnLoadPopup );
+  ui.pronounceShortcut->setKeySequence( QKeySequence( p.pronounceShortcut, QKeySequence::PortableText ) );
 
   ui.internalPlayerBackend->addItems( InternalPlayerBackend::availableBackends() );
 
@@ -587,6 +588,7 @@ Config::Preferences Preferences::getPreferences()
 
   p.pronounceOnLoadMain  = ui.pronounceOnLoadMain->isChecked();
   p.pronounceOnLoadPopup = ui.pronounceOnLoadPopup->isChecked();
+  p.pronounceShortcut    = ui.pronounceShortcut->keySequence().toString( QKeySequence::PortableText );
   p.useInternalPlayer    = ui.useInternalPlayer->isChecked();
   p.internalPlayerBackend.setName( ui.internalPlayerBackend->currentText() );
   p.audioPlaybackProgram = ui.audioPlaybackProgram->text();

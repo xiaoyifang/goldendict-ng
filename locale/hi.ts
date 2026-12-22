@@ -65,38 +65,76 @@
       <translation>(छवि)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;में आपका स्वागत है &lt;strong&gt;गोल्डनडिक्ट-एनजी&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;शुरू करने के लिए&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;यहाँ जाओ &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;संपादित करें&lt;/span&gt;&lt;span&gt;शब्दकोश&lt;/span&gt;&lt;/span&gt; अपनी शब्दकोश फ़ाइलों को जोड़ने के लिए, विकिपीडिया जैसे ऑनलाइन स्रोत सेट करें, और उन्हें समूहों में व्यवस्थित करें।&lt;/li&gt;
-          &lt;li&gt;एक बार सेट हो जाने के बाद, आप इस विंडो में शब्दों को देख सकते हैं या &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;स्कैन पॉपअप का उपयोग करने वाले अन्य अनुप्रयोगों से&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;प्रोग्राम को अनुकूलित करने के लिए, सेटिंग्स का अन्वेषण करें &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;संपादित करें&lt;/span&gt;&lt;span&gt;प्राथमिकताएं&lt;/span&gt;&lt;/span&gt;. सभी सेटिंग्स में टूलटिप्स हैं, इसलिए यदि कुछ भी अस्पष्ट है तो उन्हें पढ़ना सुनिश्चित करें।&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;यदि आपको और सहायता की आवश्यकता है, कोई प्रश्न या सुझाव है, तो कार्यक्रम में आपका स्वागत है&apos;दक्षिणी &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;फ़ोरम&lt;/a&gt; तथा &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;वेबसाइट&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;कॉन्स्टेंटिन इसाकोव (सी) 2008-2013 द्वारा मूल गोल्डनडिक्ट पर आधारित। GoldenDict-NG समुदाय द्वारा बनाए रखा और विकसित। GPLv3 या बाद के संस्करण के तहत लाइसेंस प्राप्त।&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>संपादन</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>शब्दकोश</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>प्राथमिकताएं</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>सामुदायिक मंच</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>आधिकारिक वेबसाइट</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng में आपका स्वागत है</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>शुरू करने के लिए</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>अपने शब्दकोशों को कॉन्फ़िगर करें</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng लोकप्रिय ऑफलाइन फॉर्मेट्स जैसे MDX, DSL, और StarDict के साथ-साथ विकिपीडिया जैसे ऑनलाइन स्रोतों का समर्थन करता है। यहाँ जाओ %1 शब्दकोश फ़ाइलें जोड़ने और उन्हें समूहों में व्यवस्थित करने के लिए।</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>ओपन डिक्शनरी</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>अनुभव को अनुकूलित करें</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Scan Popup, उच्चारण, और इंटरफ़ेस के लिए सेटिंग्स एक्सप्लोर करें %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>ओपन प्रेफरेंस</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>खोज शुरू करें</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>सर्च बार में कोई शब्द टाइप करें, या %1 किसी भी एप्लिकेशन में चयनित टेक्स्ट का अनुवाद करने के लिए।</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Scan Popup का उपयोग करें</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>ध्यान दें: कुछ सिस्टम्स (जैसे Wayland, या macOS एक्सेसिबिलिटी) पर, Scan Popup को अतिरिक्त अनुमतियों की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>कोंस्टेंटिन इसाकोव (2008-2013) के मूल गोल्डनडिक्ट पर आधारित। गोल्डनडिक्ट-एनजी समुदाय द्वारा बनाए रखा गया (%1-%2). GPLv3 या बाद के संस्करण के तहत लाइसेंस प्राप्त।</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>लेख को बाहरी ब्राउज़र में खोलें</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>त्रुटि: ऑडियो डाउनलोड विफल: %1</translation>
     </message>
   </context>
   <context>
@@ -931,6 +973,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>पसंदीदा साफ़ करें</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>मूव और ऊपर</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>मूव और डाउन</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1170,6 +1220,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>इतिहासाकार: %1 प्रविष्टियाँ अधिकतम %2 प्रविष्टियों में से</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP सेवा संपादित करें</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>एच.टी.एम.एल</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>सादा पाठ</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>श्रव्य</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>नाम:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>प्रकार:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>विधि:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL टेम्पलेट:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>बॉडी टेम्पलेट का अनुरोध करें (केवल POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>हेडर:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>नाम</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>मूल्य</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>जोड़ना</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>हटाएं</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>त्रुटि</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>सेवा का नाम खाली है।</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL टेम्पलेट खाली है।</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>पैरामीटर (टेम्पलेट्स में %P:key% प्लेसहोल्डर से स्वचालित रूप से पता लगाए गए):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>असुरक्षित URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL टेम्पलेट साधारण HTTP का उपयोग करता है। क्रेडेंशियल्स और लुकअप टेक्स्ट बिना एन्क्रिप्ट के भेजे जाएंगे। फिर भी जारी रखेंगे?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>श्रव्य</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>सादा पाठ</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>एच.टी.एम.एल</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>अज्ञात</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>सक्रिय</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>प्रकार</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>नाम</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL टेम्पलेट</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>चित्रक</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>असुरक्षित URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL टेम्पलेट साधारण HTTP का उपयोग करता है। क्रेडेंशियल्स और लुकअप टेक्स्ट बिना एन्क्रिप्ट के भेजे जाएंगे। फिर भी जारी रखेंगे?</translation>
     </message>
   </context>
   <context>
@@ -2452,10 +2635,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>क्लिपबोर्ड मॉनिटरिंग टॉगल करें</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Prononcer le mot (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Zoomer</translation>
     </message>
@@ -2720,6 +2899,22 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
     <message>
       <source>&amp;Log File</source>
       <translation>लॉग फ़ाइल</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>कीबोर्ड शॉर्टकट्स</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>अब हेडवर्ड इंडेक्स बना रहा हूँ: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>शब्द का उच्चारण करें</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>शब्द का उच्चारण (%1)</translation>
     </message>
   </context>
   <context>
@@ -3601,6 +3796,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>कस्टम फ़ॉन्ट आकार</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>शब्द शॉर्टकट का उच्चारण करें:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>मुख्य विंडो और पॉपअप में वर्तमान शब्द का उच्चारण करने के लिए शॉर्टकट। शॉर्टकट को अक्षम करने के लिए इसे साफ़ करें।</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3797,6 +4000,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>लेख सहेज रहा है... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http सेवा URL:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>अनुरोध में, &quot;%GDWORD%&quot; खोजे जा रहे शब्द से बदल दिया जाएगा, &quot;%GDSEARCH%&quot; खोज बार में टेक्स्ट के साथ और &quot;%P:key%&quot; पैरामीटर तालिका से संबंधित मान के साथ।</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>अमान्य URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3876,6 +4091,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>&amp;बाहरी ब्राउज़र में खोलें</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>शब्द का उच्चारण करें</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>शब्द का उच्चारण (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3886,14 +4109,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3916,6 +4131,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Sauver l&apos;article</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>शब्द का उच्चारण करें</translation>
     </message>
   </context>
   <context>
@@ -4210,6 +4429,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>हटाना %1 सूची से कार्यक्रम?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP सेवाएं</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>टेम्पलेट किए गए HTTP सेवाएं (क्लाउड TTS, ऑनलाइन डिक्शनरी APIs)। अनुरोध में, एक स्ट्रिंग %GDWORD% क्वेरी शब्द से बदल दिया जाएगा, %GDSEARCH% सर्च बार टेक्स्ट के साथ, और %P:key% पैरामीटर तालिका से मान के साथ। केवल सीधे प्रतिक्रियाएं समर्थित हैं: HTML, सादा पाठ या कच्चा ऑडियो बाइट्स।</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;. संपादित करें...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>हटाएं %1 सूची में से सेवाएँ?</translation>
     </message>
   </context>
   <context>

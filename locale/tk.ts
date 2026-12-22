@@ -65,38 +65,76 @@
       <translation>(surat)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Hoş geldiňiz &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;Başlamak üçin&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Git &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Sözlükler&lt;/span&gt;&lt;/span&gt; sözlük faýllaryňyzy goşmak üçin Wikipediýa ýaly onlaýn çeşmeleri dörediň we olary toparlara bölüň.&lt;/li&gt;
-          &lt;li&gt;Gurnanyňyzdan soň, şu äpişgeden sözlere seredip bilersiňiz ýa-da &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;Scan Popup ulanýan beýleki programmalardan&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;Programmany üýtgetmek üçin &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Tercihler&lt;/span&gt;&lt;/span&gt;. Ähli sazlamalarda tooltipler bar, şonuň üçin bir zat düşnüksiz bolsa, olary okaň.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Eger siz kömege mätäç bolsaňyz, soraglaryňyz ýa-da teklipleriňiz bar bolsa, programma çagyrylyp bilersiňiz&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; we &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;web-saýt&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Konstantin Isakowyň (c) 2008-2013-nji ýyllar aralygynda ýazan "GoldenDict" kitabynyň asyl nusgasyna esaslanýar. GoldenDict-NG jemgyýeti tarapyndan saklanylýar we ösdürilýär. GPLv3 ýa-da ondan soň lisenziýa berilýär.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Edit</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Sözlükler</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Saýlamalar</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Jemgyýetçilik forumy</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Resmi web-saýt</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>GoldenDict-ng-e hoş geldiňiz</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Başlamak üçin</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Sözlükleriňizi bejer</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng MDX, DSL we StarDict ýaly giňden ýaýran offline formatlary, şeýle hem Wikipediýa ýaly onlaýn çeşmeleri goldaýar. Git %1 sözlük faýllaryny goşmak we toparlara bölmek.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Açyk sözlükler</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Tejribäni üýtget</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Skan Popup, aýdylyşy we interfeýsi üçin sazlamalary öwreniň %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Tercihleri Aç</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Gözlemäge başla</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Agtarma zolakyna bir söz ýazyň, ýa-da %1 Saýlanan teksti islendik programmada terjime etmek üçin.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>Skan Pop-up uýasyny ullat</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Bellik: käbir sistemalarda (meselem, Wayland ýa-da macOS elýeterliligi) Scan Popup üçin goşmaça rugsat gerek.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Konstantin Isakowyň (2008-2013) asyl nusgasyna esaslanýar. GoldenDict-NG jemgyýeti tarapyndan saklanylýar (%1-%2). GPLv3 ýa-da ondan soň lisenziýa berilýär.</translation>
     </message>
   </context>
   <context>
@@ -307,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Makalany Daşky &amp;Brauzerde Aç</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>HATA: Audio ýüklemek başa barmady: %1</translation>
     </message>
   </context>
   <context>
@@ -931,6 +973,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Aýdyň halaýanlar</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Göçür &amp; Ýokaryk</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Göçür &amp; Aşak</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1170,6 +1220,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Geçmişde görkeziljek terjimeleriň göwrümi: %1 girizmeler maksimum %2</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>HTTP Hyzmatyny Edit</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz tekst</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Ady:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Tip:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Usuly:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL şablony:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Haýyş beden şablony (diňe POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Başlyklar:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ady</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Gymmaty</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Goş</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Aýyrmak</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Ýalňyş</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Hyzmatyň ady boş.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL şablony boş.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Parametrler (otomatik anyklanylýar %P:key% ýer tutucular):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Howpsuz däl URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablony ýönekeý HTTP ulanýar. Kimlik maglumaty we agtarma teksti şifrlenmän iberiler. Dowam etmelimi?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Ses</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Düz tekst</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Näbelli</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Işledilen</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Tip</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Ady</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL şablony</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Nyşan</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Howpsuz däl URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL şablony ýönekeý HTTP ulanýar. Kimlik maglumaty we agtarma teksti şifrlenmän iberiler. Dowam etmelimi?</translation>
     </message>
   </context>
   <context>
@@ -2452,10 +2635,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Paneli gözegçiligini üýtgediň</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Sözi eşitdirmek (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Ulalt</translation>
     </message>
@@ -2720,6 +2899,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Log Faýly</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klaviatura Gysgaldylmalary</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Häzir headword indeksini gurmak: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sözi dogry aýtmak</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Sözi (%1)</translation>
     </message>
   </context>
   <context>
@@ -3615,6 +3810,14 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
       <source>Custom size</source>
       <translation>Özel şrift ululygy</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Gysgaldylan sözi okaň:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Esasy äpişgede we pop-up içinde häzirki sözi aýtmak üçin Shortcut. Gysgaldylmany öçürmek üçin ony arassala.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3811,6 +4014,18 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
       <source>Saving article... (%1/%2)</source>
       <translation>Makalany gaýd etmek... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>Http hyzmat url:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>Haýyşda, &quot;%GDWORD%&quot; agtarylýan söz bilen çalşyrylýar, &quot;%GDSEARCH%&quot; agtarma zolakyndaky metin bilen we &quot;%P:key%&quot; parametrler tablisasyndan degişli mykdar bilen.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Nädogry URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3890,6 +4105,14 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
       <source>Open in &amp;External Browser</source>
       <translation>Aç &amp; Daşky Brauzer</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sözi dogry aýtmak</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Sözi (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3900,14 +4123,6 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3930,6 +4145,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Ýatda sakla</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Sözi dogry aýtmak</translation>
     </message>
   </context>
   <context>
@@ -4227,6 +4446,22 @@ tapyp bilersiňiz &lt;/a&gt;</translation>
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Aýyrmak %1 sanawdaky programmalar?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP Hyzmatlary</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Şablonly HTTP hyzmatlary (bulut TTS, onlaýn sözlük APIs). Haýyşda string %GDWORD% sorag sözi bilen çalşar, %GDSEARCH% agtarma zolaky teksti bilen, we %P:key% parametrler tablisasyndan bir gymmat bilen. Diňe göni jogaplar goldanylýar: HTML, ýönekeý tekst ýa-da raw audio baytlar.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Edit...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Aýyrmak %1 Listedäki hyzmatlar?</translation>
     </message>
   </context>
   <context>

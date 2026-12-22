@@ -65,37 +65,76 @@
       <translation>(圖片)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>&lt;div class=&quot;welcome-container&quot;&gt;
-&lt;h3&gt;歡迎使用 &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;！ &lt;/h3&gt;
-&lt;section&gt;
-&lt;h4&gt;開始使用&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;前往&lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;編輯&lt;/span&gt;&lt;span&gt;字典&lt;/span&gt;&lt;/span&gt;新增您的字典文件，設定維基百科等線上資源，並將它們分組。 &lt;/li&gt;
-&lt;li&gt;設定完成後，您可以在此視窗中尋找單字，也可以&lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;使用掃描彈出視窗從其他應用程式中尋找單字&lt;/a&gt;。 &lt;/li&gt;
-&lt;li&gt;要自訂程序，請瀏覽&lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;編輯&lt;/span&gt;&lt;span&gt;偏好設定&lt;/span&gt;&lt;/span&gt;中的設定。所有設定均有工具提示，如有不清楚之處，請務必閱讀。 &lt;/li&gt;
-&lt;/ul&gt;
-&lt;/section&gt;
-&lt;p&gt;如果您需要進一步協助、有任何疑問或建議，歡迎造訪程式的&lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;論壇&lt;/a&gt;和&lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;網站&lt;/a&gt;。 &lt;/p&gt;
-&lt;footer class=&quot;welcome-footer&quot;&gt;
-&lt;small&gt;基於 Konstantin Isakov (c) 2008-2013 創作的 GoldenDict 原版。由 GoldenDict-NG 社區維護和開發。遵循 GPLv3 或更高版本許可。 &lt;/small&gt;
-&lt;/footer&gt;
-&lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>編輯</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>字典</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>偏好設定</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>社群論壇</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>官方網站</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>歡迎來到 GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>開始</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>設定您的字典</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng 支援 MDX、DSL 和 StarDict 等熱門離線格式，以及維基百科等線上資源。前往 %1 新增字典檔案並將其組織成群組。</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>開放字典</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>自訂體驗</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>探索掃描彈出視窗、發音及介面的設定 %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>開啟偏好設定</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>開始搜尋</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>在搜尋欄輸入一個字，或 %1 翻譯任何應用程式中所選文字。</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>使用掃描彈出視窗</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>注意：在某些系統（例如 Wayland 或 macOS 無障礙功能）上，掃描彈出視窗需要額外的權限。</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>基於 Konstantin Isakov（2008-2013）的原始 GoldenDict。由 GoldenDict-NG 社群維護（%1-%2).授權為 GPLv3 或更新版本。</translation>
     </message>
   </context>
   <context>
@@ -306,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>在外部瀏覽器中開啟條目(&amp;B)</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>錯誤：音訊下載失敗： %1</translation>
     </message>
   </context>
   <context>
@@ -930,6 +973,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>清除收藏夾</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>移上(&amp;U)</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>移下(&amp;D)</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1169,6 +1220,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>歷史記錄的大小： %1 個詞條，最多 %2 個</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>編輯 HTTP 服務</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>純文字</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>音訊</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>名稱：</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>類型：</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>方法：</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>URL 範本：</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>請求主體範本（僅限 POST）：</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>標頭：</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名稱</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>值</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>新增</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>移除(&amp;R)</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>錯誤</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>服務名稱為空。</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>URL 範本為空。</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>參數（從範本中的 %P:key% 預留位置自動偵測）：</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>不安全的 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 範本使用純 HTTP。憑證與查詢文字將以未加密方式傳送。是否仍要繼續？</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>音訊</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>純文字</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>啟用</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>類型</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名稱</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>URL 範本</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>圖示</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>不安全的 URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>URL 範本使用純 HTTP。憑證與查詢文字將以未加密方式傳送。是否仍要繼續？</translation>
     </message>
   </context>
   <context>
@@ -2451,10 +2635,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>切換剪貼簿監控</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>朗讀詞條(Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>放大</translation>
     </message>
@@ -2720,6 +2900,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>日誌檔案(&amp;L)</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>鍵盤快速鍵</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>現在正在建立標題索引： </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>發音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>發音詞（%1)</translation>
     </message>
   </context>
   <context>
@@ -3605,6 +3801,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>自訂字型大小</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>發音詞語捷徑：</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>主視窗和彈出視窗中用來發音當前單字的捷徑。清除它以停用捷徑。</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3801,6 +4005,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>正在儲存文章…（%1/%2）</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>HTTP 服務網址：</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>在請求中，&quot;%GDWORD%&quot; 將被替換為正在搜尋的單字，&quot;%GDSEARCH%&quot; 將被替換為搜尋列中的文字，而 &quot;%P:key%&quot; 將被替換為參數表格中的對應值。</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>無效的 URL： </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3880,6 +4096,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>開啟 → 外部瀏覽器</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>發音</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>發音詞（%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3890,14 +4114,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>前進</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>朗讀詞條(Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3920,6 +4136,10 @@ could be resized or managed in other ways.</source>
     <message>
       <source>Save Article</source>
       <translation>儲存條目</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>發音</translation>
     </message>
   </context>
   <context>
@@ -4217,6 +4437,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>是否從清單中移除 %1 程式？</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP 服務</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>範本化 HTTP 服務（雲端 TTS、線上詞典 API）。在請求中，字串 %GDWORD% 將被替換為查詢字詞，%GDSEARCH% 將被替換為搜尋列文字，%P:key% 將被替換為參數表格中的值。僅支援直接回應：HTML、純文字或原始音訊位元組。</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>編輯(&amp;E)……</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>是否從列表中移除 %1 個服務？</translation>
     </message>
   </context>
   <context>

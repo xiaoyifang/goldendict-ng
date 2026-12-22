@@ -14,6 +14,7 @@
 #include "dict/website.hh"
 #include "dict/forvo.hh"
 #include "dict/programs.hh"
+#include "dict/httpservice.hh"
 #include "dict/voiceengines.hh"
 #include "dict/xdxf.hh"
 #include "dict/sdict.hh"
@@ -304,6 +305,7 @@ void loadDictionaries( QWidget * parent,
   addDicts( Forvo::makeDictionaries( loadDicts, cfg.forvo, dictNetMgr ) );
   addDicts( Lingua::makeDictionaries( loadDicts, cfg.lingua, dictNetMgr ) );
   addDicts( Programs::makeDictionaries( cfg.programs ) );
+  addDicts( HttpService::makeDictionaries( cfg.httpServices, dictNetMgr ) );
 #ifdef TTS_SUPPORT
   addDicts( VoiceEngines::makeDictionaries( cfg.voiceEngines ) );
 #endif

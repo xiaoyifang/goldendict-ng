@@ -65,23 +65,76 @@
       <translation>(выява)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>&lt;div class="welcome-container">&lt;h3>Сардэчна запрашаем у &lt;strong>GoldenDict-ng&lt;/strong>!&lt;/h3>&lt;section>&lt;h4>Каб пачаць&lt;/h4>&lt;ul>&lt;li>Перайдзіце ў &lt;span class="menu-path">&lt;span>Рэдагаваць&lt;/span>&lt;span>Слоўнікі&lt;/span>&lt;/span>, каб дадаць файлы слоўнікаў, наладзіць інтэрнэт-крыніцы, такія як Вікіпедыя, і арганізаваць іх у групы.&lt;/li>&lt;li>Пасля наладжвання вы можаце шукаць словы ў гэтым акне або &lt;a href="https://xiaoyifang.github.io/goldendict-ng/ui_popup/">з іншых праграм, выкарыстоўваючы Сканіруючае ўсплывальнае акно&lt;/a>.&lt;/li>&lt;li>Каб наладзіць праграму, вывучыце налады ў &lt;span class="menu-path">&lt;span>Рэдагаваць&lt;/span>&lt;span>Налады&lt;/span>&lt;/span>. Усе налады маюць падказкі, таму абавязкова прачытайце іх, калі што-небудзь незразумела.&lt;/li>&lt;/ul>&lt;/section>&lt;p>Калі вам патрэбна дадатковая дапамога, ёсць пытанні ці прапановы, запрашаем на &lt;a href="https://github.com/xiaoyifang/goldendict-ng/discussions">форум&lt;/a> і &lt;a href="https://github.com/xiaoyifang/goldendict-ng">сайт&lt;/a> праграмы.&lt;/p>&lt;footer class="welcome-footer">&lt;small>Заснавана на арыгінальным GoldenDict Канстанціна Ісакава (c) 2008-2013. Падтрымліваецца і распрацоўваецца супольнасцю GoldenDict-NG. Ліцэнзавана пад GPLv3 або пазнейшай версіяй.&lt;/small>&lt;/footer>&lt;/div></translation>
+      <source>Edit</source>
+      <translation>&amp;Рэдагаваць</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Слоўнікі</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Налады</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Форум суполкі</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Афіцыйны сайт</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Вітаем у GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Каб пачаць</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Наладзьце свае слоўнікі</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng падтрымлівае папулярныя аўтаномныя фарматы, такія як MDX, DSL і StarDict, а таксама анлайн-крыніцы, такія як Вікіпедыя. Перайдзіце ў %1, каб дадаць файлы слоўнікаў і арганізаваць іх у групы.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Адкрыць слоўнікі</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Наладзьце працу праграмы</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Азнаёмцеся з параметрамі всплываючага акна сканавання, вымаўлення і інтэрфейсу ў %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Адкрыць налады</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Пачаць пошук</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Увядзіце слова ў палі пошуку або %1, каб перакласці выдзелены тэкст у любой праграме.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>выкарыстоўвайце ўсплываючае акно сканавання</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Заўвага: у некаторых сістэмах (напрыклад, Wayland або спецыяльных магчымасцях macOS) усплываючае акно сканавання патрабуе дадатковых дазволаў.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Створана на аснове арыгінальнага GoldenDict Канстанціна Ісакова (2008-2013). Падтрымліваецца супольнасцю GoldenDict-NG (%1-%2). Лцэнзавана пад ліцэнзіяй GPLv3 або пазнейшай.</translation>
     </message>
   </context>
   <context>
@@ -292,6 +345,10 @@
     <message>
       <source>Open Article in External &amp;Browser</source>
       <translation>Адкрыць артыкул у вонкавым &amp;браўзеры</translation>
+    </message>
+    <message>
+      <source>ERROR: Audio download failed: %1</source>
+      <translation>ПАЛЫМК: Спампоўванне аўдыя не ўдалося: %1</translation>
     </message>
   </context>
   <context>
@@ -917,6 +974,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Ачысціць выбранае</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Перамясціць выш&amp;эй</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Перамясціць ніж&amp;эй</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -1156,6 +1221,139 @@ between classic and school orthography in cyrillic)</source>
     <message>
       <source>History size: %1 entries out of maximum %2</source>
       <translation>Памер гісторыі: %1 запісаў з %2 магчымых</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceEditor</name>
+    <message>
+      <source>Edit HTTP Service</source>
+      <translation>Рэдагаваць службу HTTP</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Просты тэкст</translation>
+    </message>
+    <message>
+      <source>Audio</source>
+      <translation>Аўдыё</translation>
+    </message>
+    <message>
+      <source>Name:</source>
+      <translation>Назва:</translation>
+    </message>
+    <message>
+      <source>Type:</source>
+      <translation>Тып:</translation>
+    </message>
+    <message>
+      <source>Method:</source>
+      <translation>Метад:</translation>
+    </message>
+    <message>
+      <source>URL template:</source>
+      <translation>Шаблон URL:</translation>
+    </message>
+    <message>
+      <source>Request body template (POST only):</source>
+      <translation>Шаблон цела запыту (толькі POST):</translation>
+    </message>
+    <message>
+      <source>Headers:</source>
+      <translation>Загалоўкі:</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Назва</translation>
+    </message>
+    <message>
+      <source>Value</source>
+      <translation>Значэнне</translation>
+    </message>
+    <message>
+      <source>Add</source>
+      <translation>Дадаць</translation>
+    </message>
+    <message>
+      <source>Remove</source>
+      <translation>Выдаліць</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Памылка</translation>
+    </message>
+    <message>
+      <source>The service name is empty.</source>
+      <translation>Назва службы пустая.</translation>
+    </message>
+    <message>
+      <source>The URL template is empty.</source>
+      <translation>Шаблон URL пусты.</translation>
+    </message>
+    <message>
+      <source>Parameters (auto-detected from %P:key% placeholders in the templates):</source>
+      <translation>Параметры (аўтавызначэнне па запаўняльніках %P:key% у шаблонах):</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Нябёгкі URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Шаблон URL выкарыстоўвае звычайны HTTP. Уліковыя даныя і тэкст пошуку будуць перадавацца ў незашыфраваным выглядзе. Працягнуць?</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServiceTypeEditor</name>
+    <message>
+      <source>Audio</source>
+      <translation>Аўдыё</translation>
+    </message>
+    <message>
+      <source>Plain Text</source>
+      <translation>Просты тэкст</translation>
+    </message>
+    <message>
+      <source>Html</source>
+      <translation>Html</translation>
+    </message>
+    <message>
+      <source>Unknown</source>
+      <translation>Невядома</translation>
+    </message>
+  </context>
+  <context>
+    <name>HttpServicesModel</name>
+    <message>
+      <source>Enabled</source>
+      <translation>Уключана</translation>
+    </message>
+    <message>
+      <source>Type</source>
+      <translation>Тып</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>Назва</translation>
+    </message>
+    <message>
+      <source>URL Template</source>
+      <translation>Шаблон URL</translation>
+    </message>
+    <message>
+      <source>Icon</source>
+      <translation>Значок</translation>
+    </message>
+    <message>
+      <source>Insecure URL</source>
+      <translation>Нябёгкі URL</translation>
+    </message>
+    <message>
+      <source>The URL template uses plain HTTP. Credentials and lookup text will be sent unencrypted. Continue anyway?</source>
+      <translation>Шаблон URL выкарыстоўвае звычайны HTTP. Уліковыя даныя і тэкст пошуку будуць перадавацца ў незашыфраваным выглядзе. Працягнуць?</translation>
     </message>
   </context>
   <context>
@@ -2438,10 +2636,6 @@ between classic and school orthography in cyrillic)</source>
       <translation>Пераключыць маніторынг буфера абмену</translation>
     </message>
     <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Вымавіць слова (Alt+S)</translation>
-    </message>
-    <message>
       <source>Zoom In</source>
       <translation>Павялічыць</translation>
     </message>
@@ -2706,6 +2900,22 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>&amp;Log File</source>
       <translation>&amp;Файл журнала</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Камбінацыі клавіш</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Цяпер ствараецца індэкс загалоўных слоў: </translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Вымавіць слова</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Вымавіць слова (%1)</translation>
     </message>
   </context>
   <context>
@@ -3590,6 +3800,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Custom size</source>
       <translation>Уласны памер шрыфта</translation>
     </message>
+    <message>
+      <source>Pronounce word shortcut:</source>
+      <translation>Камбінацыя клавіш для вымаўлення слова:</translation>
+    </message>
+    <message>
+      <source>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</source>
+      <translation>Камбінацыя клавіш для вымаўлення бягучага слова ў галоўным акне і выскачным акне. Ачысціце поле, каб адключыць камбінацыю.</translation>
+    </message>
   </context>
   <context>
     <name>ProgramTypeEditor</name>
@@ -3786,6 +4004,18 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Saving article... (%1/%2)</source>
       <translation>Захаванне артыкула... (%1/%2)</translation>
     </message>
+    <message>
+      <source>Http Service Url:</source>
+      <translation>URL HTTP-службы:</translation>
+    </message>
+    <message>
+      <source>In the request, &quot;%GDWORD%&quot; will be replaced with the word being searched, &quot;%GDSEARCH%&quot; with the text in the search bar and &quot;%P:key%&quot; with the corresponding value from the parameters table.</source>
+      <translation>У запыце &quot;%GDWORD%&quot; будзе заменены на слова, якое шукаецца, &quot;%GDSEARCH%&quot; — на тэкст у радку пошуку, а &quot;%P:key%&quot; — на адпаведнае значэнне з табліцы параметраў.</translation>
+    </message>
+    <message>
+      <source>Invalid URL: </source>
+      <translation>Няправільны URL: </translation>
+    </message>
   </context>
   <context>
     <name>QuickFilterLine</name>
@@ -3865,6 +4095,14 @@ from Stardict, Babylon and GLS dictionaries</source>
       <source>Open in &amp;External Browser</source>
       <translation>Адкрыць у &amp;вонкавым браўзеры</translation>
     </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Вымавіць слова</translation>
+    </message>
+    <message>
+      <source>Pronounce Word (%1)</source>
+      <translation>Вымавіць слова (%1)</translation>
+    </message>
   </context>
   <context>
     <name>ScanPopupToolBar</name>
@@ -3875,14 +4113,6 @@ from Stardict, Babylon and GLS dictionaries</source>
     <message>
       <source>Forward</source>
       <translation>Forward</translation>
-    </message>
-    <message>
-      <source>Pronounce Word (Alt+S)</source>
-      <translation>Pronounce Word (Alt+S)</translation>
-    </message>
-    <message>
-      <source>Alt+S</source>
-      <translation type="unfinished">Alt+S</translation>
     </message>
     <message>
       <source>Send word to main window (Alt+W)</source>
@@ -3905,6 +4135,10 @@ could be resized or managed in other ways.</translation>
     <message>
       <source>Save Article</source>
       <translation>Захаваць артыкул</translation>
+    </message>
+    <message>
+      <source>Pronounce Word</source>
+      <translation>Вымавіць слова</translation>
     </message>
   </context>
   <context>
@@ -4200,6 +4434,22 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     <message>
       <source>Remove %1 programs from the list?</source>
       <translation>Выдаліць %1 праграм са спіса?</translation>
+    </message>
+    <message>
+      <source>HTTP Services</source>
+      <translation>HTTP-службы</translation>
+    </message>
+    <message>
+      <source>Templated HTTP services (cloud TTS, online dictionary APIs). In the request, a string %GDWORD% will be replaced with the query word, %GDSEARCH% with the search bar text, and %P:key% with a value from the parameters table. Only direct responses are supported: HTML, plain text or raw audio bytes.</source>
+      <translation>Шаблонныя HTTP-службы (воблачны TTS, API онлайн-слоўнікаў). У запыце радок %GDWORD% будзе заменены на слова запыту, %GDSEARCH% — на тэкст радка пошуку, а %P:key% — на значэнне з табліцы параметраў. Падтрымліваюцца толькі прамыя адказы: HTML, звычайны тэкст або сырыя байты аўдыя.</translation>
+    </message>
+    <message>
+      <source>&amp;Edit...</source>
+      <translation>&amp;Рэдагаваць...</translation>
+    </message>
+    <message>
+      <source>Remove %1 services from the list?</source>
+      <translation>Выдаліць службы %1 са спіса?</translation>
     </message>
   </context>
   <context>

@@ -997,6 +997,24 @@ in the pressed state when the word selection changes.</string>
             </property>
            </widget>
           </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_pronounceShortcut">
+            <item>
+             <widget class="QLabel" name="pronounceShortcutLabel">
+              <property name="text">
+               <string>Pronounce word shortcut:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QKeySequenceEdit" name="pronounceShortcut">
+              <property name="toolTip">
+               <string>Shortcut to pronounce the current word in main window and popup. Clear it to disable the shortcut.</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
          </layout>
         </widget>
        </item>

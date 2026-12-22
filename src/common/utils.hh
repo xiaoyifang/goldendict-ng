@@ -10,6 +10,7 @@
 #include <QTextDocument>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QRegularExpression>
 #include <QFileInfo>
 #include <QDir>
 #include <QStringList>
@@ -307,6 +308,42 @@ inline QString path( const QUrl & url )
   return url.path( QUrl::FullyDecoded );
 }
 
+/// Reconstruct the dictionary resource name from a custom resource URL.
+///
+/// Resource names are everything after the dictionary id. Older dictionary
+/// links may leave '?' or '#' unencoded in resource names, in which case QUrl
+/// parses the tail into query/fragment; restore them so lookups see the
+/// original name. Note that QUrl::FullyDecoded preserves a literal '+' in the
+/// query (unlike QUrlQuery, which applies form-encoded '+' -> space rules).
+inline QString resourceNameFromUrl( const QUrl & url )
+{
+  QString name = path( url );
+  if ( name.startsWith( '/' ) ) {
+    name.remove( 0, 1 );
+  }
+
+  if ( url.hasQuery() ) {
+    name += '?' + url.query( QUrl::FullyDecoded );
+  }
+  if ( url.hasFragment() ) {
+    name += '#' + url.fragment( QUrl::FullyDecoded );
+  }
+  return name;
+}
+
+/// Strips a trailing zip-entry offset suffix ("#z123") from a restored
+/// resource name. The offset is a routing marker the dictionary strips again
+/// in getResource(), so it must not reach name-based consumers such as
+/// extension/MIME detection, where "mp3#z123" would no longer report "mp3".
+/// Only the 'z'-marked form is stripped; a bare numeric tail is treated as
+/// part of the name.
+inline QString stripOffsetSuffix( const QString & name )
+{
+  static const QRegularExpression offsetRx( "#z[0-9]+$" );
+  const auto match = offsetRx.match( name );
+  return match.hasMatch() ? name.left( match.capturedStart() ) : name;
+}
+
 inline void setFragment( QUrl & url, const QString & fragment )
 {
   url.setFragment( fragment, QUrl::DecodedMode );
@@ -491,6 +528,10 @@ QString combine( const QString & path1, const QString & path2 );
 
 namespace Widget {
 void setNoResultColor( QWidget * widget, bool noResult );
+
+/// Activate the window, granting it the foreground even when the application
+/// runs in the background (Windows). A no-op on other platforms.
+void acquireForeground( QWidget * widget );
 }
 
 namespace Html {
