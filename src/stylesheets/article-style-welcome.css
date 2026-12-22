@@ -5,7 +5,11 @@
    so the page follows the app's dark mode in every scenario. The variables
    can also be injected from C++ if needed. */
 
+/* Neutral body background overrides the theme's defaults (classic ships a
+   warm #fefdeb, modern ships pure white). A neutral #f5f5f5 inverts to a
+   clean dark under DarkReader (sepia:10 otherwise tints the warm base yellow). */
 body:has(.welcome-container) {
+  background-color: #f5f5f5;
   min-height: 100vh;
   display: flex;
 }
