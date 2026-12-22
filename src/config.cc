@@ -912,32 +912,16 @@ Class load()
         static_cast< Dark >( preferences.namedItem( "darkReaderMode" ).toElement().text().toInt() );
     }
 
-    // DarkReader settings: prefer nested <darkReader> block, fallback to
-    // legacy flat <drBrightness> siblings for existing config files.
-    {
-      const auto drBlock = preferences.namedItem( "darkReader" );
-      if ( !drBlock.isNull() ) {
-        const auto dr = drBlock.toElement();
-        if ( !dr.namedItem( "brightness" ).isNull() )
-          c.preferences.darkReader.brightness = dr.namedItem( "brightness" ).toElement().text().toInt();
-        if ( !dr.namedItem( "contrast" ).isNull() )
-          c.preferences.darkReader.contrast = dr.namedItem( "contrast" ).toElement().text().toInt();
-        if ( !dr.namedItem( "sepia" ).isNull() )
-          c.preferences.darkReader.sepia = dr.namedItem( "sepia" ).toElement().text().toInt();
-        if ( !dr.namedItem( "grayscale" ).isNull() )
-          c.preferences.darkReader.grayscale = dr.namedItem( "grayscale" ).toElement().text().toInt();
-      }
-      else {
-        // Legacy flat nodes (before 2026-12 refactor)
-        if ( !preferences.namedItem( "drBrightness" ).isNull() )
-          c.preferences.darkReader.brightness = preferences.namedItem( "drBrightness" ).toElement().text().toInt();
-        if ( !preferences.namedItem( "drContrast" ).isNull() )
-          c.preferences.darkReader.contrast = preferences.namedItem( "drContrast" ).toElement().text().toInt();
-        if ( !preferences.namedItem( "drSepia" ).isNull() )
-          c.preferences.darkReader.sepia = preferences.namedItem( "drSepia" ).toElement().text().toInt();
-        if ( !preferences.namedItem( "drGrayscale" ).isNull() )
-          c.preferences.darkReader.grayscale = preferences.namedItem( "drGrayscale" ).toElement().text().toInt();
-      }
+    if ( !preferences.namedItem( "darkReader" ).isNull() ) {
+      const auto dr = preferences.namedItem( "darkReader" ).toElement();
+      if ( !dr.namedItem( "brightness" ).isNull() )
+        c.preferences.darkReader.brightness = dr.namedItem( "brightness" ).toElement().text().toInt();
+      if ( !dr.namedItem( "contrast" ).isNull() )
+        c.preferences.darkReader.contrast = dr.namedItem( "contrast" ).toElement().text().toInt();
+      if ( !dr.namedItem( "sepia" ).isNull() )
+        c.preferences.darkReader.sepia = dr.namedItem( "sepia" ).toElement().text().toInt();
+      if ( !dr.namedItem( "grayscale" ).isNull() )
+        c.preferences.darkReader.grayscale = dr.namedItem( "grayscale" ).toElement().text().toInt();
     }
 
     if ( !preferences.namedItem( "zoomFactor" ).isNull() ) {
