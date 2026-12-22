@@ -2843,6 +2843,10 @@ void MainWindow::editPreferences()
     p.searchInDock   = cfg.preferences.searchInDock;
     p.alwaysOnTop    = cfg.preferences.alwaysOnTop;
 
+    // Declared at function scope so we can also decide whether the
+    // ScanPopup's definition tab needs a reload after the block below.
+    bool needReload = false;
+
     p.fts.dialogGeometry = cfg.preferences.fts.dialogGeometry;
 
     p.fts.searchMode = cfg.preferences.fts.searchMode;
@@ -2860,7 +2864,7 @@ void MainWindow::editPreferences()
       ui.favoritesPaneWidget->setSaveInterval( p.favoritesStoreInterval );
     }
 
-    bool needReload =
+    needReload =
       ( cfg.preferences.displayStyle != p.displayStyle || cfg.preferences.addonStyle != p.addonStyle
         || cfg.preferences.darkReaderMode != p.darkReaderMode
         || cfg.preferences.darkReader.brightness != p.darkReader.brightness
@@ -2969,9 +2973,10 @@ void MainWindow::editPreferences()
   if ( scanPopup ) {
     scanPopup->refresh();
     // refresh() only re-syncs the background; when Dark Reader adjustments
-    // or mode changed, reload the popup article view so new values apply.
+    // or mode changed, reload all popup tabs (including the definition view)
+    // so new values apply.
     if ( needReload ) {
-      scanPopup->definition->reload();
+      scanPopup->reloadAllTabs();
     }
   }
   installHotKeys();
