@@ -898,6 +898,7 @@ void ArticleView::injectDarkModeJavaScript()
                 window.DarkReader.setFetchMethod(customFetch);
               }
               window.DarkReader.enable({
+                mode: 1,
                 brightness: %1,
                 contrast: %2,
                 sepia: %3,
@@ -921,6 +922,7 @@ void ArticleView::injectDarkModeJavaScript()
             window.DarkReader.setFetchMethod(customFetch);
           }
           window.DarkReader.enable({
+            mode: 1,
             brightness: %1,
             contrast: %2,
             sepia: %3,
