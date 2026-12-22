@@ -879,12 +879,24 @@ void Preferences::setupDarkReaderPreview()
       modeStr = GlobalBroadcaster::isSystemDarkTheme() ? QStringLiteral( "on" ) : QStringLiteral( "off" );
     }
 
-    // Push the resolved mode + slider values into the page module.
-    // Int values go directly, no quotes — valid JS object literal.
+    // Push the resolved mode + slider values into the page module, and
+    // update a fixed diagnostic strip at the bottom of the preview page.
+    // If the strip shows the pushed cfg values changing while sliders move,
+    // the C++ -> runJavaScript -> sync() chain works and any remaining
+    // issue is inside DarkReader; if the strip never appears or stays
+    // stale, the chain itself is broken.
     const QString js = QStringLiteral(
-                         "if (window.gdPreview) window.gdPreview.sync({"
-                         "mode: '%1', brightness: %2, contrast: %3, sepia: %4, grayscale: %5"
-                         "});" )
+                         "(function(){"
+                         "var cfg={mode:'%1',brightness:%2,contrast:%3,sepia:%4,grayscale:%5};"
+                         "if(window.gdPreview){window.gdPreview.sync(cfg);}"
+                         "var d=document.getElementById('gd-diag');"
+                         "if(!d){d=document.createElement('div');d.id='gd-diag';"
+                         "d.style.cssText='position:fixed;left:0;bottom:0;background:#ff0;color:#000;"
+                         "font:9px monospace;padding:1px 3px;z-index:99999';document.body.appendChild(d);}"
+                         "d.textContent='gd:'+typeof window.gdPreview+' dr:'+typeof window.DarkReader"
+                         "+' enabled:'+(window.DarkReader?DarkReader.isEnabled():'-')"
+                         "+' cfg:'+cfg.brightness+'/'+cfg.contrast+'/'+cfg.sepia+'/'+cfg.grayscale;"
+                         "})();" )
                          .arg( modeStr )
                          .arg( ui.drBrightness->value() )
                          .arg( ui.drContrast->value() )
