@@ -476,7 +476,7 @@ be the last ones.</string>
             <item>
              <widget class="QGroupBox" name="darkReaderGroupBox">
               <property name="title">
-               <string>Dark Reader Settings</string>
+               <string notr="true">Dark Reader Settings</string>
               </property>
               <layout class="QVBoxLayout" name="darkReaderGroupLayout">
                <item>
@@ -487,7 +487,7 @@ be the last ones.</string>
                     <string>Turn the article display style to dark.</string>
                    </property>
                    <property name="text">
-                    <string>Mode</string>
+                    <string notr="true">Mode</string>
                    </property>
                   </widget>
                  </item>
@@ -518,7 +518,7 @@ be the last ones.</string>
                   <item row="0" column="0">
                    <widget class="QLabel" name="drBrightnessLabel">
                     <property name="text">
-                     <string>Brightness</string>
+                     <string notr="true">Brightness</string>
                     </property>
                    </widget>
                   </item>
@@ -549,7 +549,7 @@ be the last ones.</string>
                        </size>
                       </property>
                       <property name="text">
-                       <string>100</string>
+                       <string notr="true">100</string>
                       </property>
                       <property name="alignment">
                        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -561,7 +561,7 @@ be the last ones.</string>
                   <item row="1" column="0">
                    <widget class="QLabel" name="drContrastLabel">
                     <property name="text">
-                     <string>Contrast</string>
+                     <string notr="true">Contrast</string>
                     </property>
                    </widget>
                   </item>
@@ -592,7 +592,7 @@ be the last ones.</string>
                        </size>
                       </property>
                       <property name="text">
-                       <string>90</string>
+                       <string notr="true">90</string>
                       </property>
                       <property name="alignment">
                        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -604,7 +604,7 @@ be the last ones.</string>
                   <item row="2" column="0">
                    <widget class="QLabel" name="drSepiaLabel">
                     <property name="text">
-                     <string>Sepia</string>
+                     <string notr="true">Sepia</string>
                     </property>
                    </widget>
                   </item>
@@ -635,7 +635,7 @@ be the last ones.</string>
                        </size>
                       </property>
                       <property name="text">
-                       <string>10</string>
+                       <string notr="true">10</string>
                       </property>
                       <property name="alignment">
                        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -647,7 +647,7 @@ be the last ones.</string>
                   <item row="3" column="0">
                    <widget class="QLabel" name="drGrayscaleLabel">
                     <property name="text">
-                     <string>Grayscale</string>
+                     <string notr="true">Grayscale</string>
                     </property>
                    </widget>
                   </item>
@@ -678,7 +678,7 @@ be the last ones.</string>
                        </size>
                       </property>
                       <property name="text">
-                       <string>0</string>
+                       <string notr="true">0</string>
                       </property>
                       <property name="alignment">
                        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -705,7 +705,7 @@ be the last ones.</string>
                     <item>
                      <widget class="QPushButton" name="drResetBtn">
                       <property name="text">
-                       <string>Reset to Defaults</string>
+                       <string notr="true">Reset to Defaults</string>
                       </property>
                      </widget>
                     </item>
