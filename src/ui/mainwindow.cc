@@ -2863,6 +2863,10 @@ void MainWindow::editPreferences()
     bool needReload =
       ( cfg.preferences.displayStyle != p.displayStyle || cfg.preferences.addonStyle != p.addonStyle
         || cfg.preferences.darkReaderMode != p.darkReaderMode
+        || cfg.preferences.darkReader.brightness != p.darkReader.brightness
+        || cfg.preferences.darkReader.contrast != p.darkReader.contrast
+        || cfg.preferences.darkReader.sepia != p.darkReader.sepia
+        || cfg.preferences.darkReader.grayscale != p.darkReader.grayscale
         || cfg.preferences.collapseBigArticles != p.collapseBigArticles
         || cfg.preferences.articleSizeLimit != p.articleSizeLimit
         || cfg.preferences.alwaysExpandOptionalParts != p.alwaysExpandOptionalParts // DSL format's special feature

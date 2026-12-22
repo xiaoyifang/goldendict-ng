@@ -915,16 +915,20 @@ Class load()
     if ( !preferences.namedItem( "darkReader" ).isNull() ) {
       const auto dr = preferences.namedItem( "darkReader" ).toElement();
       if ( !dr.namedItem( "brightness" ).isNull() ) {
-        c.preferences.darkReader.brightness = dr.namedItem( "brightness" ).toElement().text().toInt();
+        c.preferences.darkReader.brightness =
+          qBound( 0, dr.namedItem( "brightness" ).toElement().text().toInt(), 200 );
       }
       if ( !dr.namedItem( "contrast" ).isNull() ) {
-        c.preferences.darkReader.contrast = dr.namedItem( "contrast" ).toElement().text().toInt();
+        c.preferences.darkReader.contrast =
+          qBound( 0, dr.namedItem( "contrast" ).toElement().text().toInt(), 200 );
       }
       if ( !dr.namedItem( "sepia" ).isNull() ) {
-        c.preferences.darkReader.sepia = dr.namedItem( "sepia" ).toElement().text().toInt();
+        c.preferences.darkReader.sepia =
+          qBound( 0, dr.namedItem( "sepia" ).toElement().text().toInt(), 100 );
       }
       if ( !dr.namedItem( "grayscale" ).isNull() ) {
-        c.preferences.darkReader.grayscale = dr.namedItem( "grayscale" ).toElement().text().toInt();
+        c.preferences.darkReader.grayscale =
+          qBound( 0, dr.namedItem( "grayscale" ).toElement().text().toInt(), 100 );
       }
     }
 

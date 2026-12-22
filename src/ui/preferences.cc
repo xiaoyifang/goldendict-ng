@@ -235,11 +235,6 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
   }
 
   // --- Dark Reader slider init ---
-  const auto & dr = p.darkReader;
-  ui.drBrightness->setValue( dr.brightness );
-  ui.drContrast->setValue( dr.contrast );
-  ui.drSepia->setValue( dr.sepia );
-  ui.drGrayscale->setValue( dr.grayscale );
 
   // Initial enabled state: disable slider container when mode is Off
   ui.drSettingsContainer->setEnabled( p.darkReaderMode != Config::Dark::Off );
@@ -249,7 +244,7 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
     ui.drSettingsContainer->setEnabled( ui.darkReaderMode->currentData().value< Config::Dark >() != Config::Dark::Off );
   } );
 
-  // Sliders → numeric label sync
+  // Sliders → numeric label sync (connect BEFORE setValue so labels update on load)
   connect( ui.drBrightness, &QSlider::valueChanged, ui.drBrightnessVal, [ this ]( int v ) {
     ui.drBrightnessVal->setText( QString::number( v ) );
   } );
@@ -262,6 +257,13 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
   connect( ui.drGrayscale, &QSlider::valueChanged, ui.drGrayscaleVal, [ this ]( int v ) {
     ui.drGrayscaleVal->setText( QString::number( v ) );
   } );
+
+  // Now load values — labels will update via the connected signal
+  const auto & dr = p.darkReader;
+  ui.drBrightness->setValue( dr.brightness );
+  ui.drContrast->setValue( dr.contrast );
+  ui.drSepia->setValue( dr.sepia );
+  ui.drGrayscale->setValue( dr.grayscale );
 
   // Reset to defaults
   connect( ui.drResetBtn, &QPushButton::clicked, this, [ this ] {
