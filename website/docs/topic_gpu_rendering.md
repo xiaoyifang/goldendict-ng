@@ -14,9 +14,9 @@ with the standard `QTWEBENGINE_CHROMIUM_FLAGS` environment variable.
 ## Workarounds
 
 The executable name depends on the platform and install method: `goldendict.exe`
-under the install folder on Windows (e.g. `C:\Program Files\GoldenDict-ng`),
-`goldendict` on Linux (or `goldendict-ng` for builds with
-`USE_ALTERNATIVE_NAME`, e.g. the Flatpak/parallel-install package), and
+on Windows (the NSIS installer defaults to `C:\Program Files\GoldenDict-ng`;
+7z users choose their own folder), `goldendict` on Linux (or `goldendict-ng`
+for builds with `USE_ALTERNATIVE_NAME`), and
 `GoldenDict-ng.app/Contents/MacOS/GoldenDict-ng` inside the macOS bundle.
 
 ### 1. Disable GPU rasterization (recommended first try)
@@ -27,7 +27,7 @@ the slow selection highlight) to the CPU:
 === "Windows (cmd)"
 
     ```cmd
-    cd "C:\Program Files\GoldenDict-ng"
+    cd /d "C:\Program Files\GoldenDict-ng"
     set QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization
     goldendict.exe
     ```
@@ -38,8 +38,9 @@ the slow selection highlight) to the CPU:
     setx QTWEBENGINE_CHROMIUM_FLAGS "--disable-gpu-rasterization"
     ```
 
-    `setx` only affects processes started afterwards: open a **new** terminal
-    window (or re-login) and launch GoldenDict-ng from there.
+    `setx` only affects processes started afterwards. Open a **new** terminal
+    window that is *not* spawned from the current shell (spawned shells inherit
+    the old environment), then launch GoldenDict-ng from there.
 
 === "Linux"
 
@@ -49,6 +50,13 @@ the slow selection highlight) to the CPU:
 
     If your build uses the alternative name, run
     `QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization goldendict-ng`.
+
+=== "Flatpak"
+
+    ```bash
+    flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu-rasterization io.github.xiaoyifang.goldendict_ng
+    flatpak run io.github.xiaoyifang.goldendict_ng
+    ```
 
 === "macOS"
 
@@ -63,7 +71,7 @@ If the above is not enough, try full software rendering:
 === "Windows (cmd)"
 
     ```cmd
-    cd "C:\Program Files\GoldenDict-ng"
+    cd /d "C:\Program Files\GoldenDict-ng"
     set QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu
     goldendict.exe
     ```
@@ -74,7 +82,8 @@ If the above is not enough, try full software rendering:
     setx QTWEBENGINE_CHROMIUM_FLAGS "--disable-gpu"
     ```
 
-    Open a **new** terminal window after `setx`, then launch GoldenDict-ng.
+    Open a **new** terminal window that is not spawned from the current shell,
+    then launch GoldenDict-ng.
 
 === "Linux"
 
@@ -84,6 +93,13 @@ If the above is not enough, try full software rendering:
 
     If your build uses the alternative name, run
     `QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu goldendict-ng`.
+
+=== "Flatpak"
+
+    ```bash
+    flatpak override --user --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu io.github.xiaoyifang.goldendict_ng
+    flatpak run io.github.xiaoyifang.goldendict_ng
+    ```
 
 === "macOS"
 
