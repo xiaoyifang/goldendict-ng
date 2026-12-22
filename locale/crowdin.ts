@@ -4433,6 +4433,26 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
         <source>Remove %1 services from the list?</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Export script to file...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open script file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export script to file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JavaScript (*.js)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to write file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TextToSpeechSource</name>
@@ -4565,11 +4585,11 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
+        <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
+        <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;.js and the config stores the file path instead.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
