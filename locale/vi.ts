@@ -65,23 +65,76 @@
       <translation>(hình ảnh)</translation>
     </message>
     <message>
-      <source>
-    &lt;div class=&quot;welcome-container&quot;&gt;
-      &lt;h3&gt;Welcome to &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;
-      &lt;section&gt;
-        &lt;h4&gt;To get started&lt;/h4&gt;
-        &lt;ul&gt;
-          &lt;li&gt;Go to &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Dictionaries&lt;/span&gt;&lt;/span&gt; to add your dictionary files, set up online sources like Wikipedia, and organize them into groups.&lt;/li&gt;
-          &lt;li&gt;Once set up, you can look up words in this window or &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;from other applications using the Scan Popup&lt;/a&gt;.&lt;/li&gt;
-          &lt;li&gt;To customize the program, explore the settings in &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/span&gt;. All settings have tooltips, so be sure to read them if anything is unclear.&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/section&gt;
-      &lt;p&gt;Should you need further help, have any questions, or suggestions, you are welcome at the program&apos;s &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;forum&lt;/a&gt; and &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;website&lt;/a&gt;.&lt;/p&gt;
-      &lt;footer class=&quot;welcome-footer&quot;&gt;
-        &lt;small&gt;Based on the original GoldenDict by Konstantin Isakov (c) 2008-2013. Maintained and developed by the GoldenDict-NG Community. Licensed under GPLv3 or later.&lt;/small&gt;
-      &lt;/footer&gt;
-    &lt;/div&gt;</source>
-      <translation>    &lt;div class=&quot;welcome-container&quot;&gt;      &lt;h3&gt;Chào mừng bạn đến với &lt;strong&gt;GoldenDict-ng&lt;/strong&gt;!&lt;/h3&gt;      &lt;section&gt;        &lt;h4&gt;Để bắt đầu&lt;/h4&gt;        &lt;ul&gt;          &lt;li&gt;Đi tới &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Sửa&lt;/span&gt;&lt;span&gt;Từ điển&lt;/span&gt;&lt;/span&gt; để thêm các tệp từ điển của bạn, thiết lập các nguồn trực tuyến như Wikipedia và sắp xếp chúng thành các nhóm.&lt;/li&gt;          &lt;li&gt;Sau khi thiết lập, bạn có thể tra cứu từ trong cửa sổ này hoặc &lt;a href=&quot;https://xiaoyifang.github.io/goldendict-ng/ui_popup/&quot;&gt;từ các ứng dụng khác bằng cách sử dụng Cửa sổ Quét bật lên&lt;/a&gt;.&lt;/li&gt;          &lt;li&gt;Để tùy chỉnh chương trình, hãy khám phá các cài đặt trong &lt;span class=&quot;menu-path&quot;&gt;&lt;span&gt;Sửa&lt;/span&gt;&lt;span&gt;Tùy chọn&lt;/span&gt;&lt;/span&gt;. Tất cả các cài đặt đều có chú giải công cụ, vì vậy hãy đọc kỹ chúng nếu có bất cứ điều gì không rõ ràng.&lt;/li&gt;        &lt;/ul&gt;      &lt;/section&gt;      &lt;p&gt;Nếu bạn cần trợ giúp thêm, có bất kỳ câu hỏi hoặc đề xuất nào, bạn luôn được chào đón tại &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng/discussions&quot;&gt;diễn đàn&lt;/a&gt; và &lt;a href=&quot;https://github.com/xiaoyifang/goldendict-ng&quot;&gt;trang web&lt;/a&gt; của chương trình.&lt;/p&gt;      &lt;footer class=&quot;welcome-footer&quot;&gt;        &lt;small&gt;Dựa trên GoldenDict gốc của Konstantin Isakov (c) 2008-2013. Được duy trì và phát triển bởi Cộng đồng GoldenDict-NG. Được cấp phép theo GPLv3 trở lên.&lt;/small&gt;      &lt;/footer&gt;    &lt;/div&gt;</translation>
+      <source>Edit</source>
+      <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+      <source>Dictionaries</source>
+      <translation>Từ điển</translation>
+    </message>
+    <message>
+      <source>Preferences</source>
+      <translation>Tùy thích</translation>
+    </message>
+    <message>
+      <source>Community Forum</source>
+      <translation>Diễn đàn Cộng đồng</translation>
+    </message>
+    <message>
+      <source>Official Website</source>
+      <translation>Trang web chính thức</translation>
+    </message>
+    <message>
+      <source>Welcome to GoldenDict-ng</source>
+      <translation>Chào mừng đến với GoldenDict-ng</translation>
+    </message>
+    <message>
+      <source>To get started</source>
+      <translation>Để bắt đầu</translation>
+    </message>
+    <message>
+      <source>Configure your dictionaries</source>
+      <translation>Cấu hình từ điển của bạn</translation>
+    </message>
+    <message>
+      <source>GoldenDict-ng supports popular offline formats like MDX, DSL, and StarDict, as well as online sources such as Wikipedia. Go to %1 to add dictionary files and organize them into groups.</source>
+      <translation>GoldenDict-ng hỗ trợ các định dạng ngoại tuyến phổ biến như MDX, DSL và StarDict, cũng như các nguồn trực tuyến như Wikipedia. Truy cập %1 để thêm các tệp từ điển và tổ chức chúng thành các nhóm.</translation>
+    </message>
+    <message>
+      <source>Open Dictionaries</source>
+      <translation>Mở Từ điển</translation>
+    </message>
+    <message>
+      <source>Customize the experience</source>
+      <translation>Tùy chỉnh trải nghiệm</translation>
+    </message>
+    <message>
+      <source>Explore settings for the Scan Popup, pronunciation, and interface in %1.</source>
+      <translation>Khám phá các cài đặt cho Scan Popup, cách phát âm và giao diện trong %1.</translation>
+    </message>
+    <message>
+      <source>Open Preferences</source>
+      <translation>Mở Tùy chọn</translation>
+    </message>
+    <message>
+      <source>Start searching</source>
+      <translation>Bắt đầu tìm kiếm</translation>
+    </message>
+    <message>
+      <source>Type a word in the search bar, or %1 to translate selected text in any application.</source>
+      <translation>Gõ một từ vào thanh tìm kiếm, hoặc %1 để dịch văn bản đã chọn trong bất kỳ ứng dụng nào.</translation>
+    </message>
+    <message>
+      <source>use the Scan Popup</source>
+      <translation>sử dụng Scan Popup</translation>
+    </message>
+    <message>
+      <source>Note: on some systems (e.g. Wayland, or macOS accessibility), Scan Popup needs extra permissions.</source>
+      <translation>Lưu ý: trên một số hệ thống (ví dụ: Wayland hoặc khả năng truy cập macOS), Scan Popup cần quyền bổ sung.</translation>
+    </message>
+    <message>
+      <source>Based on the original GoldenDict by Konstantin Isakov (2008-2013). Maintained by the GoldenDict-NG Community (%1-%2). Licensed under GPLv3 or later.</source>
+      <translation>Dựa trên GoldenDict gốc của Konstantin Isakov (2008-2013). Được duy trì bởi Cộng đồng GoldenDict-NG (%1-%2). Được cấp phép theo GPLv3 trở lên.</translation>
     </message>
   </context>
   <context>
