@@ -159,13 +159,43 @@ void Utils::Widget::acquireForeground( QWidget * widget )
   // the right, as WM_HOTKEY does - hand the foreground to another window.
   // Hotkeys routed through the WH_KEYBOARD_LL hook (pass-through sequences such
   // as Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot
-  // raise itself with a plain SetForegroundWindow. SwitchToThisWindow performs
-  // the switch without attaching to the foreground thread's input queue, so a
-  // hung foreground thread cannot block our GUI thread (issue #3253).
+  // raise itself with a plain SetForegroundWindow (issue #3253; reported again
+  // in #3286 because SwitchToThisWindow is unreliable for a background process).
+  //
+  // The classic workaround is to attach to the foreground thread's input queue
+  // first: that makes Windows consider our thread part of the foreground
+  // application, permitting SetForegroundWindow. Attaching can block if the
+  // foreground thread is hung, so the foreground window is probed with
+  // SMTO_ABORTIFHUNG first and the attach is skipped when it does not respond.
+  // SwitchToThisWindow remains as a last resort.
   const HWND hwnd = reinterpret_cast< HWND >( widget->winId() );
+
+  if ( SetForegroundWindow( hwnd ) && GetForegroundWindow() == hwnd ) {
+    return;
+  }
+
+  const HWND foreground        = GetForegroundWindow();
+  const DWORD foregroundThread = foreground ? GetWindowThreadProcessId( foreground, nullptr ) : 0;
+  const DWORD currentThread    = GetCurrentThreadId();
+
+  bool attached = false;
+  if ( foregroundThread && foregroundThread != currentThread ) {
+    // A hung foreground thread would block AttachThreadInput; probe it first.
+    if ( SendMessageTimeout( foreground, WM_NULL, 0, 0, SMTO_ABORTIFHUNG | SMTO_BLOCK, 300, nullptr ) != 0 ) {
+      attached = AttachThreadInput( currentThread, foregroundThread, TRUE ) != FALSE;
+    }
+  }
+
   SetForegroundWindow( hwnd );
+  BringWindowToTop( hwnd );
+  SetFocus( hwnd );
+
+  if ( attached ) {
+    AttachThreadInput( currentThread, foregroundThread, FALSE );
+  }
+
   if ( GetForegroundWindow() != hwnd ) {
-    SwitchToThisWindow( hwnd, TRUE );
+    SwitchToThisWindow( hwnd, FALSE );
   }
 #endif
 }
