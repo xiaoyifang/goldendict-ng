@@ -7,7 +7,6 @@
 #include "dict/hunspell.hh"
 #include <QAbstractItemModel>
 #include <QComboBox>
-#include <QHash>
 #include <QItemDelegate>
 #include <QItemEditorFactory>
 
@@ -71,17 +70,6 @@ public:
     return webSites;
   }
 
-  /// Stage script content to be written to targetPath when the config
-  /// changes are accepted, instead of writing the file immediately.
-  void stageScript( int row, const QString & targetPath, const QString & content );
-
-  /// True when the row's script value is a reference to a staged file.
-  bool hasStagedScript( int row ) const;
-
-  /// Writes all staged script files. Rows whose write failed fall back to
-  /// inline content. Returns false if any write failed.
-  bool commitStagedScripts();
-
   Qt::ItemFlags flags( const QModelIndex & index ) const override;
   int rowCount( const QModelIndex & parent ) const override;
   int columnCount( const QModelIndex & parent ) const override;
@@ -92,14 +80,6 @@ public:
 private:
 
   Config::WebSites webSites;
-
-  /// Script content staged per website id, waiting to be written on accept.
-  struct StagedScript
-  {
-    QString path;       ///< absolute target file path
-    QByteArray content; ///< full script content
-  };
-  QHash< QString, StagedScript > stagedScripts;
 
   /// Returns appropriate background color for disabled Script column based on dark mode
   QVariant getScriptColumnBackground() const;
@@ -361,10 +341,6 @@ public:
   {
     return webSitesModel.getCurrentWebSites();
   }
-
-  /// Writes website scripts staged for externalization. Call before copying
-  /// the web sites config out of this panel.
-  void commitWebSiteScripts();
 
   const Config::DictServers & getDictServers() const
   {

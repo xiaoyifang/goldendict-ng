@@ -357,9 +357,8 @@ void Sources::webSitesContextMenu( const QPoint & pos )
 
   QMenu menu( ui.webSites );
   QAction * exportAction = menu.addAction( tr( "Export script to file..." ) );
-  // Disabled when the value is a file reference (existing file or staged path).
-  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty()
-                            && !webSitesModel.hasStagedScript( index.row() ) );
+  // Disabled when the value is a reference to an existing file.
+  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty() );
   QAction * openAction = menu.addAction( tr( "Open script file" ) );
   openAction->setEnabled( !scriptFile.isEmpty() );
 
@@ -400,17 +399,6 @@ void Sources::webSitesContextMenu( const QPoint & pos )
   else if ( action == openAction ) {
     QDesktopServices::openUrl( QUrl::fromLocalFile( scriptFile ) );
   }
-}
-
-void Sources::commitWebSiteScripts()
-{
-  if ( webSitesModel.commitStagedScripts() ) {
-    return;
-  }
-  QMessageBox::warning(
-    this,
-    tr( "Script export failed" ),
-    tr( "Failed to write some website script files. The affected scripts were kept as inline content." ) );
 }
 
 void Sources::on_addDictServer_clicked()
@@ -801,7 +789,6 @@ WebSitesModel::WebSitesModel( QWidget * parent, const Config::WebSites & webSite
 }
 void WebSitesModel::removeSite( int index )
 {
-  stagedScripts.remove( webSites[ index ].id );
   beginRemoveRows( QModelIndex(), index, index );
   webSites.erase( webSites.begin() + index );
   endRemoveRows();
@@ -828,7 +815,6 @@ void WebSitesModel::remove( const QModelIndexList & indexes )
 
   for ( auto & i : std::as_const( indexes ) ) {
     rows.push_back( i.row() );
-    stagedScripts.remove( webSites[ i.row() ].id );
   }
 
   decltype( webSites ) newSoundDirs;
@@ -1000,21 +986,22 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
 
         // A value that already resolves to an existing script file is a path
         // reference — keep it unchanged instead of re-externalizing it.
-        if ( !resolveWebSiteScriptFile( script ).isEmpty() ) {
-          stagedScripts.remove( rowId );
-        }
-        else if ( script.size() > websiteScriptExternalizeThreshold && !rowId.isEmpty() ) {
-          // Stage the script instead of writing it right away, so cancelling
-          // the dialog cannot overwrite an already active script file.
-          stageScript( index.row(), QDir( webSiteScriptDirPath() ).filePath( rowId + ".js" ), script );
-          return true;
-        }
-        else if ( stagedScripts.contains( rowId )
-                  && script == QDir( Config::getConfigDir() ).relativeFilePath( stagedScripts[ rowId ].path ) ) {
-          // Unchanged reference to the staged file — keep the staged content.
-        }
-        else {
-          stagedScripts.remove( rowId );
+        if ( resolveWebSiteScriptFile( script ).isEmpty() && script.size() > websiteScriptExternalizeThreshold
+             && !rowId.isEmpty() ) {
+          // Externalize long scripts to a file next to the config right away,
+          // so the file on disk always matches the path stored in the config.
+          QDir scriptDir( webSiteScriptDirPath() );
+          if ( !scriptDir.exists() ) {
+            QDir().mkpath( scriptDir.absolutePath() );
+          }
+
+          QSaveFile scriptFile( scriptDir.filePath( rowId + ".js" ) );
+          if ( scriptFile.open( QIODevice::WriteOnly ) && scriptFile.write( script.toUtf8() ) == script.toUtf8().size()
+               && scriptFile.commit() ) {
+            // Store the path relative to the config dir, same convention as iconFilename.
+            script = QDir( Config::getConfigDir() ).relativeFilePath( scriptDir.filePath( rowId + ".js" ) );
+          }
+          // On write failure, fall back to storing the content inline.
         }
 
         webSites[ index.row() ].script = script;
@@ -1027,62 +1014,6 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
   }
 
   return false;
-}
-
-void WebSitesModel::stageScript( int row, const QString & targetPath, const QString & content )
-{
-  if ( row < 0 || row >= webSites.size() ) {
-    return;
-  }
-
-  stagedScripts.insert( webSites[ row ].id, { targetPath, content.toUtf8() } );
-
-  // Store the path relative to the config dir, same convention as iconFilename.
-  QString stored = QDir( Config::getConfigDir() ).relativeFilePath( targetPath );
-  if ( stored.startsWith( ".." ) ) {
-    stored = targetPath;
-  }
-  webSites[ row ].script = stored;
-  dataChanged( index( row, 4 ), index( row, 4 ) );
-}
-
-bool WebSitesModel::hasStagedScript( int row ) const
-{
-  return row >= 0 && row < webSites.size() && stagedScripts.contains( webSites[ row ].id );
-}
-
-bool WebSitesModel::commitStagedScripts()
-{
-  bool success = true;
-
-  for ( auto it = stagedScripts.begin(); it != stagedScripts.end(); ) {
-    const QString id      = it.key();
-    const QString path    = it->path;
-    const QByteArray data = it->content;
-
-    QDir().mkpath( QFileInfo( path ).absolutePath() );
-
-    // Atomic save: the target file is only replaced when the whole write
-    // completes successfully.
-    QSaveFile file( path );
-    if ( file.open( QIODevice::WriteOnly ) && file.write( data ) == data.size() && file.commit() ) {
-      it = stagedScripts.erase( it );
-      continue;
-    }
-
-    // Writing failed — fall back to inline content for the affected row.
-    success = false;
-    for ( int i = 0; i < webSites.size(); ++i ) {
-      if ( webSites[ i ].id == id ) {
-        webSites[ i ].script = QString::fromUtf8( data );
-        dataChanged( index( i, 4 ), index( i, 4 ) );
-        break;
-      }
-    }
-    it = stagedScripts.erase( it );
-  }
-
-  return success;
 }
 
 QVariant WebSitesModel::getScriptColumnBackground() const
