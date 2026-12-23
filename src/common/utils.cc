@@ -165,28 +165,28 @@ void Utils::Widget::acquireForeground( QWidget * widget )
   // AttachThreadInput is deliberately avoided: once the input queues are
   // coupled, SetForegroundWindow has to synchronously deactivate the foreground
   // window, and a foreground application that stalls in its deactivation
-  // handler would block our GUI thread (a WM_NULL probe does not bound that
-  // activation). Instead the session-wide foreground lock (which normally
-  // forbids a background process from taking the foreground right after user
-  // input) is temporarily lifted and immediately restored, so no input queue is
-  // shared and nothing of ours can be blocked by another application.
-  // SwitchToThisWindow remains as a last resort for the UIPI case (elevated
-  // foreground process).
+  // handler would block our GUI thread. A brief Alt keystroke is injected
+  // instead: Windows treats user-initiated input as a license to take the
+  // foreground, so the next SetForegroundWindow succeeds even though GoldenDict
+  // holds no foreground right of its own. SendInput neither attaches any input
+  // queue nor waits for another process, so nothing can block our GUI thread;
+  // it may be dropped by UIPI when the foreground process is elevated, in which
+  // case SwitchToThisWindow is the last resort.
   const HWND hwnd = reinterpret_cast< HWND >( widget->winId() );
 
   if ( SetForegroundWindow( hwnd ) && GetForegroundWindow() == hwnd ) {
     return;
   }
 
-  DWORD lockTimeout = 0;
-  if ( SystemParametersInfo( SPI_GETFOREGROUNDLOCKTIMEOUT, 0, &lockTimeout, 0 ) ) {
-    // No SPIF_SENDCHANGE on purpose: changing the value in the session is
-    // enough, while broadcasting WM_SETTINGCHANGE would message every window
-    // and could stall on a hung one.
-    SystemParametersInfo( SPI_SETFOREGROUNDLOCKTIMEOUT, 0, (LPVOID)(UINT_PTR)0, SPIF_UPDATEINIFILE );
-    SetForegroundWindow( hwnd );
-    SystemParametersInfo( SPI_SETFOREGROUNDLOCKTIMEOUT, 0, (LPVOID)(UINT_PTR)lockTimeout, SPIF_UPDATEINIFILE );
-  }
+  INPUT alt[ 2 ] = {};
+  alt[ 0 ].type       = INPUT_KEYBOARD;
+  alt[ 0 ].ki.wVk     = VK_MENU;
+  alt[ 1 ].type       = INPUT_KEYBOARD;
+  alt[ 1 ].ki.wVk     = VK_MENU;
+  alt[ 1 ].ki.dwFlags = KEYEVENTF_KEYUP;
+  SendInput( 2, alt, sizeof( alt ) );
+
+  SetForegroundWindow( hwnd );
 
   if ( GetForegroundWindow() != hwnd ) {
     SwitchToThisWindow( hwnd, FALSE );
