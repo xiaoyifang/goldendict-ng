@@ -178,7 +178,7 @@ void Utils::Widget::acquireForeground( QWidget * widget )
     return;
   }
 
-  INPUT alt[ 2 ] = {};
+  INPUT alt[ 2 ]      = {};
   alt[ 0 ].type       = INPUT_KEYBOARD;
   alt[ 0 ].ki.wVk     = VK_MENU;
   alt[ 1 ].type       = INPUT_KEYBOARD;
