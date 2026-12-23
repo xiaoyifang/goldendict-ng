@@ -358,7 +358,8 @@ void Sources::webSitesContextMenu( const QPoint & pos )
   QMenu menu( ui.webSites );
   QAction * exportAction = menu.addAction( tr( "Export script to file..." ) );
   // Disabled when the value is a file reference (existing file or staged path).
-  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty() && !webSitesModel.hasStagedScript( index.row() ) );
+  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty()
+                            && !webSitesModel.hasStagedScript( index.row() ) );
   QAction * openAction = menu.addAction( tr( "Open script file" ) );
   openAction->setEnabled( !scriptFile.isEmpty() );
 
