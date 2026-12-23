@@ -357,14 +357,19 @@ void Sources::webSitesContextMenu( const QPoint & pos )
 
   QMenu menu( ui.webSites );
   QAction * exportAction = menu.addAction( tr( "Export script to file..." ) );
-  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty() );
+  // Disabled when the value is a file reference (existing file or staged path).
+  exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty() && !webSitesModel.hasStagedScript( index.row() ) );
   QAction * openAction = menu.addAction( tr( "Open script file" ) );
   openAction->setEnabled( !scriptFile.isEmpty() );
 
   QAction * action = menu.exec( ui.webSites->viewport()->mapToGlobal( pos ) );
 
   if ( action == exportAction ) {
+    // Make sure the directory exists so the file dialog starts in it.
     QDir scriptDir( webSiteScriptDirPath() );
+    if ( !scriptDir.exists() ) {
+      QDir().mkpath( scriptDir.absolutePath() );
+    }
 
     const auto & sites = webSitesModel.getCurrentWebSites();
     QString fileName   = QFileDialog::getSaveFileName( this,
@@ -375,8 +380,21 @@ void Sources::webSitesContextMenu( const QPoint & pos )
       return;
     }
 
-    // Stage the export; the file is written when the config changes are accepted.
-    webSitesModel.stageScript( index.row(), QFileInfo( fileName ).absoluteFilePath(), script );
+    // Write right away with an atomic save so the file can be opened
+    // afterwards; on failure keep the inline content.
+    QSaveFile file( QFileInfo( fileName ).absoluteFilePath() );
+    if ( !file.open( QIODevice::WriteOnly ) || file.write( script.toUtf8() ) != script.toUtf8().size()
+         || !file.commit() ) {
+      QMessageBox::warning( this, tr( "Export script to file" ), tr( "Failed to write file: %1" ).arg( fileName ) );
+      return;
+    }
+
+    // Store relative to the config dir when possible, otherwise the absolute path.
+    QString stored = QDir( Config::getConfigDir() ).relativeFilePath( fileName );
+    if ( stored.startsWith( ".." ) ) {
+      stored = fileName;
+    }
+    webSitesModel.setData( index, stored, Qt::EditRole );
   }
   else if ( action == openAction ) {
     QDesktopServices::openUrl( QUrl::fromLocalFile( scriptFile ) );
@@ -1025,6 +1043,11 @@ void WebSitesModel::stageScript( int row, const QString & targetPath, const QStr
   }
   webSites[ row ].script = stored;
   dataChanged( index( row, 4 ), index( row, 4 ) );
+}
+
+bool WebSitesModel::hasStagedScript( int row ) const
+{
+  return row >= 0 && row < webSites.size() && stagedScripts.contains( webSites[ row ].id );
 }
 
 bool WebSitesModel::commitStagedScripts()

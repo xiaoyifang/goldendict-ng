@@ -75,6 +75,9 @@ public:
   /// changes are accepted, instead of writing the file immediately.
   void stageScript( int row, const QString & targetPath, const QString & content );
 
+  /// True when the row's script value is a reference to a staged file.
+  bool hasStagedScript( int row ) const;
+
   /// Writes all staged script files. Rows whose write failed fall back to
   /// inline content. Returns false if any write failed.
   bool commitStagedScripts();
