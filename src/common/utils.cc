@@ -162,36 +162,30 @@ void Utils::Widget::acquireForeground( QWidget * widget )
   // raise itself with a plain SetForegroundWindow (issue #3253; reported again
   // in #3286 because SwitchToThisWindow is unreliable for a background process).
   //
-  // The classic workaround is to attach to the foreground thread's input queue
-  // first: that makes Windows consider our thread part of the foreground
-  // application, permitting SetForegroundWindow. Attaching can block if the
-  // foreground thread is hung, so the foreground window is probed with
-  // SMTO_ABORTIFHUNG first and the attach is skipped when it does not respond.
-  // SwitchToThisWindow remains as a last resort.
+  // AttachThreadInput is deliberately avoided: once the input queues are
+  // coupled, SetForegroundWindow has to synchronously deactivate the foreground
+  // window, and a foreground application that stalls in its deactivation
+  // handler would block our GUI thread (a WM_NULL probe does not bound that
+  // activation). Instead the session-wide foreground lock (which normally
+  // forbids a background process from taking the foreground right after user
+  // input) is temporarily lifted and immediately restored, so no input queue is
+  // shared and nothing of ours can be blocked by another application.
+  // SwitchToThisWindow remains as a last resort for the UIPI case (elevated
+  // foreground process).
   const HWND hwnd = reinterpret_cast< HWND >( widget->winId() );
 
   if ( SetForegroundWindow( hwnd ) && GetForegroundWindow() == hwnd ) {
     return;
   }
 
-  const HWND foreground        = GetForegroundWindow();
-  const DWORD foregroundThread = foreground ? GetWindowThreadProcessId( foreground, nullptr ) : 0;
-  const DWORD currentThread    = GetCurrentThreadId();
-
-  bool attached = false;
-  if ( foregroundThread && foregroundThread != currentThread ) {
-    // A hung foreground thread would block AttachThreadInput; probe it first.
-    if ( SendMessageTimeout( foreground, WM_NULL, 0, 0, SMTO_ABORTIFHUNG | SMTO_BLOCK, 300, nullptr ) != 0 ) {
-      attached = AttachThreadInput( currentThread, foregroundThread, TRUE ) != FALSE;
-    }
-  }
-
-  SetForegroundWindow( hwnd );
-  BringWindowToTop( hwnd );
-  SetFocus( hwnd );
-
-  if ( attached ) {
-    AttachThreadInput( currentThread, foregroundThread, FALSE );
+  DWORD lockTimeout = 0;
+  if ( SystemParametersInfo( SPI_GETFOREGROUNDLOCKTIMEOUT, 0, &lockTimeout, 0 ) ) {
+    // No SPIF_SENDCHANGE on purpose: changing the value in the session is
+    // enough, while broadcasting WM_SETTINGCHANGE would message every window
+    // and could stall on a hung one.
+    SystemParametersInfo( SPI_SETFOREGROUNDLOCKTIMEOUT, 0, (LPVOID)(UINT_PTR)0, SPIF_UPDATEINIFILE );
+    SetForegroundWindow( hwnd );
+    SystemParametersInfo( SPI_SETFOREGROUNDLOCKTIMEOUT, 0, (LPVOID)(UINT_PTR)lockTimeout, SPIF_UPDATEINIFILE );
   }
 
   if ( GetForegroundWindow() != hwnd ) {
