@@ -184,7 +184,7 @@ void Utils::Widget::acquireForeground( QWidget * widget )
   alt[ 1 ].type       = INPUT_KEYBOARD;
   alt[ 1 ].ki.wVk     = VK_MENU;
   alt[ 1 ].ki.dwFlags = KEYEVENTF_KEYUP;
-  SendInput( 2, alt, sizeof( alt ) );
+  SendInput( 2, alt, sizeof( INPUT ) );
 
   SetForegroundWindow( hwnd );
 
