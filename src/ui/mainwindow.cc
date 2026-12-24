@@ -2837,6 +2837,10 @@ void MainWindow::editPreferences()
 
   preferences.show();
 
+  // Declared before the if-block so it is also visible in the ScanPopup
+  // reload check after the block closes.
+  bool needReload = false;
+
   if ( preferences.exec() == QDialog::Accepted ) {
     Config::Preferences p = preferences.getPreferences();
 
@@ -2864,9 +2868,13 @@ void MainWindow::editPreferences()
       ui.favoritesPaneWidget->setSaveInterval( p.favoritesStoreInterval );
     }
 
-    bool needReload =
+    needReload =
       ( cfg.preferences.displayStyle != p.displayStyle || cfg.preferences.addonStyle != p.addonStyle
         || cfg.preferences.darkReaderMode != p.darkReaderMode
+        || cfg.preferences.darkReader.brightness != p.darkReader.brightness
+        || cfg.preferences.darkReader.contrast != p.darkReader.contrast
+        || cfg.preferences.darkReader.sepia != p.darkReader.sepia
+        || cfg.preferences.darkReader.grayscale != p.darkReader.grayscale
         || cfg.preferences.collapseBigArticles != p.collapseBigArticles
         || cfg.preferences.articleSizeLimit != p.articleSizeLimit
         || cfg.preferences.alwaysExpandOptionalParts != p.alwaysExpandOptionalParts // DSL format's special feature
@@ -2968,6 +2976,12 @@ void MainWindow::editPreferences()
 
   if ( scanPopup ) {
     scanPopup->refresh();
+    // refresh() only re-syncs the background; when Dark Reader adjustments
+    // or mode changed, reload all popup tabs (including the definition view)
+    // so new values apply.
+    if ( needReload ) {
+      scanPopup->reloadAllTabs();
+    }
   }
   installHotKeys();
 

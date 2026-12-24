@@ -2,12 +2,17 @@
 #include "language.hh"
 #include "preferences.hh"
 #include "help.hh"
+#include "globalbroadcaster.hh"
 #include <QDir>
 #include <QFontDatabase>
 #include <QMessageBox>
 #include <QThread>
+#include <QWebEnginePage>
 #include <QWebEngineProfile>
+#include <QWebEngineScript>
+#include <QWebEngineScriptCollection>
 #include <QWebEngineSettings>
+#include <QWebEngineView>
 #include <QStyleFactory>
 
 Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
@@ -233,6 +238,48 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
   if ( auto i = ui.darkReaderMode->findData( QVariant::fromValue( p.darkReaderMode ) ); i != -1 ) {
     ui.darkReaderMode->setCurrentIndex( i );
   }
+
+  // --- Dark Reader slider init ---
+
+  // Initial enabled state: disable slider container when mode is Off
+  ui.drSettingsContainer->setEnabled( p.darkReaderMode != Config::Dark::Off );
+
+  // Mode combo drives the whole slider container (parent setEnabled cascades)
+  connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, [ this ]( int ) {
+    ui.drSettingsContainer->setEnabled( ui.darkReaderMode->currentData().value< Config::Dark >() != Config::Dark::Off );
+  } );
+
+  // Sliders → numeric label sync (connect BEFORE setValue so labels update on load)
+  connect( ui.drBrightness, &QSlider::valueChanged, ui.drBrightnessVal, [ this ]( int v ) {
+    ui.drBrightnessVal->setText( QString::number( v ) );
+  } );
+  connect( ui.drContrast, &QSlider::valueChanged, ui.drContrastVal, [ this ]( int v ) {
+    ui.drContrastVal->setText( QString::number( v ) );
+  } );
+  connect( ui.drSepia, &QSlider::valueChanged, ui.drSepiaVal, [ this ]( int v ) {
+    ui.drSepiaVal->setText( QString::number( v ) );
+  } );
+  connect( ui.drGrayscale, &QSlider::valueChanged, ui.drGrayscaleVal, [ this ]( int v ) {
+    ui.drGrayscaleVal->setText( QString::number( v ) );
+  } );
+
+  // Now load values — labels will update via the connected signal
+  const auto & dr = p.darkReader;
+  ui.drBrightness->setValue( dr.brightness );
+  ui.drContrast->setValue( dr.contrast );
+  ui.drSepia->setValue( dr.sepia );
+  ui.drGrayscale->setValue( dr.grayscale );
+
+  // Reset to defaults
+  connect( ui.drResetBtn, &QPushButton::clicked, this, [ this ] {
+    ui.drBrightness->setValue( 100 );
+    ui.drContrast->setValue( 90 );
+    ui.drSepia->setValue( 10 );
+    ui.drGrayscale->setValue( 0 );
+  } );
+
+  // Live preview (extracted to setupDarkReaderPreview() below)
+  setupDarkReaderPreview();
 
 
 #ifndef Q_OS_WIN
@@ -543,6 +590,11 @@ Config::Preferences Preferences::getPreferences()
   p.darkMode       = ui.darkMode->currentData().value< Config::Dark >();
   p.darkReaderMode = ui.darkReaderMode->currentData().value< Config::Dark >();
 
+  p.darkReader.brightness = ui.drBrightness->value();
+  p.darkReader.contrast   = ui.drContrast->value();
+  p.darkReader.sepia      = ui.drSepia->value();
+  p.darkReader.grayscale  = ui.drGrayscale->value();
+
   p.enableMainWindowHotkey = ui.enableMainWindowHotkey->isChecked();
   p.mainWindowHotkey       = ui.mainWindowHotkey->keySequence();
   p.enableClipboardHotkey  = ui.enableClipboardHotkey->isChecked();
@@ -754,4 +806,113 @@ void Preferences::on_collapseBigArticles_toggled( bool checked )
 void Preferences::on_limitInputPhraseLength_toggled( bool checked )
 {
   ui.inputPhraseLengthLimit->setEnabled( checked );
+}
+
+void Preferences::setupDarkReaderPreview()
+{
+  auto * preview = new QWebEngineView( this );
+  preview->setFixedHeight( 160 );
+  preview->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
+
+  // setHtml() without a baseUrl gives the page an opaque (about:blank)
+  // origin, and QWebEngine blocks qrc:// sub-resources from it — static
+  // script tags and dynamic injections alike. That is why earlier preview
+  // attempts never went dark. Passing QUrl("qrc:///") as the baseUrl makes
+  // the page qrc-origin, so the synchronous script tag below loads fine
+  // and DarkReader is guaranteed to exist before the bootstrap runs.
+  const QString previewHtml = QStringLiteral( R"(
+<!doctype html>
+<html><head><meta charset="utf-8"/>
+<style>
+  body { font-family: sans-serif; padding: 10px; background: #fff; color: #222; font-size: 13px; margin: 0; }
+  h3   { margin: 0 0 6px 0; font-size: 14px; }
+  p    { margin: 4px 0; line-height: 1.45; }
+  a    { color: #0366d6; }
+  .img { display: inline-block; width: 28px; height: 28px; background: #eee;
+         border: 1px solid #ccc; vertical-align: middle; margin-right: 4px; }
+</style>
+<script src="qrc:///scripts/darkreader.js"></script>
+<script>
+  // Runs synchronously right after DarkReader — no polling, no pending cfg.
+  if ( typeof DarkReader.setFetchMethod !== 'undefined' ) {
+    DarkReader.setFetchMethod( function( url, options ) {
+      return fetch( url, Object.assign( {}, options || {}, { mode: 'no-cors' } ) );
+    } );
+  }
+  window.gdPreview = {
+    sync: function( c ) {
+      if ( c.mode === 'off' ) { DarkReader.disable(); return; }
+      // 'on' — 'auto' is already resolved to on/off in C++.
+      // DarkReader.enable() is a no-op while already enabled (upstream
+      // guard), so a fresh disable/enable cycle is required for the new
+      // values to take effect.
+      DarkReader.disable();
+      DarkReader.enable( {
+        brightness: c.brightness,
+        contrast: c.contrast,
+        sepia: c.sepia,
+        grayscale: c.grayscale
+      } );
+    }
+  };
+</script>
+</head><body>
+  <h3>Example Word</h3>
+  <p>This is a <b>bold</b> word with an <a href="#">inline link</a>.</p>
+  <p><span class="img"></span> Some surrounding context to show how
+     <b>Brightness</b>, <b>Contrast</b>, <b>Sepia</b>, and <b>Grayscale</b>
+     change the rendered page in real time.</p>
+</body></html>
+)" );
+
+  auto * page = preview->page();
+  page->setHtml( previewHtml, QUrl( QStringLiteral( "qrc:///" ) ) );
+
+  // Helper: resolve the user's selected Mode against the system theme and
+  // push the decision + current slider values into the preview page.
+  auto syncPreview = [ this, preview ]() {
+    const auto drMode = ui.darkReaderMode->currentData().value< Config::Dark >();
+    QString modeStr;
+    if ( drMode == Config::Dark::Off ) {
+      modeStr = QStringLiteral( "off" );
+    }
+    else if ( drMode == Config::Dark::On ) {
+      modeStr = QStringLiteral( "on" );
+    }
+    else { // Auto — follow system
+      modeStr = GlobalBroadcaster::isSystemDarkTheme() ? QStringLiteral( "on" ) : QStringLiteral( "off" );
+    }
+
+    // Push the resolved mode + slider values into the page module.
+    // Int values go directly, no quotes — valid JS object literal.
+    const QString js = QStringLiteral(
+                         "if (window.gdPreview) window.gdPreview.sync({"
+                         "mode: '%1', brightness: %2, contrast: %3, sepia: %4, grayscale: %5"
+                         "});" )
+                         .arg( modeStr )
+                         .arg( ui.drBrightness->value() )
+                         .arg( ui.drContrast->value() )
+                         .arg( ui.drSepia->value() )
+                         .arg( ui.drGrayscale->value() );
+
+    preview->page()->runJavaScript( js );
+  };
+
+  // Wire everything up:
+  connect( ui.drBrightness, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.drContrast, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.drSepia, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.drGrayscale, &QSlider::valueChanged, this, syncPreview );
+  connect( ui.darkReaderMode, QOverload< int >::of( &QComboBox::currentIndexChanged ), this, syncPreview );
+
+  // Once the page is up, apply the current dialog state once. DarkReader
+  // is already loaded (synchronous script tag), later slider tweaks run
+  // through the valueChanged connections above.
+  connect( page, &QWebEnginePage::loadFinished, this, [ syncPreview ]( bool ok ) {
+    if ( ok ) {
+      syncPreview();
+    }
+  } );
+
+  ui.darkReaderGroupLayout->addWidget( preview );
 }
