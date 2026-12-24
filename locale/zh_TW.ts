@@ -4454,6 +4454,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>是否從列表中移除 %1 個服務？</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>匯出腳本到檔案...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>將腳本匯出到檔案</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript （*.js）</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>寫入檔案失敗： %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>開啟腳本資料夾</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>該檔案已被網站使用 &quot;%1&quot;.要覆寫嗎？</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4586,12 +4610,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>圖示檔案名稱。相對於配置目錄。</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>僅在以分頁方式打開網站時可用。可以是檔案路徑（相對於配置目錄或絕對路徑）或直接的腳本內容。</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>由於「首選項」中未啟用「在新分頁中開啟網站字典」選項，因此該列已停用。</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>僅在以不同分頁開啟網站時可用。可以是檔案路徑（相對於設定目錄或絕對值）或直接腳本內容。較長的腳本會自動儲存到 websites/script/&lt;id&gt;_&lt;hash&gt;.js，而設定則儲存檔案路徑。</translation>
     </message>
   </context>
   <context>
