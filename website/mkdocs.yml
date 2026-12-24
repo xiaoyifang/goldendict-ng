@@ -22,6 +22,8 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.keys
   - pymdownx.smartsymbols
+  - pymdownx.tabbed:
+      alternate_style: true
 
 nav:
   - Getting started: index.md
@@ -53,6 +55,7 @@ nav:
       - Move index folder: topic_move_index_folder.md
       - External Audio Engine: ui_audioengine.md
       - Wayland: topic_wayland.md
+      - GPU Rendering Tuning: topic_gpu_rendering.md
       - Manually reindex dictionary: howto/how to manually reindex dictionary.md
   - Related tools:
       - Anki Integration: topic_anki.md
