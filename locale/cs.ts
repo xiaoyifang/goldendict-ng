@@ -4464,6 +4464,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Odstranit %1 Služby ze seznamu?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Exportovat skript do souboru...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Exportovat skript do souboru</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Nepodařilo se zapsat soubor: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Otevřít složku skriptů</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Soubor je již používán webem &quot;%1&quot;. Přepsat to?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4596,12 +4620,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Název souboru ikon. Relativní k adresáři konfigurace.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>K dispozici pouze při otevírání webových stránek v oddělených kartách. Může být cesta k souborům (relativně k adresáři konfigurací nebo absolutním) nebo přímý obsah skriptu.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Tento sloupec je zakázán, protože slovník &quot;Otevřené webové stránky v samostatné záložce&quot; není v nastavení povolen.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Dostupné pouze při otevírání webů v samostatných záložkách. Může být cesta k souboru (relativně k konfiguračnímu adresáři nebo absolutnímu) nebo přímý obsah skriptu. Dlouhé skripty se automaticky ukládají na webové stránky/skript/&lt;id&gt;_&lt;hash&gt;.js a konfigurace místo toho uloží cestu k souboru.</translation>
     </message>
   </context>
   <context>
