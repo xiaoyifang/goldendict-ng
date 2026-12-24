@@ -4577,6 +4577,30 @@ Taqi lista utjki uka arunakax &lt;a href=&quot;https://lingualibre.org/wiki/Ling
       <source>Remove %1 services from the list?</source>
       <translation>¿%1 serviciunaka tantat chhaqtayañ muntati?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Qillqata wayaqar apsuña...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Qillqata wayaqar apsuña</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Wayaqar qillqañax janiw atiskiti: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Qillqata carpeta jist’araña</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation type="unfinished">The file is already used by website &quot;%1&quot;. Overwrite it?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4710,12 +4734,12 @@ Taqi lista utjki uka arunakax &lt;a href=&quot;https://lingualibre.org/wiki/Ling
       <translation>Icono q'ipi suti. Configuración q'ipi ukar jikxatañawa.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Sapaqata ficha-n web uñstatanak jist'arañatakikiw utji. Mä q'ipi thakhixa (configuración q'ipi tuqita jan ukax jach'a) jan ukax script uñnaqawa.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Aka columna ukax jark'atäxiwa, &quot;Web aru-pirwax sapaqata ficha-n jist'araña&quot; ajlliwix Preferencias ukan janiw churatäkiti.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation type="unfinished">Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</translation>
     </message>
   </context>
   <context>
