@@ -4467,6 +4467,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>제거 %1 목록에 있는 서비스?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>스크립트를 파일로 내보내기...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>스크립트를 파일로 내보내기</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>파일 작성에 실패했습니다: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>스크립트 폴더 열기</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>해당 파일은 이미 웹사이트에서 사용 중입니다 &quot;%1&quot;. 덮어쓰기?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4599,12 +4623,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>아이콘 파일 이름. 설정 디렉터리에 대해 비교해서요.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>웹사이트를 별도의 탭에서 열었을 때만 사용 가능합니다. 파일 경로(설정 디렉터리를 기준으로 한 상대 경로 또는 절대 경로) 또는 스크립트 내용을 직접 지정할 수 있습니다.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>이 열은 비활성화된 이유는 &quot;별도의 탭에서 웹사이트 사전을 엽니다&quot; 환경설정에서 옵션이 활성화되어 있지 않습니다.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>별도의 탭에서 웹사이트를 열 때만 사용할 수 있습니다. 파일 경로(설정 디렉터리 또는 절대 기준)일 수도 있고, 직접 스크립트 콘텐츠일 수도 있습니다. 긴 스크립트는 웹사이트/스크립트에 자동으로 저장됩니다.&lt;id&gt;_&lt;hash&gt;.js 그리고 config는 대신 파일 경로를 저장합니다.</translation>
     </message>
   </context>
   <context>
