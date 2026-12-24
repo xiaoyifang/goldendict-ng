@@ -69,48 +69,6 @@ QString webSiteScriptFileName( const QString & rowId, const QString & content )
   return rowId + "_" + QString::fromLatin1( hash ) + ".js";
 }
 
-// Ownership list of files created by automatic externalization. Only these
-// are candidates for orphan cleanup; manually created files and explicit
-// exports are never touched.
-QString generatedScriptListPath()
-{
-  return QDir( webSiteScriptDirPath() ).filePath( "generated.txt" );
-}
-
-QSet< QString > readOwnedScriptFiles()
-{
-  QFile listFile( generatedScriptListPath() );
-  QSet< QString > owned;
-  if ( listFile.open( QIODevice::ReadOnly | QIODevice::Text ) ) {
-    const QStringList lines = QString::fromUtf8( listFile.readAll() ).split( '\n', Qt::SkipEmptyParts );
-    for ( const QString & line : lines ) {
-      const QString name = line.trimmed();
-      if ( !name.isEmpty() ) {
-        owned.insert( name );
-      }
-    }
-  }
-  return owned;
-}
-
-void writeOwnedScriptFiles( const QSet< QString > & owned )
-{
-  QFile listFile( generatedScriptListPath() );
-  if ( listFile.open( QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text ) ) {
-    const QStringList names = QStringList( owned.begin(), owned.end() );
-    listFile.write( names.join( QStringLiteral( "\n" ) ).toUtf8() );
-  }
-}
-
-void addOwnedScriptFile( const QString & fileName )
-{
-  QSet< QString > owned = readOwnedScriptFiles();
-  if ( !owned.contains( fileName ) ) {
-    owned.insert( fileName );
-    writeOwnedScriptFiles( owned );
-  }
-}
-
 // Canonical path of a file, falling back to the absolute path when the file
 // does not exist (canonicalFilePath() returns an empty string then).
 QString canonicalOrAbsolute( const QFileInfo & info )
@@ -119,6 +77,7 @@ QString canonicalOrAbsolute( const QFileInfo & info )
   return canonical.isEmpty() ? info.absoluteFilePath() : canonical;
 }
 
+// Remove every .js file in websites/script that no website row references.
 void cleanupWebSiteScriptFiles( const Config::WebSites & sites )
 {
   QDir scriptDir( webSiteScriptDirPath() );
@@ -136,29 +95,11 @@ void cleanupWebSiteScriptFiles( const Config::WebSites & sites )
     }
   }
 
-  // Remove owned files that are no longer referenced by the accepted config.
-  // Iterate over a snapshot: the set is modified during the loop.
-  QSet< QString > owned               = readOwnedScriptFiles();
-  const QSet< QString > ownedSnapshot = owned;
-  bool listChanged                    = false;
-  for ( const QString & name : ownedSnapshot ) {
-    const QFileInfo f( scriptDir.filePath( name ) );
-    if ( !f.exists() ) {
-      owned.remove( name );
-      listChanged = true;
-      continue;
+  const QFileInfoList files = scriptDir.entryInfoList( { "*.js" }, QDir::Files );
+  for ( const QFileInfo & f : files ) {
+    if ( !referenced.contains( canonicalOrAbsolute( f ) ) ) {
+      QFile::remove( f.absoluteFilePath() );
     }
-    if ( referenced.contains( canonicalOrAbsolute( f ) ) ) {
-      continue;
-    }
-    if ( QFile::remove( f.absoluteFilePath() ) ) {
-      owned.remove( name );
-      listChanged = true;
-    }
-  }
-
-  if ( listChanged ) {
-    writeOwnedScriptFiles( owned );
   }
 }
 
@@ -1155,7 +1096,6 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
             QSaveFile scriptFile( targetPath );
             if ( scriptFile.open( QIODevice::WriteOnly )
                  && scriptFile.write( script.toUtf8() ) == script.toUtf8().size() && scriptFile.commit() ) {
-              addOwnedScriptFile( QFileInfo( targetPath ).fileName() );
               // Store the path relative to the config dir, same convention as iconFilename.
               script = QDir( Config::getConfigDir() ).relativeFilePath( targetPath );
             }
