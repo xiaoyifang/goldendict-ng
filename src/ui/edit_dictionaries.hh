@@ -43,6 +43,10 @@ public:
     return groupsChanged;
   }
 
+  /// Removes auto-generated website scripts no longer referenced by the
+  /// accepted configuration. Call only after the configuration was saved.
+  void cleanupWebSiteScripts( const Config::WebSites & sites );
+
 protected:
 
   virtual void accept();

@@ -155,6 +155,11 @@ void EditDictionaries::rescanSources()
   acceptChangedSources( true );
 }
 
+void EditDictionaries::cleanupWebSiteScripts( const Config::WebSites & sites )
+{
+  sources.cleanupWebSiteScripts( sites );
+}
+
 void EditDictionaries::buttonBoxClicked( QAbstractButton * button )
 {
   if ( ui.buttons->buttonRole( button ) == QDialogButtonBox::ApplyRole ) {
@@ -191,8 +196,6 @@ void EditDictionaries::acceptChangedSources( bool rebuildGroups )
   cfg.forvo           = sources.getForvo();
   cfg.mediawikis      = sources.getMediaWikis();
   cfg.webSites        = sources.getWebSites();
-  // Remove auto-generated script files that are no longer referenced.
-  sources.cleanupWebSiteScripts( cfg.webSites );
   cfg.dictServers     = sources.getDictServers();
   cfg.programs        = sources.getPrograms();
   cfg.httpServices    = sources.getHttpServices();

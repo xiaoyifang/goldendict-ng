@@ -2795,6 +2795,10 @@ void MainWindow::editDictionaries( unsigned editDictionaryGroup )
 
       Config::save( cfg );
 
+      // Remove auto-generated website scripts that are no longer referenced;
+      // deferred until the replacement configuration is successfully saved.
+      dicts.cleanupWebSiteScripts( cfg.webSites );
+
       updateSuggestionList();
 
       for ( auto & dictionary : dictionaries ) {
