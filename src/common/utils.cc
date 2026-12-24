@@ -159,13 +159,37 @@ void Utils::Widget::acquireForeground( QWidget * widget )
   // the right, as WM_HOTKEY does - hand the foreground to another window.
   // Hotkeys routed through the WH_KEYBOARD_LL hook (pass-through sequences such
   // as Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot
-  // raise itself with a plain SetForegroundWindow. SwitchToThisWindow performs
-  // the switch without attaching to the foreground thread's input queue, so a
-  // hung foreground thread cannot block our GUI thread (issue #3253).
+  // raise itself with a plain SetForegroundWindow (issue #3253; reported again
+  // in #3286 because SwitchToThisWindow is unreliable for a background process).
+  //
+  // AttachThreadInput is deliberately avoided: once the input queues are
+  // coupled, SetForegroundWindow has to synchronously deactivate the foreground
+  // window, and a foreground application that stalls in its deactivation
+  // handler would block our GUI thread. A brief Alt keystroke is injected
+  // instead: Windows treats user-initiated input as a license to take the
+  // foreground, so the next SetForegroundWindow succeeds even though GoldenDict
+  // holds no foreground right of its own. SendInput neither attaches any input
+  // queue nor waits for another process, so nothing can block our GUI thread;
+  // it may be dropped by UIPI when the foreground process is elevated, in which
+  // case SwitchToThisWindow is the last resort.
   const HWND hwnd = reinterpret_cast< HWND >( widget->winId() );
+
+  if ( SetForegroundWindow( hwnd ) && GetForegroundWindow() == hwnd ) {
+    return;
+  }
+
+  INPUT alt[ 2 ]      = {};
+  alt[ 0 ].type       = INPUT_KEYBOARD;
+  alt[ 0 ].ki.wVk     = VK_MENU;
+  alt[ 1 ].type       = INPUT_KEYBOARD;
+  alt[ 1 ].ki.wVk     = VK_MENU;
+  alt[ 1 ].ki.dwFlags = KEYEVENTF_KEYUP;
+  SendInput( 2, alt, sizeof( INPUT ) );
+
   SetForegroundWindow( hwnd );
+
   if ( GetForegroundWindow() != hwnd ) {
-    SwitchToThisWindow( hwnd, TRUE );
+    SwitchToThisWindow( hwnd, FALSE );
   }
 #endif
 }
