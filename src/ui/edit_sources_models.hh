@@ -342,6 +342,9 @@ public:
     return webSitesModel.getCurrentWebSites();
   }
 
+  /// Removes auto-generated script files no longer referenced by the config.
+  void cleanupWebSiteScripts( const Config::WebSites & sites );
+
   const Config::DictServers & getDictServers() const
   {
     return dictServersModel.getCurrentDictServers();
