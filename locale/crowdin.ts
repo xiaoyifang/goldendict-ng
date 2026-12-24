@@ -4438,10 +4438,6 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Open script file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Export script to file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4451,6 +4447,14 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
     </message>
     <message>
         <source>Failed to write file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open script folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
