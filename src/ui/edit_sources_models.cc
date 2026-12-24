@@ -40,6 +40,26 @@ QString resolveWebSiteScriptFile( const QString & scriptValue )
   return info.isFile() ? info.absoluteFilePath() : QString();
 }
 
+// True when targetPath is already owned by another website row, either via a
+// duplicate id (sharing the same <id>.js) or a row pointing at the same file.
+bool webSiteScriptTargetTaken( const Config::WebSites & sites, int row, const QString & targetPath )
+{
+  const QFileInfo target( targetPath );
+  for ( int i = 0; i < sites.size(); ++i ) {
+    if ( i == row ) {
+      continue;
+    }
+    if ( sites[ i ].id == sites[ row ].id ) {
+      return true;
+    }
+    const QString other = resolveWebSiteScriptFile( sites[ i ].script );
+    if ( !other.isEmpty() && QFileInfo( other ).absoluteFilePath() == target.absoluteFilePath() ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 } // namespace
 
 #ifdef MAKE_CHINESE_CONVERSION_SUPPORT
@@ -359,7 +379,7 @@ void Sources::webSitesContextMenu( const QPoint & pos )
   QAction * exportAction = menu.addAction( tr( "Export script to file..." ) );
   // Disabled when the value is a reference to an existing file.
   exportAction->setEnabled( !script.isEmpty() && scriptFile.isEmpty() );
-  QAction * openAction = menu.addAction( tr( "Open script file" ) );
+  QAction * openAction = menu.addAction( tr( "Open script folder" ) );
   openAction->setEnabled( !scriptFile.isEmpty() );
 
   QAction * action = menu.exec( ui.webSites->viewport()->mapToGlobal( pos ) );
@@ -382,7 +402,31 @@ void Sources::webSitesContextMenu( const QPoint & pos )
 
     // Write right away with an atomic save so the file can be opened
     // afterwards; on failure keep the inline content.
-    QSaveFile file( QFileInfo( fileName ).absoluteFilePath() );
+    const QString targetPath = QFileInfo( fileName ).absoluteFilePath();
+
+    // Let the user decide when the file is referenced by another website row.
+    QString ownerName;
+    const auto & sites = webSitesModel.getCurrentWebSites();
+    for ( int i = 0; i < sites.size(); ++i ) {
+      if ( i == index.row() ) {
+        continue;
+      }
+      const QString other = resolveWebSiteScriptFile( sites[ i ].script );
+      if ( !other.isEmpty() && QFileInfo( other ).absoluteFilePath() == targetPath ) {
+        ownerName = sites[ i ].name;
+        break;
+      }
+    }
+    if ( !ownerName.isEmpty()
+         && QMessageBox::question( this,
+                                   tr( "Export script to file" ),
+                                   tr( "The file is already used by website \"%1\". Overwrite it?" ).arg( ownerName ),
+                                   QMessageBox::Ok | QMessageBox::Cancel )
+              != QMessageBox::Ok ) {
+      return;
+    }
+
+    QSaveFile file( targetPath );
     if ( !file.open( QIODevice::WriteOnly ) || file.write( script.toUtf8() ) != script.toUtf8().size()
          || !file.commit() ) {
       QMessageBox::warning( this, tr( "Export script to file" ), tr( "Failed to write file: %1" ).arg( fileName ) );
@@ -397,7 +441,9 @@ void Sources::webSitesContextMenu( const QPoint & pos )
     webSitesModel.setData( index, stored, Qt::EditRole );
   }
   else if ( action == openAction ) {
-    QDesktopServices::openUrl( QUrl::fromLocalFile( scriptFile ) );
+    // Open the containing folder instead of the file itself: on Windows, .js
+    // files are executed by Windows Script Host via the default handler.
+    QDesktopServices::openUrl( QUrl::fromLocalFile( QFileInfo( scriptFile ).absolutePath() ) );
   }
 }
 
@@ -986,8 +1032,10 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
 
         // A value that already resolves to an existing script file is a path
         // reference — keep it unchanged instead of re-externalizing it.
+        // The id must be a plain file name (no separators) and the target
+        // must not be owned by another row; otherwise keep the content inline.
         if ( resolveWebSiteScriptFile( script ).isEmpty() && script.size() > websiteScriptExternalizeThreshold
-             && !rowId.isEmpty() ) {
+             && !rowId.isEmpty() && QFileInfo( rowId ).fileName() == rowId ) {
           // Externalize long scripts to a file next to the config right away,
           // so the file on disk always matches the path stored in the config.
           QDir scriptDir( webSiteScriptDirPath() );
@@ -995,13 +1043,16 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
             QDir().mkpath( scriptDir.absolutePath() );
           }
 
-          QSaveFile scriptFile( scriptDir.filePath( rowId + ".js" ) );
-          if ( scriptFile.open( QIODevice::WriteOnly ) && scriptFile.write( script.toUtf8() ) == script.toUtf8().size()
-               && scriptFile.commit() ) {
-            // Store the path relative to the config dir, same convention as iconFilename.
-            script = QDir( Config::getConfigDir() ).relativeFilePath( scriptDir.filePath( rowId + ".js" ) );
+          const QString targetPath = scriptDir.filePath( rowId + ".js" );
+          if ( !webSiteScriptTargetTaken( webSites, index.row(), targetPath ) ) {
+            QSaveFile scriptFile( targetPath );
+            if ( scriptFile.open( QIODevice::WriteOnly )
+                 && scriptFile.write( script.toUtf8() ) == script.toUtf8().size() && scriptFile.commit() ) {
+              // Store the path relative to the config dir, same convention as iconFilename.
+              script = QDir( Config::getConfigDir() ).relativeFilePath( targetPath );
+            }
+            // On write failure, fall back to storing the content inline.
           }
-          // On write failure, fall back to storing the content inline.
         }
 
         webSites[ index.row() ].script = script;
