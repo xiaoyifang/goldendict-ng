@@ -4465,6 +4465,30 @@ Az elérhető nyelvek teljes listája megtalálható &lt;a href=&quot;https://li
       <source>Remove %1 services from the list?</source>
       <translation>Eltávolítás %1 Szolgáltatások a listán?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Szkript exportálása fájlba...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Szkript exportálása fájlba</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Nem sikerült fájlt írni: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Szkript mappa megnyitása</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>A fájlt már használja a weboldal &quot;%1&quot;. Felülírni?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4597,12 +4621,12 @@ Az elérhető nyelvek teljes listája megtalálható &lt;a href=&quot;https://li
       <translation>Ikon fájlnév. A konfigurációs könyvtárhoz képest.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Csak akkor érhető el, amikor weboldalakat külön füleken nyitunk. Lehet fájlút (konfigurációs könyvtárhoz vagy abszolúthoz viszonyítva), vagy közvetlen szkripttartalom.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Ez az oszlop le van tiltva, mert &quot;Nyisd meg a weboldal szótárt külön fülön&quot; a Beállítások beállításában nincs engedélyezve.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Csak akkor érhető el, ha weboldalakat külön füleken nyit meg. Lehet fájlútvonal (konfigurációs könyvtárhoz vagy abszolúthoz viszonyítva) vagy közvetlen szkript tartalom. A hosszú szkriptek automatikusan mentésre kerülnek a websites/script/ oldalra&lt;id&gt;_&lt;hash&gt;.js és a konfiguráció a fájl elérési útját tárolja.</translation>
     </message>
   </context>
   <context>
