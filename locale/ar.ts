@@ -4465,6 +4465,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>إزالة %1 خدمات من القائمة؟</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>تصدير السكريبت إلى ملف...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>تصدير السكريبت إلى ملف</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>جافا سكريبت (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>فشل في كتابة الملف: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>فتح مجلد السكريبت</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>الملف مستخدم بالفعل من قبل الموقع الإلكتروني &quot;%1&quot;. هل تكتب فوقه؟</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4597,12 +4621,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>اسم ملف الأيقونة. نسبة إلى دليل الإعداد.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>متاح فقط عند فتح المواقع في علامات تبويب منفصلة. يمكن أن يكون مسار الملف (نسبة إلى مجلد التكوين أو مطلق) أو محتوى البرنامج النصي المباشر.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>هذا العمود معطل لأن &quot;فتح قاموس الموقع في علامة تبويب منفصلة&quot; لم يتم تمكينه في التفضيلات.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>متاح فقط عند فتح المواقع في علامات تبويب منفصلة. يمكن أن يكون مسار ملف (بالنسبة لدليل الإعدادات أو المطلق) أو محتوى سكريبت مباشر. يتم حفظ السكربتات الطويلة تلقائيا في website/script/&lt;id&gt;_&lt;hash&gt;.js والتكوين يخزنان مسار الملف بدلا من ذلك.</translation>
     </message>
   </context>
   <context>
