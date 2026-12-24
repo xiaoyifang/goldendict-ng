@@ -138,9 +138,9 @@ void cleanupWebSiteScriptFiles( const Config::WebSites & sites )
 
   // Remove owned files that are no longer referenced by the accepted config.
   // Iterate over a snapshot: the set is modified during the loop.
-  QSet< QString > owned = readOwnedScriptFiles();
+  QSet< QString > owned               = readOwnedScriptFiles();
   const QSet< QString > ownedSnapshot = owned;
-  bool listChanged = false;
+  bool listChanged                    = false;
   for ( const QString & name : ownedSnapshot ) {
     const QFileInfo f( scriptDir.filePath( name ) );
     if ( !f.exists() ) {
