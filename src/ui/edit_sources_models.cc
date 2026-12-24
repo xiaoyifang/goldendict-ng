@@ -396,10 +396,11 @@ void Sources::webSitesContextMenu( const QPoint & pos )
     }
 
     const auto & sites = webSitesModel.getCurrentWebSites();
-    QString fileName   = QFileDialog::getSaveFileName( this,
-                                                       tr( "Export script to file" ),
-                                                       scriptDir.filePath( webSiteScriptFileName( sites[ index.row() ].id, index.row() ) ),
-                                                       tr( "JavaScript (*.js)" ) );
+    QString fileName =
+      QFileDialog::getSaveFileName( this,
+                                    tr( "Export script to file" ),
+                                    scriptDir.filePath( webSiteScriptFileName( sites[ index.row() ].id, index.row() ) ),
+                                    tr( "JavaScript (*.js)" ) );
     if ( fileName.isEmpty() ) {
       return;
     }
