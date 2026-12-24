@@ -4593,7 +4593,7 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;row&gt;.js and the config stores the file path instead.</source>
+        <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
