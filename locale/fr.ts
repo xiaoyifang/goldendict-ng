@@ -4461,6 +4461,30 @@ La liste complète des langues disponibles peut être trouvée &lt;a href=&quot;
       <source>Remove %1 services from the list?</source>
       <translation>Supprimer %1 Services de la liste ?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Exporter le script vers le fichier...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Exporter un script vers fichier</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Échec de l’écriture du fichier : %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Ouvrir un dossier de script</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Le fichier est déjà utilisé par le site web &quot;%1&quot;. Écrire-le ?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4593,12 +4617,12 @@ La liste complète des langues disponibles peut être trouvée &lt;a href=&quot;
       <translation>Nom du fichier d'icône. relatif au répertoire de configuration.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Uniquement disponible lors de l'ouverture de sites Web dans des onglets séparés. Peut être un chemin de fichier (relatif au répertoire de configuration ou absolu) ou du contenu de script direct.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Cette colonne est désactivée car l'option &quot;Ouvrir le dictionnaire du site Web dans un onglet&quot; séparé n'est pas activée dans les préférences.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Disponible uniquement lors de l’ouverture de sites web dans des onglets séparés. Peut être un chemin de fichier (relatif au répertoire de configuration ou absolu) ou du contenu direct de script. Les scripts longs sont automatiquement enregistrés sur des sites web/script/&lt;id&gt;_&lt;hash&gt;.js et la config stocke le chemin du fichier à la place.</translation>
     </message>
   </context>
   <context>

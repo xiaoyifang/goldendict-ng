@@ -4463,6 +4463,30 @@ De volledige lijst met beschikbare talen vindt u &lt;a href=&quot;https://lingua
       <source>Remove %1 services from the list?</source>
       <translation>Verwijderen %1 Diensten van de lijst?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Script exporteren naar bestand...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Exporteer script naar bestand</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Bestand kon niet worden geschreven: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Open scriptmap</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Het bestand wordt al gebruikt door de website &quot;%1&quot;. Overschrijven?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4595,12 +4619,12 @@ De volledige lijst met beschikbare talen vindt u &lt;a href=&quot;https://lingua
       <translation>Pictogram bestandsnaam. Relatief met de configuratie map.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Alleen beschikbaar bij het openen van websites op afzonderlijke tabbladen. Kan een bestandspad zijn (relatief aan configuratie-map of absolute) of directe script-inhoud.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Deze kolom is uitgeschakeld omdat &quot;Open het websitewoordenboek in apart tabblad&quot; optie niet is ingeschakeld in Voorkeuren.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Alleen beschikbaar wanneer websites worden geopend in aparte tabbladen. Kan een bestandspad zijn (ten opzichte van de configmap of absoluut) of directe scriptinhoud. Lange scripts worden automatisch opgeslagen op websites/script/&lt;id&gt;_&lt;hash&gt;.js en de config slaat in plaats daarvan het bestandspad op.</translation>
     </message>
   </context>
   <context>

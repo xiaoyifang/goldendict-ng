@@ -4457,6 +4457,30 @@ Lista e plotë e gjuhëve të disponueshme mund të gjendet &lt;a href=&quot;htt
       <source>Remove %1 services from the list?</source>
       <translation>Hiq %1 Shërbimet nga lista?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Eksporto skriptin në skedar...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Eksporto skriptin në skedar</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Dështoi të shkruajë skedarin: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Hap dosjen e skriptit</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Skedari tashmë përdoret nga faqja e internetit &quot;%1&quot;. Ta mbishkruaj?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4589,12 +4613,12 @@ Lista e plotë e gjuhëve të disponueshme mund të gjendet &lt;a href=&quot;htt
       <translation>Emri i skedarit të ikonës. Relativisht me drejtorinë e konfigurimit.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>E disponueshme vetëm kur hapni uebsajte në skeda të ndara. Mund të jetë një shteg skedari (relativ me drejtorinë e konfigurimit ose absolut) ose përmbajtje e drejtpërdrejtë e skriptës.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Kjo kolonë është çaktivizuar sepse opsioni &quot;Hap fjalorin e uebsajtit në skedë të veçantë&quot; nuk është aktivizuar në Preferenca.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>I disponueshëm vetëm kur hapen faqet e internetit në skeda të veçanta. Mund të jetë një rrugë skedari (në lidhje me direktorinë e konfigurimit ose absolute) ose përmbajtje direkte skripti. Skriptet e gjata ruhen automatikisht në faqe/skripte/&lt;id&gt;_&lt;hash&gt;.js dhe konfigurimi ruan rrugën e skedarit në vend të kësaj.</translation>
     </message>
   </context>
   <context>

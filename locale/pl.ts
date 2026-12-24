@@ -4465,6 +4465,30 @@ Pełną listę dostępnych języków można znaleźć &lt;a href=&quot;https://l
       <source>Remove %1 services from the list?</source>
       <translation>Usuń %1 Usługi z listy?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Eksportuj skrypt do pliku...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Eksportuj skrypt do pliku</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Nie udało się zapisać pliku: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Otwórz folder skryptów</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Plik jest już używany przez stronę internetową &quot;%1&quot;. Nadpisać?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4597,12 +4621,12 @@ Pełną listę dostępnych języków można znaleźć &lt;a href=&quot;https://l
       <translation>Nazwa pliku ikony. Względem katalogu konfiguracji.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Dostępne tylko podczas otwierania stron internetowych w oddzielnych kartach. Może to być ścieżka pliku (względem katalogu konfiguracji lub bezwzględna) lub bezpośrednia zawartość skryptu.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Ta kolumna jest wyłączona, ponieważ opcja „Otwórz słownik internetowy w osobnej karcie” nie jest włączona w Preferencjach.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Dostępne tylko podczas otwierania stron internetowych w osobnych zakładkach. Może to być ścieżka pliku (względem katalogu konfiguracyjnego lub absolutnego) lub bezpośrednia zawartość skryptu. Długie skrypty są automatycznie zapisywane na stronach internetowych/skryptach/&lt;id&gt;_&lt;hash&gt;.js, a konfiguracja zapisuje ścieżkę do pliku.</translation>
     </message>
   </context>
   <context>

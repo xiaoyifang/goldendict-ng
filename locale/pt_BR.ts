@@ -4473,6 +4473,30 @@ A lista completa de idiomas disponíveis pode ser encontrada &lt;a href=&quot;ht
       <source>Remove %1 services from the list?</source>
       <translation>Remover %1 Serviços da lista?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Exportar script para arquivo...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Exportar script para arquivo</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Falha ao gravar o arquivo: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Abrir pasta de script</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>O arquivo já é usado pelo site &quot;%1&quot;. Sobrescreva?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4605,12 +4629,12 @@ A lista completa de idiomas disponíveis pode ser encontrada &lt;a href=&quot;ht
       <translation>Nome do arquivo ícone. Relativo ao diretório de configuração.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Apenas disponível quando sites são abertos em abas separadas. Pode ser um caminho do arquivo (relativo ao diretório de configuração ou absoluto) ou um conteúdo direto de script.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Esta coluna está desabilitada porque o dicionário &quot;Abrir site em uma guia separada&quot; opção não está ativada nas Preferências.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Disponível apenas ao abrir sites em abas separadas. Pode ser um caminho de arquivo (relativo ao diretório de configuração ou absoluto) ou conteúdo direto de script. Scripts longos são salvos automaticamente em sites/script/&lt;id&gt;_&lt;hash&gt;.js e a configuração armazena o caminho do arquivo em vez disso.</translation>
     </message>
   </context>
   <context>

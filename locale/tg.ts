@@ -4465,6 +4465,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Хизматрасониҳои %1 аз рӯйхат тоза карда шаванд?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Содироти скрипт ба файл...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Содироти скрипт ба файл</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Навиштани файл муяссар нашуд: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Кушодани ҷузвдони скриптҳо</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation type="unfinished">The file is already used by website &quot;%1&quot;. Overwrite it?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4597,12 +4621,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Номи файли нишона. Вобаста ба феҳристи танзимот.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Танҳо ҳангоми кушодани вебсайтҳо дар варақаҳои алоҳида дастрас аст. Метавонад роҳи файл (нисбат ба феҳристи танзимот ё мутлақ) ё мундариҷаи мустақими скрипт бошад.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Ин сутун ғайрифаъол аст, зеро имконоти "Кушодани луғати вебсайт дар варақаи алоҳида" дар Танзимот фаъол нест.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation type="unfinished">Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</translation>
     </message>
   </context>
   <context>

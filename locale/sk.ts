@@ -4455,6 +4455,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Odstrániť %1 Služby zo zoznamu?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Exportovať skript do súboru...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Exportovať skript do súboru</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Nepodarilo sa zapísať súbor: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Otvoriť priečinok skriptov</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Súbor už používa webová stránka &quot;%1&quot;. Prepísať to?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4587,12 +4611,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Názov súboru ikony. Vzťahuje sa k adresáru s konfiguráciou.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Dostupné len pri otváraní webových stránok v samostatných kartách. Môže byť cesta k súboru (relatívna k adresáru s konfiguráciou alebo absolútna) alebo priamy obsah skriptu.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Tento stĺpec je zakázaný, pretože možnosť "Otvoriť webový slovník v samostatnej karte" nie je povolená v Nastaveniach.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Dostupné iba pri otváraní webových stránok v samostatných záložkách. Môže byť cesta k súboru (relatívna k konfiguračnému adresáru alebo absolútne) alebo priamy obsah skriptu. Dlhé skripty sa automaticky ukladajú na webové stránky/skripty/&lt;id&gt;_&lt;hash&gt;.js a konfigurácia namiesto toho uloží cestu k súboru.</translation>
     </message>
   </context>
   <context>

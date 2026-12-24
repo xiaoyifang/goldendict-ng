@@ -4466,6 +4466,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation type="unfinished">Remove %1 services from the list?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Sifeẓ askan n useɣẓan ɣer ufaylu...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Sifeẓ askan n useɣẓan ɣer ufaylu</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Tuccḍa deg tira n ufaylu: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Ldi afaylu n iseqqanen</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Asnas-a yettwasqedec yakan s uzeṭṭa &quot;%1&quot;. Ad t-id-beddeleḍ?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4598,12 +4622,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation type="unfinished">Icon file name. Relative to the config directory.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation type="unfinished">Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation type="unfinished">This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Yella kan mi ara d-lmeden Isnasen deg yiccer nniḍen. Yezmer ad yili d abrid n ufaylu (yerza abrid n unegzum n tecḍeḍt neɣ d amellil) neɣ d agbur n weskar usrid. Isakaren ɣezzifen ttwaḥerzen s wudem awurman ɣer websites/script/&lt;id&gt;_&lt;hash&gt;.js sakin anegzum yesmekday abrid n ufaylu deg wadeg-is.</translation>
     </message>
   </context>
   <context>

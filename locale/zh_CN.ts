@@ -4453,6 +4453,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>从列表中删除 %1 个服务？</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>导出脚本到文件...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>将脚本导出到文件</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript （*.js）</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>文件写入失败： %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>打开脚本文件夹</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>该文件已被网站使用 &quot;%1&quot;.覆盖它？</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4585,12 +4609,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>图标文件名。相对于配置目录。</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>仅当以单独标签打开网站时可用。可以是文件路径(相对于配置目录或绝对目录)，也可以是直接脚本内容。</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>此列已禁用，因为 &quot;打开网站字典在单独标签&quot; 选项中未在“首选项”中启用。</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>仅在以不同标签页打开网站时可用。可以是文件路径（相对于配置文件目录或绝对路径）或直接脚本内容。较长的脚本会自动保存到 websites/script/&lt;id&gt;_&lt;hash&gt;.js，而配置则存储文件路径。</translation>
     </message>
   </context>
   <context>

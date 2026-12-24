@@ -4466,6 +4466,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Видалити %1 Послуги зі списку?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Експортувати скрипт у файл...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Експортувати скрипт у файл</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Не вдалося записати файл: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Відкрити папку скриптів</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Файл уже використовується вебсайтом &quot;%1&quot;. Переписати його?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4598,12 +4622,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Ім'я файлу значків відноситься до каталогу конфігурації.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Доступно тільки при відкритті сайтів в окремих вкладках. Може бути шлях до файлу (відносно каталогу конфігурації або абсолютний) або прямий зміст скриптів.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Цей стовпець вимкнено через те, що &quot;Відкрити словник веб-сайту в окремій вкладці&quot; параметр не увімкнено у «Налаштуванні».</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Доступно лише при відкритті вебсайтів у окремих вкладках. Може бути шляхом до файлу (відносно каталогу конфігурації або абсолютом) або прямим вмістом скриптів. Довгі скрипти автоматично зберігаються на вебсайтах/скриптах/&lt;id&gt;_&lt;hash&gt;.js, а конфігурація зберігає шлях до файлу замість цього.</translation>
     </message>
   </context>
   <context>

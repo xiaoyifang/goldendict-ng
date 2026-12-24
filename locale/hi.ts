@@ -4446,6 +4446,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>हटाएं %1 सूची में से सेवाएँ?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>स्क्रिप्ट को फ़ाइल में निर्यात करें...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>स्क्रिप्ट को फ़ाइल में निर्यात करें</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>जावास्क्रिप्ट (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>फ़ाइल लिखने में विफल: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>स्क्रिप्ट फ़ोल्डर खोलें</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>यह फ़ाइल पहले से ही वेबसाइट द्वारा उपयोग की जा रही है &quot;%1&quot;. इसे ओवरराइट कर दें?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4578,12 +4602,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>आइकन फ़ाइल का नाम। कॉन्फ़िगरेशन निर्देशिका के सापेक्ष।</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>केवल अलग-अलग टैब में वेबसाइट खोलते समय उपलब्ध है। एक फ़ाइल पथ (कॉन्फ़िगरेशन निर्देशिका या निरपेक्ष के सापेक्ष) या प्रत्यक्ष स्क्रिप्ट सामग्री हो सकती है।</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>यह स्तंभ अक्षम किया गया है क्योंकि &quot;वेबसाइट शब्दकोश को अलग टैब में खोलें&quot; प्राथमिकताएँ में विकल्प सक्षम नहीं है।</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>केवल तब उपलब्ध जब वेबसाइटें अलग-अलग टैब में खोलती हैं। यह एक फ़ाइल पथ (config directory या absolute के सापेक्ष) या सीधे स्क्रिप्ट सामग्री हो सकती है। लंबी स्क्रिप्ट्स स्वचालित रूप से वेबसाइटों/स्क्रिप्ट/ में सहेजी जाती हैं।&lt;id&gt;_&lt;hash&gt;.js और कॉन्फ़िग फ़ाइल पथ को स्टोर करता है।</translation>
     </message>
   </context>
   <context>

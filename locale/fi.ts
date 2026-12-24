@@ -4466,6 +4466,30 @@ Täydellinen luettelo saatavilla olevista kielistä löytyy &lt;a href=&quot;htt
       <source>Remove %1 services from the list?</source>
       <translation>Poista %1 Palvelut listalta?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Vie skripti tiedostoon...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Vie skripti tiedostoon</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Tiedoston kirjoittaminen epäonnistui: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Avaa skriptikansio</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Tiedostoa käyttää jo verkkosivusto &quot;%1&quot;. Ylikirjoittaa se?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4598,12 +4622,12 @@ Täydellinen luettelo saatavilla olevista kielistä löytyy &lt;a href=&quot;htt
       <translation>Kuvakkeen tiedoston nimi. Suhteellinen asetuskansioon.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Saatavilla vain, kun sivustoja avataan erillisillä välilehdillä. Voi olla tiedostopolku (suhteessa config hakemistoon tai absoluuttiin) tai suora skriptin sisältö.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Tämä sarake on pois päältä, koska &quot;Avaa verkkosivujen sanakirja erillisessä välilehdessä&quot; ei ole käytössä asetuksissa.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Saatavilla vain, kun avaat verkkosivustot erillisillä välilehdillä. Voi olla tiedostopolku (suhteessa konfiguraatiohakemistoon tai absoluuttiseen sisältöön) tai suora skriptisisältö. Pitkät skriptit tallennetaan automaattisesti verkkosivuihin/skriptiin/&lt;id&gt;_&lt;hash&gt;.js ja konfiguraatio tallentaa tiedostopolun sen sijaan.</translation>
     </message>
   </context>
   <context>

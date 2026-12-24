@@ -4464,6 +4464,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation type="unfinished">Remove %1 services from the list?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>co'a datnyvei fi lo'i tcita se tcita...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>co'a datnyvei fi lo'i tcita se tcita</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>kucli lo nu tcika datnyvei lo ciska: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>kalri lo datnyvei mlatu</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>lo datnyvei cu purci lo nu pilno ke'i lo kibystu &quot;%1&quot; . xu catni benji?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4596,12 +4620,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>pilka ciska cmene. se jaurbe'i lo setyveimei.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>.i pajyrai de'u lo nu cisku kibystu lo nitslu. ku'o jai fi lo ciska veimei (se jaurbe'i lo setyveimei kei ja lo dunli) ja lo dunli jaitci kancu.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>ti danlu na'e se cfagau ki'u lo nu la'o zoi. "&quot;Open website dictionary in separate tab&quot;" .zoi rincukla na'e se cfagau e'o lo setycku.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>kakneinna lo nu kalte lo kibystu fi lo drata selpapri . kakne lo nu sidbo lo cukta stuzi gi'e se pilno lo tcita . lo xanka cukta cu se stura lo kibystu/script/&lt;id&gt;_&lt;hash&gt;.js . </translation>
     </message>
   </context>
   <context>

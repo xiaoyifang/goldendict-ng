@@ -4456,6 +4456,30 @@ Có thể tìm thấy danh sách đầy đủ các ngôn ngữ khả dụng &lt;
       <source>Remove %1 services from the list?</source>
       <translation>Xóa %1 dịch vụ khỏi danh sách?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Xuất script ra tệp...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Xuất script ra tệp</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Không ghi được tệp: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Mở thư mục script</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Tệp này đã được trang web sử dụng &quot;%1&quot;. Ghi đè nó à?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4588,12 +4612,12 @@ Có thể tìm thấy danh sách đầy đủ các ngôn ngữ khả dụng &lt;
       <translation>Tên tệp biểu tượng. Tương đối so với thư mục cấu hình.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Chỉ khả dụng khi mở trang web trong các tab riêng biệt. Có thể là đường dẫn tệp (tương đối với thư mục cấu hình hoặc tuyệt đối) hoặc nội dung tập lệnh trực tiếp.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Cột này bị vô hiệu hóa vì tùy chọn "Mở từ điển trang web trong tab riêng biệt" không được bật trong Tùy chọn.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Chỉ khả dụng khi mở các trang web trong các tab riêng biệt. Có thể là đường dẫn tệp (liên quan đến thư mục cấu hình hoặc tuyệt đối) hoặc nội dung script trực tiếp. Các script dài được tự động lưu vào website/script/&lt;id&gt;_&lt;hash&gt;.js và cấu hình lưu lại đường dẫn tệp thay thế.</translation>
     </message>
   </context>
   <context>

@@ -4468,6 +4468,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Отстрани %1 Услуги од листата?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Извези скрипта во датотека...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Извези скрипта во датотека</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Не успеа да се запише датотека: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Отвори папка со скрипти</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Датотеката веќе ја користи веб-страницата &quot;%1&quot;. Да го препишам?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4600,12 +4624,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Име на датотека со икона. Релативно на конфигурацискиот директориум.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Достапно само кога отворате веб-страници во одделни јазичиња. Може да биде патека до датотека (релативна на конфигурацискиот директориум или апсолутна) или директна содржина на скрипта.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Оваа колона е оневозможена бидејќи опцијата \"Отвори речник на веб-страница во посебно јазиче\" не е овозможена во Преференци.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Достапно само при отворање веб-страници во одделни јазичиња. Може да биде патека до датотека (во однос на директориумот на конфигурација или апсолутно) или директно содржина на скриптата. Долгите скрипти автоматски се зачувуваат на веб-страници/скрипти/&lt;id&gt;_&lt;hash&gt;.js и конфигурацијата ја чува патеката на датотеката наместо тоа.</translation>
     </message>
   </context>
   <context>
