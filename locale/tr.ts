@@ -4461,6 +4461,30 @@ Mevcut dillerin tam listesi burada bulunabilir &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Kaldır %1 Listedeki hizmetler?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Betiği dosyaya aktar...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Betiği dosyaya dışa aktar</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Dosya yazılması başarısız oldu: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Betik klasörünü aç</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Dosya zaten web sitesi tarafından kullanılıyor &quot;%1&quot;. Üzerine mi yazacaksın?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4593,12 +4617,12 @@ Mevcut dillerin tam listesi burada bulunabilir &lt;a href=&quot;https://linguali
       <translation>Simge dosya adı. Yapılandırma dizinine göre.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Sadece web sitelerini ayrı sekmelerde açıldığında kullanılabilir. Dosya yolu (yapılandırma dizinine veya mutlak olarak göreli) veya doğrudan script içeriği olabilir.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Bu sütun devre dışı bırakıldı çünkü &quot;Web sitesi sözlüğünü ayrı sekmede aç&quot; seçeneği Tercihler'de etkinleştirilmemiştir.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Yalnızca web sitelerini ayrı sekmelerde açıldığında kullanılabilir. Dosya yolu (config dizinine veya mutlak ile ilişkili) veya doğrudan betik içeriği olabilir. Uzun betikler otomatik olarak websites/script/ sayfasına kaydedilir&lt;id&gt;_&lt;hash&gt;.js ve config dosya yolunu saklar.</translation>
     </message>
   </context>
   <context>
