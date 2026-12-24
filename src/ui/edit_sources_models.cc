@@ -422,7 +422,7 @@ void Sources::webSitesContextMenu( const QPoint & pos )
                                    tr( "Export script to file" ),
                                    tr( "The file is already used by website \"%1\". Overwrite it?" ).arg( ownerName ),
                                    QMessageBox::Ok | QMessageBox::Cancel )
-              != QMessageBox::Ok ) {
+           != QMessageBox::Ok ) {
       return;
     }
 
