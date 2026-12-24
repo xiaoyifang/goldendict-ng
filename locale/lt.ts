@@ -4462,6 +4462,30 @@ visą galimų kalbų sąrašą rasite &lt;a href=&quot;https://lingualibre.org/w
       <source>Remove %1 services from the list?</source>
       <translation>Pašalinti %1 Paslaugos iš sąrašo?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Eksportuoti skriptą į failą...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Eksportuoti scenarijų į failą</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Nepavyko parašyti failo: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Atidaryti scenarijaus aplanką</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Failas jau naudojamas svetainėje &quot;%1&quot;. Perrašyti?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4594,12 +4618,12 @@ visą galimų kalbų sąrašą rasite &lt;a href=&quot;https://lingualibre.org/w
       <translation>Piktogramos failo pavadinimas. Palyginti su konfigūracijos katalogu.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Galima tik atidarant svetaines atskiruose skirtukuose. Gali būti failo kelias (atsižvelgiant į konfigūracijos katalogą arba absoliutus) arba tiesioginis scenarijaus turinys.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Šis stulpelis išjungtas, nes &quot;Atidarykite svetainės žodyną atskirame skirtuke&quot; parinktis neįjungta nuostatose.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Prieinama tik atidarius svetaines atskiruose skirtukose. Gali būti failo kelias (atsižvelgiant į konfigūracijos katalogą arba absoliutą) arba tiesioginis scenarijų turinys. Ilgi scenarijai automatiškai išsaugomi svetainėse/skriptuose/&lt;id&gt;_&lt;hash&gt;.js ir konfigūracija saugo failo kelią.</translation>
     </message>
   </context>
   <context>
