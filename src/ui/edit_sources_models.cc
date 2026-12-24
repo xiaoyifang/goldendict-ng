@@ -18,7 +18,7 @@
 
 namespace {
 
-// Inline scripts longer than this are externalized to websites/script/<id>.js
+// Inline scripts longer than this are externalized to websites/script/<id>_<row>.js
 constexpr qsizetype websiteScriptExternalizeThreshold = 2048;
 
 QString webSiteScriptDirPath()
@@ -40,8 +40,8 @@ QString resolveWebSiteScriptFile( const QString & scriptValue )
   return info.isFile() ? info.absoluteFilePath() : QString();
 }
 
-// True when targetPath is already owned by another website row, either via a
-// duplicate id (sharing the same <id>.js) or a row pointing at the same file.
+// True when targetPath is already owned by another website row pointing at
+// the same script file.
 bool webSiteScriptTargetTaken( const Config::WebSites & sites, int row, const QString & targetPath )
 {
   const QFileInfo target( targetPath );
@@ -49,15 +49,19 @@ bool webSiteScriptTargetTaken( const Config::WebSites & sites, int row, const QS
     if ( i == row ) {
       continue;
     }
-    if ( sites[ i ].id == sites[ row ].id ) {
-      return true;
-    }
     const QString other = resolveWebSiteScriptFile( sites[ i ].script );
     if ( !other.isEmpty() && QFileInfo( other ).absoluteFilePath() == target.absoluteFilePath() ) {
       return true;
     }
   }
   return false;
+}
+
+// Script file name for a website row: websites/script/<id>_<row>.js, where
+// <row> matches the 1-based row number shown in the table.
+QString webSiteScriptFileName( const QString & rowId, int row )
+{
+  return rowId + "_" + QString::number( row + 1 ) + ".js";
 }
 
 } // namespace
@@ -394,7 +398,7 @@ void Sources::webSitesContextMenu( const QPoint & pos )
     const auto & sites = webSitesModel.getCurrentWebSites();
     QString fileName   = QFileDialog::getSaveFileName( this,
                                                        tr( "Export script to file" ),
-                                                       scriptDir.filePath( sites[ index.row() ].id + ".js" ),
+                                                       scriptDir.filePath( webSiteScriptFileName( sites[ index.row() ].id, index.row() ) ),
                                                        tr( "JavaScript (*.js)" ) );
     if ( fileName.isEmpty() ) {
       return;
@@ -933,7 +937,7 @@ QVariant WebSitesModel::headerData( int section, Qt::Orientation orientation, in
         return tr( "Icon file name. Relative to the config directory." );
       case 4:
         return tr(
-          "Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/<id>.js and the config stores the file path instead." );
+          "Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/<id>_<row>.js and the config stores the file path instead." );
       default:
         return QVariant();
     }
@@ -1043,7 +1047,7 @@ bool WebSitesModel::setData( const QModelIndex & index, const QVariant & value, 
             QDir().mkpath( scriptDir.absolutePath() );
           }
 
-          const QString targetPath = scriptDir.filePath( rowId + ".js" );
+          const QString targetPath = scriptDir.filePath( webSiteScriptFileName( rowId, index.row() ) );
           if ( !webSiteScriptTargetTaken( webSites, index.row(), targetPath ) ) {
             QSaveFile scriptFile( targetPath );
             if ( scriptFile.open( QIODevice::WriteOnly )
