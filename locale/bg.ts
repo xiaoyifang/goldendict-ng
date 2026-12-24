@@ -4467,6 +4467,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Премахнете %1 Услуги от списъка?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Експортиране на скрипт във файл...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Експортиране на скрипт във файл</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Неуспешно записване на файл: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Отваряне на папката със скрипт</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Файлът вече се използва от уебсайта &quot;%1&quot;. Да го презапиша?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4599,12 +4623,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Име на файл с икона. Относително спрямо директорията за конфигурация.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Достъпно само при отваряне на уебсайтове в отделни раздели. Може да бъде път до файл (относителен спрямо конфигурационната директория или абсолютен) или директно съдържание на скрипта.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Тази колона е деактивирана, защото опцията &quot;Отваряне на уебсайт речник в отделен раздел&quot; не е активирана в Настройки.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Наличен само при отваряне на уебсайтове в отделни раздели. Може да бъде път до файла (спрямо конфигурационната директория или абсолют) или директно съдържание на скрипт. Дългите скриптове се запазват автоматично в уебсайтове/скрипт/&lt;id&gt;_&lt;hash&gt;.js и конфигурацията съхранява пътя към файла вместо това.</translation>
     </message>
   </context>
   <context>
