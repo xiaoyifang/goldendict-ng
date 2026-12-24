@@ -342,6 +342,9 @@ public:
     return webSitesModel.getCurrentWebSites();
   }
 
+  /// Removes auto-generated script files no longer referenced by the config.
+  void cleanupWebSiteScripts( const Config::WebSites & sites );
+
   const Config::DictServers & getDictServers() const
   {
     return dictServersModel.getCurrentDictServers();
@@ -416,6 +419,7 @@ private slots:
 
   void on_addWebSite_clicked();
   void on_removeWebSite_clicked();
+  void webSitesContextMenu( const QPoint & pos );
 
   void on_removeDictServer_clicked();
   void on_addDictServer_clicked();

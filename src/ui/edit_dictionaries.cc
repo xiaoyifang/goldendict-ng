@@ -155,6 +155,11 @@ void EditDictionaries::rescanSources()
   acceptChangedSources( true );
 }
 
+void EditDictionaries::cleanupWebSiteScripts( const Config::WebSites & sites )
+{
+  sources.cleanupWebSiteScripts( sites );
+}
+
 void EditDictionaries::buttonBoxClicked( QAbstractButton * button )
 {
   if ( ui.buttons->buttonRole( button ) == QDialogButtonBox::ApplyRole ) {
