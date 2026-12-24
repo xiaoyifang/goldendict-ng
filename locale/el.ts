@@ -4466,6 +4466,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Αφαίρεση %1 Υπηρεσίες από τη λίστα;</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Εξαγωγή σεναρίου σε αρχείο...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Εξαγωγή σεναρίου σε αρχείο</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Αποτυχία εγγραφής αρχείου: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Άνοιγμα φακέλου σεναρίου</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Το αρχείο χρησιμοποιείται ήδη από τον ιστότοπο &quot;%1&quot;. Να το αντικαταστήσω;</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4598,12 +4622,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Όνομα αρχείου εικονιδίου. Σε σχέση με τον κατάλογο ρυθμίσεων.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Διαθέσιμο μόνο όταν ανοίγετε ιστοσελίδες σε ξεχωριστές καρτέλες. Μπορεί να είναι μια διαδρομή αρχείου (σε σχέση με τον κατάλογο ρύθμισης ή απόλυτο) ή άμεση δέσμη ενεργειών περιεχομένου.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Αυτή η στήλη είναι απενεργοποιημένη επειδή το λεξικό &quot;Open website σε ξεχωριστή καρτέλα&quot; επιλογή δεν είναι ενεργοποιημένη στις Προτιμήσεις.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Διαθέσιμο μόνο όταν ανοίγετε ιστοσελίδες σε ξεχωριστές καρτέλες. Μπορεί να είναι διαδρομή αρχείου (σχετική με τον κατάλογο ρυθμίσεων ή απόλυτο) ή περιεχόμενο άμεσου σεναρίου. Τα μεγάλα σενάρια αποθηκεύονται αυτόματα σε ιστοσελίδες/script/&lt;id&gt;_&lt;hash&gt;.js και η ρύθμιση αποθηκεύει τη διαδρομή του αρχείου αντί γι' αυτό.</translation>
     </message>
   </context>
   <context>
