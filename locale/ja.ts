@@ -4456,6 +4456,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>削除 %1 リストのサービス?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>スクリプトをファイルにエクスポートします...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>スクリプトをファイルにエクスポート</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>ファイルの書き込みに失敗しました: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>スクリプトフォルダーを開く</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>このファイルはすでにウェブサイトで使用されています &quot;%1&quot;.上書きする?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4588,12 +4612,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>アイコンのファイル名（設定フォルダからの相対パス）</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>別タブでウェブサイトを開く場合にのみ利用可能。ファイルパス（設定フォルダからの相対パスまたは絶対パス）またはスクリプトを直接指定できる。</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>環境設定で「別タブでオンライン辞書を開く」オプションが有効になっていないため、この列は無効である。</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>ウェブサイトを別タブで開いた場合にのみ利用可能。ファイルパス(設定ディレクトリまたは絶対座標)または直接スクリプトコンテンツでも構いません。長いスクリプトは自動的にウェブサイト/スクリプトに保存されます。&lt;id&gt;_&lt;hash&gt;.js と、その代わりに config がファイルパスを保存します。</translation>
     </message>
   </context>
   <context>
