@@ -4451,6 +4451,30 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <source>Remove %1 services from the list?</source>
       <translation>Выдаліць службы %1 са спіса?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Экспартаваць скрыпт у файл...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Экспартаваць скрыпт у файл</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Не ўдалося запісаць файл: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Адкрыць папку са скрыптамі</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation type="unfinished">The file is already used by website &quot;%1&quot;. Overwrite it?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4583,12 +4607,12 @@ Full list of availiable languages can be found &lt;a href=&quot;https://linguali
       <translation>Імя файла значка. Адносна каталога канфігурацыі.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Даступна толькі пры адкрыцці вэб-сайтаў у асобных укладках. Можа быць шляхам да файла (адносна каталога канфігурацыі або абсалютным) або непасрэдным зместам скрыпта.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Гэты слупок адключаны, таму што опцыя &quot;Адкрыць слоўнік вэб-сайтаў у асобнай укладцы&quot; не ўключана ў Наладах.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation type="unfinished">Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</translation>
     </message>
   </context>
   <context>
