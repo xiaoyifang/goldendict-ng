@@ -410,7 +410,6 @@ void Sources::webSitesContextMenu( const QPoint & pos )
 
     // Let the user decide when the file is referenced by another website row.
     QString ownerName;
-    const auto & sites = webSitesModel.getCurrentWebSites();
     for ( int i = 0; i < sites.size(); ++i ) {
       if ( i == index.row() ) {
         continue;
