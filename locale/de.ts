@@ -4460,6 +4460,30 @@ Eine vollständige Liste der verfügbaren Sprachen ist &lt;a href=&quot;https://
       <source>Remove %1 services from the list?</source>
       <translation>Entfernen %1 Dienstleistungen aus der Liste?</translation>
     </message>
+    <message>
+      <source>Export script to file...</source>
+      <translation>Skript in Datei exportieren...</translation>
+    </message>
+    <message>
+      <source>Export script to file</source>
+      <translation>Skript in Datei exportieren</translation>
+    </message>
+    <message>
+      <source>JavaScript (*.js)</source>
+      <translation>JavaScript (*.js)</translation>
+    </message>
+    <message>
+      <source>Failed to write file: %1</source>
+      <translation>Datei konnte nicht geschrieben werden: %1</translation>
+    </message>
+    <message>
+      <source>Open script folder</source>
+      <translation>Skriptordner öffnen</translation>
+    </message>
+    <message>
+      <source>The file is already used by website &quot;%1&quot;. Overwrite it?</source>
+      <translation>Die Datei wird bereits von der Website verwendet &quot;%1&quot;. Überschreiben?</translation>
+    </message>
   </context>
   <context>
     <name>TextToSpeechSource</name>
@@ -4592,12 +4616,12 @@ Eine vollständige Liste der verfügbaren Sprachen ist &lt;a href=&quot;https://
       <translation>Name der Symboldatei. Relativ zum Konfigurationsverzeichnis.</translation>
     </message>
     <message>
-      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content.</source>
-      <translation>Nur verfügbar, wenn Webseiten in separaten Tabs geöffnet werden. Kann ein Dateipfad (relativ zum Konfigurationsverzeichnis oder absolut) oder direkter Skriptinhalt sein.</translation>
-    </message>
-    <message>
       <source>This column is disabled because &quot;Open website dictionary in separate tab&quot; option is not enabled in Preferences.</source>
       <translation>Diese Spalte ist deaktiviert, da das &quot;Website-Wörterbuch in einem separaten Tab "&quot; " nicht in den Einstellungen aktiviert ist.</translation>
+    </message>
+    <message>
+      <source>Only available when opening websites in separate tabs. Can be a file path (relative to config directory or absolute) or direct script content. Long scripts are automatically saved to websites/script/&lt;id&gt;_&lt;hash&gt;.js and the config stores the file path instead.</source>
+      <translation>Nur verfügbar, wenn Websites in separaten Registerkarten geöffnet werden. Kann ein Dateipfad (relativ zum Konfigurationsverzeichnis oder absolut) oder direkte Skriptinhalte sein. Lange Skripte werden automatisch auf Websites/Skript/ gespeichert.&lt;id&gt;_&lt;hash&gt;.js und die Konfiguration speichert stattdessen den Dateipfad.</translation>
     </message>
   </context>
   <context>
