@@ -913,7 +913,9 @@ struct Class
 
   QDateTime timeForNewReleaseCheck; // Last time when the release was checked.
 
-  QString skippedRelease; // Empty by default
+  QString advertisedReleaseVersion;   // Newest release version already advertised to the user, empty if none.
+  QString advertisedReleaseUrl;       // Download page URL matching advertisedReleaseVersion.
+  bool advertisedReleaseAcknowledged; // True once the user opened the advertised release page.
 
   bool showingDictBarNames;
 
@@ -932,6 +934,7 @@ struct Class
     lastPopupGroupId( 0 ),
     pinPopupWindow( false ),
     timeForNewReleaseCheck( QDateTime() ),
+    advertisedReleaseAcknowledged( false ),
     showingDictBarNames( false ),
     maxHeadwordSize( 256U ),
     maxHeadwordsToExpand( 0 )

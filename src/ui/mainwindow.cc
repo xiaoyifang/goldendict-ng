@@ -229,6 +229,8 @@ Dictionary::WordMatchMode toWordMatchMode( Config::SearchMode mode )
 }
 } // namespace
 
+static bool isNewerVersion( const QString & candidate, const QString & reference );
+
 MainWindow::MainWindow( Config::Class & cfg_ ):
   trayIcon( nullptr ),
   foundInDictsLabel( &dictsPaneTitleBar ),
@@ -1124,6 +1126,15 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
 
   iconSizeActionTriggered( nullptr );
 
+  // Rebuild the Help menu release notice from the previous run without waiting for a new check.
+  if ( !cfg.advertisedReleaseVersion.isEmpty() && !cfg.advertisedReleaseUrl.isEmpty()
+       && isNewerVersion( cfg.advertisedReleaseVersion, PROGRAM_VERSION ) ) {
+    advertiseNewRelease( cfg.advertisedReleaseVersion,
+                         cfg.advertisedReleaseUrl,
+                         false,
+                         !cfg.advertisedReleaseAcknowledged );
+  }
+
   if ( cfg.preferences.checkForNewReleases ) {
     QTimer::singleShot( 10000, this, &MainWindow::checkNewRelease );
   }
@@ -1946,6 +1957,7 @@ void MainWindow::trayIconUpdateOrInit()
       trayIcon->setToolTip( QApplication::applicationName() );
       trayIcon->setIcon( icon );
       connect( trayIcon, &QSystemTrayIcon::activated, this, &MainWindow::trayIconActivated );
+      connect( trayIcon, &QSystemTrayIcon::messageClicked, this, &MainWindow::trayMessageClicked );
       trayIcon->show();
     }
     else {
@@ -2010,6 +2022,7 @@ void MainWindow::closeEvent( QCloseEvent * ev )
   // On Windows and macOS (manual close), ignore the event and hide the window.
   // This ensures global hotkey hooks remain valid on Windows.
   if ( trayIcon ) {
+    releaseNoticeShown = false; // The upcoming balloon is not the release notice.
     trayIcon->showMessage(
       QApplication::applicationName(),
       tr( "Application is still running in the background. Click the tray icon to show the window." ),
@@ -3924,10 +3937,16 @@ void MainWindow::checkNewRelease()
   QObject::connect( github_reply, &QNetworkReply::finished, github_reply, [ github_reply, this ]() {
     if ( github_reply->error() != QNetworkReply::NoError ) {
       qWarning() << "Version check failed: " << github_reply->errorString();
+      // A failed check must not consume the whole day: back off for 6 hours before retrying.
+      cfg.timeForNewReleaseCheck = QDateTime::currentDateTime().addSecs( -18 * 3600 );
     }
     else {
       auto latest_release = QJsonDocument::fromJson( github_reply->readAll() );
-      if ( !latest_release.isNull() ) {
+      if ( latest_release.isNull() ) {
+        // Malformed response: treat like a failure and retry in 6 hours.
+        cfg.timeForNewReleaseCheck = QDateTime::currentDateTime().addSecs( -18 * 3600 );
+      }
+      else {
         const QJsonValue tag_name = latest_release[ "tag_name" ];
         const QJsonValue html_url = latest_release[ "html_url" ];
 
@@ -3935,38 +3954,111 @@ void MainWindow::checkNewRelease()
           QString latestVersion = tag_name.toString().mid( 1 ); // remove leading 'v'
           QString downloadUrl   = html_url.toString();
 
-          if ( isNewerVersion( latestVersion, PROGRAM_VERSION ) && latestVersion != cfg.skippedRelease ) {
-            QMessageBox msg( QMessageBox::Information,
-                             tr( "New Release Available" ),
-                             tr( "Version <b>%1</b> of GoldenDict is now available for download.<br>"
-                                 "Click <b>Download</b> to get to the download page." )
-                               .arg( latestVersion ),
-                             QMessageBox::NoButton,
-                             this );
+          if ( isNewerVersion( latestVersion, PROGRAM_VERSION ) ) {
+            advertiseNewRelease( latestVersion, downloadUrl, true, true );
 
-            QPushButton * dload = msg.addButton( tr( "Download" ), QMessageBox::AcceptRole );
-            QPushButton * skip  = msg.addButton( tr( "Skip This Release" ), QMessageBox::DestructiveRole );
-            msg.addButton( QMessageBox::Cancel );
-
-            msg.exec();
-
-            if ( msg.clickedButton() == dload ) {
-              QDesktopServices::openUrl( QUrl( downloadUrl ) );
-            }
-            else if ( msg.clickedButton() == skip ) {
-              cfg.skippedRelease = latestVersion;
-            }
+            // Remember the advertised release so the notice can be restored after a restart.
+            cfg.advertisedReleaseVersion      = latestVersion;
+            cfg.advertisedReleaseUrl          = downloadUrl;
+            cfg.advertisedReleaseAcknowledged = false;
           }
         }
+
+        cfg.timeForNewReleaseCheck = QDateTime::currentDateTime();
       }
     }
-
-    cfg.timeForNewReleaseCheck = QDateTime::currentDateTime();
 
     Config::save( cfg );
 
     github_reply->deleteLater();
   } );
+}
+
+void MainWindow::trayMessageClicked()
+{
+  // Balloon clicks cannot identify which notice was shown; react only to the release one.
+  if ( releaseNoticeShown && !releaseNotificationUrl.isEmpty() ) {
+    releaseNoticeShown = false;
+    openNewReleasePage();
+  }
+}
+
+void MainWindow::advertiseNewRelease( const QString & version, const QString & url, bool notifyViaTray, bool showBadge )
+{
+  // Advertise the new release in the Help menu.
+  if ( !newReleaseAction ) {
+    newReleaseAction = new QAction( this );
+    connect( newReleaseAction, &QAction::triggered, this, &MainWindow::openNewReleasePage );
+    ui.menu_Help->insertAction( ui.about, newReleaseAction );
+  }
+  newReleaseAction->setText( tr( "Download Version %1" ).arg( version ) );
+  newReleaseAction->setVisible( true );
+  releaseNotificationUrl = url;
+  updateHelpMenuBadge( showBadge );
+
+  if ( notifyViaTray && trayIcon ) {
+    // Non-intrusive notification; clicking the balloon opens the download page.
+    releaseNoticeShown = true;
+    trayIcon->showMessage(
+      tr( "New Release Available" ),
+      tr( "Version %1 of GoldenDict is now available. Click here to open the download page." ).arg( version ),
+      QSystemTrayIcon::Information,
+      10000 );
+  }
+}
+
+void MainWindow::openNewReleasePage()
+{
+  QString url = releaseNotificationUrl;
+
+  if ( url.isEmpty() ) {
+    url = "https://github.com/xiaoyifang/goldendict-ng/releases";
+  }
+
+  const bool opened = QDesktopServices::openUrl( QUrl( url ) );
+
+  // The user has seen the notice; clear the badge only when the page handoff succeeded.
+  if ( opened ) {
+    updateHelpMenuBadge( false );
+
+    if ( !cfg.advertisedReleaseAcknowledged ) {
+      cfg.advertisedReleaseAcknowledged = true;
+      Config::save( cfg );
+    }
+  }
+}
+
+void MainWindow::updateHelpMenuBadge( bool show )
+{
+  if ( !show ) {
+    ui.menu_Help->setIcon( QIcon() );
+    return;
+  }
+
+  const qreal dpr = devicePixelRatioF();
+  const int size  = 16;
+  QPixmap pm( qRound( size * dpr ), qRound( size * dpr ) );
+  pm.setDevicePixelRatio( dpr );
+  pm.fill( Qt::transparent );
+
+  QPainter p( &pm );
+  p.setRenderHint( QPainter::Antialiasing );
+
+  // Draw the app icon under the dot so styles that render icon-only menus
+  // keep showing a recognizable Help entry instead of a bare red dot.
+  QPixmap base = windowIcon().pixmap( qRound( size * dpr ), qRound( size * dpr ) );
+  base.setDevicePixelRatio( dpr );
+  if ( !base.isNull() ) {
+    p.drawPixmap( 0, 0, base );
+  }
+
+  p.setPen( Qt::NoPen );
+  p.setBrush( QColor( 0xe5, 0x39, 0x35 ) ); // red badge dot
+  const int dot = qRound( size * 0.42 );
+  p.drawEllipse( size - dot - 1, 1, dot, dot );
+  p.end();
+
+  ui.menu_Help->setIcon( pm );
 }
 
 void MainWindow::trayIconActivated( QSystemTrayIcon::ActivationReason r )
