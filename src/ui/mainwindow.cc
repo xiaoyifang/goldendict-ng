@@ -1129,7 +1129,9 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   // Rebuild the Help menu release notice from the previous run without waiting for a new check.
   if ( !cfg.advertisedReleaseVersion.isEmpty() && !cfg.advertisedReleaseUrl.isEmpty()
        && isNewerVersion( cfg.advertisedReleaseVersion, PROGRAM_VERSION ) ) {
-    advertiseNewRelease( cfg.advertisedReleaseVersion, cfg.advertisedReleaseUrl, false,
+    advertiseNewRelease( cfg.advertisedReleaseVersion,
+                         cfg.advertisedReleaseUrl,
+                         false,
                          !cfg.advertisedReleaseAcknowledged );
   }
 

@@ -1224,8 +1224,8 @@ Class load()
 
   c.showingDictBarNames = ( root.namedItem( "showingDictBarNames" ).toElement().text() == "1" );
 
-  c.advertisedReleaseVersion     = root.namedItem( "advertisedReleaseVersion" ).toElement().text();
-  c.advertisedReleaseUrl         = root.namedItem( "advertisedReleaseUrl" ).toElement().text();
+  c.advertisedReleaseVersion      = root.namedItem( "advertisedReleaseVersion" ).toElement().text();
+  c.advertisedReleaseUrl          = root.namedItem( "advertisedReleaseUrl" ).toElement().text();
   c.advertisedReleaseAcknowledged = ( root.namedItem( "advertisedReleaseAcknowledged" ).toElement().text() == "1" );
 
   QDomNode usingToolbarsIconSize = root.namedItem( "usingToolbarsIconSize" );

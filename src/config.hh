@@ -913,8 +913,8 @@ struct Class
 
   QDateTime timeForNewReleaseCheck; // Last time when the release was checked.
 
-  QString advertisedReleaseVersion; // Newest release version already advertised to the user, empty if none.
-  QString advertisedReleaseUrl;     // Download page URL matching advertisedReleaseVersion.
+  QString advertisedReleaseVersion;   // Newest release version already advertised to the user, empty if none.
+  QString advertisedReleaseUrl;       // Download page URL matching advertisedReleaseVersion.
   bool advertisedReleaseAcknowledged; // True once the user opened the advertised release page.
 
   bool showingDictBarNames;
