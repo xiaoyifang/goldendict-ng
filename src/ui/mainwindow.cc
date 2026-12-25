@@ -1946,6 +1946,7 @@ void MainWindow::trayIconUpdateOrInit()
       trayIcon->setToolTip( QApplication::applicationName() );
       trayIcon->setIcon( icon );
       connect( trayIcon, &QSystemTrayIcon::activated, this, &MainWindow::trayIconActivated );
+      connect( trayIcon, &QSystemTrayIcon::messageClicked, this, &MainWindow::trayMessageClicked );
       trayIcon->show();
     }
     else {
@@ -3924,10 +3925,16 @@ void MainWindow::checkNewRelease()
   QObject::connect( github_reply, &QNetworkReply::finished, github_reply, [ github_reply, this ]() {
     if ( github_reply->error() != QNetworkReply::NoError ) {
       qWarning() << "Version check failed: " << github_reply->errorString();
+      // A failed check must not consume the whole day: back off for 6 hours before retrying.
+      cfg.timeForNewReleaseCheck = QDateTime::currentDateTime().addSecs( -18 * 3600 );
     }
     else {
       auto latest_release = QJsonDocument::fromJson( github_reply->readAll() );
-      if ( !latest_release.isNull() ) {
+      if ( latest_release.isNull() ) {
+        // Malformed response: treat like a failure and retry in 6 hours.
+        cfg.timeForNewReleaseCheck = QDateTime::currentDateTime().addSecs( -18 * 3600 );
+      }
+      else {
         const QJsonValue tag_name = latest_release[ "tag_name" ];
         const QJsonValue html_url = latest_release[ "html_url" ];
 
@@ -3935,38 +3942,81 @@ void MainWindow::checkNewRelease()
           QString latestVersion = tag_name.toString().mid( 1 ); // remove leading 'v'
           QString downloadUrl   = html_url.toString();
 
-          if ( isNewerVersion( latestVersion, PROGRAM_VERSION ) && latestVersion != cfg.skippedRelease ) {
-            QMessageBox msg( QMessageBox::Information,
-                             tr( "New Release Available" ),
-                             tr( "Version <b>%1</b> of GoldenDict is now available for download.<br>"
-                                 "Click <b>Download</b> to get to the download page." )
-                               .arg( latestVersion ),
-                             QMessageBox::NoButton,
-                             this );
-
-            QPushButton * dload = msg.addButton( tr( "Download" ), QMessageBox::AcceptRole );
-            QPushButton * skip  = msg.addButton( tr( "Skip This Release" ), QMessageBox::DestructiveRole );
-            msg.addButton( QMessageBox::Cancel );
-
-            msg.exec();
-
-            if ( msg.clickedButton() == dload ) {
-              QDesktopServices::openUrl( QUrl( downloadUrl ) );
+          if ( isNewerVersion( latestVersion, PROGRAM_VERSION ) ) {
+            // Advertise the new release in the Help menu.
+            if ( !newReleaseAction ) {
+              newReleaseAction = new QAction( this );
+              connect( newReleaseAction, &QAction::triggered, this, &MainWindow::openNewReleasePage );
+              ui.menu_Help->insertAction( ui.about, newReleaseAction );
             }
-            else if ( msg.clickedButton() == skip ) {
-              cfg.skippedRelease = latestVersion;
+            newReleaseAction->setText( tr( "Download Version %1" ).arg( latestVersion ) );
+            newReleaseAction->setVisible( true );
+            releaseNotificationUrl = downloadUrl;
+            updateHelpMenuBadge( true );
+
+            if ( trayIcon ) {
+              // Non-intrusive notification; clicking the balloon opens the download page.
+              trayIcon->showMessage(
+                tr( "New Release Available" ),
+                tr( "Version %1 of GoldenDict is now available. Click here to open the download page." ).arg( latestVersion ),
+                QSystemTrayIcon::Information,
+                10000 );
             }
           }
         }
+
+        cfg.timeForNewReleaseCheck = QDateTime::currentDateTime();
       }
     }
-
-    cfg.timeForNewReleaseCheck = QDateTime::currentDateTime();
 
     Config::save( cfg );
 
     github_reply->deleteLater();
   } );
+}
+
+void MainWindow::trayMessageClicked()
+{
+  if ( !releaseNotificationUrl.isEmpty() ) {
+    openNewReleasePage();
+  }
+}
+
+void MainWindow::openNewReleasePage()
+{
+  QString url = releaseNotificationUrl;
+
+  if ( url.isEmpty() ) {
+    url = "https://github.com/xiaoyifang/goldendict-ng/releases";
+  }
+
+  QDesktopServices::openUrl( QUrl( url ) );
+
+  // The user has seen the notice; clear the badge.
+  updateHelpMenuBadge( false );
+}
+
+void MainWindow::updateHelpMenuBadge( bool show )
+{
+  if ( !show ) {
+    ui.menu_Help->setIcon( QIcon() );
+    return;
+  }
+
+  const qreal dpr    = devicePixelRatioF();
+  const int size     = 16;
+  QPixmap pm( qRound( size * dpr ), qRound( size * dpr ) );
+  pm.setDevicePixelRatio( dpr );
+  pm.fill( Qt::transparent );
+
+  QPainter p( &pm );
+  p.setRenderHint( QPainter::Antialiasing );
+  p.setPen( Qt::NoPen );
+  p.setBrush( QColor( 0xe5, 0x39, 0x35 ) ); // red badge dot
+  p.drawEllipse( 3, 2, 9, 9 );
+  p.end();
+
+  ui.menu_Help->setIcon( pm );
 }
 
 void MainWindow::trayIconActivated( QSystemTrayIcon::ActivationReason r )

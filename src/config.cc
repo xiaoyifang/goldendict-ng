@@ -1221,8 +1221,6 @@ Class load()
     c.timeForNewReleaseCheck = QDateTime::fromString( timeForNewReleaseCheck.toElement().text(), Qt::ISODate );
   }
 
-  c.skippedRelease = root.namedItem( "skippedRelease" ).toElement().text();
-
   c.showingDictBarNames = ( root.namedItem( "showingDictBarNames" ).toElement().text() == "1" );
 
   QDomNode usingToolbarsIconSize = root.namedItem( "usingToolbarsIconSize" );
@@ -2336,10 +2334,6 @@ void save( const Class & c )
 
     opt = dd.createElement( "timeForNewReleaseCheck" );
     opt.appendChild( dd.createTextNode( c.timeForNewReleaseCheck.toString( Qt::ISODate ) ) );
-    root.appendChild( opt );
-
-    opt = dd.createElement( "skippedRelease" );
-    opt.appendChild( dd.createTextNode( c.skippedRelease ) );
     root.appendChild( opt );
 
     opt = dd.createElement( "showingDictBarNames" );

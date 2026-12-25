@@ -913,8 +913,6 @@ struct Class
 
   QDateTime timeForNewReleaseCheck; // Last time when the release was checked.
 
-  QString skippedRelease; // Empty by default
-
   bool showingDictBarNames;
 
   ToolbarsIconSize usingToolbarsIconSize = ToolbarsIconSize::Normal;

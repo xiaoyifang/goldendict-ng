@@ -135,6 +135,12 @@ private:
   QAction *zoomIn, *zoomOut, *zoomBase;
   QAction *addToFavorites, *beforeAddToFavoritesSeparator;
   QMenu trayIconMenu;
+
+  /// Dynamically added Help menu action advertising a new release; null when there is none.
+  QAction * newReleaseAction = nullptr;
+
+  /// Download page URL of the release advertised via tray notification, empty when there is none.
+  QString releaseNotificationUrl;
 #ifdef Q_OS_MACOS
   QMenu dockMenu; // Separate menu for macOS Dock
 #endif
@@ -339,8 +345,17 @@ private slots:
   void handleApplicationStateChanged( Qt::ApplicationState state );
 #endif
 
-  /// Try check new release, popup a dialog, and update the check time & skippedRelease version
+  /// Try check new release, notify the user non-intrusively, and update the check time
   void checkNewRelease();
+
+  /// Handle click on a tray balloon message (e.g. open the new release download page)
+  void trayMessageClicked();
+
+  /// Open the download page of the advertised new release
+  void openNewReleasePage();
+
+  /// Show/hide the red-dot badge on the Help menu title (ignored on macOS native menus)
+  void updateHelpMenuBadge( bool show );
 
   void hotKeyActivated( int );
 
