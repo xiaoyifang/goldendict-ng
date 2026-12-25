@@ -141,6 +141,9 @@ private:
 
   /// Download page URL of the release advertised via tray notification, empty when there is none.
   QString releaseNotificationUrl;
+
+  /// True while the currently displayed tray balloon is the new-release notice.
+  bool releaseNoticeShown = false;
 #ifdef Q_OS_MACOS
   QMenu dockMenu; // Separate menu for macOS Dock
 #endif

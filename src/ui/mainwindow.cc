@@ -2011,6 +2011,7 @@ void MainWindow::closeEvent( QCloseEvent * ev )
   // On Windows and macOS (manual close), ignore the event and hide the window.
   // This ensures global hotkey hooks remain valid on Windows.
   if ( trayIcon ) {
+    releaseNoticeShown = false; // The upcoming balloon is not the release notice.
     trayIcon->showMessage(
       QApplication::applicationName(),
       tr( "Application is still running in the background. Click the tray icon to show the window." ),
@@ -3956,6 +3957,7 @@ void MainWindow::checkNewRelease()
 
             if ( trayIcon ) {
               // Non-intrusive notification; clicking the balloon opens the download page.
+              releaseNoticeShown = true;
               trayIcon->showMessage(
                 tr( "New Release Available" ),
                 tr( "Version %1 of GoldenDict is now available. Click here to open the download page." )
@@ -3978,7 +3980,9 @@ void MainWindow::checkNewRelease()
 
 void MainWindow::trayMessageClicked()
 {
-  if ( !releaseNotificationUrl.isEmpty() ) {
+  // Balloon clicks cannot identify which notice was shown; react only to the release one.
+  if ( releaseNoticeShown && !releaseNotificationUrl.isEmpty() ) {
+    releaseNoticeShown = false;
     openNewReleasePage();
   }
 }
@@ -3991,10 +3995,12 @@ void MainWindow::openNewReleasePage()
     url = "https://github.com/xiaoyifang/goldendict-ng/releases";
   }
 
-  QDesktopServices::openUrl( QUrl( url ) );
+  const bool opened = QDesktopServices::openUrl( QUrl( url ) );
 
-  // The user has seen the notice; clear the badge.
-  updateHelpMenuBadge( false );
+  // The user has seen the notice; clear the badge only when the page handoff succeeded.
+  if ( opened ) {
+    updateHelpMenuBadge( false );
+  }
 }
 
 void MainWindow::updateHelpMenuBadge( bool show )
@@ -4012,9 +4018,19 @@ void MainWindow::updateHelpMenuBadge( bool show )
 
   QPainter p( &pm );
   p.setRenderHint( QPainter::Antialiasing );
+
+  // Draw the app icon under the dot so styles that render icon-only menus
+  // keep showing a recognizable Help entry instead of a bare red dot.
+  QPixmap base = windowIcon().pixmap( qRound( size * dpr ), qRound( size * dpr ) );
+  base.setDevicePixelRatio( dpr );
+  if ( !base.isNull() ) {
+    p.drawPixmap( 0, 0, base );
+  }
+
   p.setPen( Qt::NoPen );
   p.setBrush( QColor( 0xe5, 0x39, 0x35 ) ); // red badge dot
-  p.drawEllipse( 3, 2, 9, 9 );
+  const int dot = qRound( size * dpr * 0.42 );
+  p.drawEllipse( pm.width() - dot - 1, 1, dot, dot );
   p.end();
 
   ui.menu_Help->setIcon( pm );
