@@ -2770,21 +2770,6 @@ Asegúrese de que su servidor X tiene activada la extensión RECORD.</translatio
       <translation>Machaq jakhuwi apnaqasmawa</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Machaq jakhuwi &lt;b&gt;%1&lt;/b&gt; GoldenDict ukata utjxiwa.&lt;br&gt;
-&lt;b&gt;Apaqaña&lt;/b&gt; ukjar klik luram apaqañataki.&lt;br&gt;&lt;br&gt;
-La nueva versión &lt;b&gt;%1&lt;/b&gt; de GoldenDict está disponible.&lt;br&gt;
-Pulse en &lt;b&gt;Apaqaña&lt;/b&gt; para ir a la página de descarga.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Apaqaña</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Aka version thuqukipaña</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Menú wak&apos;xa imantasiwa. Limt&apos;am %1 wasitampi uñachayañataki.</translation>
     </message>
@@ -2974,6 +2959,14 @@ Error de importación: datos incorrectos en el fichero.</translation>
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Aymar arun artata (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Versión %1 apsuñataki</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>GoldenDict ukan machaq jakhuwi %1 utjxiwa. Ukjaru klik luram apsuñata pankaru sarañataki.</translation>
     </message>
   </context>
   <context>
