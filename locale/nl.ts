@@ -2722,18 +2722,6 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
       <translation>Nieuwe versie beschikbaar</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Versie &lt;b&gt;%1&lt;/b&gt; van GoldenDict kan nu gedownload worden.&lt;br&gt;Klik op &lt;b&gt;downloaden&lt;/b&gt; om naar de downloadpagina te gaan.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Downloaden</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Deze versie overslaan</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>U hebt ervoor gekozen om de menubalk te verbergen. Druk op %1 om deze weer zichtbaar te maken.</translation>
     </message>
@@ -2916,6 +2904,14 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Uitspreekwoord uit (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Downloadversie %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Versie %1 van GoldenDict is nu beschikbaar. Klik hier om de downloadpagina te openen.</translation>
     </message>
   </context>
   <context>
