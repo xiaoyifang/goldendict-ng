@@ -2721,18 +2721,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>إصدار جديد متوفّر</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>الإصدار &lt;b&gt;%1&lt;/b&gt; من القاموس الذهبي متوفّر الآن للتنزيل.&lt;br&gt;انقر &lt;b&gt;نزّل&lt;/b&gt; للوصول إلى صفحة التنزيل.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>نزّل</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>تخطّ هذا الإصدار</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>اخترت إخفاء شريط القوائم. استخدم %1 لإظهاره مرة أخرى.</translation>
     </message>
@@ -2915,6 +2903,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>نطق الكلمة (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>تحميل النسخة %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>النسخة %1 من جولدن ديكت متاح الآن. انقر هنا لفتح صفحة التنزيل.</translation>
     </message>
   </context>
   <context>
