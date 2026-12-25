@@ -2723,18 +2723,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Доступний новий випуск</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Версія &lt;b&gt;%1&lt;/b&gt; GoldenDict доступна до звантаження.&lt;br&gt;Натисніть &lt;b&gt;Звантажити&lt;/b&gt;, щоб перейти до сторінки звантаження.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Звантажити</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Пропустити цей випуск</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Ви вирішили сховати лоток меню. Викор. %1 аби показувати його знову.</translation>
     </message>
@@ -2917,6 +2905,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Вимовляйте слово (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Завантажити версію %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Версія %1 GoldenDict вже доступний. Натисніть тут, щоб відкрити сторінку завантаження.</translation>
     </message>
   </context>
   <context>
