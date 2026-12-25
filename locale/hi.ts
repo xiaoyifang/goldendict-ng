@@ -2721,18 +2721,6 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <translation>Nouvelle version disponible</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>La version &lt;b&gt;%1&lt;/b&gt; de GoldenDict est disponible au téléchargement.&lt;br&gt;Cliquez sur &lt;b&gt;Télécharger&lt;/b&gt; pour accéder à la page de téléchargement.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Téléchargement</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Ignorer la version</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Vous avez choisi de masquer une barre de menus. Utilisez %1 pour l&apos;afficher à nouveau.</translation>
     </message>
@@ -2915,6 +2903,14 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>शब्द का उच्चारण (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>संस्करण डाउनलोड करें %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>संस्करण %1 GoldenDict अब उपलब्ध है। डाउनलोड पेज खोलने के लिए यहां क्लिक करें।</translation>
     </message>
   </context>
   <context>
