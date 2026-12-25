@@ -2722,18 +2722,6 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
       <translation>Uusi Versio Saatavilla</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>GoldenDictin &lt;b&gt;%1&lt;/b&gt; versio on nyt ladattavissa.&lt;br&gt;Napsauta &lt;b&gt;Lataa&lt;/b&gt; päästäksesi lataussivulle.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Lataa</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Ohita Tämä Versio</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Olet valinnut valikkopalkin piilottamisen. Käytä %1 näyttääksesi sen takaisin.</translation>
     </message>
@@ -2916,6 +2904,14 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Ääntä sana (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Lataa versio %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Versio %1 GoldenDictin versio on nyt saatavilla. Klikkaa tästä avataksesi lataussivun.</translation>
     </message>
   </context>
   <context>
