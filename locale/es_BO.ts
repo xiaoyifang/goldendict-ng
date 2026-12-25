@@ -2722,18 +2722,6 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; uso de
       <translation>Una nueva versión está disponible</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Ahora versión &lt;b&gt;%1&lt;/b&gt; de GoldenDict está disponible para descargar.&lt;br&gt;Haga clic en &lt;b&gt;Descargar&lt;/b&gt; para ir a página de descargas.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Descargar</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Saltar esta versión</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Ha elegido ocultar una barra de menú. Utilice %1 para volver a mostrarlo.</translation>
     </message>
@@ -2916,6 +2904,14 @@ Para encontrar &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; uso de
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Pronunciar palabra (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Descargar versión %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Ya está disponible la versión %1 de GoldenDict. Haga clic aquí para abrir la página de descargas.</translation>
     </message>
   </context>
   <context>
