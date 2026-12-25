@@ -2720,18 +2720,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>新しいリリースが利用可能です</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>GoldenDict-ng のバージョン &lt;b&gt;%1&lt;/b&gt; のダウンロードが利用可能です。&lt;br&gt;ダウンロード ページへ移動するには&lt;b&gt;ダウンロード&lt;/b&gt;をクリックします。</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>ダウンロード</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>このリリースをスキップ</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>メニューバーを非表示にしました。 %1 を使用して表示します。</translation>
     </message>
@@ -2914,6 +2902,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>発音(%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>ダウンロード版 %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>バージョン %1 GoldenDict の of GoldenDict は現在利用可能です。ダウンロードページを開くにはこちらをクリックしてください。</translation>
     </message>
   </context>
   <context>
