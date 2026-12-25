@@ -915,6 +915,7 @@ struct Class
 
   QString advertisedReleaseVersion; // Newest release version already advertised to the user, empty if none.
   QString advertisedReleaseUrl;     // Download page URL matching advertisedReleaseVersion.
+  bool advertisedReleaseAcknowledged; // True once the user opened the advertised release page.
 
   bool showingDictBarNames;
 

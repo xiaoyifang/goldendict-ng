@@ -357,9 +357,9 @@ private slots:
   /// Open the download page of the advertised new release
   void openNewReleasePage();
 
-  /// Show the new-release notice in the Help menu, badge the menu title, and
-  /// optionally pop a tray balloon. Used both by the check flow and startup restore.
-  void advertiseNewRelease( const QString & version, const QString & url, bool notifyViaTray );
+  /// Show the new-release notice in the Help menu, optionally badge the menu
+  /// title, and optionally pop a tray balloon. Used by the check flow and startup restore.
+  void advertiseNewRelease( const QString & version, const QString & url, bool notifyViaTray, bool showBadge );
 
   /// Show/hide the red-dot badge on the Help menu title (ignored on macOS native menus)
   void updateHelpMenuBadge( bool show );

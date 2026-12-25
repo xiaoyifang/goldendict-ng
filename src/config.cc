@@ -141,6 +141,7 @@ Preferences::Preferences():
   pronounceShortcut( "Alt+S" ),
   useInternalPlayer( InternalPlayerBackend::anyAvailable() ),
   checkForNewReleases( true ),
+  advertisedReleaseAcknowledged( false ),
   disallowContentFromOtherSites( false ),
 
   zoomFactor( 1 ),
@@ -1223,8 +1224,9 @@ Class load()
 
   c.showingDictBarNames = ( root.namedItem( "showingDictBarNames" ).toElement().text() == "1" );
 
-  c.advertisedReleaseVersion = root.namedItem( "advertisedReleaseVersion" ).toElement().text();
-  c.advertisedReleaseUrl     = root.namedItem( "advertisedReleaseUrl" ).toElement().text();
+  c.advertisedReleaseVersion     = root.namedItem( "advertisedReleaseVersion" ).toElement().text();
+  c.advertisedReleaseUrl         = root.namedItem( "advertisedReleaseUrl" ).toElement().text();
+  c.advertisedReleaseAcknowledged = ( root.namedItem( "advertisedReleaseAcknowledged" ).toElement().text() == "1" );
 
   QDomNode usingToolbarsIconSize = root.namedItem( "usingToolbarsIconSize" );
   if ( !usingToolbarsIconSize.isNull() ) {
@@ -2349,6 +2351,10 @@ void save( const Class & c )
 
     opt = dd.createElement( "advertisedReleaseUrl" );
     opt.appendChild( dd.createTextNode( c.advertisedReleaseUrl ) );
+    root.appendChild( opt );
+
+    opt = dd.createElement( "advertisedReleaseAcknowledged" );
+    opt.appendChild( dd.createTextNode( c.advertisedReleaseAcknowledged ? "1" : "0" ) );
     root.appendChild( opt );
 
     opt = dd.createElement( "usingToolbarsIconSize" );

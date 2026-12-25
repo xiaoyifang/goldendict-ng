@@ -1129,7 +1129,8 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   // Rebuild the Help menu release notice from the previous run without waiting for a new check.
   if ( !cfg.advertisedReleaseVersion.isEmpty() && !cfg.advertisedReleaseUrl.isEmpty()
        && isNewerVersion( cfg.advertisedReleaseVersion, PROGRAM_VERSION ) ) {
-    advertiseNewRelease( cfg.advertisedReleaseVersion, cfg.advertisedReleaseUrl, false );
+    advertiseNewRelease( cfg.advertisedReleaseVersion, cfg.advertisedReleaseUrl, false,
+                         !cfg.advertisedReleaseAcknowledged );
   }
 
   if ( cfg.preferences.checkForNewReleases ) {
@@ -3952,11 +3953,12 @@ void MainWindow::checkNewRelease()
           QString downloadUrl   = html_url.toString();
 
           if ( isNewerVersion( latestVersion, PROGRAM_VERSION ) ) {
-            advertiseNewRelease( latestVersion, downloadUrl, true );
+            advertiseNewRelease( latestVersion, downloadUrl, true, true );
 
             // Remember the advertised release so the notice can be restored after a restart.
-            cfg.advertisedReleaseVersion = latestVersion;
-            cfg.advertisedReleaseUrl     = downloadUrl;
+            cfg.advertisedReleaseVersion      = latestVersion;
+            cfg.advertisedReleaseUrl          = downloadUrl;
+            cfg.advertisedReleaseAcknowledged = false;
           }
         }
 
@@ -3979,7 +3981,7 @@ void MainWindow::trayMessageClicked()
   }
 }
 
-void MainWindow::advertiseNewRelease( const QString & version, const QString & url, bool notifyViaTray )
+void MainWindow::advertiseNewRelease( const QString & version, const QString & url, bool notifyViaTray, bool showBadge )
 {
   // Advertise the new release in the Help menu.
   if ( !newReleaseAction ) {
@@ -3990,7 +3992,7 @@ void MainWindow::advertiseNewRelease( const QString & version, const QString & u
   newReleaseAction->setText( tr( "Download Version %1" ).arg( version ) );
   newReleaseAction->setVisible( true );
   releaseNotificationUrl = url;
-  updateHelpMenuBadge( true );
+  updateHelpMenuBadge( showBadge );
 
   if ( notifyViaTray && trayIcon ) {
     // Non-intrusive notification; clicking the balloon opens the download page.
@@ -4016,6 +4018,11 @@ void MainWindow::openNewReleasePage()
   // The user has seen the notice; clear the badge only when the page handoff succeeded.
   if ( opened ) {
     updateHelpMenuBadge( false );
+
+    if ( !cfg.advertisedReleaseAcknowledged ) {
+      cfg.advertisedReleaseAcknowledged = true;
+      Config::save( cfg );
+    }
   }
 }
 
