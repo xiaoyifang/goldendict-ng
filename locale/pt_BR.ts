@@ -2722,18 +2722,6 @@ Para encontrar os símbolos &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]
       <translation>Nova Versão Disponível</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>A versão &lt;b&gt;%1&lt;/b&gt; do GoldenDict está disponível para download.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Baixar</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Ignorar esta versão</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Você optou por ocultar a barra de menus. Use %1 para exibi-la de novo.</translation>
     </message>
@@ -2916,6 +2904,14 @@ Para encontrar os símbolos &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Pronuncie Palavra (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Baixar Versão %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Versão %1 do GoldenDict já está disponível. Clique aqui para abrir a página de download.</translation>
     </message>
   </context>
   <context>
