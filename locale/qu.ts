@@ -2722,18 +2722,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Una nueva versión está disponible</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Ahora versión &lt;b&gt;%1&lt;/b&gt; de GoldenDict está disponible para descargar.&lt;br&gt;Haga clic en &lt;b&gt;Descargar&lt;/b&gt; para ir a página de descargas.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Urayachiy</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Saltar esta versión</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Huk menú barrata pakayta akllarqanki. %1 nisqawan kutichispa rikuchiy.</translation>
     </message>
@@ -2916,6 +2904,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Rimaylla Simita (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>%1 Versiyonta urqUY</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>GoldenDict-pa %1 versiyoninqa kunan tarikun. Uranan p'anqata kichaenpaq kaypi ñitiy.</translation>
     </message>
   </context>
   <context>
