@@ -2722,18 +2722,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Yeni Sürüm Mevcut</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>GoldenDict, Sürüm &lt;b&gt;%1&lt;/b&gt; indirilmeye hazır.&lt;br&gt; &lt;b&gt;İndirme&lt;/b&gt; sayfasına ulaşmak için tıklayın.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>İndir</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Bu Sürümü Geç</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Bir menü çubuğunu gizlemeyi seçtiniz. Geri göstermek için %1 kullanın.</translation>
     </message>
@@ -2916,6 +2904,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Kelimeyi telaffuz et (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Sürüm İndir %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Versiyon %1 GoldenDict'in artık kullanıma sunulması. İndirme sayfasını açmak için buraya tıklayın.</translation>
     </message>
   </context>
   <context>
