@@ -2722,18 +2722,6 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
       <translation>Dostępna jest nowa wersja</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Wersja &lt;b&gt;%1&lt;/b&gt; programu GoldenDict jest dostępna do pobrania.&lt;br&gt;Kliknij przycisk &lt;b&gt;Pobierz&lt;/b&gt;, aby przejść do strony pobierania.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Pobierz</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Pomiń tę wersję</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Wybrano opcję ukrycia paska menu. Użyj %1, aby ponownie wyświetlić.</translation>
     </message>
@@ -2916,6 +2904,14 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Wymów słowo (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Pobierz wersję %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Wersja %1 GoldenDict jest już dostępny. Kliknij tutaj, aby otworzyć stronę pobierania.</translation>
     </message>
   </context>
   <context>
