@@ -3958,7 +3958,8 @@ void MainWindow::checkNewRelease()
               // Non-intrusive notification; clicking the balloon opens the download page.
               trayIcon->showMessage(
                 tr( "New Release Available" ),
-                tr( "Version %1 of GoldenDict is now available. Click here to open the download page." ).arg( latestVersion ),
+                tr( "Version %1 of GoldenDict is now available. Click here to open the download page." )
+                  .arg( latestVersion ),
                 QSystemTrayIcon::Information,
                 10000 );
             }
@@ -4003,8 +4004,8 @@ void MainWindow::updateHelpMenuBadge( bool show )
     return;
   }
 
-  const qreal dpr    = devicePixelRatioF();
-  const int size     = 16;
+  const qreal dpr = devicePixelRatioF();
+  const int size  = 16;
   QPixmap pm( qRound( size * dpr ), qRound( size * dpr ) );
   pm.setDevicePixelRatio( dpr );
   pm.fill( Qt::transparent );
