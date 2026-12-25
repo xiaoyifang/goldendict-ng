@@ -41,6 +41,8 @@ private:
   QAction * dropdown;
   // Whether the user explicitly dismissed the popup; cleared by the next keystroke.
   bool m_popupDismissed;
+  // Whether an input method preedit/composition is in progress on the line edit.
+  bool m_imeComposing;
   QCompleter * completer;
   QStringList words;
 };
