@@ -141,7 +141,6 @@ Preferences::Preferences():
   pronounceShortcut( "Alt+S" ),
   useInternalPlayer( InternalPlayerBackend::anyAvailable() ),
   checkForNewReleases( true ),
-  advertisedReleaseAcknowledged( false ),
   disallowContentFromOtherSites( false ),
 
   zoomFactor( 1 ),

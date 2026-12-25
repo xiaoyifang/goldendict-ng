@@ -934,6 +934,7 @@ struct Class
     lastPopupGroupId( 0 ),
     pinPopupWindow( false ),
     timeForNewReleaseCheck( QDateTime() ),
+    advertisedReleaseAcknowledged( false ),
     showingDictBarNames( false ),
     maxHeadwordSize( 256U ),
     maxHeadwordsToExpand( 0 )
