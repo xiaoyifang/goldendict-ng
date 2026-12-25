@@ -913,6 +913,9 @@ struct Class
 
   QDateTime timeForNewReleaseCheck; // Last time when the release was checked.
 
+  QString advertisedReleaseVersion; // Newest release version already advertised to the user, empty if none.
+  QString advertisedReleaseUrl;     // Download page URL matching advertisedReleaseVersion.
+
   bool showingDictBarNames;
 
   ToolbarsIconSize usingToolbarsIconSize = ToolbarsIconSize::Normal;

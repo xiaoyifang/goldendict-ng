@@ -229,6 +229,8 @@ Dictionary::WordMatchMode toWordMatchMode( Config::SearchMode mode )
 }
 } // namespace
 
+static bool isNewerVersion( const QString & candidate, const QString & reference );
+
 MainWindow::MainWindow( Config::Class & cfg_ ):
   trayIcon( nullptr ),
   foundInDictsLabel( &dictsPaneTitleBar ),
@@ -1123,6 +1125,12 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
 #endif
 
   iconSizeActionTriggered( nullptr );
+
+  // Rebuild the Help menu release notice from the previous run without waiting for a new check.
+  if ( !cfg.advertisedReleaseVersion.isEmpty() && !cfg.advertisedReleaseUrl.isEmpty()
+       && isNewerVersion( cfg.advertisedReleaseVersion, PROGRAM_VERSION ) ) {
+    advertiseNewRelease( cfg.advertisedReleaseVersion, cfg.advertisedReleaseUrl, false );
+  }
 
   if ( cfg.preferences.checkForNewReleases ) {
     QTimer::singleShot( 10000, this, &MainWindow::checkNewRelease );
@@ -3944,27 +3952,11 @@ void MainWindow::checkNewRelease()
           QString downloadUrl   = html_url.toString();
 
           if ( isNewerVersion( latestVersion, PROGRAM_VERSION ) ) {
-            // Advertise the new release in the Help menu.
-            if ( !newReleaseAction ) {
-              newReleaseAction = new QAction( this );
-              connect( newReleaseAction, &QAction::triggered, this, &MainWindow::openNewReleasePage );
-              ui.menu_Help->insertAction( ui.about, newReleaseAction );
-            }
-            newReleaseAction->setText( tr( "Download Version %1" ).arg( latestVersion ) );
-            newReleaseAction->setVisible( true );
-            releaseNotificationUrl = downloadUrl;
-            updateHelpMenuBadge( true );
+            advertiseNewRelease( latestVersion, downloadUrl, true );
 
-            if ( trayIcon ) {
-              // Non-intrusive notification; clicking the balloon opens the download page.
-              releaseNoticeShown = true;
-              trayIcon->showMessage(
-                tr( "New Release Available" ),
-                tr( "Version %1 of GoldenDict is now available. Click here to open the download page." )
-                  .arg( latestVersion ),
-                QSystemTrayIcon::Information,
-                10000 );
-            }
+            // Remember the advertised release so the notice can be restored after a restart.
+            cfg.advertisedReleaseVersion = latestVersion;
+            cfg.advertisedReleaseUrl     = downloadUrl;
           }
         }
 
@@ -3984,6 +3976,30 @@ void MainWindow::trayMessageClicked()
   if ( releaseNoticeShown && !releaseNotificationUrl.isEmpty() ) {
     releaseNoticeShown = false;
     openNewReleasePage();
+  }
+}
+
+void MainWindow::advertiseNewRelease( const QString & version, const QString & url, bool notifyViaTray )
+{
+  // Advertise the new release in the Help menu.
+  if ( !newReleaseAction ) {
+    newReleaseAction = new QAction( this );
+    connect( newReleaseAction, &QAction::triggered, this, &MainWindow::openNewReleasePage );
+    ui.menu_Help->insertAction( ui.about, newReleaseAction );
+  }
+  newReleaseAction->setText( tr( "Download Version %1" ).arg( version ) );
+  newReleaseAction->setVisible( true );
+  releaseNotificationUrl = url;
+  updateHelpMenuBadge( true );
+
+  if ( notifyViaTray && trayIcon ) {
+    // Non-intrusive notification; clicking the balloon opens the download page.
+    releaseNoticeShown = true;
+    trayIcon->showMessage(
+      tr( "New Release Available" ),
+      tr( "Version %1 of GoldenDict is now available. Click here to open the download page." ).arg( version ),
+      QSystemTrayIcon::Information,
+      10000 );
   }
 }
 
@@ -4029,8 +4045,8 @@ void MainWindow::updateHelpMenuBadge( bool show )
 
   p.setPen( Qt::NoPen );
   p.setBrush( QColor( 0xe5, 0x39, 0x35 ) ); // red badge dot
-  const int dot = qRound( size * dpr * 0.42 );
-  p.drawEllipse( pm.width() - dot - 1, 1, dot, dot );
+  const int dot = qRound( size * 0.42 );
+  p.drawEllipse( size - dot - 1, 1, dot, dot );
   p.end();
 
   ui.menu_Help->setIcon( pm );

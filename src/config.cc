@@ -1223,6 +1223,9 @@ Class load()
 
   c.showingDictBarNames = ( root.namedItem( "showingDictBarNames" ).toElement().text() == "1" );
 
+  c.advertisedReleaseVersion = root.namedItem( "advertisedReleaseVersion" ).toElement().text();
+  c.advertisedReleaseUrl     = root.namedItem( "advertisedReleaseUrl" ).toElement().text();
+
   QDomNode usingToolbarsIconSize = root.namedItem( "usingToolbarsIconSize" );
   if ( !usingToolbarsIconSize.isNull() ) {
     c.usingToolbarsIconSize = static_cast< ToolbarsIconSize >( usingToolbarsIconSize.toElement().text().toInt() );
@@ -2338,6 +2341,14 @@ void save( const Class & c )
 
     opt = dd.createElement( "showingDictBarNames" );
     opt.appendChild( dd.createTextNode( c.showingDictBarNames ? "1" : "0" ) );
+    root.appendChild( opt );
+
+    opt = dd.createElement( "advertisedReleaseVersion" );
+    opt.appendChild( dd.createTextNode( c.advertisedReleaseVersion ) );
+    root.appendChild( opt );
+
+    opt = dd.createElement( "advertisedReleaseUrl" );
+    opt.appendChild( dd.createTextNode( c.advertisedReleaseUrl ) );
     root.appendChild( opt );
 
     opt = dd.createElement( "usingToolbarsIconSize" );
