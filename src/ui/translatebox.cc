@@ -72,6 +72,12 @@ TranslateBox::TranslateBox( QWidget * parent ):
     }
   } );
 
+  // Programmatic setText() may discard an active input method preedit without
+  // delivering a composition-end event, so keep the flag in sync with text changes.
+  connect( translate_line, &QLineEdit::textChanged, this, [ this ]( const QString & ) {
+    m_imeComposing = false;
+  } );
+
   connect( translate_line, &QLineEdit::returnPressed, this, [ this ]() {
     emit returnPressed();
   } );
@@ -132,9 +138,14 @@ void TranslateBox::updatePopupVisibility()
   // This must not depend on the last programmatic popup toggle: results are
   // shown while the user types, so only an explicit dismissal blocks them.
   // Keep the popup hidden while an input method preedit is active so it does
-  // not cover the IME candidate window (#3291).
-  if ( m_popupDismissed || m_imeComposing || !translate_line->hasFocus()
-       || translate_line->text().trimmed().isEmpty() ) {
+  // not cover the IME candidate window (#3291). An empty input must also hide
+  // any popup left over from previous suggestions.
+  if ( translate_line->text().trimmed().isEmpty() ) {
+    completer->popup()->hide();
+    return;
+  }
+
+  if ( m_popupDismissed || m_imeComposing || !translate_line->hasFocus() ) {
     return;
   }
 
@@ -174,7 +185,9 @@ bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
     else {
       // Committing or cancelling preedit does not necessarily change the text,
       // so no search update may arrive to restore the hidden suggestions.
-      updatePopupVisibility();
+      // This filter runs before QLineEdit applies the event, so defer the
+      // reconciliation until the updated text is visible to the check.
+      QTimer::singleShot( 0, this, [ this ]() { updatePopupVisibility(); } );
     }
   }
   else if ( watched == translate_line && event->type() == QEvent::KeyPress ) {
