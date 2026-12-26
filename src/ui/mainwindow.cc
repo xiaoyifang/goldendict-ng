@@ -1773,6 +1773,14 @@ void MainWindow::updateAppearances( const QString & addonStyle,
                                     Config::Dark darkMode,
                                     const QString & interfaceStyle )
 {
+  // The color-scheme calls below make the Windows platform plugin deliver
+  // ThemeChange synchronously; its handler calls refreshAppearances() which
+  // lands back here, so skip the nested run and let the outer one finish.
+  if ( updatingAppearances ) {
+    return;
+  }
+  updatingAppearances = true;
+
 #ifdef Q_OS_WIN
   // https://forum.qt.io/topic/101391/windows-10-dark-theme
 
@@ -1786,6 +1794,24 @@ void MainWindow::updateAppearances( const QString & addonStyle,
   };
 
   bool isDark = isDarkModeEnabled();
+
+  #if QT_VERSION >= QT_VERSION_CHECK( 6, 8, 0 )
+  // Declare the app's color scheme to the platform plugin. Since Qt 6.8 the
+  // Windows plugin owns the DWM dark-frame attribute and re-applies it on
+  // palette/theme events based on the resolved scheme; a palette alone no
+  // longer implies a dark scheme, so the manual DWM call gets overridden and
+  // title bars turn white. Setting the override makes every plugin path
+  // (window creation, palette change, theme change) resolve Dark consistently,
+  // including dialogs. Auto mode reverts to the system scheme so
+  // colorSchemeChanged keeps firing when the OS theme changes.
+  QStyleHints * styleHints = QGuiApplication::styleHints();
+  if ( darkMode == Config::Dark::Auto ) {
+    styleHints->unsetColorScheme();
+  }
+  else {
+    styleHints->setColorScheme( isDark ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light );
+  }
+  #endif
 
   // Check if this is Windows 11 or later (build 22000+)
   bool isWindows11OrLater =
@@ -1916,6 +1942,8 @@ void MainWindow::updateAppearances( const QString & addonStyle,
       scanPopup->setStyleSheet( css );
     }
   }
+
+  updatingAppearances = false;
 }
 
 void MainWindow::refreshAppearances()
