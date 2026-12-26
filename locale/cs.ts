@@ -2722,18 +2722,6 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
       <translation>Je dostupné nové vydání</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Verze&lt;b&gt;%1&lt;/b&gt; programuGoldenDict je dostupná ke stažení.&lt;br&gt;Kliknutím na&lt;b&gt;Stáhnout&lt;/b&gt; se přesunete na stránku souborů ke stažení.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Stáhnout</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Přeskočit toto výdání</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Rozhodli jste se skrýt pruh nabídky. Použijte %1 pro jeho zpětné zobrazení.</translation>
     </message>
@@ -2916,6 +2904,14 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Vyslovujte slovo (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Stáhnout verzi %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Verze %1 GoldenDict je nyní dostupný. Klikněte zde pro otevření stránky ke stažení.</translation>
     </message>
   </context>
   <context>

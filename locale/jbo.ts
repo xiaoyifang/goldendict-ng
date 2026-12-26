@@ -2722,18 +2722,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>New Release Available</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>kibycpa</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Skip This Release</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>You have chosen to hide a menubar. Use %1 to show it back.</translation>
     </message>
@@ -2916,6 +2904,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>cusku lo valsu (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>catni lo lo'i fanmo be li %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>lo lo'i fanmo be li %1 pe la'o zoi. GoldenDict .zoi cu jai zasti . co'a pilno lo nu ciska ti gi'e kalte lo lo'i nu catni.</translation>
     </message>
   </context>
   <context>

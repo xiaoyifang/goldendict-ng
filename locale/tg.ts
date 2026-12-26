@@ -2722,18 +2722,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Версияи барномаи нав дастрас аст</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Версияи навтарини луғати GoldenDict &lt;b&gt;%1&lt;/b&gt; барои боргирӣ дастрас аст.&lt;br&gt;Барои кушодани саҳифаи боргирии барнома, тугмаи &lt;b&gt;Боргириро&lt;/b&gt; зер кунед.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Боргирӣ кунед</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Ин версияро нодида гузарондан</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Шумо пинҳон кардани лавҳаи менюро интихоб кардед. Барои аз нав намоиш додани лавҳаи меню, %1-ро истифода баред.</translation>
     </message>
@@ -2916,6 +2904,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Таaffuz кардани калима (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Зеркашии версияи %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Версияи %1-и GoldenDict ҳоло дастрас аст. Барои кушодани саҳифаи зеркашӣ ин ҷоро клик кунед.</translation>
     </message>
   </context>
   <context>

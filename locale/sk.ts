@@ -2722,19 +2722,6 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
       <translation>Je dostupná nová verzia</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>GoldenDict-ng verzia &lt;b&gt;%1&lt;/b&gt; je dostupná na stiahnutie.
-&lt;br&gt;Kliknutím na &lt;b&gt;Stiahnuť&lt;/b&gt; sa dostane na stránku, kde je možné program stiahnuť.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Stiahnuť</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Preskočiť toto vydanie</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Vybrali ste si skrytie panelu s ponukou. Použite %1 ak ho chcete znova zobraziť.</translation>
     </message>
@@ -2917,6 +2904,14 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Vyslovujte slovo (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Stiahnuť verziu %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Verzia %1 GoldenDict je teraz dostupný. Kliknite sem pre otvorenie stránky na stiahnutie.</translation>
     </message>
   </context>
   <context>

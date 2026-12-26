@@ -2724,18 +2724,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Νέα έκδοση διαθέσιμη</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Η έκδοση &lt;b&gt;%1&lt;/b&gt; του GoldenDict είναι διαθέσιμη.&lt;br&gt;Κάντε κλικ στο &lt;b&gt;Λήψη&lt;/b&gt; για να επισκεφτείτε την ιστοσελίδα λήψης.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Λήψη</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Παράβλεψη αυτής της έκδοσης</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Επιλέξατε απόκρυψη μιας γραμμής εργαλείων. Πατήστε %1 για να την επαναφέρετε.</translation>
     </message>
@@ -2918,6 +2906,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Προφέρετε τη λέξη (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Λήψη Έκδοσης %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Έκδοση %1 του GoldenDict είναι πλέον διαθέσιμο. Κάντε κλικ εδώ για να ανοίξετε τη σελίδα λήψης.</translation>
     </message>
   </context>
   <context>

@@ -2721,18 +2721,6 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
       <translation>Ka dalë version i ri</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Versioni &lt;b&gt;%1&lt;/b&gt; për GoldenDict është gati për t&apos;u shkarkuar.&lt;br&gt;Klikoni &lt;b&gt;Shkarkoj&lt;/b&gt;, që të hapni faqen e shkarkimit.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Shkarkoj</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Kaloj këtë versionin</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Zgjodhët të fshehni menynë.Përdorni %1 për ta rishfaqur.</translation>
     </message>
@@ -2915,6 +2903,14 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Shqipto Fjalën (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Versioni për shkarkim %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Versioni %1 i GoldenDict tani është i disponueshëm. Klikoni këtu për të hapur faqen e shkarkimit.</translation>
     </message>
   </context>
   <context>

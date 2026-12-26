@@ -2721,18 +2721,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Phiên bản mới đã có</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Phiên bản &lt;b&gt;%1&lt;/b&gt; của Từ điển Vàng đã sẵn sàng để tải về.&lt;br&gt;Nhấn &lt;b&gt;Tải về&lt;/b&gt; để tới trang tải.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Tải về</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Bỏ qua phiên bản này</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Bạn đã chọn ẩn thanh trình đơn. Dùng %1 để hiển thị lại.</translation>
     </message>
@@ -2915,6 +2903,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Phát âm từ (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Tải về phiên bản %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Phiên bản %1 của GoldenDict hiện đã có sẵn. Nhấn vào đây để mở trang tải về.</translation>
     </message>
   </context>
   <context>

@@ -2721,18 +2721,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Täze neşir elýeterli</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>“GoldenDict” -iň &lt;b&gt;%1&lt;/b&gt; wersiýasyny indi göçürip alyp bilersiňiz.&lt;br&gt;Göçürip almak sahypasyna girmek üçin &lt;b&gt;ýüklemek&lt;/b&gt; basyň.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Ýükläp almak</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Şu neşiri böküp geç</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Siz menýu zolagyny gizlemägi saýladyňyz. %1 ulanyp ýenede çykaryp görkez.</translation>
     </message>
@@ -2915,6 +2903,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Sözi (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Wersiýasyny ýükläň %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Wersiýa %1 GoldenDict häzir elýeterli. Ýükleme sahypasyny açmak üçin bu ýere basyň.</translation>
     </message>
   </context>
   <context>

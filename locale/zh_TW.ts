@@ -2721,19 +2721,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>有新版本可用</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>有新版的 GoldenDict 可以下載，版本為 &lt;b&gt;%1&lt;/b&gt;。&lt;br&gt;
-按 &lt;b&gt;下載&lt;/b&gt; 以開啟下載頁面。</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>下載</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>略過此次升級</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>您已隱藏選單列，可使用 %1 來顯示選單列。</translation>
     </message>
@@ -2916,6 +2903,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>發音詞（%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>下載版本 %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>版本 %1 GoldenDict 的版本現已推出。點擊這裡開啟下載頁面。</translation>
     </message>
   </context>
   <context>

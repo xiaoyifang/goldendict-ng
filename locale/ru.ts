@@ -2724,19 +2724,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Доступна новая версия</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>Версия &lt;b&gt;%1&lt;/b&gt; программы GoldenDict доступна для загрузки.&lt;br&gt;
-Нажмите &lt;b&gt;Загрузить&lt;/b&gt;, чтобы перейти на страницу загрузки.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Загрузить</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Пропустить данную версию</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Вы скрыли главное меню. Чтобы вернуть его, используйте %1.</translation>
     </message>
@@ -2919,6 +2906,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Произнести слово (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Скачать версию %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Версия %1 GoldenDict уже доступен. Нажмите здесь, чтобы открыть страницу загрузки.</translation>
     </message>
   </context>
   <context>

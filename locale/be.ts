@@ -2722,18 +2722,6 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <translation>Дастуны новы выпуск</translation>
     </message>
     <message>
-      <source>Version &lt;b&gt;%1&lt;/b&gt; of GoldenDict is now available for download.&lt;br&gt;Click &lt;b&gt;Download&lt;/b&gt; to get to the download page.</source>
-      <translation>GoldenDict-ng версіі &lt;b&gt;%1&lt;/b&gt; даступны для спампоўвання.&lt;br&gt;Пстрыкніце па &lt;b&gt;Спампаваць&lt;/b&gt;, каб перайсці на старонку спампоўвання.</translation>
-    </message>
-    <message>
-      <source>Download</source>
-      <translation>Спампаваць</translation>
-    </message>
-    <message>
-      <source>Skip This Release</source>
-      <translation>Прапусціць гэты выпуск</translation>
-    </message>
-    <message>
       <source>You have chosen to hide a menubar. Use %1 to show it back.</source>
       <translation>Панэль меню схаваная. Скарыстайцеся %1, каб вярнуць яе назад.</translation>
     </message>
@@ -2916,6 +2904,14 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Pronounce Word (%1)</source>
       <translation>Вымавіць слова (%1)</translation>
+    </message>
+    <message>
+      <source>Download Version %1</source>
+      <translation>Спампаваць версію %1</translation>
+    </message>
+    <message>
+      <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
+      <translation>Версія %1 GoldenDict цяпер даступная. Націсніце тут, каб адкрыць старонку спампоўвання.</translation>
     </message>
   </context>
   <context>
