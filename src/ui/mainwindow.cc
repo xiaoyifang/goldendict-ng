@@ -1773,6 +1773,14 @@ void MainWindow::updateAppearances( const QString & addonStyle,
                                     Config::Dark darkMode,
                                     const QString & interfaceStyle )
 {
+  // The color-scheme calls below make the Windows platform plugin deliver
+  // ThemeChange synchronously; its handler calls refreshAppearances() which
+  // lands back here, so skip the nested run and let the outer one finish.
+  if ( updatingAppearances ) {
+    return;
+  }
+  updatingAppearances = true;
+
 #ifdef Q_OS_WIN
   // https://forum.qt.io/topic/101391/windows-10-dark-theme
 
@@ -1934,6 +1942,8 @@ void MainWindow::updateAppearances( const QString & addonStyle,
       scanPopup->setStyleSheet( css );
     }
   }
+
+  updatingAppearances = false;
 }
 
 void MainWindow::refreshAppearances()
