@@ -109,25 +109,7 @@ void TranslateBox::setModel( QStringList & _words )
 
   model->setStringList( _words );
 
-  // Search results arrive asynchronously and a partial query can temporarily
-  // produce no matches (e.g. "议程 发展" only matches once both tokens are
-  // known). That empty update hides the popup, and a later non-empty update
-  // only refreshed the model, leaving the list invisible until the next
-  // keystroke. Restore the popup as soon as results are available again.
-  // This must not depend on the last programmatic popup toggle: results are
-  // shown while the user types, so only an explicit dismissal blocks them.
-  // Keep the popup hidden while an input method preedit is active so it does
-  // not cover the IME candidate window (#3291).
-  if ( !m_popupDismissed && !m_imeComposing && translate_line->hasFocus()
-       && !translate_line->text().trimmed().isEmpty() ) {
-    if ( _words.isEmpty() ) {
-      completer->popup()->hide();
-    }
-    else if ( !completer->popup()->isVisible() ) {
-      completer->popup()->show();
-      completer->complete();
-    }
-  }
+  updatePopupVisibility();
 
   completer->popup()->scrollToTop();
 
@@ -138,6 +120,31 @@ void TranslateBox::setModel( QStringList & _words )
              translate_line->setText( text );
              emit returnPressed();
            } );
+}
+
+void TranslateBox::updatePopupVisibility()
+{
+  // Search results arrive asynchronously and a partial query can temporarily
+  // produce no matches (e.g. "议程 发展" only matches once both tokens are
+  // known). That empty update hides the popup, and a later non-empty update
+  // only refreshed the model, leaving the list invisible until the next
+  // keystroke. Restore the popup as soon as results are available again.
+  // This must not depend on the last programmatic popup toggle: results are
+  // shown while the user types, so only an explicit dismissal blocks them.
+  // Keep the popup hidden while an input method preedit is active so it does
+  // not cover the IME candidate window (#3291).
+  if ( m_popupDismissed || m_imeComposing || !translate_line->hasFocus()
+       || translate_line->text().trimmed().isEmpty() ) {
+    return;
+  }
+
+  if ( completer->model()->rowCount() == 0 ) {
+    completer->popup()->hide();
+  }
+  else if ( !completer->popup()->isVisible() ) {
+    completer->popup()->show();
+    completer->complete();
+  }
 }
 
 void TranslateBox::setNoResults( bool noResults )
@@ -163,6 +170,11 @@ bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
     m_imeComposing = !imEvent->preeditString().isEmpty();
     if ( m_imeComposing ) {
       completer->popup()->hide();
+    }
+    else {
+      // Committing or cancelling preedit does not necessarily change the text,
+      // so no search update may arrive to restore the hidden suggestions.
+      updatePopupVisibility();
     }
   }
   else if ( watched == translate_line && event->type() == QEvent::KeyPress ) {

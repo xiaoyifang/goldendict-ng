@@ -37,6 +37,8 @@ private slots:
   void rightButtonClicked();
 
 private:
+  void updatePopupVisibility();
+
   QLineEdit * translate_line;
   QAction * dropdown;
   // Whether the user explicitly dismissed the popup; cleared by the next keystroke.
