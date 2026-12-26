@@ -187,7 +187,9 @@ bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
       // so no search update may arrive to restore the hidden suggestions.
       // This filter runs before QLineEdit applies the event, so defer the
       // reconciliation until the updated text is visible to the check.
-      QTimer::singleShot( 0, this, [ this ]() { updatePopupVisibility(); } );
+      QTimer::singleShot( 0, this, [ this ]() {
+        updatePopupVisibility();
+      } );
     }
   }
   else if ( watched == translate_line && event->type() == QEvent::KeyPress ) {
