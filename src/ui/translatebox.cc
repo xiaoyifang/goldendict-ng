@@ -2,10 +2,12 @@
  * Part of GoldenDict. Licensed under GPLv3 or later, see the LICENSE file */
 
 #include "translatebox.hh"
+#include "common/utils.hh"
 
 #include <QAction>
 #include <QHBoxLayout>
 #include <QEvent>
+#include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QApplication>
 #include <QStringListModel>
@@ -15,7 +17,8 @@
 TranslateBox::TranslateBox( QWidget * parent ):
   QWidget( parent ),
   translate_line( new QLineEdit( this ) ),
-  m_popupDismissed( false )
+  m_popupDismissed( false ),
+  m_imeComposing( false )
 {
   completer = new QCompleter( words, this );
   resize( 200, 90 );
@@ -51,11 +54,12 @@ TranslateBox::TranslateBox( QWidget * parent ):
 
   // QCompleter's popup comes with the Qt::Popup window flag, which grabs all key
   // events on Wayland and breaks input methods while the popup is open (#3123).
-  // Use tooltip-like flags on non-xcb platforms instead, as Falkon's
+  // Use tooltip-like flags on Wayland instead, as Falkon's
   // LocationCompleterView and KDE's KCompletionBox do: on Wayland it maps to an
   // xdg_popup without a grab, so the keyboard focus stays on the line edit and
-  // IME processing keeps working.
-  if ( QApplication::platformName() != QLatin1String( "xcb" ) ) {
+  // IME processing keeps working. Other platforms keep the default popup flags:
+  // on macOS Qt::ToolTip lifts the popup above the system IME candidate window (#3291).
+  if ( Utils::isWayland() ) {
     completer->popup()->setWindowFlags( Qt::ToolTip | Qt::FramelessWindowHint | Qt::BypassWindowManagerHint );
   }
 
@@ -63,8 +67,15 @@ TranslateBox::TranslateBox( QWidget * parent ):
   // it, hide the popup when the focus moves away from the line edit.
   connect( qApp, &QApplication::focusChanged, this, [ this ]( QWidget * old, QWidget * now ) {
     if ( old == translate_line && now != translate_line ) {
+      m_imeComposing = false;
       completer->popup()->hide();
     }
+  } );
+
+  // Programmatic setText() may discard an active input method preedit without
+  // delivering a composition-end event, so keep the flag in sync with text changes.
+  connect( translate_line, &QLineEdit::textChanged, this, [ this ]( const QString & ) {
+    m_imeComposing = false;
   } );
 
   connect( translate_line, &QLineEdit::returnPressed, this, [ this ]() {
@@ -104,22 +115,7 @@ void TranslateBox::setModel( QStringList & _words )
 
   model->setStringList( _words );
 
-  // Search results arrive asynchronously and a partial query can temporarily
-  // produce no matches (e.g. "议程 发展" only matches once both tokens are
-  // known). That empty update hides the popup, and a later non-empty update
-  // only refreshed the model, leaving the list invisible until the next
-  // keystroke. Restore the popup as soon as results are available again.
-  // This must not depend on the last programmatic popup toggle: results are
-  // shown while the user types, so only an explicit dismissal blocks them.
-  if ( !m_popupDismissed && translate_line->hasFocus() && !translate_line->text().trimmed().isEmpty() ) {
-    if ( _words.isEmpty() ) {
-      completer->popup()->hide();
-    }
-    else if ( !completer->popup()->isVisible() ) {
-      completer->popup()->show();
-      completer->complete();
-    }
-  }
+  updatePopupVisibility();
 
   completer->popup()->scrollToTop();
 
@@ -130,6 +126,36 @@ void TranslateBox::setModel( QStringList & _words )
              translate_line->setText( text );
              emit returnPressed();
            } );
+}
+
+void TranslateBox::updatePopupVisibility()
+{
+  // Search results arrive asynchronously and a partial query can temporarily
+  // produce no matches (e.g. "议程 发展" only matches once both tokens are
+  // known). That empty update hides the popup, and a later non-empty update
+  // only refreshed the model, leaving the list invisible until the next
+  // keystroke. Restore the popup as soon as results are available again.
+  // This must not depend on the last programmatic popup toggle: results are
+  // shown while the user types, so only an explicit dismissal blocks them.
+  // Keep the popup hidden while an input method preedit is active so it does
+  // not cover the IME candidate window (#3291). An empty input must also hide
+  // any popup left over from previous suggestions.
+  if ( translate_line->text().trimmed().isEmpty() ) {
+    completer->popup()->hide();
+    return;
+  }
+
+  if ( m_popupDismissed || m_imeComposing || !translate_line->hasFocus() ) {
+    return;
+  }
+
+  if ( completer->model()->rowCount() == 0 ) {
+    completer->popup()->hide();
+  }
+  else if ( !completer->popup()->isVisible() ) {
+    completer->popup()->show();
+    completer->complete();
+  }
 }
 
 void TranslateBox::setNoResults( bool noResults )
@@ -150,7 +176,23 @@ void TranslateBox::setNoResults( bool noResults )
 
 bool TranslateBox::eventFilter( QObject * watched, QEvent * event )
 {
-  if ( watched == translate_line && event->type() == QEvent::KeyPress ) {
+  if ( watched == translate_line && event->type() == QEvent::InputMethod ) {
+    auto imEvent   = static_cast< QInputMethodEvent * >( event );
+    m_imeComposing = !imEvent->preeditString().isEmpty();
+    if ( m_imeComposing ) {
+      completer->popup()->hide();
+    }
+    else {
+      // Committing or cancelling preedit does not necessarily change the text,
+      // so no search update may arrive to restore the hidden suggestions.
+      // This filter runs before QLineEdit applies the event, so defer the
+      // reconciliation until the updated text is visible to the check.
+      QTimer::singleShot( 0, this, [ this ]() {
+        updatePopupVisibility();
+      } );
+    }
+  }
+  else if ( watched == translate_line && event->type() == QEvent::KeyPress ) {
     auto keyEvent   = static_cast< QKeyEvent * >( event );
     QWidget * popup = completer->popup();
 
