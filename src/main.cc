@@ -303,7 +303,16 @@ int main( int argc, char ** argv )
     }
   }
 
+  // Qt 6.8+ requires DarkModeStyle so the platform plugin can resolve the
+  // system color scheme itself (dark title bars in Auto mode); the app
+  // declares its explicit scheme via QStyleHints::setColorScheme. Older Qt
+  // lacks that API, so keep frame-only dark mode there to avoid Qt applying
+  // its own dark palettes when the app forces a light UI.
+#if QT_VERSION >= QT_VERSION_CHECK( 6, 8, 0 )
+  qputenv( "QT_QPA_PLATFORM", "windows:darkmode=2" );
+#else
   qputenv( "QT_QPA_PLATFORM", "windows:darkmode=1" );
+#endif
 
 #endif
   // High DPI screen support
