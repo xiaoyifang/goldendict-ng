@@ -5589,10 +5589,13 @@ void MainWindow::setWindowTitleBarDark( bool dark )
     }
   }
 
-  // A runtime toggle is not repainted from RedrawWindow alone; the frame
-  // change notification is required for the title bar to pick up the new
-  // attribute on Windows 10.
+  // A runtime toggle is not repainted from the attribute change alone; the
+  // DWM frame only re-renders on a resize or activation change. Cycle the
+  // activation state via DefWindowProc (bypassing Qt's activation tracking)
+  // to force the title bar to pick up the new attribute.
   SetWindowPos( hwnd, nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE );
+  DefWindowProc( hwnd, WM_NCACTIVATE, FALSE, 0 );
+  DefWindowProc( hwnd, WM_NCACTIVATE, TRUE, 0 );
   RedrawWindow( hwnd, nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE );
 }
 #endif
