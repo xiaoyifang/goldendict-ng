@@ -5558,9 +5558,17 @@ void MainWindow::handleDownloadRequested( QWebEngineDownloadRequest * download )
 #if defined( Q_OS_WIN )
 void MainWindow::setWindowTitleBarDark( bool dark )
 {
-  HWND hwnd    = HWND( winId() );
-  BOOL useDark = dark ? TRUE : FALSE;
-  DwmSetWindowAttribute( hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) );
+  // Pre-20H1 Windows 10 builds only honour the old attribute id.
+  constexpr DWORD kDarkModeBefore20h1 = 19;
+  auto setDarkAttribute = [ dark ]( HWND targetHwnd ) {
+    const BOOL useDark = dark ? TRUE : FALSE;
+    if ( !SUCCEEDED( DwmSetWindowAttribute( targetHwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) ) ) ) {
+      DwmSetWindowAttribute( targetHwnd, kDarkModeBefore20h1, &useDark, sizeof( useDark ) );
+    }
+  };
+
+  HWND hwnd = HWND( winId() );
+  setDarkAttribute( hwnd );
 
   // Windows 11+: Set Mica backdrop for better title bar
   // This applies a better visual integration with Windows 11 theme
@@ -5573,13 +5581,17 @@ void MainWindow::setWindowTitleBarDark( bool dark )
 
   if ( scanPopup ) {
     HWND popupHwnd = HWND( scanPopup->winId() );
-    DwmSetWindowAttribute( popupHwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) );
+    setDarkAttribute( popupHwnd );
     if ( isWindows11 ) {
       DWORD backdropTypePopup = dark ? DWMSBT_MAINWINDOW : DWMSBT_NONE;
       DwmSetWindowAttribute( popupHwnd, DWMWA_SYSTEMBACKDROP_TYPE, &backdropTypePopup, sizeof( backdropTypePopup ) );
     }
   }
 
+  // A runtime toggle is not repainted from RedrawWindow alone; the frame
+  // change notification is required for the title bar to pick up the new
+  // attribute on Windows 10.
+  SetWindowPos( hwnd, nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE );
   RedrawWindow( hwnd, nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE );
 }
 #endif
