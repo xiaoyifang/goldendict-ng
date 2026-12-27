@@ -195,6 +195,9 @@ private:
   // Whether the saved dock widget sizes have already been applied.
   bool dockSizesApplied = false;
 
+  // Guards updateAppearances() against synchronous re-entry via ThemeChange.
+  bool updatingAppearances = false;
+
   // Names of the dock widgets whose saved sizes were restored in this session.
   // The configured values of the others must be kept as is on exit.
   QSet< QString > restoredDockNames;

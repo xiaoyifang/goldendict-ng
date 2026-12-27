@@ -1773,6 +1773,14 @@ void MainWindow::updateAppearances( const QString & addonStyle,
                                     Config::Dark darkMode,
                                     const QString & interfaceStyle )
 {
+  // The color-scheme calls below make the Windows platform plugin deliver
+  // ThemeChange synchronously; its handler calls refreshAppearances() which
+  // lands back here, so skip the nested run and let the outer one finish.
+  if ( updatingAppearances ) {
+    return;
+  }
+  updatingAppearances = true;
+
 #ifdef Q_OS_WIN
   // https://forum.qt.io/topic/101391/windows-10-dark-theme
 
@@ -1786,6 +1794,24 @@ void MainWindow::updateAppearances( const QString & addonStyle,
   };
 
   bool isDark = isDarkModeEnabled();
+
+  #if QT_VERSION >= QT_VERSION_CHECK( 6, 8, 0 )
+  // Declare the app's color scheme to the platform plugin. Since Qt 6.8 the
+  // Windows plugin owns the DWM dark-frame attribute and re-applies it on
+  // palette/theme events based on the resolved scheme; a palette alone no
+  // longer implies a dark scheme, so the manual DWM call gets overridden and
+  // title bars turn white. Setting the override makes every plugin path
+  // (window creation, palette change, theme change) resolve Dark consistently,
+  // including dialogs. Auto mode reverts to the system scheme so
+  // colorSchemeChanged keeps firing when the OS theme changes.
+  QStyleHints * styleHints = QGuiApplication::styleHints();
+  if ( darkMode == Config::Dark::Auto ) {
+    styleHints->unsetColorScheme();
+  }
+  else {
+    styleHints->setColorScheme( isDark ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light );
+  }
+  #endif
 
   // Check if this is Windows 11 or later (build 22000+)
   bool isWindows11OrLater =
@@ -1916,6 +1942,8 @@ void MainWindow::updateAppearances( const QString & addonStyle,
       scanPopup->setStyleSheet( css );
     }
   }
+
+  updatingAppearances = false;
 }
 
 void MainWindow::refreshAppearances()
@@ -5530,9 +5558,18 @@ void MainWindow::handleDownloadRequested( QWebEngineDownloadRequest * download )
 #if defined( Q_OS_WIN )
 void MainWindow::setWindowTitleBarDark( bool dark )
 {
-  HWND hwnd    = HWND( winId() );
-  BOOL useDark = dark ? TRUE : FALSE;
-  DwmSetWindowAttribute( hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) );
+  // Pre-20H1 Windows 10 builds only honour the old attribute id.
+  constexpr DWORD kDarkModeBefore20h1 = 19;
+  auto setDarkAttribute               = [ dark ]( HWND targetHwnd ) {
+    const BOOL useDark = dark ? TRUE : FALSE;
+    if ( !SUCCEEDED(
+           DwmSetWindowAttribute( targetHwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) ) ) ) {
+      DwmSetWindowAttribute( targetHwnd, kDarkModeBefore20h1, &useDark, sizeof( useDark ) );
+    }
+  };
+
+  HWND hwnd = HWND( winId() );
+  setDarkAttribute( hwnd );
 
   // Windows 11+: Set Mica backdrop for better title bar
   // This applies a better visual integration with Windows 11 theme
@@ -5545,13 +5582,23 @@ void MainWindow::setWindowTitleBarDark( bool dark )
 
   if ( scanPopup ) {
     HWND popupHwnd = HWND( scanPopup->winId() );
-    DwmSetWindowAttribute( popupHwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) );
+    setDarkAttribute( popupHwnd );
     if ( isWindows11 ) {
       DWORD backdropTypePopup = dark ? DWMSBT_MAINWINDOW : DWMSBT_NONE;
       DwmSetWindowAttribute( popupHwnd, DWMWA_SYSTEMBACKDROP_TYPE, &backdropTypePopup, sizeof( backdropTypePopup ) );
     }
   }
 
+  // A runtime toggle is not repainted from the attribute change alone; the
+  // DWM frame only re-renders on a resize or activation change. Cycle the
+  // activation state via DefWindowProc (bypassing Qt's activation tracking)
+  // to force the title bar to pick up the new attribute. End the cycle with
+  // the window's real activation state, since an appearance update can run
+  // while the window is inactive (e.g. blocked by the preferences dialog).
+  const BOOL wasActive = ( GetActiveWindow() == hwnd ) ? TRUE : FALSE;
+  SetWindowPos( hwnd, nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE );
+  DefWindowProc( hwnd, WM_NCACTIVATE, FALSE, 0 );
+  DefWindowProc( hwnd, WM_NCACTIVATE, wasActive, 0 );
   RedrawWindow( hwnd, nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE );
 }
 #endif
