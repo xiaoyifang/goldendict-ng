@@ -179,9 +179,8 @@ void BtreeWordSearchRequest::findMatches()
                      || str.find( '[' ) != std::u32string::npos || str.find( ']' ) != std::u32string::npos );
   }
 
-  std::u32string folded = Folding::apply( str );
-
-  int minMatchLength = 0;
+  std::u32string folded;
+  size_t minMatchLength = 0;
 
   std::vector< std::u32string > multiWordTokens;
 
@@ -209,9 +208,6 @@ void BtreeWordSearchRequest::findMatches()
       finish();
       return;
     }
-
-    // There is no literal prefix to seek: start from the first chain.
-    folded.clear();
   }
   else if ( suffixOnly ) {
     // A suffix has no literal prefix either, so the scan starts at the first
@@ -221,92 +217,22 @@ void BtreeWordSearchRequest::findMatches()
     regexp.setPattern( "\\A.*" + QRegularExpression::escape( QString::fromStdU32String( foldedQuery ) ) + "\\z" );
     regexp.setPatternOptions( QRegularExpression::CaseInsensitiveOption );
     minMatchLength = foldedQuery.size();
-    folded.clear();
   }
   else if ( useWildcards ) {
-    regexp.setPattern( wildcardsToRegexp(
-      QString::fromStdU32String( Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( str ) ) ) ) );
+    const WildcardPattern pattern( Folding::applyDiacriticsOnly( Folding::applySimpleCaseOnly( str ) ) );
+    regexp.setPattern( pattern.regexp );
     if ( !regexp.isValid() ) {
       regexp.setPattern( QRegularExpression::escape( regexp.pattern() ) );
     }
     regexp.setPatternOptions( QRegularExpression::CaseInsensitiveOption );
 
-    bool bNoLetters = folded.empty();
-    std::u32string foldedWithWildcards;
-
-    if ( bNoLetters ) {
-      foldedWithWildcards = Folding::applyWhitespaceOnly( str );
-    }
-    else {
-      foldedWithWildcards = Folding::apply( str, useWildcards );
-    }
-
-    // Calculate minimum match length
-
-    bool insideSet = false;
-    bool escaped   = false;
-    for ( char32_t ch : foldedWithWildcards ) {
-      if ( ch == L'\\' && !escaped ) {
-        escaped = true;
-        continue;
-      }
-
-      if ( ch == L']' && !escaped ) {
-        insideSet = false;
-        continue;
-      }
-
-      if ( insideSet ) {
-        escaped = false;
-        continue;
-      }
-
-      if ( ch == L'[' && !escaped ) {
-        minMatchLength += 1;
-        insideSet = true;
-        continue;
-      }
-
-      if ( ch == L'*' && !escaped ) {
-        continue;
-      }
-
-      escaped = false;
-      minMatchLength += 1;
-    }
-
-    // Fill first match chars
-
-    folded.clear();
-    folded.reserve( foldedWithWildcards.size() );
-    escaped = false;
-    for ( char32_t ch : foldedWithWildcards ) {
-      if ( escaped ) {
-        if ( bNoLetters || ( ch != L'*' && ch != L'?' && ch != L'[' && ch != L']' ) ) {
-          folded.push_back( ch );
-        }
-        escaped = false;
-        continue;
-      }
-
-      if ( ch == L'\\' ) {
-        if ( bNoLetters || folded.empty() ) {
-          escaped = true;
-          continue;
-        }
-        else {
-          break;
-        }
-      }
-
-      if ( ch == '*' || ch == '?' || ch == '[' || ch == ']' ) {
-        break;
-      }
-
-      folded.push_back( ch );
-    }
+    // Fold only the literal prefix for the index. A punctuation-only
+    // prefix gives no safe seek key, since a wildcard can match letters.
+    folded         = Folding::apply( pattern.literalPrefix );
+    minMatchLength = pattern.minLength;
   }
   else {
+    folded = Folding::apply( str );
     if ( folded.empty() ) {
       folded = Folding::applyWhitespaceOnly( str );
     }
@@ -382,7 +308,7 @@ void BtreeWordSearchRequest::findMatches()
               else if ( useWildcards || suffixOnly ) {
                 std::u32string word   = Text::toUtf32( x.prefix + x.word );
                 std::u32string result = Folding::applyDiacriticsOnly( word );
-                if ( result.size() >= (std::u32string::size_type)minMatchLength ) {
+                if ( result.size() >= minMatchLength ) {
                   QRegularExpressionMatch match = regexp.match( QString::fromStdU32String( result ) );
                   // \A...\z already anchors both ends. Comparing capturedEnd()
                   // with result.size() would be wrong for non-BMP characters:

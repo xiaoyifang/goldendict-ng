@@ -1,44 +1,64 @@
 #include <QRegularExpression>
+#include <string_view>
 #include "wildcard.hh"
 
-static QString expandWildcardEscapes( const QString & wc_str )
+WildcardPattern::WildcardPattern( const std::u32string & pattern )
 {
-  // Qt globs have no backslash escape. Express each escaped wildcard as a
-  // one-character class instead, e.g. \? becomes [?] and \] becomes []].
-  QString glob;
-  qsizetype start = 0;
-  for ( qsizetype i = 0; i + 1 < wc_str.size(); ++i ) {
-    if ( wc_str[ i ] == '[' ) {
-      // Leave existing classes alone. A leading ] after [ or [! is a member.
-      ++i;
-      if ( wc_str[ i ] == '!' ) {
-        ++i;
+  // Parse before index folding: a single matched character such as ß can
+  // expand to multiple index characters, and punctuation can disappear.
+  std::u32string glob;
+  glob.reserve( pattern.size() );
+  constexpr std::u32string_view escapable = U"*?[]";
+  bool inPrefix                           = true;
+  for ( size_t i = 0; i < pattern.size(); ++i ) {
+    char32_t ch = pattern[ i ];
+    if ( ch == U'[' ) {
+      // A leading ] after [ or [! is a member of the class.
+      size_t first = i + 1;
+      if ( first < pattern.size() && pattern[ first ] == U'!' ) {
+        ++first;
       }
-      if ( i < wc_str.size() && wc_str[ i ] == ']' ) {
-        ++i;
+      if ( first < pattern.size() && pattern[ first ] == U']' ) {
+        ++first;
       }
-      i = wc_str.indexOf( ']', i );
-      if ( i < 0 ) {
+      const auto end = pattern.find( U']', first );
+      if ( end == std::u32string::npos ) {
+        glob.append( pattern, i );
         break;
       }
+      glob.append( pattern, i, end - i + 1 );
+      i        = end;
+      inPrefix = false;
     }
-    else if ( wc_str[ i ] == '\\' && QStringLiteral( "*?[]" ).contains( wc_str[ i + 1 ] ) ) {
-      glob += QStringView( wc_str ).mid( start, i - start );
-      glob += '[';
-      glob += wc_str[ ++i ];
-      glob += ']';
-      start = i + 1;
+    else if ( ch == U'*' || ch == U'?' ) {
+      glob += ch;
+      inPrefix = false;
+      if ( ch == U'*' ) {
+        continue;
+      }
     }
+    else {
+      // Qt globs have no backslash escape. Use one-character classes.
+      if ( ch == U'\\' && i + 1 < pattern.size() && escapable.find( pattern[ i + 1 ] ) != escapable.npos ) {
+        ch = pattern[ ++i ];
+        glob += U'[';
+        glob += ch;
+        glob += U']';
+      }
+      else {
+        glob += ch;
+      }
+      if ( inPrefix ) {
+        literalPrefix += ch;
+      }
+    }
+    ++minLength;
   }
-  if ( start == 0 ) {
-    return wc_str;
-  }
-  glob += QStringView( wc_str ).mid( start );
-  return glob;
+  regexp = QRegularExpression::wildcardToRegularExpression( QString::fromStdU32String( glob ),
+                                                            QRegularExpression::UnanchoredWildcardConversion );
 }
 
 QString wildcardsToRegexp( const QString & wc_str )
 {
-  const auto glob = expandWildcardEscapes( wc_str );
-  return QRegularExpression::wildcardToRegularExpression( glob, QRegularExpression::UnanchoredWildcardConversion );
+  return WildcardPattern( wc_str.toStdU32String() ).regexp;
 }
