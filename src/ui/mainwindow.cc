@@ -5560,9 +5560,10 @@ void MainWindow::setWindowTitleBarDark( bool dark )
 {
   // Pre-20H1 Windows 10 builds only honour the old attribute id.
   constexpr DWORD kDarkModeBefore20h1 = 19;
-  auto setDarkAttribute = [ dark ]( HWND targetHwnd ) {
+  auto setDarkAttribute               = [ dark ]( HWND targetHwnd ) {
     const BOOL useDark = dark ? TRUE : FALSE;
-    if ( !SUCCEEDED( DwmSetWindowAttribute( targetHwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) ) ) ) {
+    if ( !SUCCEEDED(
+           DwmSetWindowAttribute( targetHwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof( useDark ) ) ) ) {
       DwmSetWindowAttribute( targetHwnd, kDarkModeBefore20h1, &useDark, sizeof( useDark ) );
     }
   };
