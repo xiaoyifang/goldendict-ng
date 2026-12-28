@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Stack of dictionaries: three books with spine accents, readable at 16px -->
+  <rect x="3" y="21" width="26" height="7" rx="2" fill="#1e6b34"/>
+  <rect x="3" y="21" width="5" height="7" rx="2" fill="#144f25"/>
+  <rect x="5" y="12.5" width="24" height="7" rx="2" fill="#3d9950"/>
+  <rect x="5" y="12.5" width="5" height="7" rx="2" fill="#2a7038"/>
+  <rect x="3" y="4" width="26" height="7" rx="2" fill="#6cbf7d"/>
+  <rect x="3" y="4" width="5" height="7" rx="2" fill="#4a9c5c"/>
+</svg>
