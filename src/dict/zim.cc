@@ -866,8 +866,7 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
     // Report the discovered file's full path (split archives keep their
     // actual .zimaa name) so the tooltip stays accurate. The dialog shows
     // only the file name and keeps the path in its tooltip.
-    initializing.indexingDictionary(
-      QDir::fromNativeSeparators( fileName.c_str() ).toUtf8().constData() );
+    initializing.indexingDictionary( QDir::fromNativeSeparators( fileName.c_str() ).toUtf8().constData() );
 
     try {
       //only check zim file.
