@@ -6,12 +6,19 @@
 #include <QFileInfo>
 
 namespace {
-// The dialog label is narrow; show only the file name to fit, and keep the
-// full name (which may be a path) available via tooltip.
+// The dialog label is narrow. Names passed in may be full file paths (e.g.
+// ZIM dictionaries), which do not fit; reduce those to the file name and
+// keep the full string in the tooltip. Titles that merely contain a slash
+// (e.g. "Oxford 5/6") lack a file extension and are preserved as-is.
 QString displayName( const QString & dictionaryName )
 {
-  const QString fileName = QFileInfo( dictionaryName ).fileName();
-  return fileName.isEmpty() ? dictionaryName : fileName;
+  const QFileInfo info( dictionaryName );
+  const QString fileName = info.fileName();
+  // Treat the input as a path only when the last segment has an extension.
+  if ( fileName.isEmpty() || info.suffix().isEmpty() ) {
+    return dictionaryName;
+  }
+  return fileName;
 }
 } // namespace
 
