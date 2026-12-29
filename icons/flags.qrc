@@ -257,6 +257,6 @@
         <file>flags/eo.png</file>
         <file>flags/jb.png</file>
         <file>flags/other.png</file>
-        <file>flags/folder.svg</file>
+        <file>flags/dictionary-2.svg</file>
     </qresource>
 </RCC>
