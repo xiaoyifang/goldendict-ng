@@ -3,6 +3,23 @@
 
 #include "initializing.hh"
 #include <QCloseEvent>
+#include <QFileInfo>
+
+namespace {
+// The dialog label is narrow. Names passed in may be full file paths (e.g.
+// ZIM dictionaries), which do not fit; reduce those to the file name and
+// keep the full string in the tooltip. Titles that merely contain a slash
+// (e.g. "Oxford 5/6") are not real files and are preserved as-is.
+QString displayName( const QString & dictionaryName )
+{
+  const QFileInfo info( dictionaryName );
+  if ( !info.isFile() ) {
+    return dictionaryName;
+  }
+  const QString fileName = info.fileName();
+  return fileName.isEmpty() ? dictionaryName : fileName;
+}
+} // namespace
 
 Initializing::Initializing( QWidget * parent, bool showSplashWindow ):
   QDialog( parent )
@@ -22,13 +39,15 @@ Initializing::Initializing( QWidget * parent, bool showSplashWindow ):
 void Initializing::indexing( const QString & dictionaryName )
 {
   ui.operation->setText( tr( "Indexing..." ) );
-  ui.dictionary->setText( dictionaryName );
+  ui.dictionary->setText( displayName( dictionaryName ) );
+  ui.dictionary->setToolTip( dictionaryName );
 }
 
 void Initializing::loading( const QString & dictionaryName )
 {
   ui.operation->setText( tr( "Loading..." ) );
-  ui.dictionary->setText( dictionaryName );
+  ui.dictionary->setText( displayName( dictionaryName ) );
+  ui.dictionary->setToolTip( dictionaryName );
 }
 
 void Initializing::closeEvent( QCloseEvent * ev )
