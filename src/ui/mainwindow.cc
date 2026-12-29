@@ -2221,7 +2221,7 @@ void MainWindow::updateGroupList( bool reload )
 
     g.name = tr( "All" );
     g.id   = GroupId::AllGroupId;
-    g.icon = "dictionaries.svg";
+    g.icon = "dictionary-all.svg";
 
     groupInstances.push_back( g );
   }
