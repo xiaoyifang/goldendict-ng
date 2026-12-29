@@ -134,7 +134,10 @@ string convert( const string & in,
     return in;
   }
 #else
-  auto setContentResult = dd.setContent( QByteArray::fromStdString( in_data ) );
+  // Spaces are significant in the visual format, so the ones between two tags must not be dropped.
+  auto setContentResult = dd.setContent( QByteArray::fromStdString( in_data ),
+                                         isLogicalFormat ? QDomDocument::ParseOption::Default :
+                                                           QDomDocument::ParseOption::PreserveSpacingOnlyNodes );
   if ( !setContentResult ) {
     qWarning( "Xdxf2html error, xml parse failed: %s at %lld,%lld",
               setContentResult.errorMessage.toStdString().c_str(),
@@ -686,8 +689,16 @@ string convert( const string & in,
     el.setAttribute( "class", "xdxf_rref" );
   }
 
+  int indent = 1;
+#if ( QT_VERSION >= QT_VERSION_CHECK( 6, 5, 0 ) )
+  if ( !isLogicalFormat ) {
+    // The indentation would be displayed as spaces between adjacent tags, e.g. in the middle of a word.
+    indent = -1;
+  }
+#endif
+
   //workaround,  the xml is not very suitable to process the html content.  such as <blockquote/> is valid in xml ,while invalid in html.
-  return dd.toString().remove( RX::Html::emptyXmlTag ).toUtf8().data();
+  return dd.toString( indent ).remove( RX::Html::emptyXmlTag ).toUtf8().data();
 }
 
 } // namespace Xdxf2Html
