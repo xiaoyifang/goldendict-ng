@@ -878,8 +878,7 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
           // their actual .zimaa name) so the tooltip stays accurate. The
           // dialog shows only the file name and keeps the path in its
           // tooltip.
-          initializing.indexingDictionary(
-            QDir::fromNativeSeparators( fileName.c_str() ).toUtf8().constData() );
+          initializing.indexingDictionary( QDir::fromNativeSeparators( fileName.c_str() ).toUtf8().constData() );
         }
 
         File::Index idx( indexFile, QIODevice::WriteOnly );
