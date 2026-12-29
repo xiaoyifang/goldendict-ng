@@ -1,0 +1,37 @@
+<svg width="64mm" height="64mm" viewBox="0 0 64 64" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="b">
+      <stop style="stop-color:#fc0;stop-opacity:1" offset="0"/>
+      <stop style="stop-color:#b3b3b3;stop-opacity:1" offset="1"/>
+    </linearGradient>
+    <linearGradient id="a">
+      <stop style="stop-color:teal;stop-opacity:1" offset="0"/>
+      <stop style="stop-color:teal;stop-opacity:0" offset="1"/>
+    </linearGradient>
+    <linearGradient xlink:href="#a" id="j" gradientUnits="userSpaceOnUse" x1="106.774" y1="157.428" x2="67.417" y2="160.708" gradientTransform="translate(-179.021 96.146) scale(1.4926)"/>
+    <linearGradient xlink:href="#a" id="k" gradientUnits="userSpaceOnUse" x1="106.774" y1="157.428" x2="67.417" y2="160.708" gradientTransform="translate(-179.021 96.146) scale(1.4926)"/>
+    <linearGradient xlink:href="#a" id="l" gradientUnits="userSpaceOnUse" x1="106.774" y1="157.428" x2="67.417" y2="160.708" gradientTransform="translate(-179.021 96.146) scale(1.4926)"/>
+    <linearGradient xlink:href="#a" id="m" gradientUnits="userSpaceOnUse" x1="106.774" y1="157.428" x2="67.417" y2="160.708" gradientTransform="translate(-179.021 96.146) scale(1.4926)"/>
+    <linearGradient xlink:href="#a" id="h" gradientUnits="userSpaceOnUse" x1="201.398" y1="32.233" x2="181.522" y2="32.447" gradientTransform="translate(-179.75 95.781) scale(1.4926)"/>
+    <linearGradient xlink:href="#a" id="i" gradientUnits="userSpaceOnUse" gradientTransform="translate(-179.021 96.146) scale(1.4926)" x1="106.774" y1="157.428" x2="67.417" y2="160.708"/>
+    <linearGradient xlink:href="#b" id="c" gradientUnits="userSpaceOnUse" gradientTransform="translate(71.203 148.394) scale(1.4926)" x1="18.813" y1="25.46" x2="-2.194" y2="32.951"/>
+    <linearGradient xlink:href="#b" id="d" gradientUnits="userSpaceOnUse" gradientTransform="translate(71.203 148.394) scale(1.4926)" x1="18.813" y1="25.46" x2="-2.194" y2="32.951"/>
+    <linearGradient xlink:href="#b" id="e" gradientUnits="userSpaceOnUse" gradientTransform="translate(71.203 148.394) scale(1.4926)" x1="18.813" y1="25.46" x2="-2.194" y2="32.951"/>
+    <linearGradient xlink:href="#b" id="f" gradientUnits="userSpaceOnUse" gradientTransform="translate(71.203 148.394) scale(1.4926)" x1="18.813" y1="25.46" x2="-2.194" y2="32.951"/>
+    <linearGradient xlink:href="#b" id="g" gradientUnits="userSpaceOnUse" gradientTransform="translate(71.203 148.394) scale(1.4926)" x1="18.813" y1="25.46" x2="-2.194" y2="32.951"/>
+  </defs>
+  <g transform="translate(-38.593 -93.588) scale(.66997)" style="fill:url(#c)">
+    <path style="opacity:.854167;fill:url(#d);fill-opacity:1;fill-rule:evenodd;stroke-width:.713999;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M68.875 161.763c12.21-.982 24.449-3.267 35.713 3.315v52.945c-10.349-3.325-20.63-2.498-35.713-.14z"/>
+    <path style="opacity:.854167;fill:url(#e);fill-opacity:1;fill-rule:evenodd;stroke-width:.728425;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M67.417 161.763c12.708-.982 25.447-3.267 37.17 3.315v51.887c-10.77-3.325-21.47-1.44-37.17.918z"/>
+    <path style="opacity:.854167;fill:url(#f);fill-opacity:1;fill-rule:evenodd;stroke-width:.746065;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M65.595 161.763c13.33-.982 26.694-3.267 38.993 3.315v52.416c-11.299-3.325-22.524-1.969-38.993.39z"/>
+    <path style="opacity:.854167;fill:url(#g);fill-opacity:1;fill-rule:evenodd;stroke-width:.770082;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M63.044 161.763c14.203-.982 28.44-3.267 41.544 3.315v51.887c-12.038-3.325-23.997-1.44-41.544.918z"/>
+  </g>
+  <g style="fill:url(#h)" transform="matrix(-.66997 0 0 .66997 117.173 -64.535)">
+    <g style="fill:url(#i)" transform="translate(-.729 -.364)">
+      <path style="opacity:.854167;fill:url(#j);fill-opacity:1;fill-rule:evenodd;stroke-width:.688027;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M92.562 119.126c11.337-.982 22.703-3.267 33.162 3.315v52.945c-9.61-3.325-19.155-2.498-33.162-.14z"/>
+      <path style="opacity:.854167;fill:url(#k);fill-opacity:1;fill-rule:evenodd;stroke-width:.728425;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M88.553 119.126c12.708-.982 25.447-3.267 37.17 3.315v51.887c-10.77-3.325-21.47-1.44-37.17.918z"/>
+      <path style="opacity:.854167;fill:url(#l);fill-opacity:1;fill-rule:evenodd;stroke-width:.746065;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M86.731 119.126c13.33-.982 26.695-3.267 38.993 3.315v52.416c-11.299-3.325-22.523-1.969-38.993.39z"/>
+      <path style="opacity:.854167;fill:url(#m);fill-opacity:1;fill-rule:evenodd;stroke-width:.770082;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke" d="M84.18 119.126c14.203-.982 28.441-3.267 41.544 3.315v51.887c-12.038-3.325-23.997-1.44-41.544.918z"/>
+    </g>
+  </g>
+</svg>
