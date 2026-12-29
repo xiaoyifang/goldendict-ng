@@ -9,16 +9,15 @@ namespace {
 // The dialog label is narrow. Names passed in may be full file paths (e.g.
 // ZIM dictionaries), which do not fit; reduce those to the file name and
 // keep the full string in the tooltip. Titles that merely contain a slash
-// (e.g. "Oxford 5/6") lack a file extension and are preserved as-is.
+// (e.g. "Oxford 5/6") are not real files and are preserved as-is.
 QString displayName( const QString & dictionaryName )
 {
   const QFileInfo info( dictionaryName );
-  const QString fileName = info.fileName();
-  // Treat the input as a path only when the last segment has an extension.
-  if ( fileName.isEmpty() || info.suffix().isEmpty() ) {
+  if ( !info.isFile() ) {
     return dictionaryName;
   }
-  return fileName;
+  const QString fileName = info.fileName();
+  return fileName.isEmpty() ? dictionaryName : fileName;
 }
 } // namespace
 
