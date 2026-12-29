@@ -1,7 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>flags/wiki.png</file>
-        <file>flags/folder.png</file>
         <file>flags/dictionaries.svg</file>
         <file>flags/ad.png</file>
         <file>flags/ae.png</file>
