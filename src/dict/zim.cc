@@ -863,7 +863,11 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
 
     string indexFile = indicesDir + dictId;
 
-    initializing.indexingDictionary( df.getFilename() );
+    // Report the discovered file's full path (split archives keep their
+    // actual .zimaa name) so the tooltip stays accurate. The dialog shows
+    // only the file name and keeps the path in its tooltip.
+    initializing.indexingDictionary(
+      QDir::fromNativeSeparators( fileName.c_str() ).toUtf8().constData() );
 
     try {
       //only check zim file.
@@ -872,14 +876,6 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
 
         unsigned articleCount = df.getArticleCount();
         unsigned wordCount    = 0;
-
-        {
-          // Report the discovered file's full path (split archives keep
-          // their actual .zimaa name) so the tooltip stays accurate. The
-          // dialog shows only the file name and keeps the path in its
-          // tooltip.
-          initializing.indexingDictionary( QDir::fromNativeSeparators( fileName.c_str() ).toUtf8().constData() );
-        }
 
         File::Index idx( indexFile, QIODevice::WriteOnly );
         IdxHeader idxHeader;
