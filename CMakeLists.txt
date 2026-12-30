@@ -70,17 +70,23 @@ endif ()
 
 #### lexbor: HTML5-compliant parser for HTML-ish dictionary content (StarDict 'k', MDX headers)
 
-include(FetchContent)
-set(LEXBOR_BUILD_SHARED OFF)
-set(LEXBOR_BUILD_STATIC ON)
-set(LEXBOR_BUILD_EXAMPLES OFF)
-set(LEXBOR_BUILD_TESTS OFF)
-set(LEXBOR_BUILD_UTILS OFF)
-FetchContent_Declare(lexbor
-        GIT_REPOSITORY https://github.com/lexbor/lexbor
-        GIT_TAG v2.7.0
-        GIT_SHALLOW TRUE)
-FetchContent_MakeAvailable(lexbor)
+# Prefer an install-prefix lexbor (e.g. Flathub builds it as a separate module
+# in a sandbox without git/network), fall back to a URL download which needs no
+# git binary.
+find_package(lexbor CONFIG QUIET)
+if (NOT lexbor_FOUND)
+    include(FetchContent)
+    set(LEXBOR_BUILD_SHARED OFF)
+    set(LEXBOR_BUILD_STATIC ON)
+    set(LEXBOR_BUILD_EXAMPLES OFF)
+    set(LEXBOR_BUILD_TESTS OFF)
+    set(LEXBOR_BUILD_UTILS OFF)
+    FetchContent_Declare(lexbor
+            URL https://github.com/lexbor/lexbor/archive/refs/tags/v2.7.0.tar.gz
+            URL_HASH SHA512=AD2B333E2802B9E05FEA461C017FECAEC1619C67D4E165DA7FB9C6D24A77584B8E1FF0348330A61A169E19025D215E7A0A6356CE1424DAF14CF3CAF2B2C2DBEF)
+    FetchContent_MakeAvailable(lexbor)
+    add_library(lexbor::lexbor_static ALIAS lexbor_static)
+endif ()
 
 #### Qt
 
@@ -180,7 +186,7 @@ target_sources(${GOLDENDICT} PRIVATE
 add_compile_definitions(PROGRAM_VERSION="${PROJECT_VERSION}")
 
 target_link_libraries(${GOLDENDICT} PRIVATE
-        lexbor_static
+        lexbor::lexbor_static
         Qt6::Xml
         Qt6::Concurrent
         Qt6::Core5Compat
