@@ -14,7 +14,9 @@ namespace HtmlParser {
 // Adjacent text is merged like a browser would do.
 QStringList collectTextNodes( const QString & html );
 
-// Return the attributes of the root (<html>) element.
+// Return the attributes of the first element that carries any, in document
+// order. MDX/MDD headers put them on <Dictionary>/<Library_Data>/<html>,
+// which the HTML parser may wrap in synthesized elements.
 // Attribute names are lowercased, as the HTML5 spec requires; values are kept verbatim.
 QHash< QString, QString > rootAttributes( const QString & html );
 

@@ -74,7 +74,7 @@ endif ()
 # in a sandbox without git/network), fall back to a URL download which needs no
 # git binary.
 find_package(lexbor CONFIG QUIET)
-if (NOT lexbor_FOUND)
+if (NOT TARGET lexbor::lexbor_static AND NOT TARGET lexbor::lexbor)
     include(FetchContent)
     set(LEXBOR_BUILD_SHARED OFF)
     set(LEXBOR_BUILD_STATIC ON)
@@ -86,6 +86,12 @@ if (NOT lexbor_FOUND)
             URL_HASH SHA512=AD2B333E2802B9E05FEA461C017FECAEC1619C67D4E165DA7FB9C6D24A77584B8E1FF0348330A61A169E19025D215E7A0A6356CE1424DAF14CF3CAF2B2C2DBEF)
     FetchContent_MakeAvailable(lexbor)
     add_library(lexbor::lexbor_static ALIAS lexbor_static)
+endif ()
+
+# A shared-only install exports lexbor::lexbor but no static target.
+set(LEXBOR_LIBRARY lexbor::lexbor_static)
+if (NOT TARGET lexbor::lexbor_static)
+    set(LEXBOR_LIBRARY lexbor::lexbor)
 endif ()
 
 #### Qt
@@ -186,7 +192,7 @@ target_sources(${GOLDENDICT} PRIVATE
 add_compile_definitions(PROGRAM_VERSION="${PROJECT_VERSION}")
 
 target_link_libraries(${GOLDENDICT} PRIVATE
-        lexbor::lexbor_static
+        ${LEXBOR_LIBRARY}
         Qt6::Xml
         Qt6::Concurrent
         Qt6::Core5Compat
