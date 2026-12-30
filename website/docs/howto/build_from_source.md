@@ -17,6 +17,20 @@ qt6-speech-dev qt6-svg-dev qt6-tools-dev qt6-tools-dev-tools \
 qt6-webchannel-dev qt6-webengine-dev libtomlplusplus-dev
 ```
 
+For ArchLinux:
+
+```shell
+sudo pacman -S --needed base-devel ninja cmake \
+qt6-base qt6-5compat qt6-multimedia qt6-webengine qt6-svg qt6-tools \
+hunspell opencc fmt xapian-core libzim lzo bzip2 xz zlib libvorbis \
+ffmpeg libeb lexbor
+```
+
+`lexbor` is optional: when absent, CMake automatically downloads a pinned
+lexbor release at configure time (no git required). On a distro without a
+lexbor package and without network access (e.g. chroot builds), provide the
+source yourself via `-DFETCHCONTENT_SOURCE_DIR_LEXBOR={path to lexbor source}`.
+
 In other words, those libraries
 
 * ffmpeg
