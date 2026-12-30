@@ -359,7 +359,7 @@ bool MdictParser::readHeader( QDataStream & in )
   encrypted_ = headerAttributes.value( "encrypted" ).toInt();
 
   // Read metadata
-  rtl_ = headerAttributes.value( "left2right" ) != "Yes";
+  rtl_          = headerAttributes.value( "left2right" ) != "Yes";
   QString title = headerAttributes.value( "title" );
   if ( title.isEmpty() || title == "Title (No HTML code allowed)" ) {
     // Use filename instead
