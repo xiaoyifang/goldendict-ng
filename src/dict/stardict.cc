@@ -21,7 +21,7 @@
 #include <string>
 #include <QString>
 #include <QAtomicInt>
-#include <QDomDocument>
+#include "htmlparser.hh"
 #include "ufile.hh"
 #include "utils.hh"
 #include <charconv>
@@ -364,21 +364,14 @@ public:
 
   string process()
   {
-    QDomDocument doc;
     QString ss;
     ss = "<div class=\"sdct_k\">";
-    if ( !doc.setContent( _data ) ) {
-      ss += _data;
-    }
-    else {
-      QStringList sl;
-      walkNode( doc.firstChild(), sl );
+    const QStringList sl = HtmlParser::collectTextNodes( _data );
 
-      for ( auto s : std::as_const( sl ) ) {
-        translatePW( s );
-        ss += s;
-        ss += "<br>";
-      }
+    for ( auto s : std::as_const( sl ) ) {
+      translatePW( s );
+      ss += s;
+      ss += "<br>";
     }
     ss += "</div>";
     QByteArray ba = ss.toUtf8();
@@ -386,27 +379,6 @@ public:
   }
 
 private:
-  void walkNode( const QDomNode & e, QStringList & sl )
-  {
-    if ( e.isNull() ) {
-      return;
-    }
-    if ( e.isText() ) {
-      sl.append( e.toText().data() );
-    }
-    else {
-      QDomNodeList l = e.childNodes();
-      for ( int i = 0; i < l.size(); ++i ) {
-        QDomNode n = l.at( i );
-        if ( n.isText() ) {
-          sl.append( n.toText().data() );
-        }
-        else {
-          walkNode( n, sl );
-        }
-      }
-    }
-  }
 
   void translatePW( QString & s )
   {

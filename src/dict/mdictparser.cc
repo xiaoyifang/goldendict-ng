@@ -27,7 +27,7 @@
 #include "utils.hh"
 #include <QByteArray>
 #include <QDataStream>
-#include <QDomDocument>
+#include "htmlparser.hh"
 #include <QStringList>
 #include <QTextDocumentFragment>
 #include <QtEndian>
@@ -52,17 +52,9 @@ static inline int u16StrSize( const ushort * unicode )
   return size;
 }
 
-static QDomNamedNodeMap parseHeaderAttributes( const QString & headerText )
+static QHash< QString, QString > parseHeaderAttributes( const QString & headerText )
 {
-  QDomNamedNodeMap attributes;
-  QDomDocument doc;
-  doc.setContent( headerText );
-
-  QDomElement docElem = doc.documentElement();
-  attributes          = docElem.attributes();
-
-
-  return attributes;
+  return HtmlParser::rootAttributes( headerText );
 }
 
 size_t MdictParser::RecordIndex::bsearch( const vector< MdictParser::RecordIndex > & offsets, qint64 val )
@@ -325,13 +317,14 @@ bool MdictParser::readHeader( QDataStream & in )
   //with this control character ,qt6.x can not parse attribute value.
   headerText.remove( QRegularExpression( "\\p{C}", QRegularExpression::UseUnicodePropertiesOption ) );
 
-  QDomNamedNodeMap headerAttributes = parseHeaderAttributes( headerText );
+  QHash< QString, QString > headerAttributes = parseHeaderAttributes( headerText );
 
   if ( headerAttributes.isEmpty() ) {
     return false;
   }
 
-  encoding_ = headerAttributes.namedItem( "Encoding" ).toAttr().value();
+  // Attribute names are lowercased by the HTML5 parser.
+  encoding_ = headerAttributes.value( "encoding" );
   if ( encoding_ == "GBK" || encoding_ == "GB2312" ) {
     encoding_ = "GB18030";
   }
@@ -354,7 +347,7 @@ bool MdictParser::readHeader( QDataStream & in )
 
   // before version 2.0, number is 4 bytes integer
   // version 2.0 and above uses 8 bytes
-  version_ = headerAttributes.namedItem( "GeneratedByEngineVersion" ).toAttr().value().toDouble();
+  version_ = headerAttributes.value( "generatedbyengineversion" ).toDouble();
   if ( version_ < 2.0 ) {
     numberTypeSize_ = 4;
   }
@@ -363,11 +356,11 @@ bool MdictParser::readHeader( QDataStream & in )
   }
 
   // Encrypted ?
-  encrypted_ = headerAttributes.namedItem( "Encrypted" ).toAttr().value().toInt();
+  encrypted_ = headerAttributes.value( "encrypted" ).toInt();
 
   // Read metadata
-  rtl_          = headerAttributes.namedItem( "Left2Right" ).toAttr().value() != "Yes";
-  QString title = headerAttributes.namedItem( "Title" ).toAttr().value();
+  rtl_ = headerAttributes.value( "left2right" ) != "Yes";
+  QString title = headerAttributes.value( "title" );
   if ( title.isEmpty() || title == "Title (No HTML code allowed)" ) {
     // Use filename instead
     QFileInfo fi( filename_ );
@@ -381,7 +374,7 @@ bool MdictParser::readHeader( QDataStream & in )
       title_ = title;
     }
   }
-  QString description = headerAttributes.namedItem( "Description" ).toAttr().value();
+  QString description = headerAttributes.value( "description" );
   description_        = description; //QTextDocumentFragment::fromHtml( description ).toPlainText();
   return true;
 }

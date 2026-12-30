@@ -68,6 +68,20 @@ if (APPLE)
     set(GOLDENDICT "GoldenDict-ng")
 endif ()
 
+#### lexbor: HTML5-compliant parser for HTML-ish dictionary content (StarDict 'k', MDX headers)
+
+include(FetchContent)
+set(LEXBOR_BUILD_SHARED OFF)
+set(LEXBOR_BUILD_STATIC ON)
+set(LEXBOR_BUILD_EXAMPLES OFF)
+set(LEXBOR_BUILD_TESTS OFF)
+set(LEXBOR_BUILD_UTILS OFF)
+FetchContent_Declare(lexbor
+        GIT_REPOSITORY https://github.com/lexbor/lexbor
+        GIT_TAG v2.7.0
+        GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(lexbor)
+
 #### Qt
 
 set(GD_QT_COMPONENTS Concurrent Core5Compat LinguistTools Multimedia PrintSupport WebEngineWidgets Widgets Svg Xml)
@@ -166,6 +180,7 @@ target_sources(${GOLDENDICT} PRIVATE
 add_compile_definitions(PROGRAM_VERSION="${PROJECT_VERSION}")
 
 target_link_libraries(${GOLDENDICT} PRIVATE
+        lexbor_static
         Qt6::Xml
         Qt6::Concurrent
         Qt6::Core5Compat
