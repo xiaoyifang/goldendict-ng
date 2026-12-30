@@ -20,16 +20,19 @@ qt6-webchannel-dev qt6-webengine-dev libtomlplusplus-dev
 For ArchLinux:
 
 ```shell
-sudo pacman -S --needed base-devel ninja cmake \
+sudo pacman -S --needed base-devel cmake ninja \
 qt6-base qt6-5compat qt6-multimedia qt6-webengine qt6-svg qt6-tools \
-hunspell opencc fmt xapian-core libzim lzo bzip2 xz zlib libvorbis \
-ffmpeg libeb lexbor
+hunspell opencc fmt tomlplusplus xapian-core libzim lzo bzip2 xz zlib \
+libvorbis ffmpeg libxtst lexbor
 ```
 
 `lexbor` is optional: when absent, CMake automatically downloads a pinned
 lexbor release at configure time (no git required). On a distro without a
 lexbor package and without network access (e.g. chroot builds), provide the
 source yourself via `-DFETCHCONTENT_SOURCE_DIR_LEXBOR={path to lexbor source}`.
+
+`libeb` is only packaged in the AUR. Either install it from there, or disable
+epwing support with `-DWITH_EPWING_SUPPORT=OFF` (this is what the CI does).
 
 In other words, those libraries
 
