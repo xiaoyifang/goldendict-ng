@@ -116,8 +116,9 @@ QHash< QString, QString > rootAttributes( const QString & html )
     return result;
   }
 
-  for ( lxb_dom_attr_t * attr = lxb_dom_element_first_attribute( lxb_dom_interface_element( elementNode ) ); attr != nullptr;
-        attr                  = lxb_dom_element_next_attribute( attr ) ) {
+  for ( lxb_dom_attr_t * attr = lxb_dom_element_first_attribute( lxb_dom_interface_element( elementNode ) );
+        attr != nullptr;
+        attr = lxb_dom_element_next_attribute( attr ) ) {
     size_t nameLen           = 0;
     size_t valueLen          = 0;
     const lxb_char_t * name  = lxb_dom_attr_qualified_name( attr, &nameLen );
