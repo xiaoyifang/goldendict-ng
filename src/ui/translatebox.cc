@@ -63,6 +63,16 @@ TranslateBox::TranslateBox( QWidget * parent ):
     completer->popup()->setWindowFlags( Qt::ToolTip | Qt::FramelessWindowHint | Qt::BypassWindowManagerHint );
   }
 
+  // On Windows the default Qt::Popup flags activate the popup window, and
+  // moving the focus away from the line edit makes the on-screen (touch)
+  // keyboard on Surface-like devices dismiss itself on every keystroke.
+  // Use the same non-activating tooltip-like flags there, too (#3299).
+  // macOS keeps the default flags to lift the popup above the system IME
+  // candidate window (#3291).
+#ifdef Q_OS_WIN
+  completer->popup()->setWindowFlags( Qt::ToolTip | Qt::FramelessWindowHint | Qt::BypassWindowManagerHint );
+#endif
+
   // Qt::Popup used to close the popup automatically on outside clicks; without
   // it, hide the popup when the focus moves away from the line edit.
   connect( qApp, &QApplication::focusChanged, this, [ this ]( QWidget * old, QWidget * now ) {
