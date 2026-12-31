@@ -128,6 +128,9 @@ private:
   /// menuAction() participates in smallLargeIconGroup's exclusive selection.
   QMenu * customIconSizeMenu = nullptr;
 
+  /// Debounces applyCustomIconSize() while the size slider is being dragged.
+  QTimer customIconSizeApplyTimer;
+
   QActionGroup * smallLargeIconGroup = new QActionGroup( this );
 
   QAction stopAudioAction;

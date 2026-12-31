@@ -670,8 +670,8 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( smallLargeIconGroup, &QActionGroup::triggered, this, &MainWindow::iconSizeActionTriggered );
 
   // Custom icon size submenu with a live slider. Dragging the slider
-  // switches to the custom mode and applies the size to all toolbars
-  // immediately, so the result is previewed while the menu stays open.
+  // switches to the custom mode; the size is applied to all toolbars with
+  // a short debounce so rapid slider updates don't relayout on every step.
   customIconSizeMenu = new QMenu( tr( "Custom Icon Size" ), this );
 
   auto * sliderAction = new QWidgetAction( customIconSizeMenu );
@@ -694,8 +694,12 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( sizeSlider, &QSlider::valueChanged, this, [ this, sizeLabel ]( int value ) {
     cfg.customToolbarsIconSize = value;
     sizeLabel->setText( QString::number( value ) );
-    applyCustomIconSize();
+    customIconSizeApplyTimer.start();
   } );
+
+  customIconSizeApplyTimer.setSingleShot( true );
+  customIconSizeApplyTimer.setInterval( 200 );
+  connect( &customIconSizeApplyTimer, &QTimer::timeout, this, &MainWindow::applyCustomIconSize );
 
   customIconSizeMenu->menuAction()->setCheckable( true );
   customIconSizeMenu->menuAction()->setChecked( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom );
@@ -4258,22 +4262,25 @@ DictionaryBar::IconSize MainWindow::getIconSizeLogical()
 
 void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
 {
+  if ( customIconSizeMenu->menuAction()->isChecked() ) {
+    // Custom mode: resolve cfg and apply the saved pixel size to every
+    // surface (the preset branches below must not read the stale mode).
+    applyCustomIconSize();
+    return;
+  }
+
   bool useLargeIcons = useLargeIconsInToolbarsAction.isChecked();
-  int extent         = getIconSize();
   if ( useLargeIcons ) {
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Large;
   }
   else if ( useSmallIconsInToolbarsAction.isChecked() ) {
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Small;
   }
-  else if ( customIconSizeMenu->menuAction()->isChecked() ) {
-    cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Custom;
-    extent                    = cfg.customToolbarsIconSize;
-  }
   else {
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Normal;
   }
 
+  const int extent = getIconSize();
   navToolbar->setIconSize( QSize( extent, extent ) );
   menuButton->setIconSize( QSize( extent, extent ) );
 
