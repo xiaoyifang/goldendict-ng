@@ -279,7 +279,10 @@ void DictionaryBar::setDictionaryIconSize( IconSize size )
 
     case IconSize::Large: {
       auto largeSize = QApplication::style()->pixelMetric( QStyle::PM_LargeIconSize );
-      setIconSize( { largeSize + 10, largeSize + 10 } ); // the value isn't large enough, so we add 10
+      // Keep the same icon size as the navigation toolbar (which uses
+      // PM_LargeIconSize in Large mode), otherwise the dictionary bar's
+      // taller buttons enlarge the shared toolbar row whenever it has items.
+      setIconSize( { largeSize, largeSize } );
       break;
     }
   }
