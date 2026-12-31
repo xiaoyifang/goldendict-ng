@@ -692,7 +692,11 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   customIconSizeMenu->addAction( sliderAction );
 
   connect( sizeSlider, &QSlider::valueChanged, this, [ this, sizeLabel ]( int value ) {
+    // Commit the mode synchronously (so quitting right after a drag still
+    // saves Custom), and debounce only the toolbar visual updates.
     cfg.customToolbarsIconSize = value;
+    cfg.usingToolbarsIconSize  = Config::ToolbarsIconSize::Custom;
+    customIconSizeMenu->menuAction()->setChecked( true );
     sizeLabel->setText( QString::number( value ) );
     customIconSizeApplyTimer.start();
   } );
@@ -4268,6 +4272,10 @@ void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
     applyCustomIconSize();
     return;
   }
+
+  // A preset was selected: cancel any pending debounced custom apply so it
+  // cannot override the user's latest choice.
+  customIconSizeApplyTimer.stop();
 
   bool useLargeIcons = useLargeIconsInToolbarsAction.isChecked();
   if ( useLargeIcons ) {
