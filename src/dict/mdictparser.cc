@@ -102,7 +102,10 @@ void salsa20Core( uint8_t output[64], const uint32_t input[16] )
   uint32_t x[16];
   memcpy( x, input, 64 );
 
-  for ( int i = 0; i < 10; ++i ) {
+  // NOTE: MDict v3 uses 4 double-rounds with a non-canonical row-round quad
+  // pairing (matches the reference implementation and files produced by the
+  // official engine). This is NOT standard Salsa20 (10 double-rounds).
+  for ( int i = 0; i < 4; ++i ) {
     // Column round
     x[ 4] ^= rotl32( x[ 0] + x[12],  7 );
     x[ 8] ^= rotl32( x[ 4] + x[ 0],  9 );
@@ -223,20 +226,133 @@ void simpleDecryptV3( uint8_t * buffer, int len, const uint8_t * key, int keyLen
   }
 }
 
-// Fast hash for V3 crypto key generation from UUID
+// XXH64 (seed 0) used for V3 crypto key generation, matching the reference
+// implementation (rust xxhash-rust Xxh64) byte for byte.
+namespace {
+
+constexpr quint64 XXH_PRIME1 = 11400714785074694791ULL;
+constexpr quint64 XXH_PRIME2 = 14029467366897019727ULL;
+constexpr quint64 XXH_PRIME3 = 1609587929392839161ULL;
+constexpr quint64 XXH_PRIME4 = 9650029242287828579ULL;
+constexpr quint64 XXH_PRIME5 = 2870177450012600261ULL;
+
+inline quint64 xxhRotl( quint64 x, int r )
+{
+  return ( x << r ) | ( x >> ( 64 - r ) );
+}
+
+inline quint64 xxhReadLE64( const uchar * p )
+{
+  return qFromLittleEndian<quint64>( p );
+}
+
+inline quint32 xxhReadLE32( const uchar * p )
+{
+  return qFromLittleEndian<quint32>( p );
+}
+
+inline quint64 xxhRound( quint64 acc, quint64 lane )
+{
+  acc += lane * XXH_PRIME2;
+  acc = xxhRotl( acc, 31 );
+  acc *= XXH_PRIME1;
+  return acc;
+}
+
+inline quint64 xxhMergeRound( quint64 acc, quint64 val )
+{
+  val = xxhRound( 0, val );
+  acc ^= val;
+  acc = acc * XXH_PRIME1 + XXH_PRIME4;
+  return acc;
+}
+
+quint64 xxh64( const char * data, size_t len )
+{
+  const uchar * p    = (const uchar *)data;
+  const uchar * end  = p + len;
+  quint64 h;
+
+  if ( len >= 32 ) {
+    quint64 v1 = XXH_PRIME1 + XXH_PRIME2;
+    quint64 v2 = XXH_PRIME2;
+    quint64 v3 = 0;
+    quint64 v4 = 0 - XXH_PRIME1;
+    while ( (size_t)( end - p ) >= 32 ) {
+      v1 = xxhRound( v1, xxhReadLE64( p ) ); p += 8;
+      v2 = xxhRound( v2, xxhReadLE64( p ) ); p += 8;
+      v3 = xxhRound( v3, xxhReadLE64( p ) ); p += 8;
+      v4 = xxhRound( v4, xxhReadLE64( p ) ); p += 8;
+    }
+    h = xxhRotl( v1, 1 ) + xxhRotl( v2, 7 ) + xxhRotl( v3, 12 ) + xxhRotl( v4, 18 );
+    h = xxhMergeRound( h, v1 );
+    h = xxhMergeRound( h, v2 );
+    h = xxhMergeRound( h, v3 );
+    h = xxhMergeRound( h, v4 );
+  }
+  else {
+    h = XXH_PRIME5;
+  }
+
+  h += (quint64)len;
+
+  while ( (size_t)( end - p ) >= 8 ) {
+    quint64 lane = xxhReadLE64( p );
+    p += 8;
+    h ^= xxhRound( 0, lane );
+    h = xxhRotl( h, 27 ) * XXH_PRIME1 + XXH_PRIME4;
+  }
+
+  if ( (size_t)( end - p ) >= 4 ) {
+    quint32 lane = xxhReadLE32( p );
+    p += 4;
+    h ^= (quint64)lane * XXH_PRIME1;
+    h = xxhRotl( h, 23 ) * XXH_PRIME2 + XXH_PRIME3;
+  }
+
+  while ( p < end ) {
+    h ^= (quint64)( *p ) * XXH_PRIME5;
+    h = xxhRotl( h, 11 ) * XXH_PRIME1;
+    p++;
+  }
+
+  // xxhash-rust (the reference implementation) finishes with an avalanche;
+  // key derivation must match it exactly.
+  h ^= h >> 33;
+  h *= XXH_PRIME2;
+  h ^= h >> 29;
+  h *= XXH_PRIME3;
+  h ^= h >> 32;
+
+  return h;
+}
+
+} // anonymous namespace
+
+// V3 crypto key: two XXH64 digests over the two halves of the input,
+// concatenated big-endian (16 bytes). Matches the reference fast_hash_digest().
 QByteArray fastHashDigest( const QByteArray & data )
 {
-  QByteArray result( 16, 0 );
-  uint32_t hash = 0;
-  for ( int i = 0; i < data.size(); ++i ) {
-    hash = hash * 31 + (uint8_t)data[i];
+  if ( data.isEmpty() ) {
+    return QByteArray();
   }
-  for ( int i = 0; i < 4; ++i ) {
-    result[i] = (uint8_t)( hash >> ( i * 8 ) );
-    result[i+4] = (uint8_t)( hash >> ( i * 8 ) );
-    result[i+8] = (uint8_t)( hash >> ( i * 8 ) );
-    result[i+12] = (uint8_t)( hash >> ( i * 8 ) );
+
+  QByteArray result;
+  result.reserve( 16 );
+
+  const int firstPartLen = ( data.size() + 1 ) / 2;
+  quint64 h1 = xxh64( data.constData(), (size_t)firstPartLen );
+  for ( int i = 0; i < 8; ++i ) {
+    result.append( (char)( ( h1 >> ( 56 - i * 8 ) ) & 0xFF ) );
   }
+
+  if ( data.size() > 1 ) {
+    quint64 h2 = xxh64( data.constData() + firstPartLen, (size_t)( data.size() - firstPartLen ) );
+    for ( int i = 0; i < 8; ++i ) {
+      result.append( (char)( ( h2 >> ( 56 - i * 8 ) ) & 0xFF ) );
+    }
+  }
+
   return result;
 }
 
@@ -523,25 +639,23 @@ bool MdictParser::readHeader( QDataStream & in )
 
   if ( isHeaderUtf16 ) {
     headerText = toUtf16( "UTF-16LE", headerData.constData(), headerTextSize );
-    // V1/V2: CRC is little-endian
-    in.setByteOrder( QDataStream::LittleEndian );
   }
   else {
     headerText = QString::fromUtf8( headerData );
-    // V3: CRC is big-endian, keep BigEndian
   }
 
-  // Read and verify Adler-32 checksum
+  // Read and verify Adler-32 checksum. The checksum is stored little-endian
+  // for both classic MDX (v1/v2) and ZDB (v3) files, verified against files
+  // produced by the official engine and the reference implementation.
   quint32 checksum;
+  in.setByteOrder( QDataStream::LittleEndian );
   in >> checksum;
-  
-  // For v3 (big-endian CRC), we need to compare directly
-  // For v1/v2 (little-endian CRC), checkAdler32 works as-is
+
   if ( !checkAdler32( headerData.constData(), headerTextSize, checksum ) ) {
     qWarning( "MDict: readHeader: checksum does not match" );
     return false;
   }
-  
+
   // Reset to BigEndian for subsequent reads
   in.setByteOrder( QDataStream::BigEndian );
 
@@ -613,8 +727,10 @@ bool MdictParser::readHeader( QDataStream & in )
   // Parse encryption type
   encrypted_ = headerAttributes.namedItem( "Encrypted" ).toAttr().value().toInt();
 
-  // Parse metadata
-  rtl_ = headerAttributes.namedItem( "Left2Right" ).toAttr().value() != "Yes";
+  // Parse metadata. Classic MDX (v1/v2) treats a missing Left2Right as RTL;
+  // ZDB (v3) headers normally omit the attribute and default to LTR.
+  const QString left2Right = headerAttributes.namedItem( "Left2Right" ).toAttr().value();
+  rtl_ = isV3() ? ( left2Right == "No" ) : ( left2Right != "Yes" );
   
   QString title = headerAttributes.namedItem( "Title" ).toAttr().value();
   if ( title.isEmpty() || title == "Title (No HTML code allowed)" ) {
@@ -925,6 +1041,7 @@ bool MdictParser::parseCompressedBlockV3( const QByteArray & blockData,
   V3CompressionMethod compMethod = static_cast<V3CompressionMethod>( compressionEncryption & 0x0F );
 
   // Decrypt if needed
+  bool crcIsForCompressedData = false;
   if ( encMethod != V3EncNone && encryptedDataLength > 0 ) {
     QByteArray key = cryptoKey;
     if ( key.isEmpty() ) {
@@ -936,15 +1053,22 @@ bool MdictParser::parseCompressedBlockV3( const QByteArray & blockData,
 
     if ( encMethod == V3EncSalsa20 ) {
       QByteArray decrypted( encryptedDataLength, 0 );
-      salsa20Decrypt( (const uint8_t *)rawData.constData(), 
-                      (uint8_t *)decrypted.data(), 
-                      encryptedDataLength, 
+      salsa20Decrypt( (const uint8_t *)rawData.constData(),
+                      (uint8_t *)decrypted.data(),
+                      encryptedDataLength,
                       (const uint8_t *)key.constData() );
       rawData.replace( 0, encryptedDataLength, decrypted );
     }
     else if ( encMethod == V3EncSimple ) {
       simpleDecryptV3( (uint8_t *)rawData.data(), encryptedDataLength,
                        (const uint8_t *)key.constData(), key.size() );
+    }
+    // When encryption is applied the CRC covers the compressed data
+    // (after decryption), matching the reference implementation.
+    crcIsForCompressedData = true;
+    if ( !checkAdler32( rawData.constData(), rawData.size(), dataCrc ) ) {
+      qWarning( "MDict: V3 block: compressed data checksum does not match" );
+      return false;
     }
   }
 
@@ -966,7 +1090,11 @@ bool MdictParser::parseCompressedBlockV3( const QByteArray & blockData,
     } break;
 
     case V3CompDeflate:
-      decompressedBlock = zlibDecompress( rawData.constData(), rawData.size(), 0 );
+      // When unencrypted, the CRC covers the decompressed data and zlibDecompress
+      // verifies it internally; when encrypted the compressed-data CRC was already
+      // verified above, so skip the internal check.
+      decompressedBlock = zlibDecompress( rawData.constData(), rawData.size(),
+                                          crcIsForCompressedData ? 0 : dataCrc );
       if ( decompressedBlock.isEmpty() ) {
         qWarning( "MDict: V3 Deflate decompression failed" );
         return false;
@@ -992,7 +1120,36 @@ bool MdictParser::parseCompressedBlockV3( const QByteArray & blockData,
       return false;
   }
 
+  // Verify the decompressed-data CRC when no encryption was applied
+  if ( !crcIsForCompressedData && compMethod != V3CompDeflate
+       && !checkAdler32( decompressedBlock.constData(), decompressedBlock.size(), dataCrc ) ) {
+    qWarning( "MDict: V3 block: decompressed data checksum does not match" );
+    return false;
+  }
+
   return true;
+}
+
+bool MdictParser::parseStorageBlockV3( const char * blockPtr,
+                                       qint64 blockSize,
+                                       const QByteArray & cryptoKey,
+                                       QByteArray & decompressedBlock )
+{
+  if ( blockSize < 16 ) {
+    qWarning( "MDict: V3 storage block too small" );
+    return false;
+  }
+
+  const quint32 originalDataLength = qFromBigEndian<quint32>( (const uchar *)blockPtr );
+  const quint32 dataBlockLength    = qFromBigEndian<quint32>( (const uchar *)blockPtr + 4 );
+
+  if ( (qint64)dataBlockLength + 8 > blockSize ) {
+    qWarning( "MDict: V3 storage block length %u exceeds available data %lld", dataBlockLength, blockSize );
+    return false;
+  }
+
+  QByteArray blockData = QByteArray::fromRawData( blockPtr + 8, dataBlockLength );
+  return parseCompressedBlockV3( blockData, cryptoKey, originalDataLength, decompressedBlock );
 }
 
 QByteArray MdictParser::readStorageBlockV3( QDataStream & in )
@@ -1155,6 +1312,10 @@ bool MdictParser::readKeyUnitV3( QDataStream & in )
 
   // Read data info block
   QByteArray dataInfoBlock = readStorageBlockV3( in );
+  if ( dataInfoBlock.isEmpty() ) {
+    qWarning( "MDict: V3 key unit: failed to read data info block" );
+    return false;
+  }
 
   return true;
 }
@@ -1166,17 +1327,41 @@ bool MdictParser::readKeyBlockIndexUnitV3( QDataStream & in )
   in >> unitType;
   in.skipRawData( 11 );  // reserved
 
-  quint32 blockCount;
+  quint32 unitInfoBlockCount;
   quint64 dataSectionLength;
-  in >> blockCount;
+  in >> unitInfoBlockCount;
   in >> dataSectionLength;
 
   qint64 curPos = file_->pos();
   file_->seek( curPos + dataSectionLength );
 
-  // Read data info block
+  // Read data info block. The XML carries the real key block count in its
+  // BlockCount attribute - the unit info's blockCount only counts storage
+  // blocks inside the unit (always 1 for the whole index) and must not be
+  // used for iteration.
   QByteArray dataInfoBlock = readStorageBlockV3( in );
+  if ( dataInfoBlock.isEmpty() ) {
+    return false;
+  }
   qint64 endPos = file_->pos();
+
+  quint32 keyBlockCount = 0;
+  {
+    QDomDocument doc;
+    if ( doc.setContent( QString::fromUtf8( dataInfoBlock ) ) ) {
+      const QDomNamedNodeMap attrs = doc.documentElement().attributes();
+      for ( int i = 0; i < attrs.size(); ++i ) {
+        if ( attrs.item( i ).toAttr().name().compare( QLatin1String( "blockCount" ), Qt::CaseInsensitive ) == 0 ) {
+          keyBlockCount = attrs.item( i ).toAttr().value().toUInt();
+          break;
+        }
+      }
+    }
+  }
+  if ( keyBlockCount == 0 ) {
+    qWarning( "MDict: V3 key block index unit: missing/invalid BlockCount in data info" );
+    return false;
+  }
 
   // Go back and read block index data
   file_->seek( curPos );
@@ -1193,22 +1378,27 @@ bool MdictParser::readKeyBlockIndexUnitV3( QDataStream & in )
   qint64 firstEntryNo = 0;
 
   keyBlockIndexesV3_.clear();
-  keyBlockIndexesV3_.reserve( blockCount );
+  keyBlockIndexesV3_.reserve( keyBlockCount );
 
-  for ( quint32 i = 0; i < blockCount; ++i ) {
+  for ( quint32 i = 0; i < keyBlockCount; ++i ) {
     V3::KeyBlockIndex blockIndex;
 
-    // Read entry count
-    indexStream >> blockIndex.entryCount;
+    // Read entry count (u32 in v3)
+    quint32 entryCount;
+    indexStream >> entryCount;
+    blockIndex.entryCount = entryCount;
 
-    // Read first key
+    // Read first key (u16 length in chars, then bytes, then terminator)
     quint16 firstKeyLen;
     indexStream >> firstKeyLen;
     if ( isUtf16Encoding_ ) firstKeyLen *= 2;
     QByteArray firstKeyData( firstKeyLen + (isUtf16Encoding_ ? 2 : 1), 0 );
-    indexStream.readRawData( firstKeyData.data(), firstKeyData.size() );
+    if ( indexStream.readRawData( firstKeyData.data(), firstKeyData.size() ) != firstKeyData.size() ) {
+      qWarning( "MDict: V3 key block index: truncated first key" );
+      return false;
+    }
     firstKeyData.truncate( firstKeyLen );
-    blockIndex.firstKey = isUtf16Encoding_ 
+    blockIndex.firstKey = isUtf16Encoding_
       ? QString::fromUtf16( (const char16_t *)firstKeyData.constData(), firstKeyLen / 2 )
       : QString::fromUtf8( firstKeyData );
 
@@ -1217,15 +1407,22 @@ bool MdictParser::readKeyBlockIndexUnitV3( QDataStream & in )
     indexStream >> lastKeyLen;
     if ( isUtf16Encoding_ ) lastKeyLen *= 2;
     QByteArray lastKeyData( lastKeyLen + (isUtf16Encoding_ ? 2 : 1), 0 );
-    indexStream.readRawData( lastKeyData.data(), lastKeyData.size() );
+    if ( indexStream.readRawData( lastKeyData.data(), lastKeyData.size() ) != lastKeyData.size() ) {
+      qWarning( "MDict: V3 key block index: truncated last key" );
+      return false;
+    }
     lastKeyData.truncate( lastKeyLen );
     blockIndex.lastKey = isUtf16Encoding_
       ? QString::fromUtf16( (const char16_t *)lastKeyData.constData(), lastKeyLen / 2 )
       : QString::fromUtf8( lastKeyData );
 
-    // Read block sizes
-    indexStream >> blockIndex.blockCompressedSize;
-    indexStream >> blockIndex.blockDecompressedSize;
+    // Read block sizes (u32 in v3)
+    quint32 blockCompressedSize;
+    quint32 blockDecompressedSize;
+    indexStream >> blockCompressedSize;
+    indexStream >> blockDecompressedSize;
+    blockIndex.blockCompressedSize   = blockCompressedSize;
+    blockIndex.blockDecompressedSize = blockDecompressedSize;
 
     blockIndex.blockOffsetInKeyData = blockOffset;
     blockIndex.firstEntryNo = firstEntryNo;

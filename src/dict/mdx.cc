@@ -87,10 +87,14 @@ struct IdxHeader
   uint64_t sourceLastModified;  // Maximum lastModified timestamp of dictionary files
 
   // Original MDX format version: 2 = classic MDX (v2), 3 = ZDB/MDX v3.
-  // For now we always write 2 for indices built by MdictParser. When a v3
-  // parser is added, it should write 3 here so that loadArticle() can
-  // choose the correct decompression logic.
+  // Written as 3 for v3 dictionaries so that loadArticle() can choose the
+  // correct storage block decompression logic.
   uint32_t mdictFormatVersion;
+
+  // V3 crypto key (16 bytes, derived from the header UUID). Zeros for v1/v2
+  // dictionaries. Persisted here so runtime block decryption doesn't need to
+  // re-read the dictionary header.
+  uint8_t cryptoKey[16];
 };
 static_assert( alignof( IdxHeader ) == 1 );
 #pragma pack( pop )
@@ -102,14 +106,24 @@ class IndexedMdd: public BtreeIndexing::BtreeIndex
   ChunkedStorage::Reader & chunks;
   QFile mddFile;
   bool isFileOpen;
+  // V3 (ZDB) support: format flag and per-file crypto key
+  bool isV3Format;
+  QByteArray cryptoKey;
 
 public:
 
   IndexedMdd( QMutex & idxMutex, ChunkedStorage::Reader & chunks ):
     idxMutex( idxMutex ),
     chunks( chunks ),
-    isFileOpen( false )
+    isFileOpen( false ),
+    isV3Format( false )
   {
+  }
+
+  void setV3Format( const QByteArray & key )
+  {
+    isV3Format = true;
+    cryptoKey  = key;
   }
 
   /// Opens the index. The values are those previously returned by buildIndex().
@@ -156,10 +170,20 @@ public:
         return false;
       }
 
-      if ( !MdictParser::parseCompressedBlock( indexEntry.compressedBlockSize,
-                                               (char *)compressed.startAddress(),
-                                               indexEntry.decompressedBlockSize,
-                                               decompressed ) ) {
+      bool ok = false;
+      if ( isV3Format ) {
+        ok = MdictParser::parseStorageBlockV3( (const char *)compressed.startAddress(),
+                                               indexEntry.compressedBlockSize,
+                                               cryptoKey,
+                                               decompressed );
+      }
+      else {
+        ok = MdictParser::parseCompressedBlock( indexEntry.compressedBlockSize,
+                                                (char *)compressed.startAddress(),
+                                                indexEntry.decompressedBlockSize,
+                                                decompressed );
+      }
+      if ( !ok ) {
         return false;
       }
     }
@@ -373,6 +397,7 @@ void MdxDictionary::doDeferredInit()
 
       vector< string > mddFileNames;
       vector< IndexInfo > mddIndexInfos;
+      vector< QByteArray > mddCryptoKeys;
       idx.seek( idxHeader.mddIndexInfosOffset );
       for ( uint32_t i = 0; i < idxHeader.mddIndexInfosCount; i++ ) {
         quint32 sz = idx.read< quint32 >();
@@ -380,8 +405,11 @@ void MdxDictionary::doDeferredInit()
         idx.read( &buf.front(), sz );
         uint32_t btreeMaxElements = idx.read< uint32_t >();
         uint32_t rootOffset       = idx.read< uint32_t >();
+        char keyBuf[ 16 ];
+        idx.read( keyBuf, sizeof( keyBuf ) );
         mddFileNames.emplace_back( &buf.front() );
         mddIndexInfos.emplace_back( btreeMaxElements, rootOffset );
+        mddCryptoKeys.push_back( QByteArray( keyBuf, sizeof( keyBuf ) ) );
       }
 
       const vector< string > dictFiles = getDictionaryFilenames();
@@ -395,6 +423,11 @@ void MdxDictionary::doDeferredInit()
 
         sptr< IndexedMdd > mdd = std::make_shared< IndexedMdd >( idxMutex, chunks );
         mdd->openIndex( mddIndexInfos[ i - 1 ], idx, idxMutex );
+        // A non-zero key means the resource file is a v3 (ZDB) archive
+        const QByteArray & mddKey = mddCryptoKeys[ i - 1 ];
+        if ( !mddKey.isEmpty() && mddKey != QByteArray( 16, '\0' ) ) {
+          mdd->setV3Format( mddKey );
+        }
         mdd->open( dictFiles[ i ].c_str() );
         mddResources.push_back( mdd );
       }
@@ -874,10 +907,20 @@ void MdxDictionary::loadArticle( uint32_t offset, string & articleText, bool noF
       throw exCorruptDictionary();
     }
 
-    if ( !MdictParser::parseCompressedBlock( recordInfo.compressedBlockSize,
-                                             (char *)compressed.startAddress(),
-                                             recordInfo.decompressedBlockSize,
-                                             decompressed ) ) {
+    bool ok = false;
+    if ( idxHeader.mdictFormatVersion == 3 ) {
+      ok = MdictParser::parseStorageBlockV3( (const char *)compressed.startAddress(),
+                                             recordInfo.compressedBlockSize,
+                                             QByteArray( (const char *)idxHeader.cryptoKey, 16 ),
+                                             decompressed );
+    }
+    else {
+      ok = MdictParser::parseCompressedBlock( recordInfo.compressedBlockSize,
+                                              (char *)compressed.startAddress(),
+                                              recordInfo.decompressedBlockSize,
+                                              decompressed );
+    }
+    if ( !ok ) {
       throw exCorruptDictionary();
     }
   }
@@ -1430,6 +1473,7 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
       }
 
       // Open mdd resource files
+      vector< QByteArray > mddCryptoKeys;
       for ( vector< string >::const_iterator mddIter = dictFiles.begin() + 1; mddIter != dictFiles.end(); ++mddIter ) {
         if ( Utils::Fs::exists( *mddIter ) ) {
           sptr< MdictParser > mddParser = std::make_shared< MdictParser >();
@@ -1438,6 +1482,7 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
             continue;
           }
           mddParsers.push_back( mddParser );
+          mddCryptoKeys.push_back( mddParser->cryptoKey() );
         }
       }
 
@@ -1529,6 +1574,14 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
         idx.write( mddfile.c_str(), mddfile.size() + 1 );
         idx.write< uint32_t >( mddIndexInfos[ mi ].btreeMaxElements );
         idx.write< uint32_t >( mddIndexInfos[ mi ].rootOffset );
+        // Persist each mdd's V3 crypto key (zeros for v1/v2 resource files);
+        // must match IdxHeader::cryptoKey size
+        QByteArray mddKey = ( mi < mddCryptoKeys.size() ) ? mddCryptoKeys[ mi ] : QByteArray();
+        char keyBuf[ 16 ] = { 0 };
+        if ( mddKey.size() == sizeof( keyBuf ) ) {
+          memcpy( keyBuf, mddKey.constData(), sizeof( keyBuf ) );
+        }
+        idx.write( keyBuf, sizeof( keyBuf ) );
       }
 
       // At this point the index is fully built. Update the header metadata.
@@ -1540,6 +1593,14 @@ vector< sptr< Dictionary::Class > > makeDictionaries( const vector< string > & f
       idxHeader.wordCount      = parser.wordCount();
       // Mark the format version for runtime decompression logic
       idxHeader.mdictFormatVersion = isV3 ? 3 : 2;
+      // Persist the V3 crypto key so runtime block decryption works without
+      // re-parsing the dictionary header
+      if ( isV3 ) {
+        QByteArray key = parser.cryptoKey();
+        if ( key.size() == sizeof( idxHeader.cryptoKey ) ) {
+          memcpy( idxHeader.cryptoKey, key.constData(), sizeof( idxHeader.cryptoKey ) );
+        }
+      }
 
       // Compute and store the source last modified timestamp
       qint64 lastModified = 0;

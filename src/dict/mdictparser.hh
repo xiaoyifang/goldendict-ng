@@ -109,7 +109,7 @@ class MdictParser
 public:
 
   enum {
-    kParserVersion = 0x000000e  // Bumped for v3 support
+    kParserVersion = 0x000000f  // Bumped for v3 support
   };
 
   struct RecordIndex
@@ -207,6 +207,12 @@ public:
     return version_;
   }
 
+  // V3 crypto key derived from the header UUID (empty for v1/v2 or missing UUID)
+  inline const QByteArray & cryptoKey() const
+  {
+    return cryptoKey_;
+  }
+
   MdictParser();
   ~MdictParser();
 
@@ -229,6 +235,11 @@ public:
                                       const QByteArray & cryptoKey,
                                       quint32 decompressedSize,
                                       QByteArray & decompressedBlock );
+  // V3 storage block as stored on disk (u32 originalLen + u32 blockLen + block payload)
+  static bool parseStorageBlockV3( const char * blockPtr,
+                                   qint64 blockSize,
+                                   const QByteArray & cryptoKey,
+                                   QByteArray & decompressedBlock );
   static QString & substituteStylesheet( QString & article, const StyleSheets & styleSheets );
   static inline string substituteStylesheet( const string & article, const StyleSheets & styleSheets )
   {
