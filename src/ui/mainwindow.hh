@@ -124,6 +124,13 @@ private:
 
   QAction useSmallIconsInToolbarsAction, useLargeIconsInToolbarsAction, useNormalIconsInToolbarsAction;
 
+  /// "Custom icon size" submenu containing the live size slider. Its
+  /// menuAction() participates in smallLargeIconGroup's exclusive selection.
+  QMenu * customIconSizeMenu = nullptr;
+
+  /// Debounces applyCustomIconSize() while the size slider is being dragged.
+  QTimer customIconSizeApplyTimer;
+
   QActionGroup * smallLargeIconGroup = new QActionGroup( this );
 
   QAction stopAudioAction;
@@ -339,6 +346,10 @@ private:
   void errorMessageOnStatusBar( const QString & errStr );
   int getIconSize();
   DictionaryBar::IconSize getIconSizeLogical();
+
+  /// Switches to the custom toolbar icon size mode and applies
+  /// cfg.customToolbarsIconSize to all toolbars.
+  void applyCustomIconSize();
 
 
   bool updateFavIcon( const QString & word );

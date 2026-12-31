@@ -42,9 +42,18 @@ public:
     Small,
     Normal,
     Large,
+    Custom,
   };
 
   void setDictionaryIconSize( IconSize size );
+
+  /// Sets the pixel size applied when IconSize::Custom is requested.
+  void setCustomIconSize( int size )
+  {
+    customIconSize = size;
+    setDictionaryIconSize( IconSize::Custom );
+  }
+
   void updateToGroup( const Instances::Group * grp,
                       QSet< QString > * allGroupMutedDictionaries,
                       Config::Class & cfg,
@@ -98,6 +107,8 @@ private:
   QAction * maxDictionaryRefsAction;
 
   QSize normalIconSize; // cache icon size set by stylesheet provided by user
+
+  int customIconSize = 24; // pixel size used when IconSize::Custom is requested
 
 protected:
 

@@ -30,6 +30,10 @@
 #include <QPainter>
 #include <QPalette>
 #include <QMenu>
+#include <QSlider>
+#include <QLabel>
+#include <QWidgetAction>
+#include <QHBoxLayout>
 #include <QActionGroup>
 #include <QCursor>
 #include <QCloseEvent>
@@ -665,6 +669,46 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
 
   connect( smallLargeIconGroup, &QActionGroup::triggered, this, &MainWindow::iconSizeActionTriggered );
 
+  // Custom icon size submenu with a live slider. Dragging the slider
+  // switches to the custom mode; the size is applied to all toolbars with
+  // a short debounce so rapid slider updates don't relayout on every step.
+  customIconSizeMenu = new QMenu( tr( "Custom Icon Size" ), this );
+
+  auto * sliderAction = new QWidgetAction( customIconSizeMenu );
+  auto * sliderBox    = new QWidget( customIconSizeMenu );
+  auto * sliderLayout = new QHBoxLayout( sliderBox );
+  sliderLayout->setContentsMargins( 10, 4, 10, 4 );
+  auto * sizeSlider = new QSlider( Qt::Horizontal, sliderBox );
+  const int minSize = QApplication::style()->pixelMetric( QStyle::PM_SmallIconSize );
+  const int maxSize = QApplication::style()->pixelMetric( QStyle::PM_LargeIconSize ) + 10;
+  sizeSlider->setRange( minSize, maxSize );
+  sizeSlider->setValue( cfg.customToolbarsIconSize );
+  auto * sizeLabel = new QLabel( QString::number( cfg.customToolbarsIconSize ), sliderBox );
+  sizeLabel->setAlignment( Qt::AlignCenter );
+  sizeLabel->setMinimumWidth( 24 );
+  sliderLayout->addWidget( sizeSlider );
+  sliderLayout->addWidget( sizeLabel );
+  sliderAction->setDefaultWidget( sliderBox );
+  customIconSizeMenu->addAction( sliderAction );
+
+  connect( sizeSlider, &QSlider::valueChanged, this, [ this, sizeLabel ]( int value ) {
+    // Commit the mode synchronously (so quitting right after a drag still
+    // saves Custom), and debounce only the toolbar visual updates.
+    cfg.customToolbarsIconSize = value;
+    cfg.usingToolbarsIconSize  = Config::ToolbarsIconSize::Custom;
+    customIconSizeMenu->menuAction()->setChecked( true );
+    sizeLabel->setText( QString::number( value ) );
+    customIconSizeApplyTimer.start();
+  } );
+
+  customIconSizeApplyTimer.setSingleShot( true );
+  customIconSizeApplyTimer.setInterval( 200 );
+  connect( &customIconSizeApplyTimer, &QTimer::timeout, this, &MainWindow::applyCustomIconSize );
+
+  customIconSizeMenu->menuAction()->setCheckable( true );
+  customIconSizeMenu->menuAction()->setChecked( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom );
+  smallLargeIconGroup->addAction( customIconSizeMenu->menuAction() );
+
   // Toggle Menubar
   toggleMenuBarAction.setCheckable( true );
   toggleMenuBarAction.setChecked( !cfg.preferences.hideMenubar );
@@ -691,6 +735,7 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   ui.menuView->addAction( &useSmallIconsInToolbarsAction );
   ui.menuView->addAction( &useNormalIconsInToolbarsAction );
   ui.menuView->addAction( &useLargeIconsInToolbarsAction );
+  ui.menuView->addMenu( customIconSizeMenu );
   ui.menuView->addSeparator();
   ui.alwaysOnTop->setChecked( cfg.preferences.alwaysOnTop );
   lockPanelsAction.setCheckable( true );
@@ -4183,22 +4228,12 @@ void MainWindow::showDictBarNamesTriggered()
   cfg.showingDictBarNames = show;
 }
 
-DictionaryBar::IconSize MainWindow::getIconSizeLogical()
-{
-  if ( useLargeIconsInToolbarsAction.isChecked() ) {
-    return DictionaryBar::IconSize::Large;
-  }
-  else if ( useSmallIconsInToolbarsAction.isChecked() ) {
-    return DictionaryBar::IconSize::Small;
-  }
-  else {
-    return DictionaryBar::IconSize::Normal;
-  }
-}
-
 
 int MainWindow::getIconSize()
 {
+  if ( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom ) {
+    return cfg.customToolbarsIconSize;
+  }
   bool useLargeIcons = useLargeIconsInToolbarsAction.isChecked();
   int extent         = QApplication::style()->pixelMetric( QStyle::PM_ToolBarIconSize );
   if ( useLargeIcons ) {
@@ -4213,10 +4248,36 @@ int MainWindow::getIconSize()
   return extent;
 }
 
+DictionaryBar::IconSize MainWindow::getIconSizeLogical()
+{
+  if ( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom ) {
+    return DictionaryBar::IconSize::Custom;
+  }
+  if ( useLargeIconsInToolbarsAction.isChecked() ) {
+    return DictionaryBar::IconSize::Large;
+  }
+  else if ( useSmallIconsInToolbarsAction.isChecked() ) {
+    return DictionaryBar::IconSize::Small;
+  }
+  else {
+    return DictionaryBar::IconSize::Normal;
+  }
+}
+
 void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
 {
+  if ( customIconSizeMenu->menuAction()->isChecked() ) {
+    // Custom mode: resolve cfg and apply the saved pixel size to every
+    // surface (the preset branches below must not read the stale mode).
+    applyCustomIconSize();
+    return;
+  }
+
+  // A preset was selected: cancel any pending debounced custom apply so it
+  // cannot override the user's latest choice.
+  customIconSizeApplyTimer.stop();
+
   bool useLargeIcons = useLargeIconsInToolbarsAction.isChecked();
-  int extent         = getIconSize();
   if ( useLargeIcons ) {
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Large;
   }
@@ -4227,10 +4288,28 @@ void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Normal;
   }
 
+  const int extent = getIconSize();
   navToolbar->setIconSize( QSize( extent, extent ) );
   menuButton->setIconSize( QSize( extent, extent ) );
 
   dictionaryBar.setDictionaryIconSize( getIconSizeLogical() );
+
+  if ( scanPopup ) {
+    scanPopup->setDictionaryIconSize();
+  }
+}
+
+void MainWindow::applyCustomIconSize()
+{
+  cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Custom;
+  customIconSizeMenu->menuAction()->setChecked( true );
+
+  const int extent = cfg.customToolbarsIconSize;
+
+  navToolbar->setIconSize( QSize( extent, extent ) );
+  menuButton->setIconSize( QSize( extent, extent ) );
+
+  dictionaryBar.setCustomIconSize( extent );
 
   if ( scanPopup ) {
     scanPopup->setDictionaryIconSize();

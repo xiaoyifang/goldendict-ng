@@ -1350,6 +1350,9 @@ void ScanPopup::setDictionaryIconSize()
   else if ( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Large ) {
     dictionaryBar.setDictionaryIconSize( DictionaryBar::IconSize::Large );
   }
+  else {
+    dictionaryBar.setCustomIconSize( cfg.customToolbarsIconSize );
+  }
 
   QSize iconSize = dictionaryBar.iconSize();
 
