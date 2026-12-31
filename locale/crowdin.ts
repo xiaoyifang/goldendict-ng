@@ -2909,6 +2909,10 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
         <source>Version %1 of GoldenDict is now available. Click here to open the download page.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Custom Icon Size</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mdx::MdxArticleRequest</name>
