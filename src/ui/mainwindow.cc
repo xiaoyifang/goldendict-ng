@@ -678,7 +678,7 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   auto * sliderBox    = new QWidget( customIconSizeMenu );
   auto * sliderLayout = new QHBoxLayout( sliderBox );
   sliderLayout->setContentsMargins( 10, 4, 10, 4 );
-  auto * sizeSlider  = new QSlider( Qt::Horizontal, sliderBox );
+  auto * sizeSlider = new QSlider( Qt::Horizontal, sliderBox );
   const int minSize = QApplication::style()->pixelMetric( QStyle::PM_SmallIconSize );
   const int maxSize = QApplication::style()->pixelMetric( QStyle::PM_LargeIconSize ) + 10;
   sizeSlider->setRange( minSize, maxSize );
