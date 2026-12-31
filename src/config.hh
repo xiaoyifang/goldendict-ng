@@ -851,6 +851,7 @@ enum class ToolbarsIconSize : std::uint8_t {
   Small  = 0,
   Normal = 1,
   Large  = 2,
+  Custom = 3,
 };
 
 struct GroupBackup
@@ -920,6 +921,9 @@ struct Class
   bool showingDictBarNames;
 
   ToolbarsIconSize usingToolbarsIconSize = ToolbarsIconSize::Normal;
+
+  /// Toolbar icon size in pixels used when usingToolbarsIconSize is Custom.
+  int customToolbarsIconSize = 24;
 
   /// Maximum size for the headwords.
   /// Bigger headwords won't be indexed. For now, only in DSL.

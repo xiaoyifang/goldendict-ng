@@ -30,6 +30,10 @@
 #include <QPainter>
 #include <QPalette>
 #include <QMenu>
+#include <QSlider>
+#include <QLabel>
+#include <QWidgetAction>
+#include <QHBoxLayout>
 #include <QActionGroup>
 #include <QCursor>
 #include <QCloseEvent>
@@ -665,6 +669,38 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
 
   connect( smallLargeIconGroup, &QActionGroup::triggered, this, &MainWindow::iconSizeActionTriggered );
 
+  // Custom icon size submenu with a live slider. Dragging the slider
+  // switches to the custom mode and applies the size to all toolbars
+  // immediately, so the result is previewed while the menu stays open.
+  customIconSizeMenu = new QMenu( tr( "Custom Icon Size" ), this );
+
+  auto * sliderAction = new QWidgetAction( customIconSizeMenu );
+  auto * sliderBox    = new QWidget( customIconSizeMenu );
+  auto * sliderLayout = new QHBoxLayout( sliderBox );
+  sliderLayout->setContentsMargins( 10, 4, 10, 4 );
+  auto * sizeSlider  = new QSlider( Qt::Horizontal, sliderBox );
+  const int minSize = QApplication::style()->pixelMetric( QStyle::PM_SmallIconSize );
+  const int maxSize = QApplication::style()->pixelMetric( QStyle::PM_LargeIconSize ) + 10;
+  sizeSlider->setRange( minSize, maxSize );
+  sizeSlider->setValue( cfg.customToolbarsIconSize );
+  auto * sizeLabel = new QLabel( QString::number( cfg.customToolbarsIconSize ), sliderBox );
+  sizeLabel->setAlignment( Qt::AlignCenter );
+  sizeLabel->setMinimumWidth( 24 );
+  sliderLayout->addWidget( sizeSlider );
+  sliderLayout->addWidget( sizeLabel );
+  sliderAction->setDefaultWidget( sliderBox );
+  customIconSizeMenu->addAction( sliderAction );
+
+  connect( sizeSlider, &QSlider::valueChanged, this, [ this, sizeLabel ]( int value ) {
+    cfg.customToolbarsIconSize = value;
+    sizeLabel->setText( QString::number( value ) );
+    applyCustomIconSize();
+  } );
+
+  customIconSizeMenu->menuAction()->setCheckable( true );
+  customIconSizeMenu->menuAction()->setChecked( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom );
+  smallLargeIconGroup->addAction( customIconSizeMenu->menuAction() );
+
   // Toggle Menubar
   toggleMenuBarAction.setCheckable( true );
   toggleMenuBarAction.setChecked( !cfg.preferences.hideMenubar );
@@ -691,6 +727,7 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   ui.menuView->addAction( &useSmallIconsInToolbarsAction );
   ui.menuView->addAction( &useNormalIconsInToolbarsAction );
   ui.menuView->addAction( &useLargeIconsInToolbarsAction );
+  ui.menuView->addMenu( customIconSizeMenu );
   ui.menuView->addSeparator();
   ui.alwaysOnTop->setChecked( cfg.preferences.alwaysOnTop );
   lockPanelsAction.setCheckable( true );
@@ -4183,22 +4220,12 @@ void MainWindow::showDictBarNamesTriggered()
   cfg.showingDictBarNames = show;
 }
 
-DictionaryBar::IconSize MainWindow::getIconSizeLogical()
-{
-  if ( useLargeIconsInToolbarsAction.isChecked() ) {
-    return DictionaryBar::IconSize::Large;
-  }
-  else if ( useSmallIconsInToolbarsAction.isChecked() ) {
-    return DictionaryBar::IconSize::Small;
-  }
-  else {
-    return DictionaryBar::IconSize::Normal;
-  }
-}
-
 
 int MainWindow::getIconSize()
 {
+  if ( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom ) {
+    return cfg.customToolbarsIconSize;
+  }
   bool useLargeIcons = useLargeIconsInToolbarsAction.isChecked();
   int extent         = QApplication::style()->pixelMetric( QStyle::PM_ToolBarIconSize );
   if ( useLargeIcons ) {
@@ -4213,6 +4240,22 @@ int MainWindow::getIconSize()
   return extent;
 }
 
+DictionaryBar::IconSize MainWindow::getIconSizeLogical()
+{
+  if ( cfg.usingToolbarsIconSize == Config::ToolbarsIconSize::Custom ) {
+    return DictionaryBar::IconSize::Custom;
+  }
+  if ( useLargeIconsInToolbarsAction.isChecked() ) {
+    return DictionaryBar::IconSize::Large;
+  }
+  else if ( useSmallIconsInToolbarsAction.isChecked() ) {
+    return DictionaryBar::IconSize::Small;
+  }
+  else {
+    return DictionaryBar::IconSize::Normal;
+  }
+}
+
 void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
 {
   bool useLargeIcons = useLargeIconsInToolbarsAction.isChecked();
@@ -4223,6 +4266,10 @@ void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
   else if ( useSmallIconsInToolbarsAction.isChecked() ) {
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Small;
   }
+  else if ( customIconSizeMenu->menuAction()->isChecked() ) {
+    cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Custom;
+    extent                    = cfg.customToolbarsIconSize;
+  }
   else {
     cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Normal;
   }
@@ -4231,6 +4278,23 @@ void MainWindow::iconSizeActionTriggered( QAction * /*action*/ )
   menuButton->setIconSize( QSize( extent, extent ) );
 
   dictionaryBar.setDictionaryIconSize( getIconSizeLogical() );
+
+  if ( scanPopup ) {
+    scanPopup->setDictionaryIconSize();
+  }
+}
+
+void MainWindow::applyCustomIconSize()
+{
+  cfg.usingToolbarsIconSize = Config::ToolbarsIconSize::Custom;
+  customIconSizeMenu->menuAction()->setChecked( true );
+
+  const int extent = cfg.customToolbarsIconSize;
+
+  navToolbar->setIconSize( QSize( extent, extent ) );
+  menuButton->setIconSize( QSize( extent, extent ) );
+
+  dictionaryBar.setCustomIconSize( extent );
 
   if ( scanPopup ) {
     scanPopup->setDictionaryIconSize();

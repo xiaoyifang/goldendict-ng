@@ -285,6 +285,11 @@ void DictionaryBar::setDictionaryIconSize( IconSize size )
       setIconSize( { largeSize, largeSize } );
       break;
     }
+
+    case IconSize::Custom: {
+      setIconSize( { customIconSize, customIconSize } );
+      break;
+    }
   }
 }
 

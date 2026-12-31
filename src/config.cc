@@ -1232,6 +1232,15 @@ Class load()
     c.usingToolbarsIconSize = static_cast< ToolbarsIconSize >( usingToolbarsIconSize.toElement().text().toInt() );
   }
 
+  QDomNode customToolbarsIconSize = root.namedItem( "customToolbarsIconSize" );
+  if ( !customToolbarsIconSize.isNull() ) {
+    c.customToolbarsIconSize = customToolbarsIconSize.toElement().text().toInt();
+  }
+  else if ( c.usingToolbarsIconSize == ToolbarsIconSize::Custom ) {
+    // Legacy config without the pixel value: fall back to the normal size.
+    c.usingToolbarsIconSize = ToolbarsIconSize::Normal;
+  }
+
   if ( !root.namedItem( "historyExportPath" ).isNull() ) {
     c.historyExportPath = root.namedItem( "historyExportPath" ).toElement().text();
   }
@@ -2358,6 +2367,10 @@ void save( const Class & c )
 
     opt = dd.createElement( "usingToolbarsIconSize" );
     opt.appendChild( dd.createTextNode( QString::number( static_cast< int >( c.usingToolbarsIconSize ) ) ) );
+    root.appendChild( opt );
+
+    opt = dd.createElement( "customToolbarsIconSize" );
+    opt.appendChild( dd.createTextNode( QString::number( c.customToolbarsIconSize ) ) );
     root.appendChild( opt );
 
     if ( !c.historyExportPath.isEmpty() ) {
