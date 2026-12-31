@@ -1,3 +1,8 @@
+#navToolbar,
+#dictionaryBar {
+  padding: 2px;
+}
+
 #dictionaryBar {
   spacing: 6px;
 }
