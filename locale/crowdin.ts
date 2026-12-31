@@ -3273,10 +3273,6 @@ be the last ones.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Dark Reader Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Preview Font</source>
         <translation type="unfinished"></translation>
     </message>

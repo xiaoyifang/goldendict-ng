@@ -397,6 +397,15 @@ struct Preferences
     Dark::Off;
 #endif
 
+  /// Tuning parameters passed to DarkReader.enable().
+  struct DarkReaderSettings
+  {
+    int brightness = 100; // 0-200
+    int contrast   = 90;  // 0-200
+    int sepia      = 10;  // 0-100
+    int grayscale  = 0;   // 0-100
+  } darkReader;
+
   QString addonStyle;
   QString displayStyle; // Article Display style (Which also affect interface style on windows)
 

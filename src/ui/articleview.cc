@@ -870,12 +870,14 @@ void ArticleView::injectDarkModeJavaScript()
     return;
   }
 
-  QString injectionScript = R"(
+  const auto & dr         = cfg.preferences.darkReader;
+  QString injectionScript = QStringLiteral(
+                              R"(
     (function() {
       // Prevent duplicate injection
       if (window.gdDarkModeInjected) return;
       window.gdDarkModeInjected = true;
-      
+
       // Function to inject Dark Reader
       function injectDarkReader() {
         // Check if Dark Reader is already loaded
@@ -896,9 +898,10 @@ void ArticleView::injectDarkModeJavaScript()
                 window.DarkReader.setFetchMethod(customFetch);
               }
               window.DarkReader.enable({
-                brightness: 100,
-                contrast: 90,
-                sepia: 10
+                brightness: %1,
+                contrast: %2,
+                sepia: %3,
+                grayscale: %4
               });
             }
           };
@@ -918,13 +921,14 @@ void ArticleView::injectDarkModeJavaScript()
             window.DarkReader.setFetchMethod(customFetch);
           }
           window.DarkReader.enable({
-            brightness: 100,
-            contrast: 90,
-            sepia: 10
+            brightness: %1,
+            contrast: %2,
+            sepia: %3,
+            grayscale: %4
           });
         }
       }
-      
+
       // Inject after page load
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', injectDarkReader);
@@ -932,7 +936,11 @@ void ArticleView::injectDarkModeJavaScript()
         injectDarkReader();
       }
     })();
-  )";
+  )" )
+                              .arg( dr.brightness )
+                              .arg( dr.contrast )
+                              .arg( dr.sepia )
+                              .arg( dr.grayscale );
 
   webview->page()->runJavaScript( injectionScript );
 }
