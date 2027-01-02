@@ -19,6 +19,7 @@ class Preferences: public QDialog
   QString prevSysFont;
   int prevFontSize;
   bool prevEnableJavaScriptClipboardAccess;
+  QString prevIndexLocation;
 
   Config::Class & cfg;
   QAction helpAction;
@@ -45,6 +46,8 @@ private slots:
   void on_enableClipboardHotkey_toggled( bool checked );
 
   void on_buttonBox_accepted();
+
+  void on_chooseIndexLocation_clicked();
 
   void on_useExternalPlayer_toggled( bool enabled );
 

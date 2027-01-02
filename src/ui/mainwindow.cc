@@ -1506,6 +1506,11 @@ void MainWindow::commitData()
 
     const QFileInfoList entries = dir.entryInfoList( QDir::Files | QDir::NoDotAndDotDot );
 
+    // The index location can be chosen by the user, so leave alone anything
+    // that isn't named like one of our index files.
+    static const QRegularExpression indexFileName(
+      R"(^[0-9a-f]{32}((_FTS_x)?(\.stale)?|_FTS_x_temp|_HW_x(\.progress|_data\.tmp|_tmp)?|\.hwx\.x)$)" );
+
     // Every file derived from a loaded dictionary starts with its id: the
     // main index ("<id>"), headword caches ("<id>_HW_x" and their ".progress"/
     // "_data.tmp" scratch files), "<id>_FTS_x.stale" reindex markers etc.
@@ -1535,7 +1540,7 @@ void MainWindow::commitData()
     for ( auto & file : entries ) {
       const QString fileName = file.fileName();
 
-      if ( belongsToLoadedDict( fileName ) ) {
+      if ( !indexFileName.match( fileName ).hasMatch() || belongsToLoadedDict( fileName ) ) {
         continue;
       }
 
@@ -1548,6 +1553,12 @@ void MainWindow::commitData()
       qDebug() << "remove invalid index files & fts dirs";
 
       QFile::remove( filePath );
+
+      // Only the main index, named by the bare id, has fts dirs next to it.
+      if ( fileName.size() != 32 ) {
+        continue;
+      }
+
       QDir d( filePath + "_FTS_x" );
       if ( d.exists() ) {
         d.removeRecursively();
@@ -1566,7 +1577,7 @@ void MainWindow::commitData()
     for ( auto & file : dirs ) {
       const QString fileName = file.fileName();
 
-      if ( !fileName.endsWith( "_temp" ) ) {
+      if ( !fileName.endsWith( "_temp" ) || !indexFileName.match( fileName ).hasMatch() ) {
         continue;
       }
 

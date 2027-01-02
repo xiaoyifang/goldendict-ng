@@ -3,6 +3,8 @@
 #include "preferences.hh"
 #include "help.hh"
 #include <QDir>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QFontDatabase>
 #include <QMessageBox>
 #include <QThread>
@@ -407,6 +409,9 @@ Preferences::Preferences( QWidget * parent, Config::Class & cfg_ ):
 
   //Misc
   ui.removeInvalidIndexOnExit->setChecked( p.removeInvalidIndexOnExit );
+  prevIndexLocation = p.indexLocation;
+  ui.indexLocation->setText( QDir::toNativeSeparators( p.indexLocation ) );
+  connect( ui.resetIndexLocation, &QPushButton::clicked, ui.indexLocation, &QLineEdit::clear );
   ui.enableApplicationLog->setChecked( p.enableApplicationLog );
   ui.openWebsiteInNewTab->setChecked( p.openWebsiteInNewTab );
   ui.suppressWebDialogs->setChecked( p.suppressWebDialogs );
@@ -620,6 +625,7 @@ Config::Preferences Preferences::getPreferences()
   p.disallowContentFromOtherSites = ui.disallowContentFromOtherSites->isChecked();
 
   p.removeInvalidIndexOnExit = ui.removeInvalidIndexOnExit->isChecked();
+  p.indexLocation                   = QDir::fromNativeSeparators( ui.indexLocation->text() );
   p.enableApplicationLog     = ui.enableApplicationLog->isChecked();
   p.openWebsiteInNewTab             = ui.openWebsiteInNewTab->isChecked();
   p.suppressWebDialogs       = ui.suppressWebDialogs->isChecked();
@@ -672,6 +678,25 @@ void Preferences::on_enableClipboardHotkey_toggled( bool checked )
   ui.clipboardHotkey->setEnabled( checked );
 }
 
+void Preferences::on_chooseIndexLocation_clicked()
+{
+  const QString dir = QFileDialog::getExistingDirectory( this, tr( "Choose a directory" ), ui.indexLocation->text() );
+  if ( dir.isEmpty() ) {
+    return;
+  }
+
+  // The folder itself needs to be writable only to create the index folder in it
+  const QFileInfo indexDir( QDir( dir ).filePath( "index" ) );
+  if ( !( indexDir.exists() ? indexDir.isDir() && indexDir.isWritable() : QFileInfo( dir ).isWritable() ) ) {
+    QMessageBox::warning( this,
+                          tr( "Index folder location" ),
+                          tr( "This folder is not writable or has a file named \"index\" in it." ) );
+    return;
+  }
+
+  ui.indexLocation->setText( QDir::toNativeSeparators( dir ) );
+}
+
 void Preferences::on_buttonBox_accepted()
 {
   QString promptText;
@@ -698,6 +723,15 @@ void Preferences::on_buttonBox_accepted()
       promptText += "\n";
     }
     promptText += tr( "Restart to apply the JavaScript clipboard access change." );
+  }
+
+  if ( c.indexLocation != prevIndexLocation ) {
+    if ( !promptText.isEmpty() ) {
+      promptText += "\n";
+    }
+    promptText += tr(
+      "Restart to apply the index folder change. The dictionaries will be indexed again, "
+      "unless you close the program and move the old \"index\" folder to the new location first." );
   }
 
   if ( !promptText.isEmpty() ) {

@@ -587,6 +587,19 @@ int main( int argc, char ** argv )
   // and with the main window closed.
   app.setQuitOnLastWindowClosed( false );
 
+  if ( !Config::setIndexLocation( cfg.preferences.indexLocation ) ) {
+    const auto answer = QMessageBox::warning(
+      nullptr,
+      GD_QApplication::applicationName(),
+      GD_QApplication::translate( "Main",
+                                  "The index folder location \"%1\" can't be used. Use the default one this time?" )
+        .arg( QDir::toNativeSeparators( cfg.preferences.indexLocation ) ),
+      QMessageBox::Yes | QMessageBox::No );
+    if ( answer != QMessageBox::Yes ) {
+      return -1;
+    }
+  }
+
   MainWindow m( cfg );
 
   /// Session manager things.

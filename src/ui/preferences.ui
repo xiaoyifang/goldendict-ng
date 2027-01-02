@@ -1934,6 +1934,44 @@ from Stardict, Babylon and GLS dictionaries</string>
            </widget>
           </item>
           <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_indexLocation">
+            <item>
+             <widget class="QLabel" name="indexLocationLabel">
+              <property name="text">
+               <string>Index folder location:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="indexLocation">
+              <property name="toolTip">
+               <string>The indexes are kept in an &quot;index&quot; folder inside this one.</string>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+              <property name="placeholderText">
+               <string>Default</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="chooseIndexLocation">
+              <property name="text">
+               <string>Choose...</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="resetIndexLocation">
+              <property name="text">
+               <string>Use default</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
            <widget class="QCheckBox" name="enableApplicationLog">
             <property name="text">
              <string>Save debug messages to gd_log.txt in the config folder</string>

@@ -1047,6 +1047,8 @@ Class load()
         ( preferences.namedItem( "removeInvalidIndexOnExit" ).toElement().text() == "1" );
     }
 
+    c.preferences.indexLocation = preferences.namedItem( "indexLocation" ).toElement().text();
+
     if ( !preferences.namedItem( "enableApplicationLog" ).isNull() ) {
       c.preferences.enableApplicationLog =
         ( preferences.namedItem( "enableApplicationLog" ).toElement().text() == "1" );
@@ -2187,6 +2189,10 @@ void save( const Class & c )
     opt.appendChild( dd.createTextNode( c.preferences.removeInvalidIndexOnExit ? "1" : "0" ) );
     preferences.appendChild( opt );
 
+    opt = dd.createElement( "indexLocation" );
+    opt.appendChild( dd.createTextNode( c.preferences.indexLocation ) );
+    preferences.appendChild( opt );
+
     opt = dd.createElement( "enableApplicationLog" );
     opt.appendChild( dd.createTextNode( c.preferences.enableApplicationLog ? "1" : "0" ) );
     preferences.appendChild( opt );
@@ -2428,8 +2434,34 @@ QString getConfigDir()
   return getHomeDir().path() + QDir::separator();
 }
 
+namespace {
+QString customIndexDir;
+}
+
+bool setIndexLocation( const QString & location )
+{
+  if ( location.isEmpty() ) {
+    customIndexDir.clear();
+    return true;
+  }
+
+  const QDir dir( location );
+  // Don't create the location itself, it may be on a drive that isn't mounted now
+  if ( !dir.isAbsolute() || !dir.exists() || !dir.mkpath( "index" )
+       || !QFileInfo( dir.filePath( "index" ) ).isWritable() ) {
+    return false;
+  }
+
+  customIndexDir = dir.filePath( "index" );
+  return true;
+}
+
 QString getIndexDir()
 {
+  if ( !customIndexDir.isEmpty() ) {
+    return customIndexDir + QDir::separator();
+  }
+
   QDir result = getHomeDir();
 
 #ifdef XDG_BASE_DIRECTORY_COMPLIANCE
