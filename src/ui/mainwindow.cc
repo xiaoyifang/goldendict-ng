@@ -1508,7 +1508,8 @@ void MainWindow::commitData()
 
     // The index location can be chosen by the user, so leave alone anything
     // that isn't named like one of our index files.
-    static const QRegularExpression indexFileName( "^[0-9a-f]{32}(?:$|_FTS|_HW|\\.hwx|\\.stale)" );
+    static const QRegularExpression indexFileName(
+      R"(^[0-9a-f]{32}(_FTS_x|_HW_x|\.hwx\.x)?(\.stale|\.progress|_data\.tmp|_temp)?$)" );
 
     // Every file derived from a loaded dictionary starts with its id: the
     // main index ("<id>"), headword caches ("<id>_HW_x" and their ".progress"/
