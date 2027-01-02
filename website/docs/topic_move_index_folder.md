@@ -2,12 +2,24 @@
 
 The **index** folder stores the full-text search indexes produced by GoldenDict. For large dictionaries (e.g. Wikipedia, Wiktionary), the size of these indexes can grow very large, potentially filling up your system drive.
 
-There are generally two approaches to deal with the growing index size:
+There are generally three approaches to deal with the growing index size:
 
+- Choose another location in the preferences.
 - Enable [Portable Mode](topic_portablemode.md) so that indexes are kept in a location of your choosing.
 - Move the index folder **in place** using a symbolic (soft) link or a hard link, keeping the original path intact.
 
-This page explains the latter approach.
+## Choose the location in the preferences
+
+1. Open `Preferences` → `Advanced` and choose a folder for `Index folder location`. GoldenDict keeps the indexes in an `index` folder inside it.
+2. Close GoldenDict.
+3. Move the old `index` folder into the chosen folder. This step is optional, without it the dictionaries are indexed again.
+4. Run GoldenDict.
+
+If the folder can't be used at startup, for example because its drive is not connected, GoldenDict asks whether to use the default location for that session.
+
+## Use a link
+
+The rest of this page explains how to link the folder.
 
 !!! note
     By default GoldenDict keeps its configurations and indexes in the user's home directory. To find out the exact location used on your system, see the storage layout in [Portable Mode](topic_portablemode.md).
@@ -17,7 +29,7 @@ This page explains the latter approach.
 
 ---
 
-## Windows
+### Windows
 
 !!! note
     The [`mklink`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mklink#related-links) command is a built-in tool in Windows and can be used from `cmd`.
@@ -29,7 +41,7 @@ This page explains the latter approach.
 5. Run `mklink /D "C:\Users\USERNAME\Application Data\GoldenDict\index" "D:\gd-ng\index_new"`.
 6. Run GoldenDict.
 
-### Alternative: Directory junctions
+#### Alternative: Directory junctions
 
 `mklink /D` creates a *directory symbolic link*. If you do not have the privilege to create symbolic links (or are on an older Windows version), you can use a **directory junction** instead, which does not require administrator privileges.
 

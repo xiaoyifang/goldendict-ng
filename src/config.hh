@@ -348,6 +348,10 @@ struct Preferences
   bool disallowContentFromOtherSites;
 
   bool removeInvalidIndexOnExit = false;
+
+  /// The directory to keep the "index" directory in. Empty means the default one.
+  QString indexLocation;
+
   bool enableApplicationLog =
 #ifdef Q_OS_WIN
     true;
@@ -969,6 +973,11 @@ QString getConfigDir();
 
 /// Returns the index directory, where the indices are to be stored.
 QString getIndexDir();
+
+/// Makes getIndexDir() use the "index" directory in the given one, or the default index
+/// directory if it's empty. Returns false and changes nothing if the location can't be used.
+/// To be called once at startup, since the loaded dictionaries keep their index files open.
+bool setIndexLocation( const QString & location );
 
 QDir getHomeDir();
 
