@@ -39,6 +39,7 @@ enum class DictServerState {
   FINISHED,
   DEFINE,
   DEFINE_DATA,
+  DEFINE_TEXT,
 };
 
 #define MAX_MATCHES_COUNT 60
@@ -623,10 +624,11 @@ class DictServerArticleRequest: public Dictionary::DataRequest
   DictServerDictionary & dict;
   string articleData;
 
-  QString articleText;
+  QByteArray articleText;
+  QString lastDatabase;
 
-  int currentDatabase = 0;
-  DictServerState state;
+  int currentDatabase   = 0;
+  DictServerState state = DictServerState::START;
   QTimer * timer;
   bool contentInHtml = false;
 
@@ -654,25 +656,14 @@ public:
         return;
       }
 
-      //modify the _articleText,remove extra lines[start with 15X etc.]
       QList< QString > lines = _articleText.split( "\n", Qt::SkipEmptyParts );
 
       QString resultStr;
 
       // process the line
-      static QRegularExpression leadingRespCode( "^\\d{3} " );
       uint32_t leadingSpaceCount      = 0;
       uint32_t firstLeadingSpaceCount = 0;
       for ( const QString & line : std::as_const( lines ) ) {
-        //ignore 15X lines
-        if ( leadingRespCode.match( line ).hasMatch() ) {
-          continue;
-        }
-        // ignore dot(.),the end line character
-        if ( line.trimmed() == "." ) {
-          break;
-        }
-
         auto lsc = Utils::leadingSpaceCount( line );
 
         if ( firstLeadingSpaceCount == 0 && lsc > firstLeadingSpaceCount ) {
@@ -771,14 +762,10 @@ public:
 
         hasAnyData = true;
       }
-
-      defineNext();
     } );
     this->run();
 
     dictImpl->run( [ this ]() {
-      state = DictServerState::DEFINE;
-
       defineNext();
     } );
 
@@ -790,7 +777,8 @@ public:
   ~DictServerArticleRequest() override = default;
 
   void cancel() override;
-  void readData( QByteArray reply );
+  void readLine( QByteArray line );
+  void addDatabaseName( const QByteArray & reply );
   bool defineNext();
 };
 
@@ -802,6 +790,7 @@ bool DictServerArticleRequest::defineNext()
   }
   QString defineReq =
     QString( "DEFINE " ) + dict.databases.at( currentDatabase ) + " \"" + QString::fromStdU32String( word ) + "\"\r\n";
+  state = DictServerState::DEFINE;
   dictImpl->socket.write( defineReq.toUtf8() );
   qDebug() << "define req:" << defineReq;
   currentDatabase++;
@@ -818,41 +807,12 @@ void DictServerArticleRequest::run()
   connect( &dictImpl->socket, &QTcpSocket::readyRead, this, [ this ]() {
     const QMutexLocker _( &dictImpl->mutex );
     timer->start();
-    if ( state == DictServerState::DEFINE ) {
-      QByteArray reply = dictImpl->socket.readLine();
-      qDebug() << "receive define:" << reply;
-
-      //work around to fix ,some extra response .
-      if ( reply.left( 3 ) == "250" ) {
-        reply = dictImpl->socket.readLine();
-        if ( reply.isEmpty() ) {
-          return;
-        }
-      }
-
-      //no match
-      if ( reply.left( 3 ) == "552" ) {
-        defineNext();
-        return;
-      }
-
-      auto code = reply.left( 3 );
-      if ( reply.left( 3 ) == "150" ) {
-        // Articles found
-        // int countPos = reply.indexOf( ' ', 4 );
-        // Get articles count,
-        // todo ,how to use this count?
-        // int count = reply.mid( 4, countPos > 4 ? countPos - 4 : -1 ).toInt();
-
-        // Read articles
-        readData( reply );
-        state = DictServerState::DEFINE_DATA;
-      }
+    if ( state == DictServerState::START ) {
+      // Still connecting, the replies are handled by DictServerImpl
+      return;
     }
-    else if ( state == DictServerState::DEFINE_DATA ) {
-      QByteArray reply = dictImpl->socket.readLine();
-      qDebug() << "receive define data:" << reply << QDateTime::currentDateTime();
-      readData( reply );
+    while ( !Utils::AtomicInt::loadAcquire( isCancelled ) && dictImpl->socket.canReadLine() ) {
+      readLine( dictImpl->socket.readLine() );
     }
   } );
 
@@ -862,97 +822,110 @@ void DictServerArticleRequest::run()
   } );
 }
 
-void DictServerArticleRequest::readData( QByteArray reply )
+// A reply to DEFINE is "150 n definitions", then for each definition a "151" line
+// and its text up to a line with a single dot, and finally "250 ok".
+void DictServerArticleRequest::readLine( QByteArray line )
 {
-  if ( reply.isEmpty() ) {
-    return;
+  const auto code = line.left( 3 );
+
+  if ( state == DictServerState::DEFINE ) {
+    qDebug() << "receive define:" << line;
+    if ( code == "150" ) {
+      state = DictServerState::DEFINE_DATA;
+    }
+    else if ( code.startsWith( '4' ) || code.startsWith( '5' ) ) {
+      // No match or the database can't be used
+      defineNext();
+    }
   }
-
-  if ( reply.left( 3 ) == "250" ) {
-    return;
+  else if ( state == DictServerState::DEFINE_DATA ) {
+    qDebug() << "receive define data:" << line;
+    if ( code == "151" ) {
+      addDatabaseName( line );
+      state = DictServerState::DEFINE_TEXT;
+    }
+    else if ( code == "250" ) {
+      defineNext();
+    }
   }
-
-  if ( reply.left( 3 ) == "151" ) {
-    int pos = 4;
-    int endPos;
-
-    // Skip requested word
-    if ( reply[ pos ] == '\"' ) {
-      endPos = reply.indexOf( '\"', pos + 1 ) + 1;
-    }
-    else {
-      endPos = reply.indexOf( ' ', pos );
-    }
-
-    if ( endPos < pos ) {
-      // It seems mailformed string
+  else if ( state == DictServerState::DEFINE_TEXT ) {
+    if ( line.startsWith( '.' ) && line.trimmed() == "." ) {
+      emit finishedArticle( QString::fromUtf8( articleText ) );
+      articleText.clear();
+      state = DictServerState::DEFINE_DATA;
       return;
     }
-
-    pos = endPos + 1;
-
-    QString dbID;
-    QString dbName;
-
-    // Retrieve database ID
-    endPos = reply.indexOf( ' ', pos );
-
-    if ( endPos < pos ) {
-      // It seems mailformed string
-      return;
+    // The server doubles a dot at the start of a line
+    if ( line.startsWith( ".." ) ) {
+      line.remove( 0, 1 );
     }
+    articleText += line;
+  }
+}
 
-    dbID = reply.mid( pos, endPos - pos );
+void DictServerArticleRequest::addDatabaseName( const QByteArray & reply )
+{
+  int pos = 4;
+  int endPos;
 
-    // Retrieve database ID
-    pos = endPos + 1;
-    if ( reply[ pos ] == '\"' ) {
-      endPos = reply.indexOf( '\"', pos + 1 ) + 1;
-    }
-    else {
-      endPos = reply.indexOf( ' ', pos );
-    }
-
-    if ( endPos < pos ) {
-      // It seems mailformed string
-      return;
-    }
-
-    dbName = reply.mid( pos, endPos - pos );
-    if ( dbName.endsWith( '\"' ) ) {
-      dbName.chop( 1 );
-    }
-    if ( dbName[ 0 ] == '\"' ) {
-      dbName = dbName.mid( 1 );
-    }
-
-    articleData += string( "<div class=\"dictserver_from\">" ) + dbName.toUtf8().data() + "[" + dbID.toUtf8().data()
-      + "]" + "</div>";
-
-    reply = dictImpl->socket.readAll();
-
-    articleText += reply;
-    qDebug() << "reply data:" << reply << QDateTime::currentDateTime();
-    if ( articleText.contains( "\r\n.\r\n" ) ) {
-      //discard all left message.
-      emit finishedArticle( articleText );
-      return;
-    }
+  // Skip requested word
+  if ( reply[ pos ] == '\"' ) {
+    endPos = reply.indexOf( '\"', pos + 1 ) + 1;
   }
   else {
-    articleText += reply;
-    reply = dictImpl->socket.readAll();
-    qDebug() << "reply data:" << reply << QDateTime::currentDateTime();
-
-    articleText += reply;
-    if ( reply.contains( "\r\n.\r\n" ) ) {
-      //discard all left message. maybe delete all the remaining data after `.\r\n`
-      emit finishedArticle( articleText );
-      return;
-    }
+    endPos = reply.indexOf( ' ', pos );
   }
-  //restart.
-  timer->start();
+
+  if ( endPos < pos ) {
+    // It seems mailformed string
+    return;
+  }
+
+  pos = endPos + 1;
+
+  QString dbID;
+  QString dbName;
+
+  // Retrieve database ID
+  endPos = reply.indexOf( ' ', pos );
+
+  if ( endPos < pos ) {
+    // It seems mailformed string
+    return;
+  }
+
+  dbID = reply.mid( pos, endPos - pos );
+
+  // Retrieve database ID
+  pos = endPos + 1;
+  if ( reply[ pos ] == '\"' ) {
+    endPos = reply.indexOf( '\"', pos + 1 ) + 1;
+  }
+  else {
+    endPos = reply.indexOf( ' ', pos );
+  }
+
+  if ( endPos < pos ) {
+    // It seems mailformed string
+    return;
+  }
+
+  dbName = reply.mid( pos, endPos - pos );
+  if ( dbName.endsWith( '\"' ) ) {
+    dbName.chop( 1 );
+  }
+  if ( dbName[ 0 ] == '\"' ) {
+    dbName = dbName.mid( 1 );
+  }
+
+  // Name the database once for all its definitions
+  if ( dbID == lastDatabase ) {
+    return;
+  }
+  lastDatabase = dbID;
+
+  articleData +=
+    string( "<div class=\"dictserver_from\">" ) + dbName.toUtf8().data() + "[" + dbID.toUtf8().data() + "]" + "</div>";
 }
 
 void DictServerArticleRequest::cancel()
