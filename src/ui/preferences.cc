@@ -688,7 +688,9 @@ void Preferences::on_chooseIndexLocation_clicked()
   // The folder itself needs to be writable only to create the index folder in it
   const QFileInfo indexDir( QDir( dir ).filePath( "index" ) );
   if ( !( indexDir.exists() ? indexDir.isDir() && indexDir.isWritable() : QFileInfo( dir ).isWritable() ) ) {
-    QMessageBox::warning( this, tr( "Index folder location" ), tr( "This folder is not writable." ) );
+    QMessageBox::warning( this,
+                          tr( "Index folder location" ),
+                          tr( "This folder is not writable or has a file named \"index\" in it." ) );
     return;
   }
 
