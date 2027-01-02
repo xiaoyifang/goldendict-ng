@@ -1507,8 +1507,8 @@ void MainWindow::commitData()
     const QFileInfoList entries = dir.entryInfoList( QDir::Files | QDir::NoDotAndDotDot );
 
     // The index location can be chosen by the user, so leave alone anything
-    // that isn't named after a dictionary id.
-    static const QRegularExpression startsWithDictId( "^[0-9a-f]{32}" );
+    // that isn't named like one of our index files.
+    static const QRegularExpression indexFileName( "^[0-9a-f]{32}(?:$|_FTS|_HW|\\.hwx|\\.stale)" );
 
     // Every file derived from a loaded dictionary starts with its id: the
     // main index ("<id>"), headword caches ("<id>_HW_x" and their ".progress"/
@@ -1539,7 +1539,7 @@ void MainWindow::commitData()
     for ( auto & file : entries ) {
       const QString fileName = file.fileName();
 
-      if ( !startsWithDictId.match( fileName ).hasMatch() || belongsToLoadedDict( fileName ) ) {
+      if ( !indexFileName.match( fileName ).hasMatch() || belongsToLoadedDict( fileName ) ) {
         continue;
       }
 
@@ -1570,7 +1570,7 @@ void MainWindow::commitData()
     for ( auto & file : dirs ) {
       const QString fileName = file.fileName();
 
-      if ( !fileName.endsWith( "_temp" ) || !startsWithDictId.match( fileName ).hasMatch() ) {
+      if ( !fileName.endsWith( "_temp" ) || !indexFileName.match( fileName ).hasMatch() ) {
         continue;
       }
 
